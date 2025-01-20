@@ -1,0 +1,13 @@
+<component name="libraryTable">
+  <library name="Maven: org.anyline:anyline-log:8.7.2-20241022">
+    <CLASSES>
+      <root url="jar://D:/Software/apache-maven-3.9.6/repository/org/anyline/anyline-log/8.7.2-20241022/anyline-log-8.7.2-20241022.jar!/" />
+    </CLASSES>
+    <JAVADOC>
+      <root url="jar://D:/Software/apache-maven-3.9.6/repository/org/anyline/anyline-log/8.7.2-20241022/anyline-log-8.7.2-20241022-javadoc.jar!/" />
+    </JAVADOC>
+    <SOURCES>
+      <root url="jar://D:/Software/apache-maven-3.9.6/repository/org/anyline/anyline-log/8.7.2-20241022/anyline-log-8.7.2-20241022-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

@@ -1,0 +1,13 @@
+<component name="libraryTable">
+  <library name="Maven: commons-codec:commons-codec:1.16.1">
+    <CLASSES>
+      <root url="jar://D:/Software/apache-maven-3.9.6/repository/commons-codec/commons-codec/1.16.1/commons-codec-1.16.1.jar!/" />
+    </CLASSES>
+    <JAVADOC>
+      <root url="jar://D:/Software/apache-maven-3.9.6/repository/commons-codec/commons-codec/1.16.1/commons-codec-1.16.1-javadoc.jar!/" />
+    </JAVADOC>
+    <SOURCES>
+      <root url="jar://D:/Software/apache-maven-3.9.6/repository/commons-codec/commons-codec/1.16.1/commons-codec-1.16.1-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

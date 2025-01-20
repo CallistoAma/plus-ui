@@ -1,0 +1,13 @@
+<component name="libraryTable">
+  <library name="Maven: com.typesafe.akka:akka-actor_2.13:2.6.21">
+    <CLASSES>
+      <root url="jar://D:/Software/apache-maven-3.9.6/repository/com/typesafe/akka/akka-actor_2.13/2.6.21/akka-actor_2.13-2.6.21.jar!/" />
+    </CLASSES>
+    <JAVADOC>
+      <root url="jar://D:/Software/apache-maven-3.9.6/repository/com/typesafe/akka/akka-actor_2.13/2.6.21/akka-actor_2.13-2.6.21-javadoc.jar!/" />
+    </JAVADOC>
+    <SOURCES>
+      <root url="jar://D:/Software/apache-maven-3.9.6/repository/com/typesafe/akka/akka-actor_2.13/2.6.21/akka-actor_2.13-2.6.21-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

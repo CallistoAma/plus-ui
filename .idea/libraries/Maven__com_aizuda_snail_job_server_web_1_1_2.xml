@@ -1,0 +1,13 @@
+<component name="libraryTable">
+  <library name="Maven: com.aizuda:snail-job-server-web:1.1.2">
+    <CLASSES>
+      <root url="jar://D:/Software/apache-maven-3.9.6/repository/com/aizuda/snail-job-server-web/1.1.2/snail-job-server-web-1.1.2.jar!/" />
+    </CLASSES>
+    <JAVADOC>
+      <root url="jar://D:/Software/apache-maven-3.9.6/repository/com/aizuda/snail-job-server-web/1.1.2/snail-job-server-web-1.1.2-javadoc.jar!/" />
+    </JAVADOC>
+    <SOURCES>
+      <root url="jar://D:/Software/apache-maven-3.9.6/repository/com/aizuda/snail-job-server-web/1.1.2/snail-job-server-web-1.1.2-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>
