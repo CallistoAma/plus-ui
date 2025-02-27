@@ -47,3 +47,9 @@ export interface VariableVo {
   key: string;
   value: string;
 }
+
+export interface TaskCountVo {
+  recruitCount: number;
+  rateCount: number;
+  finalRateCount:number;
+}

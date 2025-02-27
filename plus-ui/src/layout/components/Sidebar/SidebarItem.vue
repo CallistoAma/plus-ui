@@ -81,17 +81,39 @@ const hasOneShowingChild = (parent: RouteRecordRaw, children?: RouteRecordRaw[])
 };
 
 const resolvePath = (routePath: string, routeQuery?: string): any => {
+  console.log('resolvePath called with:'); // 调试日志
+  console.log('routePath:', routePath); // 打印 routePath
+  console.log('routeQuery:', routeQuery); // 打印 routeQuery
+  console.log('props.basePath:', props.basePath); // 打印 props.basePath
+
   if (isExternal(routePath)) {
+    console.log('routePath is external, returning:', routePath); // 调试日志
     return routePath;
   }
+
   if (isExternal(props.basePath as string)) {
+    console.log('props.basePath is external, returning:', props.basePath); // 调试日志
     return props.basePath;
   }
+
   if (routeQuery) {
-    let query = JSON.parse(routeQuery);
-    return { path: getNormalPath(props.basePath + '/' + routePath), query: query };
+    console.log('routeQuery is provided, attempting to parse JSON'); // 调试日志
+    try {
+      console.log('routeQuery:', routeQuery);
+      let query = JSON.parse(routeQuery);
+      console.log('Parsed query:', query); // 打印解析后的 query
+      const resolvedPath = { path: getNormalPath(props.basePath + '/' + routePath), query: query };
+      console.log('Resolved path with query:', resolvedPath); // 打印最终解析的路径
+      return resolvedPath;
+    } catch (error) {
+      console.error('Failed to parse routeQuery:', routeQuery, error); // 打印解析错误
+      throw new Error('Invalid routeQuery format');
+    }
   }
-  return getNormalPath(props.basePath + '/' + routePath);
+
+  const resolvedPath = getNormalPath(props.basePath + '/' + routePath);
+  console.log('Resolved path without query:', resolvedPath); // 打印最终解析的路径
+  return resolvedPath;
 };
 
 const hasTitle = (title: string | undefined): string => {
