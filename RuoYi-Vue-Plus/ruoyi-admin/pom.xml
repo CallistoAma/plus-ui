@@ -87,6 +87,18 @@
             <artifactId>ruoyi-demo</artifactId>
         </dependency>
 
+        <!--  todolist模块  -->
+        <dependency>
+            <groupId>org.dromara</groupId>
+            <artifactId>ruoyi-todolist</artifactId>
+        </dependency>
+
+        <!--  service模块  -->
+        <dependency>
+            <groupId>org.dromara</groupId>
+            <artifactId>service</artifactId>
+        </dependency>
+
         <!--  工作流模块  -->
         <dependency>
             <groupId>org.dromara</groupId>
