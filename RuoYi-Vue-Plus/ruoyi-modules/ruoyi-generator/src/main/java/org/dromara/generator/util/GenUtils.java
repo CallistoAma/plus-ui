@@ -81,9 +81,13 @@ public class GenUtils {
             column.setIsEdit(GenConstants.REQUIRE);
         }
         // BO对象 默认是否必填勾选
-        if (!arraysContains(GenConstants.COLUMNNAME_NOT_EDIT, columnName)) {
+        /*if (!arraysContains(GenConstants.COLUMNNAME_NOT_EDIT, columnName)) {
+            column.setIsRequired(GenConstants.REQUIRE);
+        }*/
+        if(column.isPk()){
             column.setIsRequired(GenConstants.REQUIRE);
         }
+
         // VO对象 默认返回勾选
         if (!arraysContains(GenConstants.COLUMNNAME_NOT_LIST, columnName)) {
             column.setIsList(GenConstants.REQUIRE);

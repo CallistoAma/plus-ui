@@ -263,6 +263,13 @@ export const dynamicRoutes: RouteRecordRaw[] = [
         meta: { title: '请假申请', activeMenu: '/workflow/leave', noCache: true }
       }
     ]
+  },
+  {
+    path: '/todolist/professorDetail',
+    component: () => import('@/views/todolist/professorDetail/index.vue'),
+    name: 'professorDetail', // 路由名称
+    meta: { title: '教授详细信息', activeMenu: '/todolist/professorDetail', noCache: true },
+    hidden: true,
   }
 ];
 

@@ -63,12 +63,18 @@
     <file url="file://$PROJECT_DIR$/RuoYi-Vue-Plus/ruoyi-modules/ruoyi-generator/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/RuoYi-Vue-Plus/ruoyi-modules/ruoyi-job/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/RuoYi-Vue-Plus/ruoyi-modules/ruoyi-job/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/RuoYi-Vue-Plus/ruoyi-modules/ruoyi-name/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/RuoYi-Vue-Plus/ruoyi-modules/ruoyi-name/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/RuoYi-Vue-Plus/ruoyi-modules/ruoyi-system/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/RuoYi-Vue-Plus/ruoyi-modules/ruoyi-system/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/RuoYi-Vue-Plus/ruoyi-modules/ruoyi-todolist/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/RuoYi-Vue-Plus/ruoyi-modules/ruoyi-todolist/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/RuoYi-Vue-Plus/ruoyi-modules/ruoyi-workflow/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/RuoYi-Vue-Plus/ruoyi-modules/ruoyi-workflow/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/RuoYi-Vue-Plus/ruoyi-modules/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/RuoYi-Vue-Plus/ruoyi-modules/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/RuoYi-Vue-Plus/service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/RuoYi-Vue-Plus/service/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/RuoYi-Vue-Plus/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/RuoYi-Vue-Plus/src/main/resources" charset="UTF-8" />
   </component>
