@@ -50,6 +50,7 @@
         <module name="ruoyi-common-sms" />
         <module name="ruoyi-common-json" />
         <module name="ruoyi-common-mail" />
+        <module name="ruoyi-staff" />
         <module name="ruoyi-common-core" />
         <module name="ruoyi-common-translation" />
         <module name="ruoyi-common-web" />
@@ -97,6 +98,7 @@
       <module name="ruoyi-monitor-admin" options="-parameters" />
       <module name="ruoyi-name" options="-parameters" />
       <module name="ruoyi-snailjob-server" options="-parameters" />
+      <module name="ruoyi-staff" options="-parameters" />
       <module name="ruoyi-system" options="-parameters" />
       <module name="ruoyi-todolist" options="-parameters" />
       <module name="ruoyi-vue-plus" options="-parameters" />

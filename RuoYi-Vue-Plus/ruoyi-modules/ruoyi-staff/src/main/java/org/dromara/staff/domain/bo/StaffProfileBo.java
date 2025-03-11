@@ -1,0 +1,109 @@
+package org.dromara.staff.domain.bo;
+
+import org.dromara.staff.domain.StaffProfile;
+import org.dromara.common.mybatis.core.domain.BaseEntity;
+import org.dromara.common.core.validate.AddGroup;
+import org.dromara.common.core.validate.EditGroup;
+import io.github.linpeilie.annotations.AutoMapper;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import jakarta.validation.constraints.*;
+
+import java.sql.Blob;
+import java.util.Date;
+import com.fasterxml.jackson.annotation.JsonFormat;
+
+/**
+ * 教工卡信息业务对象 staff_profile
+ *
+ * @author YangRong Lan
+ * @date 2025-03-08
+ */
+@Data
+@EqualsAndHashCode(callSuper = true)
+@AutoMapper(target = StaffProfile.class, reverseConvertGenerate = false)
+public class StaffProfileBo extends BaseEntity {
+
+    /**
+     * 用户id
+     */
+    @NotNull(message = "用户id不能为空", groups = { EditGroup.class })
+    private Long userId;
+
+    /**
+     * 申请人名称
+     */
+    @NotBlank(message = "申请人名称不能为空", groups = { AddGroup.class, EditGroup.class })
+    private String name;
+
+    /**
+     * 性别
+     */
+    @NotBlank(message = "性别不能为空", groups = { AddGroup.class, EditGroup.class })
+    private String sex;
+
+    /**
+     * 国籍/地区
+     */
+    @NotBlank(message = "国籍/地区不能为空", groups = { AddGroup.class, EditGroup.class })
+    private String region;
+
+    /**
+     * 出生日期
+     */
+    @NotNull(message = "出生日期不能为空", groups = { AddGroup.class, EditGroup.class })
+    @JsonFormat(pattern = "yyyy-MM-dd")
+    private Date birthDay;
+
+    /**
+     * 民族
+     */
+    private String nationality;
+
+    /**
+     * 籍贯
+     */
+    private String nativePlace;
+
+    /**
+     * 联系电话
+     */
+    private String phone;
+
+    /**
+     * 电子邮箱
+     */
+    private String email;
+
+    /**
+     * 科室
+     */
+    private String department;
+
+    /**
+     * 婚姻状况
+     */
+    private String maritalStatus;
+
+    /**
+     * 通讯地址
+     */
+    private String contactAddress;
+
+    /**
+     * 是否内部人员
+     */
+    private String insider;
+
+    /**
+     * 照片
+     */
+    private Blob picture;
+
+    /**
+     * 流程状态
+     */
+    private String status;
+
+
+}

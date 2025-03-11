@@ -93,6 +93,12 @@
             <artifactId>ruoyi-todolist</artifactId>
         </dependency>
 
+        <!--  staff模块  -->
+        <dependency>
+            <groupId>org.dromara</groupId>
+            <artifactId>ruoyi-staff</artifactId>
+        </dependency>
+
         <!--  service模块  -->
         <dependency>
             <groupId>org.dromara</groupId>

@@ -18,6 +18,7 @@
         <module>ruoyi-todolist</module>
         <module>ruoyi-todolist</module>
         <module>ruoyi-name</module>
+        <module>ruoyi-staff</module>
     </modules>
 
     <artifactId>ruoyi-modules</artifactId>
