@@ -45,36 +45,24 @@
         </el-card>
       </el-col>
     </el-row>
-    <el-card shadow="never">
+    <el-card shadow="never" style="margin-top: 20px;">
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
             <div>通知公告</div>
           </el-col>
-          <!--
-          <el-col :span="1.5">
-            <el-text type="primary" size="large">通知公告</el-text>
-          </el-col>
-          <el-col :span="1.5">
-            <el-tag type="primary">通知公告</el-tag>
-          </el-col>
-          <el-col :span="1.5">
-            <el-link type="primary">通知公告</el-link>
-          </el-col>
-          -->
         </el-row>
       </template>
-
-<!--      <el-table v-loading="loading" :data="announcementList" @selection-change="handleSelectionChange">-->
-<!--        &lt;!&ndash;el-table-column type="selection" width="55" align="center" /&ndash;&gt;-->
-<!--        <el-table-column label="公告标题" align="center" prop="title" />-->
-<!--        <el-table-column label="公告类型" align="center" prop="type" />-->
-<!--        <el-table-column label="创建时间" align="center" prop="createTime" width="180">-->
-<!--          <template #default="scope">-->
-<!--            <span>{{ parseTime(scope.row.createTime, '{y}-{m}-{d}') }}</span>-->
-<!--          </template>-->
-<!--        </el-table-column>-->
-<!--      </el-table>-->
+      <el-table v-loading="loading" :data="announcementList" @selection-change="handleSelectionChange">
+        <!--el-table-column type="selection" width="55" align="center" /-->
+        <el-table-column label="公告标题" align="center" prop="title" />
+        <el-table-column label="公告类型" align="center" prop="type" />
+        <el-table-column label="创建时间" align="center" prop="createTime" width="180">
+          <template #default="scope">
+            <span>{{ parseTime(scope.row.createTime, '{y}-{m}-{d}') }}</span>
+          </template>
+        </el-table-column>
+      </el-table>
 
       <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />
     </el-card>

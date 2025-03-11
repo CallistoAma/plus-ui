@@ -1,0 +1,279 @@
+2025-02-13 00:07:36 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/user/getInfo],无参数
+2025-02-13 00:07:36 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/user/getInfo],耗时:[80]毫秒
+2025-02-13 00:07:36 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/menu/getRouters],无参数
+2025-02-13 00:07:36 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/menu/getRouters],耗时:[31]毫秒
+2025-02-13 00:07:37 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /auth/tenant/list],无参数
+2025-02-13 00:07:37 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /demo/demo/list],参数类型[param],参数:[{"pageSize":["10"],"pageNum":["1"]}]
+2025-02-13 00:07:37 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /auth/tenant/list],耗时:[8]毫秒
+2025-02-13 00:07:37 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/sse],参数类型[param],参数:[{"Authorization":["Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJsb2dpblR5cGUiOiJsb2dpbiIsImxvZ2luSWQiOiJzeXNfdXNlcjoxIiwicm5TdHIiOiJGY3NqSmY1OUl5Y3JOMGoxZWM4STd3dHBBbjNKc0JMYiIsImNsaWVudGlkIjoiZTVjZDdlNDg5MWJmOTVkMWQxOTIwNmNlMjRhN2IzMmUiLCJ0ZW5hbnRJZCI6IjAwMDAwMCIsInVzZXJJZCI6MSwidXNlck5hbWUiOiJhZG1pbiIsImRlcHRJZCI6MTAzLCJkZXB0TmFtZSI6IueglOWPkemDqOmXqCIsImRlcHRDYXRlZ29yeSI6IiJ9.iULwrGE1gN237jStythTo2K3U__BTyVvkCsrCfZvqNI"],"clientid":["e5cd7e4891bf95d1d19206ce24a7b32e"]}]
+2025-02-13 00:07:37 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /demo/demo/list],耗时:[77]毫秒
+2025-02-13 00:12:37 [SpringApplicationShutdownHook] INFO  c.a.s.c.c.init.SnailJobCloseListener - snail-job client about to shutdown v1.1.2
+2025-02-13 00:12:37 [Thread-5] INFO  c.a.s.c.c.r.s.SnailNettyHttpServer - --------> snail-job client remoting server stop.
+2025-02-13 00:12:37 [SpringApplicationShutdownHook] INFO  c.a.s.c.c.l.report.AbstractLogReport - AsyncReport Log about to shutdown
+2025-02-13 00:12:37 [SpringApplicationShutdownHook] INFO  c.a.s.c.c.l.report.AbstractLogReport - AsyncReport Log has been shutdown
+2025-02-13 00:12:37 [SpringApplicationShutdownHook] INFO  c.a.s.c.c.init.SnailJobCloseListener - snail-job client closed successfully v1.1.2
+2025-02-13 00:12:38 [SpringApplicationShutdownHook] INFO  io.undertow - stopping server: Undertow - 2.3.17.Final
+2025-02-13 00:12:38 [SpringApplicationShutdownHook] INFO  io.undertow.servlet - Destroying Spring FrameworkServlet 'dispatcherServlet'
+2025-02-13 00:12:38 [SpringApplicationShutdownHook] INFO  o.d.c.core.config.ThreadPoolConfig - ====关闭后台任务任务线程池====
+2025-02-13 00:12:38 [SpringApplicationShutdownHook] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource start closing ....
+2025-02-13 00:12:38 [SpringApplicationShutdownHook] INFO  c.b.d.d.d.DefaultDataSourceDestroyer - dynamic-datasource close the datasource named [slave] success,
+2025-02-13 00:12:38 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - master - Shutdown initiated...
+2025-02-13 00:12:38 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - master - Shutdown completed.
+2025-02-13 00:12:38 [SpringApplicationShutdownHook] INFO  c.b.d.d.d.DefaultDataSourceDestroyer - dynamic-datasource close the datasource named [master] success,
+2025-02-13 00:12:38 [SpringApplicationShutdownHook] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource all closed success,bye
+2025-02-13 00:12:45 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2025-02-13 00:12:45 [main] INFO  org.dromara.DromaraApplication - Starting DromaraApplication using Java 20.0.1 with PID 23272 (E:\lyr\graduation_project\RuoYi\RuoYi-Vue-Plus\ruoyi-admin\target\classes started by 名称 in E:\lyr\graduation_project\RuoYi)
+2025-02-13 00:12:45 [main] INFO  org.dromara.DromaraApplication - The following 1 profile is active: "dev"
+2025-02-13 00:12:52 [main] INFO  io.undertow.servlet - Initializing Spring embedded WebApplicationContext
+2025-02-13 00:12:53 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource detect P6SPY plugin and enabled it
+2025-02-13 00:12:53 [main] INFO  com.zaxxer.hikari.HikariDataSource - master - Starting...
+2025-02-13 00:12:53 [main] INFO  com.zaxxer.hikari.pool.HikariPool - master - Added connection com.mysql.cj.jdbc.ConnectionImpl@134ec0f3
+2025-02-13 00:12:53 [main] INFO  com.zaxxer.hikari.HikariDataSource - master - Start completed.
+2025-02-13 00:12:53 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource - add a datasource named [slave] success
+2025-02-13 00:12:53 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource - add a datasource named [master] success
+2025-02-13 00:12:53 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource initial loaded [2] datasource,primary datasource named [master]
+2025-02-13 00:12:56 [main] INFO  o.d.common.redis.config.RedisConfig - 初始化 redis 配置
+2025-02-13 00:12:56 [main] INFO  org.redisson.Version - Redisson 3.37.0
+2025-02-13 00:12:57 [redisson-netty-1-5] INFO  o.r.connection.ConnectionsHolder - 1 connections initialized for localhost/127.0.0.1:6379
+2025-02-13 00:12:57 [redisson-netty-1-4] INFO  o.r.connection.ConnectionsHolder - 8 connections initialized for localhost/127.0.0.1:6379
+2025-02-13 00:12:58 [main] INFO  o.f.s.b.e.EventRegistryAutoConfiguration - No deployment resources were found for autodeployment
+2025-02-13 00:12:58 [main] INFO  o.d.common.json.config.JacksonConfig - 初始化 jackson 配置
+2025-02-13 00:12:58 [main] INFO  o.f.s.b.ProcessEngineAutoConfiguration - No deployment resources were found for autodeployment
+2025-02-13 00:12:58 [main] INFO  o.f.s.SpringProcessEngineConfiguration - Found 1 Engine Configurators in total:
+2025-02-13 00:12:58 [main] INFO  o.f.s.SpringProcessEngineConfiguration - class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
+2025-02-13 00:12:58 [main] INFO  o.f.s.SpringProcessEngineConfiguration - Executing beforeInit() of class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
+2025-02-13 00:13:00 [main] INFO  o.f.s.SpringProcessEngineConfiguration - Executing configure() of class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
+2025-02-13 00:13:01 [main] INFO  liquibase.changelog - Reading from `ry-vue`.flw_ev_databasechangelog
+2025-02-13 00:13:01 [main] INFO  liquibase.changelog - Reading from `ry-vue`.flw_ev_databasechangelog
+2025-02-13 00:13:01 [main] INFO  liquibase.util - UPDATE SUMMARY
+2025-02-13 00:13:01 [main] INFO  liquibase.util - Run:                          0
+2025-02-13 00:13:01 [main] INFO  liquibase.util - Previously run:               3
+2025-02-13 00:13:01 [main] INFO  liquibase.util - Filtered out:                 0
+2025-02-13 00:13:01 [main] INFO  liquibase.util - -------------------------------
+2025-02-13 00:13:01 [main] INFO  liquibase.util - Total change sets:            3
+2025-02-13 00:13:01 [main] INFO  liquibase.util - Update summary generated
+2025-02-13 00:13:01 [main] INFO  liquibase.lockservice - Successfully released change log lock
+2025-02-13 00:13:01 [main] INFO  liquibase.command - Command execution complete
+2025-02-13 00:13:01 [main] INFO  o.f.e.impl.EventRegistryEngineImpl - EventRegistryEngine default created
+2025-02-13 00:13:01 [main] INFO  o.f.engine.impl.ProcessEngineImpl - ProcessEngine default created
+2025-02-13 00:13:01 [main] INFO  o.f.e.impl.cmd.ValidateV5EntitiesCmd - Total of v5 deployments found: 0
+2025-02-13 00:13:06 [main] INFO  io.undertow - starting server: Undertow - 2.3.17.Final
+2025-02-13 00:13:06 [main] INFO  org.xnio - XNIO version 3.8.16.Final
+2025-02-13 00:13:06 [main] INFO  org.xnio.nio - XNIO NIO Implementation Version 3.8.16.Final
+2025-02-13 00:13:06 [main] INFO  org.jboss.threads - JBoss Threads version 3.5.0.Final
+2025-02-13 00:13:06 [main] INFO  org.dromara.DromaraApplication - Started DromaraApplication in 21.628 seconds (process running for 22.754)
+2025-02-13 00:13:06 [main] INFO  o.d.c.sse.listener.SseTopicListener - 初始化SSE主题订阅监听器成功
+2025-02-13 00:13:06 [main] INFO  c.a.s.c.c.init.SnailJobStartListener - snail-job client is preparing to start... v1.1.2
+2025-02-13 00:13:06 [Thread-4] INFO  c.a.s.c.c.r.s.SnailNettyHttpServer - ------> snail-job client remoting server start success, nettype = com.aizuda.snailjob.client.common.rpc.server.SnailNettyHttpServer, port = 28080
+2025-02-13 00:13:07 [main] INFO  c.a.s.c.c.init.SnailJobStartListener - snail-job client started successfully v1.1.2
+2025-02-13 00:13:07 [main] INFO  o.d.s.runner.SystemApplicationRunner - 初始化OSS配置成功
+2025-02-13 00:13:08 [XNIO-1 task-2] INFO  io.undertow.servlet - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-02-13 00:13:09 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/sse],参数类型[param],参数:[{"Authorization":["Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJsb2dpblR5cGUiOiJsb2dpbiIsImxvZ2luSWQiOiJzeXNfdXNlcjoxIiwicm5TdHIiOiJGY3NqSmY1OUl5Y3JOMGoxZWM4STd3dHBBbjNKc0JMYiIsImNsaWVudGlkIjoiZTVjZDdlNDg5MWJmOTVkMWQxOTIwNmNlMjRhN2IzMmUiLCJ0ZW5hbnRJZCI6IjAwMDAwMCIsInVzZXJJZCI6MSwidXNlck5hbWUiOiJhZG1pbiIsImRlcHRJZCI6MTAzLCJkZXB0TmFtZSI6IueglOWPkemDqOmXqCIsImRlcHRDYXRlZ29yeSI6IiJ9.iULwrGE1gN237jStythTo2K3U__BTyVvkCsrCfZvqNI"],"clientid":["e5cd7e4891bf95d1d19206ce24a7b32e"]}]
+2025-02-13 00:19:18 [SpringApplicationShutdownHook] INFO  c.a.s.c.c.init.SnailJobCloseListener - snail-job client about to shutdown v1.1.2
+2025-02-13 00:19:18 [Thread-4] INFO  c.a.s.c.c.r.s.SnailNettyHttpServer - --------> snail-job client remoting server stop.
+2025-02-13 00:19:18 [SpringApplicationShutdownHook] INFO  c.a.s.c.c.l.report.AbstractLogReport - AsyncReport Log about to shutdown
+2025-02-13 00:19:18 [SpringApplicationShutdownHook] INFO  c.a.s.c.c.l.report.AbstractLogReport - AsyncReport Log has been shutdown
+2025-02-13 00:19:18 [SpringApplicationShutdownHook] INFO  c.a.s.c.c.init.SnailJobCloseListener - snail-job client closed successfully v1.1.2
+2025-02-13 00:19:18 [SpringApplicationShutdownHook] INFO  io.undertow - stopping server: Undertow - 2.3.17.Final
+2025-02-13 00:19:18 [SpringApplicationShutdownHook] INFO  io.undertow.servlet - Destroying Spring FrameworkServlet 'dispatcherServlet'
+2025-02-13 00:19:18 [SpringApplicationShutdownHook] INFO  o.d.c.core.config.ThreadPoolConfig - ====关闭后台任务任务线程池====
+2025-02-13 00:19:18 [SpringApplicationShutdownHook] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource start closing ....
+2025-02-13 00:19:18 [SpringApplicationShutdownHook] INFO  c.b.d.d.d.DefaultDataSourceDestroyer - dynamic-datasource close the datasource named [slave] success,
+2025-02-13 00:19:18 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - master - Shutdown initiated...
+2025-02-13 00:19:18 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - master - Shutdown completed.
+2025-02-13 00:19:18 [SpringApplicationShutdownHook] INFO  c.b.d.d.d.DefaultDataSourceDestroyer - dynamic-datasource close the datasource named [master] success,
+2025-02-13 00:19:18 [SpringApplicationShutdownHook] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource all closed success,bye
+2025-02-13 00:19:24 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2025-02-13 00:19:24 [main] INFO  org.dromara.DromaraApplication - Starting DromaraApplication using Java 20.0.1 with PID 35908 (E:\lyr\graduation_project\RuoYi\RuoYi-Vue-Plus\ruoyi-admin\target\classes started by 名称 in E:\lyr\graduation_project\RuoYi)
+2025-02-13 00:19:24 [main] INFO  org.dromara.DromaraApplication - The following 1 profile is active: "dev"
+2025-02-13 00:19:30 [main] INFO  io.undertow.servlet - Initializing Spring embedded WebApplicationContext
+2025-02-13 00:19:31 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource detect P6SPY plugin and enabled it
+2025-02-13 00:19:31 [main] INFO  com.zaxxer.hikari.HikariDataSource - master - Starting...
+2025-02-13 00:19:32 [main] INFO  com.zaxxer.hikari.pool.HikariPool - master - Added connection com.mysql.cj.jdbc.ConnectionImpl@7962a364
+2025-02-13 00:19:32 [main] INFO  com.zaxxer.hikari.HikariDataSource - master - Start completed.
+2025-02-13 00:19:32 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource - add a datasource named [slave] success
+2025-02-13 00:19:32 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource - add a datasource named [master] success
+2025-02-13 00:19:32 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource initial loaded [2] datasource,primary datasource named [master]
+2025-02-13 00:19:34 [main] INFO  o.d.common.redis.config.RedisConfig - 初始化 redis 配置
+2025-02-13 00:19:34 [main] INFO  org.redisson.Version - Redisson 3.37.0
+2025-02-13 00:19:35 [redisson-netty-1-5] INFO  o.r.connection.ConnectionsHolder - 1 connections initialized for localhost/127.0.0.1:6379
+2025-02-13 00:19:35 [redisson-netty-1-4] INFO  o.r.connection.ConnectionsHolder - 8 connections initialized for localhost/127.0.0.1:6379
+2025-02-13 00:19:36 [main] INFO  o.f.s.b.e.EventRegistryAutoConfiguration - No deployment resources were found for autodeployment
+2025-02-13 00:19:36 [main] INFO  o.d.common.json.config.JacksonConfig - 初始化 jackson 配置
+2025-02-13 00:19:36 [main] INFO  o.f.s.b.ProcessEngineAutoConfiguration - No deployment resources were found for autodeployment
+2025-02-13 00:19:37 [main] INFO  o.f.s.SpringProcessEngineConfiguration - Found 1 Engine Configurators in total:
+2025-02-13 00:19:37 [main] INFO  o.f.s.SpringProcessEngineConfiguration - class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
+2025-02-13 00:19:37 [main] INFO  o.f.s.SpringProcessEngineConfiguration - Executing beforeInit() of class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
+2025-02-13 00:19:38 [main] INFO  o.f.s.SpringProcessEngineConfiguration - Executing configure() of class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
+2025-02-13 00:19:39 [main] INFO  liquibase.changelog - Reading from `ry-vue`.flw_ev_databasechangelog
+2025-02-13 00:19:39 [main] INFO  liquibase.changelog - Reading from `ry-vue`.flw_ev_databasechangelog
+2025-02-13 00:19:39 [main] INFO  liquibase.util - UPDATE SUMMARY
+2025-02-13 00:19:39 [main] INFO  liquibase.util - Run:                          0
+2025-02-13 00:19:39 [main] INFO  liquibase.util - Previously run:               3
+2025-02-13 00:19:39 [main] INFO  liquibase.util - Filtered out:                 0
+2025-02-13 00:19:39 [main] INFO  liquibase.util - -------------------------------
+2025-02-13 00:19:39 [main] INFO  liquibase.util - Total change sets:            3
+2025-02-13 00:19:39 [main] INFO  liquibase.util - Update summary generated
+2025-02-13 00:19:39 [main] INFO  liquibase.lockservice - Successfully released change log lock
+2025-02-13 00:19:39 [main] INFO  liquibase.command - Command execution complete
+2025-02-13 00:19:39 [main] INFO  o.f.e.impl.EventRegistryEngineImpl - EventRegistryEngine default created
+2025-02-13 00:19:39 [main] INFO  o.f.engine.impl.ProcessEngineImpl - ProcessEngine default created
+2025-02-13 00:19:39 [main] INFO  o.f.e.impl.cmd.ValidateV5EntitiesCmd - Total of v5 deployments found: 0
+2025-02-13 00:19:44 [main] INFO  io.undertow - starting server: Undertow - 2.3.17.Final
+2025-02-13 00:19:44 [main] INFO  org.xnio - XNIO version 3.8.16.Final
+2025-02-13 00:19:44 [main] INFO  org.xnio.nio - XNIO NIO Implementation Version 3.8.16.Final
+2025-02-13 00:19:44 [main] INFO  org.jboss.threads - JBoss Threads version 3.5.0.Final
+2025-02-13 00:19:45 [main] INFO  org.dromara.DromaraApplication - Started DromaraApplication in 21.43 seconds (process running for 22.321)
+2025-02-13 00:19:45 [main] INFO  o.d.c.sse.listener.SseTopicListener - 初始化SSE主题订阅监听器成功
+2025-02-13 00:19:45 [main] INFO  o.d.s.runner.SystemApplicationRunner - 初始化OSS配置成功
+2025-02-13 00:19:45 [main] INFO  c.a.s.c.c.init.SnailJobStartListener - snail-job client is preparing to start... v1.1.2
+2025-02-13 00:19:45 [Thread-5] INFO  c.a.s.c.c.r.s.SnailNettyHttpServer - ------> snail-job client remoting server start success, nettype = com.aizuda.snailjob.client.common.rpc.server.SnailNettyHttpServer, port = 28080
+2025-02-13 00:19:45 [main] INFO  c.a.s.c.c.init.SnailJobStartListener - snail-job client started successfully v1.1.2
+2025-02-13 00:20:03 [XNIO-1 task-2] INFO  io.undertow.servlet - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-02-13 00:20:19 [XNIO-1 task-2] INFO  o.d.c.security.config.SecurityConfig - Token中的客户端ID: e5cd7e4891bf95d1d19206ce24a7b32e
+2025-02-13 00:20:19 [XNIO-1 task-2] INFO  o.d.c.security.config.SecurityConfig - 请求中的Header客户端ID: null
+2025-02-13 00:20:19 [XNIO-1 task-2] INFO  o.d.c.security.config.SecurityConfig - 请求中的Param客户端ID: null
+2025-02-13 00:23:23 [XNIO-1 task-2] INFO  o.d.c.security.config.SecurityConfig - Token中的客户端ID: e5cd7e4891bf95d1d19206ce24a7b32e
+2025-02-13 00:23:23 [XNIO-1 task-2] INFO  o.d.c.security.config.SecurityConfig - 请求中的Header客户端ID: e5cd7e4891bf95d1d19206ce24a7b32e
+2025-02-13 00:23:23 [XNIO-1 task-2] INFO  o.d.c.security.config.SecurityConfig - 请求中的Param客户端ID: null
+2025-02-13 00:23:23 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /demo/demo/list],无参数
+2025-02-13 00:23:23 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /demo/demo/list],耗时:[264]毫秒
+2025-02-13 00:27:28 [XNIO-1 task-2] INFO  o.d.c.security.config.SecurityConfig - Token中的客户端ID: e5cd7e4891bf95d1d19206ce24a7b32e
+2025-02-13 00:27:28 [XNIO-1 task-2] INFO  o.d.c.security.config.SecurityConfig - 请求中的Header客户端ID: e5cd7e4891bf95d1d19206ce24a7b32e
+2025-02-13 00:27:28 [XNIO-1 task-2] INFO  o.d.c.security.config.SecurityConfig - 请求中的Param客户端ID: null
+2025-02-13 00:27:28 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /demo/demo/list],无参数
+2025-02-13 00:27:28 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /demo/demo/list],耗时:[112]毫秒
+2025-02-13 00:28:00 [XNIO-1 task-2] INFO  o.d.c.security.config.SecurityConfig - Token中的客户端ID: e5cd7e4891bf95d1d19206ce24a7b32e
+2025-02-13 00:28:00 [XNIO-1 task-2] INFO  o.d.c.security.config.SecurityConfig - 请求中的Header客户端ID: e5cd7e4891bf95d1d19206ce24a7b32e
+2025-02-13 00:28:00 [XNIO-1 task-2] INFO  o.d.c.security.config.SecurityConfig - 请求中的Param客户端ID: null
+2025-02-13 00:28:00 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /demo/demo/6],无参数
+2025-02-13 00:28:00 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /demo/demo/6],耗时:[32]毫秒
+2025-02-13 00:28:30 [XNIO-1 task-2] INFO  o.d.c.security.config.SecurityConfig - Token中的客户端ID: e5cd7e4891bf95d1d19206ce24a7b32e
+2025-02-13 00:28:30 [XNIO-1 task-2] INFO  o.d.c.security.config.SecurityConfig - 请求中的Header客户端ID: e5cd7e4891bf95d1d19206ce24a7b32e
+2025-02-13 00:28:30 [XNIO-1 task-2] INFO  o.d.c.security.config.SecurityConfig - 请求中的Param客户端ID: null
+2025-02-13 00:28:30 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /demo/demo/6],无参数
+2025-02-13 00:28:30 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /demo/demo/6],耗时:[15]毫秒
+2025-02-13 00:46:46 [SpringApplicationShutdownHook] INFO  c.a.s.c.c.init.SnailJobCloseListener - snail-job client about to shutdown v1.1.2
+2025-02-13 00:46:46 [Thread-5] INFO  c.a.s.c.c.r.s.SnailNettyHttpServer - --------> snail-job client remoting server stop.
+2025-02-13 00:46:46 [SpringApplicationShutdownHook] INFO  c.a.s.c.c.l.report.AbstractLogReport - AsyncReport Log about to shutdown
+2025-02-13 00:46:46 [SpringApplicationShutdownHook] INFO  c.a.s.c.c.l.report.AbstractLogReport - AsyncReport Log has been shutdown
+2025-02-13 00:46:46 [SpringApplicationShutdownHook] INFO  c.a.s.c.c.init.SnailJobCloseListener - snail-job client closed successfully v1.1.2
+2025-02-13 00:46:46 [SpringApplicationShutdownHook] INFO  io.undertow - stopping server: Undertow - 2.3.17.Final
+2025-02-13 00:46:46 [SpringApplicationShutdownHook] INFO  io.undertow.servlet - Destroying Spring FrameworkServlet 'dispatcherServlet'
+2025-02-13 00:46:47 [SpringApplicationShutdownHook] INFO  o.d.c.core.config.ThreadPoolConfig - ====关闭后台任务任务线程池====
+2025-02-13 00:46:47 [SpringApplicationShutdownHook] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource start closing ....
+2025-02-13 00:46:47 [SpringApplicationShutdownHook] INFO  c.b.d.d.d.DefaultDataSourceDestroyer - dynamic-datasource close the datasource named [slave] success,
+2025-02-13 00:46:47 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - master - Shutdown initiated...
+2025-02-13 00:46:47 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - master - Shutdown completed.
+2025-02-13 00:46:47 [SpringApplicationShutdownHook] INFO  c.b.d.d.d.DefaultDataSourceDestroyer - dynamic-datasource close the datasource named [master] success,
+2025-02-13 00:46:47 [SpringApplicationShutdownHook] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource all closed success,bye
+2025-02-13 00:46:53 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2025-02-13 00:46:53 [main] INFO  org.dromara.DromaraApplication - Starting DromaraApplication using Java 20.0.1 with PID 17744 (E:\lyr\graduation_project\RuoYi\RuoYi-Vue-Plus\ruoyi-admin\target\classes started by 名称 in E:\lyr\graduation_project\RuoYi)
+2025-02-13 00:46:53 [main] INFO  org.dromara.DromaraApplication - The following 1 profile is active: "dev"
+2025-02-13 00:47:01 [main] INFO  io.undertow.servlet - Initializing Spring embedded WebApplicationContext
+2025-02-13 00:47:03 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource detect P6SPY plugin and enabled it
+2025-02-13 00:47:03 [main] INFO  com.zaxxer.hikari.HikariDataSource - master - Starting...
+2025-02-13 00:47:03 [main] INFO  com.zaxxer.hikari.pool.HikariPool - master - Added connection com.mysql.cj.jdbc.ConnectionImpl@3c2e73ce
+2025-02-13 00:47:03 [main] INFO  com.zaxxer.hikari.HikariDataSource - master - Start completed.
+2025-02-13 00:47:03 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource - add a datasource named [slave] success
+2025-02-13 00:47:03 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource - add a datasource named [master] success
+2025-02-13 00:47:03 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource initial loaded [2] datasource,primary datasource named [master]
+2025-02-13 00:47:08 [main] INFO  o.d.common.redis.config.RedisConfig - 初始化 redis 配置
+2025-02-13 00:47:08 [main] INFO  org.redisson.Version - Redisson 3.37.0
+2025-02-13 00:47:08 [redisson-netty-1-5] INFO  o.r.connection.ConnectionsHolder - 1 connections initialized for localhost/127.0.0.1:6379
+2025-02-13 00:47:09 [redisson-netty-1-4] INFO  o.r.connection.ConnectionsHolder - 8 connections initialized for localhost/127.0.0.1:6379
+2025-02-13 00:47:10 [main] INFO  o.f.s.b.e.EventRegistryAutoConfiguration - No deployment resources were found for autodeployment
+2025-02-13 00:47:10 [main] INFO  o.d.common.json.config.JacksonConfig - 初始化 jackson 配置
+2025-02-13 00:47:11 [main] INFO  o.f.s.b.ProcessEngineAutoConfiguration - No deployment resources were found for autodeployment
+2025-02-13 00:47:11 [main] INFO  o.f.s.SpringProcessEngineConfiguration - Found 1 Engine Configurators in total:
+2025-02-13 00:47:11 [main] INFO  o.f.s.SpringProcessEngineConfiguration - class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
+2025-02-13 00:47:11 [main] INFO  o.f.s.SpringProcessEngineConfiguration - Executing beforeInit() of class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
+2025-02-13 00:47:13 [main] INFO  o.f.s.SpringProcessEngineConfiguration - Executing configure() of class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
+2025-02-13 00:47:15 [main] INFO  liquibase.changelog - Reading from `ry-vue`.flw_ev_databasechangelog
+2025-02-13 00:47:15 [main] INFO  liquibase.changelog - Reading from `ry-vue`.flw_ev_databasechangelog
+2025-02-13 00:47:15 [main] INFO  liquibase.util - UPDATE SUMMARY
+2025-02-13 00:47:15 [main] INFO  liquibase.util - Run:                          0
+2025-02-13 00:47:15 [main] INFO  liquibase.util - Previously run:               3
+2025-02-13 00:47:15 [main] INFO  liquibase.util - Filtered out:                 0
+2025-02-13 00:47:15 [main] INFO  liquibase.util - -------------------------------
+2025-02-13 00:47:15 [main] INFO  liquibase.util - Total change sets:            3
+2025-02-13 00:47:15 [main] INFO  liquibase.util - Update summary generated
+2025-02-13 00:47:15 [main] INFO  liquibase.lockservice - Successfully released change log lock
+2025-02-13 00:47:15 [main] INFO  liquibase.command - Command execution complete
+2025-02-13 00:47:15 [main] INFO  o.f.e.impl.EventRegistryEngineImpl - EventRegistryEngine default created
+2025-02-13 00:47:15 [main] INFO  o.f.engine.impl.ProcessEngineImpl - ProcessEngine default created
+2025-02-13 00:47:15 [main] INFO  o.f.e.impl.cmd.ValidateV5EntitiesCmd - Total of v5 deployments found: 0
+2025-02-13 00:47:22 [main] INFO  io.undertow - starting server: Undertow - 2.3.17.Final
+2025-02-13 00:47:22 [main] INFO  org.xnio - XNIO version 3.8.16.Final
+2025-02-13 00:47:22 [main] INFO  org.xnio.nio - XNIO NIO Implementation Version 3.8.16.Final
+2025-02-13 00:47:22 [main] INFO  org.jboss.threads - JBoss Threads version 3.5.0.Final
+2025-02-13 00:47:22 [main] INFO  org.dromara.DromaraApplication - Started DromaraApplication in 29.839 seconds (process running for 30.727)
+2025-02-13 00:47:22 [main] INFO  o.d.c.sse.listener.SseTopicListener - 初始化SSE主题订阅监听器成功
+2025-02-13 00:47:22 [main] INFO  o.d.s.runner.SystemApplicationRunner - 初始化OSS配置成功
+2025-02-13 00:47:22 [main] INFO  c.a.s.c.c.init.SnailJobStartListener - snail-job client is preparing to start... v1.1.2
+2025-02-13 00:47:22 [Thread-5] INFO  c.a.s.c.c.r.s.SnailNettyHttpServer - ------> snail-job client remoting server start success, nettype = com.aizuda.snailjob.client.common.rpc.server.SnailNettyHttpServer, port = 28080
+2025-02-13 00:47:22 [main] INFO  c.a.s.c.c.init.SnailJobStartListener - snail-job client started successfully v1.1.2
+2025-02-13 00:47:27 [XNIO-1 task-2] INFO  io.undertow.servlet - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-02-13 00:47:28 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /demo/demo/list],无参数
+2025-02-13 00:47:28 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /demo/demo/list],耗时:[405]毫秒
+2025-02-13 00:50:08 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /demo/demo/list],无参数
+2025-02-13 00:50:08 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /demo/demo/list],耗时:[106]毫秒
+2025-02-13 10:20:17 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/sse/close],无参数
+2025-02-13 10:20:17 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /resource/sse/close],耗时:[15]毫秒
+2025-02-13 10:20:17 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[POST /auth/logout],无参数
+2025-02-13 10:20:17 [XNIO-1 task-3] INFO  o.d.web.listener.UserActionListener - user doLogout, userId:sys_user:1, token:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJsb2dpblR5cGUiOiJsb2dpbiIsImxvZ2luSWQiOiJzeXNfdXNlcjoxIiwicm5TdHIiOiJmOXVuNU53VU85NGJEZHA0ODVqRHQyRmdRb1ZDQ3FsMCIsImNsaWVudGlkIjoiZTVjZDdlNDg5MWJmOTVkMWQxOTIwNmNlMjRhN2IzMmUiLCJ0ZW5hbnRJZCI6IjAwMDAwMCIsInVzZXJJZCI6MSwidXNlck5hbWUiOiJhZG1pbiIsImRlcHRJZCI6MTAzLCJkZXB0TmFtZSI6IueglOWPkemDqOmXqCIsImRlcHRDYXRlZ29yeSI6IiJ9.xPkzAgVv_kd2Tk1RkDSttwdJSUkh6SrAXOWEb2JPhxg
+2025-02-13 10:20:17 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[POST /auth/logout],耗时:[81]毫秒
+2025-02-13 10:20:18 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /auth/code],无参数
+2025-02-13 10:20:18 [XNIO-1 task-3] INFO  o.d.c.r.aspectj.RateLimiterAspect - 限制令牌 => 10, 剩余令牌 => 9, 缓存key => 'global:rate_limit:/auth/code:0:0:0:0:0:0:0:1:'
+2025-02-13 10:20:18 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /auth/tenant/list],无参数
+2025-02-13 10:20:18 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /auth/tenant/list],耗时:[104]毫秒
+2025-02-13 10:20:18 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /auth/code],耗时:[408]毫秒
+2025-02-13 10:30:04 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/sse/close],无参数
+2025-02-13 10:30:04 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[POST /auth/logout],无参数
+2025-02-13 10:30:04 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /resource/sse/close],耗时:[1]毫秒
+2025-02-13 10:30:04 [XNIO-1 task-2] INFO  o.d.web.listener.UserActionListener - user doLogout, userId:sys_user:1, token:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJsb2dpblR5cGUiOiJsb2dpbiIsImxvZ2luSWQiOiJzeXNfdXNlcjoxIiwicm5TdHIiOiJGY3NqSmY1OUl5Y3JOMGoxZWM4STd3dHBBbjNKc0JMYiIsImNsaWVudGlkIjoiZTVjZDdlNDg5MWJmOTVkMWQxOTIwNmNlMjRhN2IzMmUiLCJ0ZW5hbnRJZCI6IjAwMDAwMCIsInVzZXJJZCI6MSwidXNlck5hbWUiOiJhZG1pbiIsImRlcHRJZCI6MTAzLCJkZXB0TmFtZSI6IueglOWPkemDqOmXqCIsImRlcHRDYXRlZ29yeSI6IiJ9.iULwrGE1gN237jStythTo2K3U__BTyVvkCsrCfZvqNI
+2025-02-13 10:30:04 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[POST /auth/logout],耗时:[7]毫秒
+2025-02-13 10:30:04 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /auth/code],无参数
+2025-02-13 10:30:04 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /auth/tenant/list],无参数
+2025-02-13 10:30:04 [XNIO-1 task-2] INFO  o.d.c.r.aspectj.RateLimiterAspect - 限制令牌 => 10, 剩余令牌 => 9, 缓存key => 'global:rate_limit:/auth/code:0:0:0:0:0:0:0:1:'
+2025-02-13 10:30:04 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /auth/tenant/list],耗时:[12]毫秒
+2025-02-13 10:30:04 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /auth/code],耗时:[46]毫秒
+2025-02-13 10:30:07 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[POST /auth/login],参数类型[json],参数:[{"tenantId":"000000","username":"admin","password":"admin123","rememberMe":false,"uuid":"b3cfecdea02640ec94c2554e4622b8f9","code":"12","clientId":"e5cd7e4891bf95d1d19206ce24a7b32e","grantType":"password"}]
+2025-02-13 10:30:08 [schedule-pool-1] INFO  o.d.s.s.i.SysLogininforServiceImpl - [0:0:0:0:0:0:0:1]内网IP[admin][Success][登录成功]
+2025-02-13 10:30:08 [XNIO-1 task-2] INFO  o.d.web.listener.UserActionListener - user doLogin, userId:sys_user:1, token:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJsb2dpblR5cGUiOiJsb2dpbiIsImxvZ2luSWQiOiJzeXNfdXNlcjoxIiwicm5TdHIiOiJQWjd5Zkdyck9zdDB1cXlNNVRiZXJEUXFmeGRjZVk0UCIsImNsaWVudGlkIjoiZTVjZDdlNDg5MWJmOTVkMWQxOTIwNmNlMjRhN2IzMmUiLCJ0ZW5hbnRJZCI6IjAwMDAwMCIsInVzZXJJZCI6MSwidXNlck5hbWUiOiJhZG1pbiIsImRlcHRJZCI6MTAzLCJkZXB0TmFtZSI6IueglOWPkemDqOmXqCIsImRlcHRDYXRlZ29yeSI6IiJ9.JMdxVj2aw3N1EjIw2pFeJ3B57YFbX-YQa8RBBP2ZxP0
+2025-02-13 10:30:08 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[POST /auth/login],耗时:[560]毫秒
+2025-02-13 10:30:08 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/user/getInfo],无参数
+2025-02-13 10:30:08 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/user/getInfo],耗时:[124]毫秒
+2025-02-13 10:30:08 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/menu/getRouters],无参数
+2025-02-13 10:30:08 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/menu/getRouters],耗时:[69]毫秒
+2025-02-13 10:30:09 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /workflow/category/list],参数类型[param],参数:[{"pageSize":["10"],"pageNum":["1"]}]
+2025-02-13 10:30:09 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /workflow/category/list],耗时:[80]毫秒
+2025-02-13 10:30:09 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /auth/tenant/list],无参数
+2025-02-13 10:30:09 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /auth/tenant/list],耗时:[12]毫秒
+2025-02-13 10:30:09 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/sse],参数类型[param],参数:[{"Authorization":["Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJsb2dpblR5cGUiOiJsb2dpbiIsImxvZ2luSWQiOiJzeXNfdXNlcjoxIiwicm5TdHIiOiJQWjd5Zkdyck9zdDB1cXlNNVRiZXJEUXFmeGRjZVk0UCIsImNsaWVudGlkIjoiZTVjZDdlNDg5MWJmOTVkMWQxOTIwNmNlMjRhN2IzMmUiLCJ0ZW5hbnRJZCI6IjAwMDAwMCIsInVzZXJJZCI6MSwidXNlck5hbWUiOiJhZG1pbiIsImRlcHRJZCI6MTAzLCJkZXB0TmFtZSI6IueglOWPkemDqOmXqCIsImRlcHRDYXRlZ29yeSI6IiJ9.JMdxVj2aw3N1EjIw2pFeJ3B57YFbX-YQa8RBBP2ZxP0"],"clientid":["e5cd7e4891bf95d1d19206ce24a7b32e"]}]
+2025-02-13 10:30:13 [schedule-pool-1] INFO  o.d.c.sse.core.SseEmitterManager - SSE发送主题订阅消息topic:global:sse session keys:[1] message:欢迎登录RuoYi-Vue-Plus后台管理系统
+2025-02-13 10:30:13 [redisson-3-2] INFO  o.d.c.sse.listener.SseTopicListener - SSE主题订阅收到消息session keys=[1] message=欢迎登录RuoYi-Vue-Plus后台管理系统
+2025-02-13 10:30:23 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /workflow/processDefinition/list],参数类型[param],参数:[{"pageSize":["10"],"pageNum":["1"]}]
+2025-02-13 10:30:23 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /workflow/category/list],无参数
+2025-02-13 10:30:23 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /workflow/category/list],耗时:[12]毫秒
+2025-02-13 10:30:23 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /workflow/processDefinition/list],耗时:[115]毫秒
+2025-02-13 10:30:25 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /workflow/model/list],参数类型[param],参数:[{"pageSize":["10"],"pageNum":["1"]}]
+2025-02-13 10:30:25 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /workflow/category/list],无参数
+2025-02-13 10:30:25 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /workflow/category/list],耗时:[16]毫秒
+2025-02-13 10:30:25 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /workflow/model/list],耗时:[48]毫秒
+2025-02-13 10:30:26 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /workflow/category/list],参数类型[param],参数:[{"pageSize":["10"],"pageNum":["1"]}]
+2025-02-13 10:30:26 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /workflow/category/list],耗时:[13]毫秒
+2025-02-13 10:30:28 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/dict/data/type/wf_form_type],无参数
+2025-02-13 10:30:29 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/dict/data/type/wf_form_type],耗时:[114]毫秒
+2025-02-13 10:30:29 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /workflow/formManage/list],参数类型[param],参数:[{"pageSize":["10"],"pageNum":["1"]}]
+2025-02-13 10:30:29 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /workflow/formManage/list],耗时:[51]毫秒
+2025-02-13 10:30:34 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /workflow/processDefinition/list],参数类型[param],参数:[{"pageSize":["10"],"pageNum":["1"]}]
+2025-02-13 10:30:34 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /workflow/category/list],无参数
+2025-02-13 10:30:34 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /workflow/processDefinition/list],耗时:[12]毫秒
+2025-02-13 10:30:34 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /workflow/category/list],耗时:[11]毫秒
+2025-02-13 10:36:07 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/dict/data/type/wf_business_status],无参数
+2025-02-13 10:36:07 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /workflow/task/getPageByAllTaskWait],参数类型[param],参数:[{"pageSize":["10"],"pageNum":["1"]}]
+2025-02-13 10:36:07 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/dict/data/type/wf_business_status],耗时:[9]毫秒
+2025-02-13 10:36:07 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/dict/data/type/sys_normal_disable],无参数
+2025-02-13 10:36:07 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/dict/data/type/sys_normal_disable],耗时:[7]毫秒
+2025-02-13 10:36:07 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /workflow/task/getPageByAllTaskWait],耗时:[135]毫秒

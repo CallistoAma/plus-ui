@@ -1,17 +1,17 @@
 <template>
   <div class="p-2">
-    <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave">
-      <div v-show="showSearch" class="mb-[10px]">
-        <el-card shadow="hover">
-          <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
-            </el-form-item>
-          </el-form>
-        </el-card>
-      </div>
-    </transition>
+<!--    <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave">-->
+<!--      <div v-show="showSearch" class="mb-[10px]">-->
+<!--        <el-card shadow="hover">-->
+<!--          <el-form ref="queryFormRef" :model="queryParams" :inline="true">-->
+<!--            <el-form-item>-->
+<!--              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>-->
+<!--              <el-button icon="Refresh" @click="resetQuery">重置</el-button>-->
+<!--            </el-form-item>-->
+<!--          </el-form>-->
+<!--        </el-card>-->
+<!--      </div>-->
+<!--    </transition>-->
 
     <el-card shadow="never">
       <template #header>
@@ -34,7 +34,7 @@
 
       <el-table v-loading="loading" :data="recruitTypeList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column label="序号" align="center" prop="id" v-if="true" />
+<!--        <el-table-column label="序号" align="center" prop="id" v-if="true" />-->
         <el-table-column label="聘任类别" align="center" prop="recruitType" />
         <el-table-column label="未处理数量" align="center" prop="pendingCount" />
         <el-table-column label="更新时间" align="center" prop="updateTime" width="180">
@@ -61,9 +61,9 @@
     </el-card>
     <!-- 添加或修改聘任类型对话框 -->
     <el-dialog :title="dialog.title" v-model="dialog.visible" width="500px" append-to-body>
-      <el-form ref="recruitTypeFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="未处理数量" prop="pendingCount">
-          <el-input v-model="form.pendingCount" placeholder="请输入未处理数量" />
+      <el-form ref="recruitTypeFormRef" :model="form" :rules="rules" label-width="100px">
+        <el-form-item label="聘任类别" prop="recruitType">
+          <el-input v-model="form.recruitType" placeholder="聘任类别" />
         </el-form-item>
       </el-form>
       <template #footer>
@@ -185,6 +185,8 @@ const handleUpdate = async (row?: RecruitTypeVO) => {
 const submitForm = () => {
   recruitTypeFormRef.value?.validate(async (valid: boolean) => {
     if (valid) {
+      form.value.pendingCount = 0;
+      form.value.createTime = new Date().getTime();
       buttonLoading.value = true;
       if (form.value.id) {
         await updateRecruitType(form.value).finally(() =>  buttonLoading.value = false);

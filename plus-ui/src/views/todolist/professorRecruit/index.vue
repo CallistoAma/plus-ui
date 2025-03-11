@@ -56,7 +56,13 @@
         <el-table-column label="性别" align="center" prop="sex" />
         <el-table-column label="聘任类型" align="center" prop="recruitType" />
         <el-table-column label="聘任部门" align="center" prop="recruitDept" />
-        <el-table-column label="流程状态" align="center" prop="flowStatus" />
+        <el-table-column label="流程状态" align="center" prop="flowStatus">
+          <template #default="scope">
+            <el-tag size="small" :type="getTagType(scope.row.flowStatus)">
+              {{ getFlowStateDescription(scope.row.flowStatus) }}
+            </el-tag>
+          </template>
+        </el-table-column>
         <el-table-column label="创建时间" align="center" prop="createTime" width="180">
           <template #default="scope">
             <span>{{ parseTime(scope.row.createTime, '{y}-{m}-{d}') }}</span>
@@ -82,14 +88,36 @@
     <!-- 添加或修改教授聘任申请对话框 -->
     <el-dialog :title="dialog.title" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="professorRecruitFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="申请人名称" prop="name">
+        <el-form-item label="申请人名称" prop="name" label-width="100px">
           <el-input v-model="form.name" placeholder="请输入申请人名称" />
         </el-form-item>
-        <el-form-item label="聘任类型" prop="recruitType">
-          <el-input v-model="form.recruitType" placeholder="请输入聘任类型" />
+        <el-form-item label="性别" prop="sex" label-width="100px">
+          <el-select v-model="form.sex" placeholder="请选择性别">
+            <el-option label="男" value="男" />
+            <el-option label="女" value="女" />
+          </el-select>
         </el-form-item>
-        <el-form-item label="聘任部门" prop="recruitDept">
-          <el-input v-model="form.recruitDept" placeholder="请输入聘任部门" />
+        <el-form-item label="聘任类型" prop="recruitType" label-width="100px">
+          <el-select v-model="form.recruitType" placeholder="请选择聘任类型">
+            <el-option label="新聘" value="新聘" />
+            <el-option label="高聘" value="高聘" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="聘任部门" prop="recruitDept" label-width="100px">
+          <el-select v-model="form.recruitDept" placeholder="请选择聘任部门">
+            <el-option label="耳鼻咽喉科" value="耳鼻咽喉科" />
+            <el-option label="皮肤科" value="皮肤科" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="流程状态" prop="recruitDept" label-width="100px">
+          <el-select v-model="form.flowStatus" placeholder="请选择流程状态">
+            <!-- 遍历 FlowStateConfig，排除草稿态 -->
+            <el-option
+              v-for="(value, key) in FlowStateConfig"
+              :key="key"
+              :label="value.description"
+              :value="key"/>
+          </el-select>
         </el-form-item>
       </el-form>
       <template #footer>
@@ -106,6 +134,7 @@
 import { listProfessorRecruit, getProfessorRecruit, delProfessorRecruit, addProfessorRecruit, updateProfessorRecruit } from '@/api/todolist/professorRecruit';
 import { ProfessorRecruitVO, ProfessorRecruitQuery, ProfessorRecruitForm } from '@/api/todolist/professorRecruit/types';
 import router from "@/router";
+import {FlowStateConfig, FlowStateEnum} from "@/api/todolist/type";
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 
@@ -122,6 +151,14 @@ const dateRangeCreateTime = ref<[DateModelType, DateModelType]>(['', '']);
 const queryFormRef = ref<ElFormInstance>();
 const professorRecruitFormRef = ref<ElFormInstance>();
 
+// 获取状态对应的描述
+const getFlowStateDescription = (flowState) => {
+  return FlowStateConfig[flowState]?.description || '未知状态';
+};
+// 根据状态返回标签类型
+const getTagType = (flowState) => {
+  return FlowStateConfig[flowState]?.tagType || 'info';
+};
 const dialog = reactive<DialogOption>({
   visible: false,
   title: ''
@@ -240,6 +277,7 @@ const handleDetail = (row: ProfessorRecruitVO) => {
     proxy?.$modal.msgError('未找到对应的申请信息');
   }
 };
+
 
 /** 提交按钮 */
 const submitForm = () => {

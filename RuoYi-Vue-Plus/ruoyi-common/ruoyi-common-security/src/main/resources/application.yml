@@ -1,0 +1,5 @@
+security:
+  excludes:
+    - "/demo/demo/list"
+    - "/demo/demo/export"
+    - "/actuator/**"
