@@ -176,7 +176,35 @@ export const dynamicRoutes: RouteRecordRaw[] = [
         meta: { title: '请假申请', activeMenu: '/workflow/leave', noCache: true }
       }
     ]
+  },
+  {
+    path: '/assess/users',
+    component: Layout,
+    hidden: true,
+    permissions: ['workflow:leave:edit'],
+    children: [
+      {
+        path: 'index',
+        component: () => import('@/views/assess/manage/usersOfAssess.vue'),
+        name: 'usersOfAssess',
+        meta: { title: '考核详情', activeMenu: '/assess/manage', noCache: true }
+      }
+    ]
   }
+  // {
+  //   path: '/assess/fillout',
+  //   component: Layout,
+  //   hidden: true,
+  //   permissions: ['workflow:leave:edit'],
+  //   children: [
+  //     {
+  //       path: 'index',
+  //       component: () => import('@/views/assess/Fillout/resumeInfo.vue'),
+  //       name: 'fillOut',
+  //       meta: { title: '考核详情', activeMenu: '/assess/manage', noCache: true }
+  //     }
+  //   ]
+  // }
 ];
 
 /**

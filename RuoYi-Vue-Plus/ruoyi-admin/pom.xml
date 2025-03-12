@@ -93,6 +93,18 @@
             <artifactId>ruoyi-workflow</artifactId>
         </dependency>
 
+        <!-- 业绩模块 -->
+        <dependency>
+            <groupId>org.dromara</groupId>
+            <artifactId>business-achievement</artifactId>
+        </dependency>
+
+        <!-- 考核管理 -->
+        <dependency>
+            <groupId>org.dromara</groupId>
+            <artifactId>business-assessment</artifactId>
+        </dependency>
+
         <dependency>
             <groupId>de.codecentric</groupId>
             <artifactId>spring-boot-admin-starter-client</artifactId>

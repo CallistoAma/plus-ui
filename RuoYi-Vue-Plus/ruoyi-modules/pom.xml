@@ -15,6 +15,8 @@
         <module>ruoyi-job</module>
         <module>ruoyi-system</module>
         <module>ruoyi-workflow</module>
+        <module>business-achievement</module>
+        <module>business-assessment</module>
     </modules>
 
     <artifactId>ruoyi-modules</artifactId>
