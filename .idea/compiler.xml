@@ -39,6 +39,7 @@
         <module name="ruoyi-common-encrypt" />
         <module name="ruoyi-common-sensitive" />
         <module name="ruoyi-common-excel" />
+        <module name="ruoyi-name" />
         <module name="ruoyi-workflow" />
         <module name="ruoyi-common-sse" />
         <module name="ruoyi-common-log" />
@@ -48,12 +49,14 @@
         <module name="ruoyi-common-sms" />
         <module name="ruoyi-common-json" />
         <module name="ruoyi-common-mail" />
+        <module name="ruoyi-staff" />
         <module name="ruoyi-common-core" />
         <module name="ruoyi-common-translation" />
         <module name="ruoyi-common-web" />
         <module name="ruoyi-common-ratelimiter" />
         <module name="ruoyi-demo" />
         <module name="ruoyi-common-idempotent" />
+        <module name="service" />
         <module name="ruoyi-common-social" />
         <module name="ruoyi-snailjob-server" />
       </profile>
@@ -92,10 +95,14 @@
       <module name="ruoyi-job" options="-parameters" />
       <module name="ruoyi-modules" options="-parameters" />
       <module name="ruoyi-monitor-admin" options="-parameters" />
+      <module name="ruoyi-name" options="-parameters" />
       <module name="ruoyi-snailjob-server" options="-parameters" />
+      <module name="ruoyi-staff" options="-parameters" />
       <module name="ruoyi-system" options="-parameters" />
+      <module name="ruoyi-todolist" options="-parameters" />
       <module name="ruoyi-vue-plus" options="-parameters" />
       <module name="ruoyi-workflow" options="-parameters" />
+      <module name="service" options="-parameters" />
     </option>
   </component>
 </project>

@@ -68,7 +68,12 @@ public class SecurityConfig implements WebMvcConfigurer {
                         String headerCid = request.getHeader(LoginHelper.CLIENT_KEY);
                         String paramCid = ServletUtils.getParameter(LoginHelper.CLIENT_KEY);
                         String clientId = StpUtil.getExtra(LoginHelper.CLIENT_KEY).toString();
-                        if (!StringUtils.equalsAny(clientId, headerCid, paramCid)) {
+                        if(null == paramCid && null == headerCid){
+                            throw NotLoginException.newInstance(StpUtil.getLoginType(),
+                                "1", "clientid为空",
+                                StpUtil.getTokenValue());
+                        }
+                        else if (!StringUtils.equalsAny(clientId, headerCid, paramCid)) {
                             // token 无效
                             throw NotLoginException.newInstance(StpUtil.getLoginType(),
                                 "-100", "客户端ID与Token不匹配",
