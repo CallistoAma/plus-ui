@@ -88,7 +88,6 @@ export const constantRoutes: RouteRecordRaw[] = [
         meta: { title: '个人中心', icon: 'user' }
       }
     ]
-
   }
 ];
 
@@ -271,8 +270,35 @@ export const dynamicRoutes: RouteRecordRaw[] = [
     component: () => import('@/views/todolist/professorDetail/index.vue'),
     meta: { title: '教授详细信息', activeMenu: '/todolist/professorDetail', noCache: true },
     hidden: true,
+  },
+  {
+    path: '/assess/users',
+    component: Layout,
+    hidden: true,
+    permissions: ['workflow:leave:edit'],
+    children: [
+      {
+        path: 'index',
+        component: () => import('@/views/assess/manage/usersOfAssess.vue'),
+        name: 'usersOfAssess',
+        meta: { title: '考核详情', activeMenu: '/assess/manage', noCache: true }
+      }
+    ]
   }
-
+  // {
+  //   path: '/assess/fillout',
+  //   component: Layout,
+  //   hidden: true,
+  //   permissions: ['workflow:leave:edit'],
+  //   children: [
+  //     {
+  //       path: 'index',
+  //       component: () => import('@/views/assess/Fillout/resumeInfo.vue'),
+  //       name: 'fillOut',
+  //       meta: { title: '考核详情', activeMenu: '/assess/manage', noCache: true }
+  //     }
+  //   ]
+  // }
 ];
 
 /**

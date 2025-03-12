@@ -1,0 +1,79 @@
+export interface ManageVO {
+  /**
+   * 序号
+   */
+  id: string | number;
+
+  /**
+   * 考核类型
+   */
+  assessType: number;
+
+  /**
+   * 开始日期
+   */
+  startDate: string;
+
+  /**
+   * 截止日期
+   */
+  endDate: string;
+
+  /**
+   * 考核状态
+   */
+  assessState: number;
+}
+
+export interface ManageForm extends BaseEntity {
+  /**
+   * 序号
+   */
+  id?: string | number;
+
+  /**
+   * 考核类型
+   */
+  assessType?: number;
+
+  /**
+   * 开始日期
+   */
+  startDate?: string;
+
+  /**
+   * 截止日期
+   */
+  endDate?: string;
+}
+
+export interface ManageQuery extends PageQuery {
+  /**
+   * 考核类型
+   */
+  assessType?: number;
+
+  /**
+   * 开始日期
+   */
+  startDate?: string;
+
+  /**
+   * 截止日期
+   */
+  endDate?: string;
+
+  /**
+   * 日期范围参数
+   */
+  params?: any;
+}
+
+export interface assessDetailVO {
+  organization: string;
+  staffId: string | number;
+  name: string;
+  gender: string | number;
+  jobTitle: string;
+  assessState: string | number;
+}

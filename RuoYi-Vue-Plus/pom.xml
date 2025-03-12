@@ -126,6 +126,7 @@
                 <scope>import</scope>
             </dependency>
 
+
             <!-- JustAuth 的依赖配置-->
             <dependency>
                 <groupId>me.zhyd.oauth</groupId>
@@ -140,6 +141,18 @@
                 <version>${revision}</version>
                 <type>pom</type>
                 <scope>import</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>org.dromara</groupId>
+                <artifactId>business-achievement</artifactId>
+                <version>${revision}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.dromara</groupId>
+                <artifactId>business-assessment</artifactId>
+                <version>${revision}</version>
             </dependency>
 
             <dependency>
