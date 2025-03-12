@@ -1,0 +1,79 @@
+2025-01-20 16:20:48 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2025-01-20 16:20:48 [main] INFO  org.dromara.DromaraApplication - Starting DromaraApplication using Java 20.0.1 with PID 29020 (E:\lyr\graduation_project\RuoYi\RuoYi-Vue-Plus\ruoyi-admin\target\classes started by 名称 in E:\lyr\graduation_project\RuoYi)
+2025-01-20 16:20:48 [main] INFO  org.dromara.DromaraApplication - The following 1 profile is active: "dev"
+2025-01-20 16:20:54 [main] INFO  io.undertow.servlet - Initializing Spring embedded WebApplicationContext
+2025-01-20 16:20:55 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource detect P6SPY plugin and enabled it
+2025-01-20 16:20:55 [main] INFO  com.zaxxer.hikari.HikariDataSource - master - Starting...
+2025-01-20 16:20:56 [main] INFO  com.zaxxer.hikari.pool.HikariPool - master - Added connection com.mysql.cj.jdbc.ConnectionImpl@68908be7
+2025-01-20 16:20:56 [main] INFO  com.zaxxer.hikari.HikariDataSource - master - Start completed.
+2025-01-20 16:20:56 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource - add a datasource named [slave] success
+2025-01-20 16:20:56 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource - add a datasource named [master] success
+2025-01-20 16:20:56 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource initial loaded [2] datasource,primary datasource named [master]
+2025-01-20 16:20:58 [main] INFO  o.d.common.redis.config.RedisConfig - 初始化 redis 配置
+2025-01-20 16:20:58 [main] INFO  org.redisson.Version - Redisson 3.37.0
+2025-01-20 16:21:03 [main] INFO  o.d.c.core.config.ThreadPoolConfig - ====关闭后台任务任务线程池====
+2025-01-20 16:21:03 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource start closing ....
+2025-01-20 16:21:03 [main] INFO  c.b.d.d.d.DefaultDataSourceDestroyer - dynamic-datasource close the datasource named [slave] success,
+2025-01-20 16:21:03 [main] INFO  com.zaxxer.hikari.HikariDataSource - master - Shutdown initiated...
+2025-01-20 16:21:03 [main] INFO  com.zaxxer.hikari.HikariDataSource - master - Shutdown completed.
+2025-01-20 16:21:03 [main] INFO  c.b.d.d.d.DefaultDataSourceDestroyer - dynamic-datasource close the datasource named [master] success,
+2025-01-20 16:21:03 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource all closed success,bye
+2025-01-20 16:21:37 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2025-01-20 16:21:37 [main] INFO  org.dromara.DromaraApplication - Starting DromaraApplication using Java 20.0.1 with PID 32512 (E:\lyr\graduation_project\RuoYi\RuoYi-Vue-Plus\ruoyi-admin\target\classes started by 名称 in E:\lyr\graduation_project\RuoYi)
+2025-01-20 16:21:37 [main] INFO  org.dromara.DromaraApplication - The following 1 profile is active: "dev"
+2025-01-20 16:21:43 [main] INFO  io.undertow.servlet - Initializing Spring embedded WebApplicationContext
+2025-01-20 16:21:43 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource detect P6SPY plugin and enabled it
+2025-01-20 16:21:43 [main] INFO  com.zaxxer.hikari.HikariDataSource - master - Starting...
+2025-01-20 16:21:44 [main] INFO  com.zaxxer.hikari.pool.HikariPool - master - Added connection com.mysql.cj.jdbc.ConnectionImpl@68908be7
+2025-01-20 16:21:44 [main] INFO  com.zaxxer.hikari.HikariDataSource - master - Start completed.
+2025-01-20 16:21:44 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource - add a datasource named [slave] success
+2025-01-20 16:21:44 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource - add a datasource named [master] success
+2025-01-20 16:21:44 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource initial loaded [2] datasource,primary datasource named [master]
+2025-01-20 16:21:46 [main] INFO  o.d.common.redis.config.RedisConfig - 初始化 redis 配置
+2025-01-20 16:21:46 [main] INFO  org.redisson.Version - Redisson 3.37.0
+2025-01-20 16:21:47 [redisson-netty-1-5] INFO  o.r.connection.ConnectionsHolder - 1 connections initialized for localhost/127.0.0.1:6379
+2025-01-20 16:21:47 [redisson-netty-1-4] INFO  o.r.connection.ConnectionsHolder - 8 connections initialized for localhost/127.0.0.1:6379
+2025-01-20 16:21:48 [main] INFO  o.f.s.b.e.EventRegistryAutoConfiguration - No deployment resources were found for autodeployment
+2025-01-20 16:21:48 [main] INFO  o.d.common.json.config.JacksonConfig - 初始化 jackson 配置
+2025-01-20 16:21:48 [main] INFO  o.f.s.b.ProcessEngineAutoConfiguration - No deployment resources were found for autodeployment
+2025-01-20 16:21:49 [main] INFO  o.f.s.SpringProcessEngineConfiguration - Found 1 Engine Configurators in total:
+2025-01-20 16:21:49 [main] INFO  o.f.s.SpringProcessEngineConfiguration - class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
+2025-01-20 16:21:49 [main] INFO  o.f.s.SpringProcessEngineConfiguration - Executing beforeInit() of class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
+2025-01-20 16:21:50 [main] INFO  o.f.s.SpringProcessEngineConfiguration - Executing configure() of class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
+2025-01-20 16:21:51 [main] INFO  liquibase.changelog - Reading from `ry-vue`.flw_ev_databasechangelog
+2025-01-20 16:21:51 [main] INFO  liquibase.changelog - Reading from `ry-vue`.flw_ev_databasechangelog
+2025-01-20 16:21:51 [main] INFO  liquibase.util - UPDATE SUMMARY
+2025-01-20 16:21:51 [main] INFO  liquibase.util - Run:                          0
+2025-01-20 16:21:51 [main] INFO  liquibase.util - Previously run:               3
+2025-01-20 16:21:51 [main] INFO  liquibase.util - Filtered out:                 0
+2025-01-20 16:21:51 [main] INFO  liquibase.util - -------------------------------
+2025-01-20 16:21:51 [main] INFO  liquibase.util - Total change sets:            3
+2025-01-20 16:21:51 [main] INFO  liquibase.util - Update summary generated
+2025-01-20 16:21:51 [main] INFO  liquibase.lockservice - Successfully released change log lock
+2025-01-20 16:21:51 [main] INFO  liquibase.command - Command execution complete
+2025-01-20 16:21:51 [main] INFO  o.f.e.impl.EventRegistryEngineImpl - EventRegistryEngine default created
+2025-01-20 16:21:51 [main] INFO  o.f.engine.impl.ProcessEngineImpl - ProcessEngine default created
+2025-01-20 16:21:51 [main] INFO  o.f.e.impl.cmd.ValidateV5EntitiesCmd - Total of v5 deployments found: 0
+2025-01-20 16:21:57 [main] INFO  io.undertow - starting server: Undertow - 2.3.17.Final
+2025-01-20 16:21:57 [main] INFO  org.xnio - XNIO version 3.8.16.Final
+2025-01-20 16:21:57 [main] INFO  org.xnio.nio - XNIO NIO Implementation Version 3.8.16.Final
+2025-01-20 16:21:57 [main] INFO  org.jboss.threads - JBoss Threads version 3.5.0.Final
+2025-01-20 16:21:57 [main] INFO  org.dromara.DromaraApplication - Started DromaraApplication in 20.451 seconds (process running for 21.273)
+2025-01-20 16:21:57 [main] INFO  o.d.c.sse.listener.SseTopicListener - 初始化SSE主题订阅监听器成功
+2025-01-20 16:21:57 [main] INFO  c.a.s.c.c.init.SnailJobStartListener - snail-job client is preparing to start... v1.1.2
+2025-01-20 16:21:57 [Thread-4] INFO  c.a.s.c.c.r.s.SnailNettyHttpServer - ------> snail-job client remoting server start success, nettype = com.aizuda.snailjob.client.common.rpc.server.SnailNettyHttpServer, port = 28080
+2025-01-20 16:21:57 [main] INFO  c.a.s.c.c.init.SnailJobStartListener - snail-job client started successfully v1.1.2
+2025-01-20 16:21:57 [main] INFO  o.d.s.runner.SystemApplicationRunner - 初始化OSS配置成功
+2025-01-20 16:22:01 [SpringApplicationShutdownHook] INFO  c.a.s.c.c.init.SnailJobCloseListener - snail-job client about to shutdown v1.1.2
+2025-01-20 16:22:01 [Thread-4] INFO  c.a.s.c.c.r.s.SnailNettyHttpServer - --------> snail-job client remoting server stop.
+2025-01-20 16:22:01 [SpringApplicationShutdownHook] INFO  c.a.s.c.c.l.report.AbstractLogReport - AsyncReport Log about to shutdown
+2025-01-20 16:22:01 [SpringApplicationShutdownHook] INFO  c.a.s.c.c.l.report.AbstractLogReport - AsyncReport Log has been shutdown
+2025-01-20 16:22:01 [SpringApplicationShutdownHook] INFO  c.a.s.c.c.init.SnailJobCloseListener - snail-job client closed successfully v1.1.2
+2025-01-20 16:22:01 [SpringApplicationShutdownHook] INFO  io.undertow - stopping server: Undertow - 2.3.17.Final
+2025-01-20 16:22:01 [SpringApplicationShutdownHook] INFO  o.d.c.core.config.ThreadPoolConfig - ====关闭后台任务任务线程池====
+2025-01-20 16:22:01 [SpringApplicationShutdownHook] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource start closing ....
+2025-01-20 16:22:01 [SpringApplicationShutdownHook] INFO  c.b.d.d.d.DefaultDataSourceDestroyer - dynamic-datasource close the datasource named [slave] success,
+2025-01-20 16:22:01 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - master - Shutdown initiated...
+2025-01-20 16:22:01 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - master - Shutdown completed.
+2025-01-20 16:22:01 [SpringApplicationShutdownHook] INFO  c.b.d.d.d.DefaultDataSourceDestroyer - dynamic-datasource close the datasource named [master] success,
+2025-01-20 16:22:01 [SpringApplicationShutdownHook] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource all closed success,bye

@@ -1,0 +1,65 @@
+2025-03-06 11:59:14 [main] ERROR c.a.s.c.c.r.c.NettyHttpConnectClient - connect error:Connection refused: no further information: /127.0.0.1:17888
+2025-03-06 11:59:15 [sync-remote-config] ERROR c.a.s.c.c.rpc.client.NettyChannel - send message but channel is null url:[/sync/version] method:[POST] body:[{"reqId":1}] 
+2025-03-06 11:59:15 [sj-client-register] ERROR c.a.s.c.c.rpc.client.NettyChannel - send message but channel is null url:[/beat] method:[POST] body:[{"reqId":0,"args":["PING"]}] 
+2025-03-06 11:59:24 [nioEventLoopGroup-5-2] ERROR c.a.s.c.c.r.c.NettyHttpConnectClient - connect error:Connection refused: no further information: /127.0.0.1:17888
+2025-03-06 11:59:25 [sj-client-register] ERROR c.a.s.c.c.rpc.client.NettyChannel - send message but channel is null url:[/beat] method:[POST] body:[{"reqId":2,"args":["PING"]}] 
+2025-03-06 11:59:34 [nioEventLoopGroup-5-3] ERROR c.a.s.c.c.r.c.NettyHttpConnectClient - connect error:Connection refused: no further information: /127.0.0.1:17888
+2025-03-06 11:59:35 [sj-client-register] ERROR c.a.s.c.c.rpc.client.NettyChannel - send message but channel is null url:[/beat] method:[POST] body:[{"reqId":3,"args":["PING"]}] 
+2025-03-06 11:59:44 [nioEventLoopGroup-5-4] ERROR c.a.s.c.c.r.c.NettyHttpConnectClient - connect error:Connection refused: no further information: /127.0.0.1:17888
+2025-03-06 11:59:45 [sj-client-register] ERROR c.a.s.c.c.rpc.client.NettyChannel - send message but channel is null url:[/beat] method:[POST] body:[{"reqId":4,"args":["PING"]}] 
+2025-03-06 11:59:54 [nioEventLoopGroup-5-5] ERROR c.a.s.c.c.r.c.NettyHttpConnectClient - connect error:Connection refused: no further information: /127.0.0.1:17888
+2025-03-06 11:59:55 [sj-client-register] ERROR c.a.s.c.c.rpc.client.NettyChannel - send message but channel is null url:[/beat] method:[POST] body:[{"reqId":5,"args":["PING"]}] 
+2025-03-06 11:59:59 [XNIO-1 task-2] ERROR o.d.c.s.h.SaTokenExceptionHandler - 请求地址'/system/user/getInfo',认证失败'token 已被冻结：eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJsb2dpblR5cGUiOiJsb2dpbiIsImxvZ2luSWQiOiJzeXNfdXNlcjoxIiwicm5TdHIiOiJ6Z2oxeDZlbnJUcmpoMU9HZGFYY0tYTWJXRXZlV0xicCIsImNsaWVudGlkIjoiZTVjZDdlNDg5MWJmOTVkMWQxOTIwNmNlMjRhN2IzMmUiLCJ0ZW5hbnRJZCI6IjAwMDAwMCIsInVzZXJJZCI6MSwidXNlck5hbWUiOiJhZG1pbiIsImRlcHRJZCI6MTAzLCJkZXB0TmFtZSI6IueglOWPkemDqOmXqCIsImRlcHRDYXRlZ29yeSI6IiJ9.yQpjskKSYXW9euhcmThRDfvkNdAKRXcI6k5sOpZHtSo',无法访问系统资源
+2025-03-06 12:00:04 [nioEventLoopGroup-5-6] ERROR c.a.s.c.c.r.c.NettyHttpConnectClient - connect error:Connection refused: no further information: /127.0.0.1:17888
+2025-03-06 12:00:05 [sj-client-register] ERROR c.a.s.c.c.rpc.client.NettyChannel - send message but channel is null url:[/beat] method:[POST] body:[{"reqId":6,"args":["PING"]}] 
+2025-03-06 12:00:14 [nioEventLoopGroup-5-7] ERROR c.a.s.c.c.r.c.NettyHttpConnectClient - connect error:Connection refused: no further information: /127.0.0.1:17888
+2025-03-06 12:00:15 [sync-remote-config] ERROR c.a.s.c.c.rpc.client.NettyChannel - send message but channel is null url:[/sync/version] method:[POST] body:[{"reqId":7}] 
+2025-03-06 12:00:15 [sj-client-register] ERROR c.a.s.c.c.rpc.client.NettyChannel - send message but channel is null url:[/beat] method:[POST] body:[{"reqId":8,"args":["PING"]}] 
+2025-03-06 12:00:16 [snail-job-rpc-timeout-1] ERROR c.a.s.c.c.handler.ClientRegister - heartbeat check requestId:[0] message:[Request to remote interface timed out.]
+2025-03-06 12:00:24 [nioEventLoopGroup-5-8] ERROR c.a.s.c.c.r.c.NettyHttpConnectClient - connect error:Connection refused: no further information: /127.0.0.1:17888
+2025-03-06 12:00:25 [sj-client-register] ERROR c.a.s.c.c.rpc.client.NettyChannel - send message but channel is null url:[/beat] method:[POST] body:[{"reqId":9,"args":["PING"]}] 
+2025-03-06 12:00:25 [snail-job-rpc-timeout-1] ERROR c.a.s.c.c.handler.ClientRegister - heartbeat check requestId:[2] message:[Request to remote interface timed out.]
+2025-03-06 12:00:34 [nioEventLoopGroup-5-9] ERROR c.a.s.c.c.r.c.NettyHttpConnectClient - connect error:Connection refused: no further information: /127.0.0.1:17888
+2025-03-06 12:00:35 [sj-client-register] ERROR c.a.s.c.c.rpc.client.NettyChannel - send message but channel is null url:[/beat] method:[POST] body:[{"reqId":10,"args":["PING"]}] 
+2025-03-06 12:00:36 [snail-job-rpc-timeout-1] ERROR c.a.s.c.c.handler.ClientRegister - heartbeat check requestId:[3] message:[Request to remote interface timed out.]
+2025-03-06 12:00:44 [nioEventLoopGroup-5-10] ERROR c.a.s.c.c.r.c.NettyHttpConnectClient - connect error:Connection refused: no further information: /127.0.0.1:17888
+2025-03-06 12:00:45 [sj-client-register] ERROR c.a.s.c.c.rpc.client.NettyChannel - send message but channel is null url:[/beat] method:[POST] body:[{"reqId":11,"args":["PING"]}] 
+2025-03-06 12:00:46 [snail-job-rpc-timeout-1] ERROR c.a.s.c.c.handler.ClientRegister - heartbeat check requestId:[4] message:[Request to remote interface timed out.]
+2025-03-06 12:00:54 [nioEventLoopGroup-5-11] ERROR c.a.s.c.c.r.c.NettyHttpConnectClient - connect error:Connection refused: no further information: /127.0.0.1:17888
+2025-03-06 12:00:55 [sj-client-register] ERROR c.a.s.c.c.rpc.client.NettyChannel - send message but channel is null url:[/beat] method:[POST] body:[{"reqId":12,"args":["PING"]}] 
+2025-03-06 12:00:56 [snail-job-rpc-timeout-1] ERROR c.a.s.c.c.handler.ClientRegister - heartbeat check requestId:[5] message:[Request to remote interface timed out.]
+2025-03-06 12:01:04 [nioEventLoopGroup-5-12] ERROR c.a.s.c.c.r.c.NettyHttpConnectClient - connect error:Connection refused: no further information: /127.0.0.1:17888
+2025-03-06 12:01:05 [sj-client-register] ERROR c.a.s.c.c.rpc.client.NettyChannel - send message but channel is null url:[/beat] method:[POST] body:[{"reqId":13,"args":["PING"]}] 
+2025-03-06 12:01:06 [snail-job-rpc-timeout-1] ERROR c.a.s.c.c.handler.ClientRegister - heartbeat check requestId:[6] message:[Request to remote interface timed out.]
+2025-03-06 12:01:14 [nioEventLoopGroup-5-13] ERROR c.a.s.c.c.r.c.NettyHttpConnectClient - connect error:Connection refused: no further information: /127.0.0.1:17888
+2025-03-06 12:01:15 [sync-remote-config] ERROR c.a.s.c.c.rpc.client.NettyChannel - send message but channel is null url:[/sync/version] method:[POST] body:[{"reqId":14}] 
+2025-03-06 12:01:15 [sj-client-register] ERROR c.a.s.c.c.rpc.client.NettyChannel - send message but channel is null url:[/beat] method:[POST] body:[{"reqId":15,"args":["PING"]}] 
+2025-03-06 12:01:16 [snail-job-rpc-timeout-1] ERROR c.a.s.c.c.handler.ClientRegister - heartbeat check requestId:[8] message:[Request to remote interface timed out.]
+2025-03-06 12:01:24 [nioEventLoopGroup-5-14] ERROR c.a.s.c.c.r.c.NettyHttpConnectClient - connect error:Connection refused: no further information: /127.0.0.1:17888
+2025-03-06 12:01:25 [snail-job-rpc-timeout-1] ERROR c.a.s.c.c.handler.ClientRegister - heartbeat check requestId:[9] message:[Request to remote interface timed out.]
+2025-03-06 12:01:25 [sj-client-register] ERROR c.a.s.c.c.rpc.client.NettyChannel - send message but channel is null url:[/beat] method:[POST] body:[{"reqId":16,"args":["PING"]}] 
+2025-03-06 12:01:34 [nioEventLoopGroup-5-15] ERROR c.a.s.c.c.r.c.NettyHttpConnectClient - connect error:Connection refused: no further information: /127.0.0.1:17888
+2025-03-06 12:01:35 [sj-client-register] ERROR c.a.s.c.c.rpc.client.NettyChannel - send message but channel is null url:[/beat] method:[POST] body:[{"reqId":17,"args":["PING"]}] 
+2025-03-06 12:01:36 [snail-job-rpc-timeout-1] ERROR c.a.s.c.c.handler.ClientRegister - heartbeat check requestId:[10] message:[Request to remote interface timed out.]
+2025-03-06 12:01:44 [nioEventLoopGroup-5-16] ERROR c.a.s.c.c.r.c.NettyHttpConnectClient - connect error:Connection refused: no further information: /127.0.0.1:17888
+2025-03-06 12:01:45 [sj-client-register] ERROR c.a.s.c.c.rpc.client.NettyChannel - send message but channel is null url:[/beat] method:[POST] body:[{"reqId":18,"args":["PING"]}] 
+2025-03-06 12:01:45 [snail-job-rpc-timeout-1] ERROR c.a.s.c.c.handler.ClientRegister - heartbeat check requestId:[11] message:[Request to remote interface timed out.]
+2025-03-06 12:01:54 [nioEventLoopGroup-5-17] ERROR c.a.s.c.c.r.c.NettyHttpConnectClient - connect error:Connection refused: no further information: /127.0.0.1:17888
+2025-03-06 12:01:55 [snail-job-rpc-timeout-1] ERROR c.a.s.c.c.handler.ClientRegister - heartbeat check requestId:[12] message:[Request to remote interface timed out.]
+2025-03-06 12:01:55 [sj-client-register] ERROR c.a.s.c.c.rpc.client.NettyChannel - send message but channel is null url:[/beat] method:[POST] body:[{"reqId":19,"args":["PING"]}] 
+2025-03-06 12:02:04 [nioEventLoopGroup-5-18] ERROR c.a.s.c.c.r.c.NettyHttpConnectClient - connect error:Connection refused: no further information: /127.0.0.1:17888
+2025-03-06 12:02:05 [sj-client-register] ERROR c.a.s.c.c.rpc.client.NettyChannel - send message but channel is null url:[/beat] method:[POST] body:[{"reqId":20,"args":["PING"]}] 
+2025-03-06 12:02:06 [snail-job-rpc-timeout-1] ERROR c.a.s.c.c.handler.ClientRegister - heartbeat check requestId:[13] message:[Request to remote interface timed out.]
+2025-03-06 12:02:14 [nioEventLoopGroup-5-19] ERROR c.a.s.c.c.r.c.NettyHttpConnectClient - connect error:Connection refused: no further information: /127.0.0.1:17888
+2025-03-06 12:02:15 [sync-remote-config] ERROR c.a.s.c.c.rpc.client.NettyChannel - send message but channel is null url:[/sync/version] method:[POST] body:[{"reqId":21}] 
+2025-03-06 12:02:15 [sj-client-register] ERROR c.a.s.c.c.rpc.client.NettyChannel - send message but channel is null url:[/beat] method:[POST] body:[{"reqId":22,"args":["PING"]}] 
+2025-03-06 12:02:16 [snail-job-rpc-timeout-1] ERROR c.a.s.c.c.handler.ClientRegister - heartbeat check requestId:[15] message:[Request to remote interface timed out.]
+2025-03-06 12:02:24 [nioEventLoopGroup-5-20] ERROR c.a.s.c.c.r.c.NettyHttpConnectClient - connect error:Connection refused: no further information: /127.0.0.1:17888
+2025-03-06 12:02:25 [sj-client-register] ERROR c.a.s.c.c.rpc.client.NettyChannel - send message but channel is null url:[/beat] method:[POST] body:[{"reqId":23,"args":["PING"]}] 
+2025-03-06 12:02:26 [snail-job-rpc-timeout-1] ERROR c.a.s.c.c.handler.ClientRegister - heartbeat check requestId:[16] message:[Request to remote interface timed out.]
+2025-03-06 12:02:34 [nioEventLoopGroup-5-21] ERROR c.a.s.c.c.r.c.NettyHttpConnectClient - connect error:Connection refused: no further information: /127.0.0.1:17888
+2025-03-06 12:02:35 [sj-client-register] ERROR c.a.s.c.c.rpc.client.NettyChannel - send message but channel is null url:[/beat] method:[POST] body:[{"reqId":24,"args":["PING"]}] 
+2025-03-06 12:02:35 [snail-job-rpc-timeout-1] ERROR c.a.s.c.c.handler.ClientRegister - heartbeat check requestId:[17] message:[Request to remote interface timed out.]
+2025-03-06 12:02:44 [nioEventLoopGroup-5-22] ERROR c.a.s.c.c.r.c.NettyHttpConnectClient - connect error:Connection refused: no further information: /127.0.0.1:17888
+2025-03-06 12:02:45 [sj-client-register] ERROR c.a.s.c.c.rpc.client.NettyChannel - send message but channel is null url:[/beat] method:[POST] body:[{"reqId":25,"args":["PING"]}] 
+2025-03-06 12:02:45 [snail-job-rpc-timeout-1] ERROR c.a.s.c.c.handler.ClientRegister - heartbeat check requestId:[18] message:[Request to remote interface timed out.]

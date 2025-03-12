@@ -88,6 +88,7 @@ export const constantRoutes: RouteRecordRaw[] = [
         meta: { title: '个人中心', icon: 'user' }
       }
     ]
+
   }
 ];
 
@@ -136,6 +137,48 @@ export const dynamicRoutes: RouteRecordRaw[] = [
     ]
   },
   {
+    path: '/system/appointment/positionInfo',
+    component: Layout,
+    hidden: true,
+    permissions: ['system:tenant:list'],
+    children: [
+      {
+        path: 'index/:positionId(\\d+)',
+        component: () => import('@/views/system/appointment/positionInfo.vue'),
+        name: 'positionRequest',
+        meta: { title: '岗位数据', activeMenu: '', icon: '' }
+      }
+    ]
+  },
+  {
+    path: '/system/appointmentRequest/positionInfoDisplay',
+    component: Layout,
+    hidden: true,
+    permissions: ['system:tenant:list'],
+    children: [
+      {
+        path: 'index/:positionId(\\d+)',
+        component: () => import('@/views/system/appointmentRequest/positionInfoDisplay.vue'),
+        name: 'positionInfoDisplay',
+        meta: { title: '岗位详情', activeMenu: '', icon: '' }
+      }
+    ]
+  },
+  {
+    path: '/system/appointmentRequest/appointmentRequest',
+    component: Layout,
+    hidden: true,
+    permissions: ['system:tenant:list'],
+    children: [
+      {
+        path: 'index/:positionId(\\d+)',
+        component: () => import('@/views/system/appointmentRequest/appointmentRequest.vue'),
+        name: 'positionInfo',
+        meta: { title: '岗位申请', activeMenu: '', icon: '' }
+      }
+    ]
+  },
+  {
     path: '/system/oss-config',
     component: Layout,
     hidden: true,
@@ -163,6 +206,51 @@ export const dynamicRoutes: RouteRecordRaw[] = [
       }
     ]
   },
+    //工作流
+  {
+    path: '/workflow/achievement',
+    component: Layout,
+    hidden: true,
+    permissions: ['achievement:data:router'],
+    children: [
+      {
+        path: 'paper/claim',
+        name: 'paperClaim',
+        component: () => import('@/views/achievement/paper/components/WFPaperClaim.vue'),
+        meta: { title: '论文认领', noCache: true }
+      },
+      {
+        path: 'standard/claim',
+        name: 'standardClaim',
+        component: () => import('@/views/achievement/standard/components/WFStandardClaim.vue'),
+        meta: { title: '标准认领', noCache: true }
+      },
+      {
+        path: 'patent/claim',
+        name: 'patentClaim',
+        component: () => import('@/views/achievement/patent/components/WFPatentClaim.vue'),
+        meta: { title: '专利认领', noCache: true }
+      },
+      {
+        path: 'award/claim',
+        name: 'awardClaim',
+        component: () => import('@/views/achievement/award/components/WFAwardClaim.vue'),
+        meta: { title: '获奖认领', noCache: true }
+      },
+      {
+        path: 'guideline/claim',
+        name: 'guidelineClaim',
+        component: () => import('@/views/achievement/guideline/components/WFGuidelineClaim.vue'),
+        meta: { title: '指南认领', noCache: true }
+      },
+      {
+        path: 'book/claim',
+        name: 'bookClaim',
+        component: () => import('@/views/achievement/book/components/WFBookClaim.vue'),
+        meta: { title: '专著认领', noCache: true }
+      }
+    ]
+  },
   {
     path: '/workflow/leaveEdit',
     component: Layout,
@@ -176,7 +264,15 @@ export const dynamicRoutes: RouteRecordRaw[] = [
         meta: { title: '请假申请', activeMenu: '/workflow/leave', noCache: true }
       }
     ]
+  },
+  {
+    name: 'professorDetail', // 路由名称
+    path: '/todolist/professorDetail',
+    component: () => import('@/views/todolist/professorDetail/index.vue'),
+    meta: { title: '教授详细信息', activeMenu: '/todolist/professorDetail', noCache: true },
+    hidden: true,
   }
+
 ];
 
 /**
