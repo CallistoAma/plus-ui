@@ -27,7 +27,6 @@
     <el-card shadow="never">
       <el-table v-loading="loading" :data="assessList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column v-if="true" label="序号" align="center" prop="id" />
         <el-table-column label="考核类型" align="center" prop="assessType">
           <template #default="scope">
             <dict-tag :options="assess_type" :value="scope.row.assessType" />
@@ -51,7 +50,13 @@
         <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
             <el-tooltip content="填写" placement="top">
-              <el-button v-hasPermi="['assess:manage:remove']" link type="primary" icon="document-checked" @click="handleView(scope.row)"></el-button>
+              <el-button
+                v-hasPermi="['assess:manage:remove']"
+                link
+                type="primary"
+                icon="document-checked"
+                @click="handleSyncAssessment(scope.row)"
+              ></el-button>
             </el-tooltip>
           </template>
         </el-table-column>
@@ -65,6 +70,7 @@
 <script setup name="Manage" lang="ts">
 import { listManage, getManage, delManage, addManage, updateManage, issueAssessManage } from '@/api/assess/manage';
 import { ManageVO, ManageQuery, ManageForm, assessDetailVO } from '@/api/assess/manage/types';
+import router from '@/router';
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 const { assess_type } = toRefs<any>(proxy?.useDict('assess_type'));
@@ -166,6 +172,29 @@ const goBack = () => {
   proxy.$tab.closePage(proxy.$route);
   proxy.$router.go(-1);
 };
+
+const handleSyncAssessment = async (row: ManageVO) => {
+  proxy.$tab.closePage(proxy.$route);
+  proxy.$router.push({
+    path: `/assess/fillOut/index`,
+    query: {
+      id: row.id,
+      type: 'view'
+    }
+  });
+};
+
+// /** 查看按钮操作 */
+// const handleView = (row?: ManageVO) => {
+//   proxy.$tab.closePage(proxy.$route);
+//   proxy.$router.push({
+//     path: `/assess/users/index`,
+//     query: {
+//       id: row.id,
+//       type: 'view'
+//     }
+//   });
+// };
 
 // /** 查看按钮操作 */
 // const handleView = (row?: ManageVO) => {

@@ -205,7 +205,7 @@ export const dynamicRoutes: RouteRecordRaw[] = [
       }
     ]
   },
-    //工作流
+  //工作流
   {
     path: '/workflow/achievement',
     component: Layout,
@@ -269,7 +269,7 @@ export const dynamicRoutes: RouteRecordRaw[] = [
     path: '/todolist/professorDetail',
     component: () => import('@/views/todolist/professorDetail/index.vue'),
     meta: { title: '教授详细信息', activeMenu: '/todolist/professorDetail', noCache: true },
-    hidden: true,
+    hidden: true
   },
   {
     path: '/assess/users',
@@ -279,9 +279,23 @@ export const dynamicRoutes: RouteRecordRaw[] = [
     children: [
       {
         path: 'index',
-        component: () => import('@/views/assess/manage/usersOfAssess.vue'),
-        name: 'usersOfAssess',
-        meta: { title: '考核详情', activeMenu: '/assess/manage', noCache: true }
+        component: () => import('@/views/assess/manage/assessUsers.vue'),
+        name: 'assessUsers',
+        meta: { title: '当前考核用户', activeMenu: '/assess/manage', noCache: true }
+      }
+    ]
+  },
+  {
+    path: '/assess/fillOut',
+    component: Layout,
+    hidden: true,
+    permissions: ['workflow:leave:edit'],
+    children: [
+      {
+        path: 'index',
+        component: () => import('@/views/assess/fillOut/assessFillOut.vue'),
+        name: 'assessFillOut',
+        meta: { title: '考核填写', activeMenu: '/assess/manage', icon: '' }
       }
     ]
   }
@@ -293,7 +307,7 @@ export const dynamicRoutes: RouteRecordRaw[] = [
   //   children: [
   //     {
   //       path: 'index',
-  //       component: () => import('@/views/assess/Fillout/resumeInfo.vue'),
+  //       component: () => import('@/views/assess/fillOut/resumeInfo.vue'),
   //       name: 'fillOut',
   //       meta: { title: '考核详情', activeMenu: '/assess/manage', noCache: true }
   //     }

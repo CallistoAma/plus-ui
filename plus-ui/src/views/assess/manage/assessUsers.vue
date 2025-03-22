@@ -37,7 +37,7 @@
         <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
             <el-tooltip content="查看" placement="top">
-              <el-button v-hasPermi="['assess:manage:remove']" link type="primary" icon="View" @click="handleView(scope.row)"></el-button>
+              <el-button v-hasPermi="['assess:manage:remove']" link type="primary" icon="View" @click="handleSyncAssessment(scope.row)"></el-button>
             </el-tooltip>
             <el-tooltip content="审核" placement="top">
               <el-button v-hasPermi="['assess:manage:remove']" link type="primary" icon="Document" @click="handleView(scope.row)"></el-button>
@@ -75,13 +75,6 @@ const dialog = reactive<DialogOption>({
   visible: false,
   title: ''
 });
-const checkAll = ref(false);
-const selectedOptions = ref([]);
-const userOptions = ref([
-  { label: 'admin', value: 'A' },
-  { label: 'test', value: 'B' },
-  { label: 'test1', value: 'C' }
-]);
 
 const assessIds = ref<string | number | (string | number)[]>([]);
 
@@ -187,6 +180,17 @@ const handleSelectionChange = (selection: ManageVO[]) => {
 const goBack = () => {
   proxy.$tab.closePage(proxy.$route);
   proxy.$router.go(-1);
+};
+
+const handleSyncAssessment = async (row: ManageVO) => {
+  proxy.$tab.closePage(proxy.$route);
+  proxy.$router.push({
+    path: `/assess/fillOut/index`,
+    query: {
+      id: row.id,
+      type: 'view'
+    }
+  });
 };
 
 onMounted(() => {

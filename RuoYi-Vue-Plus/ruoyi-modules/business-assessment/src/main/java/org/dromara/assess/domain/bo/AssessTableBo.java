@@ -29,6 +29,12 @@ public class AssessTableBo extends BaseEntity {
     private Long id;
 
     /**
+     * 考核名称
+     */
+    @NotNull(message = "序号不能为空", groups = { EditGroup.class })
+    private String assessName;
+
+    /**
      * 考核类型
      */
     @NotNull(message = "考核类型不能为空", groups = { AddGroup.class, EditGroup.class })
