@@ -1,5 +1,10 @@
 export interface StaffProfileVO {
   /**
+   * 教工号
+   */
+  staffNumber: string;
+
+  /**
    * 用户id
    */
   userId: string | number;
@@ -70,6 +75,10 @@ export interface StaffProfileVO {
   picture: string;
 
   /**
+   * 照片Url
+   */
+  pictureUrl: string;
+  /**
    * 流程状态
    */
   status: string;
@@ -77,6 +86,11 @@ export interface StaffProfileVO {
 }
 
 export interface StaffProfileForm extends BaseEntity {
+  /**
+   * 教工号
+   */
+  staffNumber?: string;
+
   /**
    * 用户id
    */

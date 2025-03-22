@@ -52,6 +52,19 @@ export const updateStaffProfile = (data: StaffProfileForm) => {
 };
 
 /**
+ * 修改教工卡状态
+ * @param userId
+ * @param status
+ */
+export const updateStaffProfileStatus = (userId: string | number, status: string) => {
+  return request({
+    url: '/staff/staffProfile/' + userId,
+    method: 'put',
+    data: {status}
+  });
+};
+
+/**
  * 删除教工卡信息
  * @param userId
  */
@@ -59,5 +72,16 @@ export const delStaffProfile = (userId: string | number | Array<string | number>
   return request({
     url: '/staff/staffProfile/' + userId,
     method: 'delete'
+  });
+};
+
+/**
+ * 查询照片url
+ * @param pictureId
+ */
+export const getPhotoLink = (pictureId: string) => {
+  return request({
+    url: '/resource/oss/listByIds/' + pictureId,
+    method: 'get'
   });
 };

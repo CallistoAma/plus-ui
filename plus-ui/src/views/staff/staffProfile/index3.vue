@@ -1,0 +1,251 @@
+<template>
+  <div class="p-2">
+    <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave">
+      <div v-show="showSearch" class="mb-[10px]">
+        <el-card shadow="hover">
+          <el-form ref="queryFormRef" :model="queryParams" :inline="true">
+            <el-form-item>
+              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
+              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+            </el-form-item>
+          </el-form>
+        </el-card>
+      </div>
+    </transition>
+
+    <el-card shadow="never">
+      <template #header>
+        <el-row :gutter="10" class="mb8">
+          <el-col :span="1.5">
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['staff:staffProfile:add']">新增</el-button>
+          </el-col>
+          <el-col :span="1.5">
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['staff:staffProfile:edit']">修改</el-button>
+          </el-col>
+          <el-col :span="1.5">
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['staff:staffProfile:remove']">删除</el-button>
+          </el-col>
+          <el-col :span="1.5">
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['staff:staffProfile:export']">导出</el-button>
+          </el-col>
+          <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
+        </el-row>
+      </template>
+
+      <el-table v-loading="loading" :data="staffProfileList" @selection-change="handleSelectionChange">
+        <el-table-column type="selection" width="55" align="center" />
+        <el-table-column label="教工号" align="center" prop="staffNumber" />
+        <el-table-column label="用户id" align="center" prop="userId" v-if="true" />
+        <el-table-column label="申请人名称" align="center" prop="name" />
+        <el-table-column label="性别" align="center" prop="sex" />
+        <el-table-column label="国籍/地区" align="center" prop="region" />
+        <el-table-column label="出生日期" align="center" prop="birthDay" />
+        <el-table-column label="民族" align="center" prop="nationality" />
+        <el-table-column label="籍贯" align="center" prop="nativePlace" />
+        <el-table-column label="联系电话" align="center" prop="phone" />
+        <el-table-column label="电子邮箱" align="center" prop="email" />
+        <el-table-column label="科室" align="center" prop="department" />
+        <el-table-column label="婚姻状况" align="center" prop="maritalStatus" />
+        <el-table-column label="通讯地址" align="center" prop="contactAddress" />
+        <el-table-column label="是否内部人员" align="center" prop="insider" />
+        <el-table-column label="照片" align="center" prop="pictureUrl" width="100">
+          <template #default="scope">
+            <image-preview :src="scope.row.pictureUrl" :width="50" :height="50"/>
+          </template>
+        </el-table-column>
+        <el-table-column label="流程状态" align="center" prop="status" />
+        <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+          <template #default="scope">
+            <el-tooltip content="修改" placement="top">
+              <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['staff:staffProfile:edit']"></el-button>
+            </el-tooltip>
+            <el-tooltip content="删除" placement="top">
+              <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['staff:staffProfile:remove']"></el-button>
+            </el-tooltip>
+          </template>
+        </el-table-column>
+      </el-table>
+
+      <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />
+    </el-card>
+    <!-- 添加或修改教工卡信息对话框 -->
+    <el-dialog :title="dialog.title" v-model="dialog.visible" width="500px" append-to-body>
+      <el-form ref="staffProfileFormRef" :model="form" :rules="rules" label-width="80px">
+        <el-form-item label="照片" prop="picture">
+          <image-upload v-model="form.picture"/>
+        </el-form-item>
+      </el-form>
+      <template #footer>
+        <div class="dialog-footer">
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
+          <el-button @click="cancel">取 消</el-button>
+        </div>
+      </template>
+    </el-dialog>
+  </div>
+</template>
+
+<script setup name="StaffProfile" lang="ts">
+import { listStaffProfile, getStaffProfile, delStaffProfile, addStaffProfile, updateStaffProfile } from '@/api/staff/staffProfile';
+import { StaffProfileVO, StaffProfileQuery, StaffProfileForm } from '@/api/staff/staffProfile/types';
+
+const { proxy } = getCurrentInstance() as ComponentInternalInstance;
+
+const staffProfileList = ref<StaffProfileVO[]>([]);
+const buttonLoading = ref(false);
+const loading = ref(true);
+const showSearch = ref(true);
+const ids = ref<Array<string | number>>([]);
+const single = ref(true);
+const multiple = ref(true);
+const total = ref(0);
+
+const queryFormRef = ref<ElFormInstance>();
+const staffProfileFormRef = ref<ElFormInstance>();
+
+const dialog = reactive<DialogOption>({
+  visible: false,
+  title: ''
+});
+
+const initFormData: StaffProfileForm = {
+  staffNumber: undefined,
+  userId: undefined,
+  name: undefined,
+  sex: undefined,
+  region: undefined,
+  birthDay: undefined,
+  nationality: undefined,
+  nativePlace: undefined,
+  phone: undefined,
+  email: undefined,
+  department: undefined,
+  maritalStatus: undefined,
+  contactAddress: undefined,
+  insider: undefined,
+  picture: undefined,
+  status: undefined
+}
+const data = reactive<PageData<StaffProfileForm, StaffProfileQuery>>({
+  form: {...initFormData},
+  queryParams: {
+    pageNum: 1,
+    pageSize: 10,
+    params: {
+    }
+  },
+  rules: {
+    userId: [
+      { required: true, message: "用户id不能为空", trigger: "blur" }
+    ],
+    name: [
+      { required: true, message: "申请人名称不能为空", trigger: "blur" }
+    ],
+    sex: [
+      { required: true, message: "性别不能为空", trigger: "blur" }
+    ],
+    region: [
+      { required: true, message: "国籍/地区不能为空", trigger: "blur" }
+    ],
+    birthDay: [
+      { required: true, message: "出生日期不能为空", trigger: "blur" }
+    ],
+  }
+});
+
+const { queryParams, form, rules } = toRefs(data);
+
+/** 查询教工卡信息列表 */
+const getList = async () => {
+  loading.value = true;
+  const res = await listStaffProfile(queryParams.value);
+  staffProfileList.value = res.rows;
+  total.value = res.total;
+  loading.value = false;
+}
+
+/** 取消按钮 */
+const cancel = () => {
+  reset();
+  dialog.visible = false;
+}
+
+/** 表单重置 */
+const reset = () => {
+  form.value = {...initFormData};
+  staffProfileFormRef.value?.resetFields();
+}
+
+/** 搜索按钮操作 */
+const handleQuery = () => {
+  queryParams.value.pageNum = 1;
+  getList();
+}
+
+/** 重置按钮操作 */
+const resetQuery = () => {
+  queryFormRef.value?.resetFields();
+  handleQuery();
+}
+
+/** 多选框选中数据 */
+const handleSelectionChange = (selection: StaffProfileVO[]) => {
+  ids.value = selection.map(item => item.userId);
+  single.value = selection.length != 1;
+  multiple.value = !selection.length;
+}
+
+/** 新增按钮操作 */
+const handleAdd = () => {
+  reset();
+  dialog.visible = true;
+  dialog.title = "添加教工卡信息";
+}
+
+/** 修改按钮操作 */
+const handleUpdate = async (row?: StaffProfileVO) => {
+  reset();
+  const _userId = row?.userId || ids.value[0]
+  const res = await getStaffProfile(_userId);
+  Object.assign(form.value, res.data);
+  dialog.visible = true;
+  dialog.title = "修改教工卡信息";
+}
+
+/** 提交按钮 */
+const submitForm = () => {
+  staffProfileFormRef.value?.validate(async (valid: boolean) => {
+    if (valid) {
+      buttonLoading.value = true;
+      if (form.value.userId) {
+        await updateStaffProfile(form.value).finally(() =>  buttonLoading.value = false);
+      } else {
+        await addStaffProfile(form.value).finally(() =>  buttonLoading.value = false);
+      }
+      proxy?.$modal.msgSuccess("操作成功");
+      dialog.visible = false;
+      await getList();
+    }
+  });
+}
+
+/** 删除按钮操作 */
+const handleDelete = async (row?: StaffProfileVO) => {
+  const _userIds = row?.userId || ids.value;
+  await proxy?.$modal.confirm('是否确认删除教工卡信息编号为"' + _userIds + '"的数据项？').finally(() => loading.value = false);
+  await delStaffProfile(_userIds);
+  proxy?.$modal.msgSuccess("删除成功");
+  await getList();
+}
+
+/** 导出按钮操作 */
+const handleExport = () => {
+  proxy?.download('staff/staffProfile/export', {
+    ...queryParams.value
+  }, `staffProfile_${new Date().getTime()}.xlsx`)
+}
+
+onMounted(() => {
+  getList();
+});
+</script>

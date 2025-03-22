@@ -6,13 +6,14 @@
         <!-- 标题部分 -->
         <div class="title-container">
           <span class="font-bold">教工卡信息</span>
+          <span color-coolGray font-200>No.{{ staffProfile.staffNumber }}</span>
         </div>
         <!-- 内容部分 -->
         <el-row :gutter="20" class="content-row">
           <!-- 左侧照片 -->
           <el-col :span="6" class="photo-col">
             <div class="photo-container">
-              <img :src="staffProfile.picture" alt="照片" class="photo" />
+              <img :src="imageUrl" alt="照片" class="photo" />
             </div>
           </el-col>
           <!-- 右侧信息 -->
@@ -104,6 +105,13 @@
             </el-button>
           </div>
         </el-tooltip>
+        <el-button style="margin-left: 20px"
+          v-if="staffProfile"
+          v-show="!isEditButtonEnabled"
+          type="danger"
+          @click="cancelChange"
+          >撤回修改</el-button>
+
       </div>
     </el-card>
 
@@ -130,27 +138,34 @@
       <el-row :gutter="20">
         <!-- 左侧：上传照片 -->
         <el-col :span="6">
-          <el-card class="upload-card">
-            <div class="upload-container">
-              <el-upload
-                class="avatar-uploader"
-                action="https://your-upload-endpoint"
-                :show-file-list="false"
-                :on-success="handleAvatarSuccess"
-                :before-upload="beforeAvatarUpload"
-              >
-                <!-- 上传后的头像 -->
-                <img v-if="form.picture" :src="form.picture" class="avatar" />
-                <!-- 上传前的占位符 -->
-                <div v-else class="upload-placeholder">
-                  <el-icon class="avatar-uploader-icon">
-                    <Plus />
-                  </el-icon>
-                  <span class="upload-text">点击上传头像</span>
-                </div>
-              </el-upload>
-            </div>
-          </el-card>
+          <el-form ref="staffProfileFormRef" :model="form" :rules="rules" label-width="80px">
+            <el-form-item label="照片" prop="picture">
+              <image-upload v-model="form.picture"/>
+            </el-form-item>
+          </el-form>
+<!--          <el-card class="upload-card">-->
+
+<!--            <div class="upload-container">-->
+
+<!--              <el-upload-->
+<!--                class="avatar-uploader"-->
+<!--                action="https://your-upload-endpoint"-->
+<!--                :show-file-list="false"-->
+<!--                :on-success="handleAvatarSuccess"-->
+<!--                :before-upload="beforeAvatarUpload"-->
+<!--              >-->
+<!--                &lt;!&ndash; 上传后的头像 &ndash;&gt;-->
+<!--                <img v-if="form.picture" :src="form.picture" class="avatar" />-->
+<!--                &lt;!&ndash; 上传前的占位符 &ndash;&gt;-->
+<!--                <div v-else class="upload-placeholder">-->
+<!--                  <el-icon class="avatar-uploader-icon">-->
+<!--                    <Plus />-->
+<!--                  </el-icon>-->
+<!--                  <span class="upload-text">点击上传头像</span>-->
+<!--                </div>-->
+<!--              </el-upload>-->
+<!--            </div>-->
+<!--          </el-card>-->
         </el-col>
 
         <!-- 右侧：表单内容 -->
@@ -247,10 +262,23 @@
       </div>
     </template>
   </el-dialog>
+  <el-dialog :title="cancelDialog.title" v-model="cancelDialog.visible" width="400px" append-to-body>
+    <div class="dialog-footer" style="display: flex; justify-content: center;">
+      <el-button :loading="buttonLoading" type="primary" @click="cancelChangeConfirm">确 定</el-button>
+      <el-button @click="cancelChangeCancel">取 消</el-button>
+    </div>
+  </el-dialog>
 </template>
 
 <script setup name="StaffProfile" lang="ts">
-import { listStaffProfile, getStaffProfile, delStaffProfile, addStaffProfile, updateStaffProfile } from '@/api/staff/staffProfile';
+import {
+  listStaffProfile,
+  getStaffProfile,
+  delStaffProfile,
+  addStaffProfile,
+  updateStaffProfile,
+  updateStaffProfileStatus, getPhotoLink
+} from '@/api/staff/staffProfile';
 import { StaffProfileVO, StaffProfileQuery, StaffProfileForm } from '@/api/staff/staffProfile/types';
 import {computed} from 'vue'
 import { getUserProfile } from "@/api/system/user";
@@ -260,6 +288,7 @@ const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 
 const staffProfile = ref<StaffProfileVO | null>(null);
 const buttonLoading = ref(false);
+const imageUrl = ref("");
 const loading = ref(true);
 const showSearch = ref(true);
 const ids = ref<Array<string | number>>([]);
@@ -271,6 +300,11 @@ const queryFormRef = ref<ElFormInstance>();
 const staffProfileFormRef = ref<ElFormInstance>();
 
 const dialog = reactive<DialogOption>({
+  visible: false,
+  title: ''
+});
+
+const cancelDialog = reactive<DialogOption>({
   visible: false,
   title: ''
 });
@@ -342,10 +376,12 @@ const getProfile = async () => {
   // form.value.userId = user.userId;
   const res = await getStaffProfile(user.userId);
   staffProfile.value = res.data;
+  const res2= await getPhotoLink(staffProfile.value.picture);
+  imageUrl.value=res2.data[0].url;
   if (staffProfile.value.birthDay) {
-    staffProfile.value.birthDay = staffProfile.value.birthDay.slice(0,10  );
+    staffProfile.value.birthDay = staffProfile.value.birthDay.slice(0,10);
   }
-  console.log(staffProfile.value);
+
 }
 
 const changeInfo = () => {
@@ -359,34 +395,6 @@ const isEditButtonEnabled = computed(() => {
   return Number(staffProfile.value.status) === 6 || Number(staffProfile.value.status) === 0;
 })
 
-// 上传成功回调
-const handleAvatarSuccess = (response, file) => {
-  // 如果后端返回文件路径，直接赋值
-  if (response && response.url) {
-    form.value.picture = response.url;
-  } else {
-    // 否则将文件转换为 Base64
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      form.value.picture = e.target.result; // 将 Base64 数据赋值给 form.picture
-    };
-    reader.readAsDataURL(file.raw);
-  }
-};
-// 上传前的校验
-const beforeAvatarUpload = (file) => {
-  const isImage = file.type.startsWith('image/');
-  const isLt2M = file.size / 1024 / 1024 < 2;
-
-  if (!isImage) {
-    ElMessage.error('只能上传图片文件！');
-  }
-  if (!isLt2M) {
-    ElMessage.error('图片大小不能超过 2MB！');
-  }
-
-  return isImage && isLt2M;
-};
 
 const submitForm = () => {
   staffProfileFormRef.value?.validate(async (valid: boolean) => {
@@ -403,6 +411,23 @@ const submitForm = () => {
       await getProfile(); // 重新加载数据
     }
   });
+}
+
+const cancelChange = async () => {
+  cancelDialog.visible = true;
+  cancelDialog.title = "是否撤回修改申请？";
+};
+
+const cancelChangeConfirm = async () => {
+  cancelDialog.visible = false;
+  staffProfile.value.status = '0';
+  await updateStaffProfileStatus(staffProfile.value.userId,staffProfile.value.status).finally(() =>  buttonLoading.value = false);
+  proxy?.$modal.msgSuccess("操作成功");
+  await getProfile(); // 重新加载数据
+}
+
+const cancelChangeCancel = ()=>{
+  cancelDialog.visible = false;
 }
 
 // 根据步骤索引和当前状态返回步骤状态
@@ -425,6 +450,11 @@ onMounted(() => {
 <style scoped>
 .title-container {
   margin-bottom: 80px; /* 控制标题和内容之间的间距 */
+  display: flex;
+  justify-content: space-between; /* 将内容分布在容器的两端 */
+  align-items: center; /* 垂直居中 */
+  width: 100%; /* 确保容器宽度占满父容器 */
+  padding: 10px; /* 添加内边距 */
 }
 
 .content-row {
