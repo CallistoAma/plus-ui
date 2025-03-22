@@ -304,4 +304,15 @@ const getPositionLabel = (positionValue) => {
 onMounted(() => {
   getList();
 });
+
+const emits = defineEmits(['sendDataAch5']);
+
+// 触发自定义事件并传递数据
+const sendDataToParent = (_ids: (string | number)[]) => {
+  const data = {
+    index: 4,
+    ids: _ids
+  };
+  emits('sendDataAch5', data);
+}
 </script>

@@ -41,3 +41,10 @@ export function delAwardData(ids: any): AxiosPromise<any> {
     method: 'delete'
   });
 }
+export function getAwardDatas(ids: any): AxiosPromise<any> {
+  return request({
+    url: '/ach/award/listByIds',
+    data: ids,
+    method: 'post'
+  });
+}

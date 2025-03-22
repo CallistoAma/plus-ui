@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.dromara.appointment.mapper.PersonInfoMapper">
+
+    <select id="customPageList" resultType="org.dromara.appointment.domain.vo.PersonInfoVo">
+        SELECT
+            id,
+            name,
+            gender,
+            nationality,
+            birthDate,
+            nativePlace,
+            idNumber,
+            ethnicity,
+            politicalStatus,
+            graduatedSchool,
+            highestEducation,
+            highestDegree,
+            major,
+            contactPhone,
+            email,
+            department,
+            address,
+            administrativePosition,
+            professionalPosition,
+            startDate,
+            hasTeachingTitle,
+            teachingTitle,
+            titleObtainedInfo,
+            hasTeacherCertificate,
+            hasTrainingCertificate,
+            createBy,
+            createTime,
+            updateBy,
+            updateTime,
+            delFlag
+        FROM
+            person_info
+                ${ew.customSqlSegment}
+    </select>
+
+    <select id="selectVoById" resultType="org.dromara.appointment.domain.vo.PersonInfoVo">
+        SELECT
+            id,
+            name,
+            gender,
+            nationality,
+            birthDate,
+            nativePlace,
+            idNumber,
+            ethnicity,
+            politicalStatus,
+            graduatedSchool,
+            highestEducation,
+            highestDegree,
+            major,
+            contactPhone,
+            email,
+            department,
+            address,
+            administrativePosition,
+            professionalPosition,
+            startDate,
+            hasTeachingTitle,
+            teachingTitle,
+            titleObtainedInfo,
+            hasTeacherCertificate,
+            hasTrainingCertificate,
+            createBy,
+            createTime,
+            updateBy,
+            updateTime,
+            delFlag
+        FROM
+            person_info
+        WHERE
+            id = #{id}
+    </select>
+
+    <select id="selectVoPage" resultType="org.dromara.appointment.domain.vo.PersonInfoVo">
+        SELECT
+            id,
+            name,
+            gender,
+            nationality,
+            birthDate,
+            nativePlace,
+            idNumber,
+            ethnicity,
+            politicalStatus,
+            graduatedSchool,
+            highestEducation,
+            highestDegree,
+            major,
+            contactPhone,
+            email,
+            department,
+            address,
+            administrativePosition,
+            professionalPosition,
+            startDate,
+            hasTeachingTitle,
+            teachingTitle,
+            titleObtainedInfo,
+            hasTeacherCertificate,
+            hasTrainingCertificate,
+            createBy,
+            createTime,
+            updateBy,
+            updateTime,
+            delFlag
+        FROM
+            person_info
+                ${ew.customSqlSegment}
+    </select>
+
+    <select id="selectVoList" resultType="org.dromara.appointment.domain.vo.PersonInfoVo">
+        SELECT
+            id,
+            name,
+            gender,
+            nationality,
+            birthDate,
+            nativePlace,
+            idNumber,
+            ethnicity,
+            politicalStatus,
+            graduatedSchool,
+            highestEducation,
+            highestDegree,
+            major,
+            contactPhone,
+            email,
+            department,
+            address,
+            administrativePosition,
+            professionalPosition,
+            startDate,
+            hasTeachingTitle,
+            teachingTitle,
+            titleObtainedInfo,
+            hasTeacherCertificate,
+            hasTrainingCertificate,
+            createBy,
+            createTime,
+            updateBy,
+            updateTime,
+            delFlag
+        FROM
+            person_info
+                ${ew.customSqlSegment}
+    </select>
+
+    <insert id="insert" parameterType="org.dromara.appointment.domain.PersonInfo">
+        INSERT INTO person_info (
+            name,
+            gender,
+            nationality,
+            birthDate,
+            nativePlace,
+            idNumber,
+            ethnicity,
+            politicalStatus,
+            graduatedSchool,
+            highestEducation,
+            highestDegree,
+            major,
+            contactPhone,
+            email,
+            department,
+            address,
+            administrativePosition,
+            professionalPosition,
+            startDate,
+            hasTeachingTitle,
+            teachingTitle,
+            titleObtainedInfo,
+            hasTeacherCertificate,
+            hasTrainingCertificate,
+            createBy,
+            createTime,
+            updateBy,
+            updateTime,
+            delFlag
+        ) VALUES (
+                     #{name},
+                     #{gender},
+                     #{nationality},
+                     #{birthDate},
+                     #{nativePlace},
+                     #{idNumber},
+                     #{ethnicity},
+                     #{politicalStatus},
+                     #{graduatedSchool},
+                     #{highestEducation},
+                     #{highestDegree},
+                     #{major},
+                     #{contactPhone},
+                     #{email},
+                     #{department},
+                     #{address},
+                     #{administrativePosition},
+                     #{professionalPosition},
+                     #{startDate},
+                     #{hasTeachingTitle},
+                     #{teachingTitle},
+                     #{titleObtainedInfo},
+                     #{hasTeacherCertificate},
+                     #{hasTrainingCertificate},
+                     #{createBy},
+                     NOW(),
+                     #{updateBy},
+                     NOW(),
+                     0
+                 )
+    </insert>
+
+    <insert id="insertBatch" parameterType="java.util.List">
+        INSERT INTO person_info (
+        name,
+        gender,
+        nationality,
+        birthDate,
+        nativePlace,
+        idNumber,
+        ethnicity,
+        politicalStatus,
+        graduatedSchool,
+        highestEducation,
+        highestDegree,
+        major,
+        contactPhone,
+        email,
+        department,
+        address,
+        administrativePosition,
+        professionalPosition,
+        startDate,
+        hasTeachingTitle,
+        teachingTitle,
+        titleObtainedInfo,
+        hasTeacherCertificate,
+        hasTrainingCertificate,
+        createBy,
+        createTime,
+        updateBy,
+        updateTime,
+        delFlag
+        ) VALUES
+        <foreach collection="list" item="item" separator=",">
+            (
+            #{item.name},
+            #{item.gender},
+            #{item.nationality},
+            #{item.birthDate},
+            #{item.nativePlace},
+            #{item.idNumber},
+            #{item.ethnicity},
+            #{item.politicalStatus},
+            #{item.graduatedSchool},
+            #{item.highestEducation},
+            #{item.highestDegree},
+            #{item.major},
+            #{item.contactPhone},
+            #{item.email},
+            #{item.department},
+            #{item.address},
+            #{item.administrativePosition},
+            #{item.professionalPosition},
+            #{item.startDate},
+            #{item.hasTeachingTitle},
+            #{item.teachingTitle},
+            #{item.titleObtainedInfo},
+            #{item.hasTeacherCertificate},
+            #{item.hasTrainingCertificate},
+            #{item.createBy},
+            NOW(),
+            #{item.updateBy},
+            NOW(),
+            0
+            )
+        </foreach>
+    </insert>
+
+    <update id="updateById" parameterType="org.dromara.appointment.domain.PersonInfo">
+        UPDATE person_info
+        SET
+            name = #{name},
+            gender = #{gender},
+            nationality = #{nationality},
+            birthDate = #{birthDate},
+            nativePlace = #{nativePlace},
+            idNumber = #{idNumber},
+            ethnicity = #{ethnicity},
+            politicalStatus = #{politicalStatus},
+            graduatedSchool = #{graduatedSchool},
+            highestEducation = #{highestEducation},
+            highestDegree = #{highestDegree},
+            major = #{major},
+            contactPhone = #{contactPhone},
+            email = #{email},
+            department = #{department},
+            address = #{address},
+            administrativePosition = #{administrativePosition},
+            professionalPosition = #{professionalPosition},
+            startDate = #{startDate},
+            hasTeachingTitle = #{hasTeachingTitle},
+            teachingTitle = #{teachingTitle},
+            titleObtainedInfo = #{titleObtainedInfo},
+            hasTeacherCertificate = #{hasTeacherCertificate},
+            hasTrainingCertificate = #{hasTrainingCertificate},
+            updateBy = #{updateBy},
+            updateTime = NOW()
+        WHERE
+            id = #{id}
+    </update>
+
+    <delete id="deleteByIds" parameterType="java.util.Collection">
+        DELETE FROM person_info
+        WHERE id IN
+        <foreach collection="collection" item="item" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </delete>
+
+</mapper>

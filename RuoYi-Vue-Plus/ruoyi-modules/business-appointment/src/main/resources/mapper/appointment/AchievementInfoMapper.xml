@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.dromara.appointment.mapper.AchievementInfoMapper">
+
+    <select id="customPageList" resultType="org.dromara.appointment.domain.vo.AchievementInfoVo">
+        SELECT
+            id,
+            userid,
+            positionid,
+            award_achievements,
+            project_topics,
+            papers_works,
+            platform_construction,
+            intellectual_property,
+            society_positions,
+            important_scientific_achievements,
+            other_info,
+            create_by,
+            create_time,
+            update_by,
+            update_time,
+            del_flag,
+            status,
+            extJson,
+            standby1,
+            standby2
+        FROM
+            achievement_info
+                ${ew.customSqlSegment}
+    </select>
+
+    <select id="selectVoById" resultType="org.dromara.appointment.domain.vo.AchievementInfoVo">
+        SELECT
+            id,
+            userid,
+            positionid,
+            award_achievements,
+            project_topics,
+            papers_works,
+            platform_construction,
+            intellectual_property,
+            society_positions,
+            important_scientific_achievements,
+            other_info,
+            create_by,
+            create_time,
+            update_by,
+            update_time,
+            del_flag,
+            status,
+            extJson,
+            standby1,
+            standby2
+        FROM
+            achievement_info
+        WHERE
+            id = #{id}
+    </select>
+
+    <select id="selectVoPage" resultType="org.dromara.appointment.domain.vo.AchievementInfoVo">
+        SELECT
+            id,
+            userid,
+            positionid,
+            award_achievements,
+            project_topics,
+            papers_works,
+            platform_construction,
+            intellectual_property,
+            society_positions,
+            important_scientific_achievements,
+            other_info,
+            create_by,
+            create_time,
+            update_by,
+            update_time,
+            del_flag,
+            status,
+            extJson,
+            standby1,
+            standby2
+        FROM
+            achievement_info
+                ${ew.customSqlSegment}
+    </select>
+
+    <select id="selectVoList" resultType="org.dromara.appointment.domain.vo.AchievementInfoVo">
+        SELECT
+            id,
+            userid,
+            positionid,
+            award_achievements,
+            project_topics,
+            papers_works,
+            platform_construction,
+            intellectual_property,
+            society_positions,
+            important_scientific_achievements,
+            other_info,
+            create_by,
+            create_time,
+            update_by,
+            update_time,
+            del_flag,
+            status,
+            extJson,
+            standby1,
+            standby2
+        FROM
+            achievement_info
+                ${ew.customSqlSegment}
+    </select>
+
+    <insert id="insert" parameterType="org.dromara.appointment.domain.AchievementInfo">
+        INSERT INTO achievement_info (
+            userid,
+            positionid,
+            award_achievements,
+            project_topics,
+            papers_works,
+            platform_construction,
+            intellectual_property,
+            society_positions,
+            important_scientific_achievements,
+            other_info,
+            create_by,
+            create_time,
+            update_by,
+            update_time,
+            del_flag,
+            status,
+            extJson,
+            standby1,
+            standby2
+        ) VALUES (
+                     #{userid},
+                     #{positionid},
+                     #{award_achievements},
+                     #{project_topics},
+                     #{papers_works},
+                     #{platform_construction},
+                     #{intellectual_property},
+                     #{society_positions},
+                     #{important_scientific_achievements},
+                     #{other_info},
+                     #{createBy},
+                     NOW(),
+                     #{updateBy},
+                     NOW(),
+                     0,
+                     #{status},
+                     #{extJson},
+                     #{standby1},
+                     #{standby2}
+                 )
+    </insert>
+
+    <insert id="insertBatch" parameterType="java.util.List">
+        INSERT INTO achievement_info (
+        userid,
+        positionid,
+        award_achievements,
+        project_topics,
+        papers_works,
+        platform_construction,
+        intellectual_property,
+        society_positions,
+        important_scientific_achievements,
+        other_info,
+        create_by,
+        create_time,
+        update_by,
+        update_time,
+        del_flag,
+        status,
+        extJson,
+        standby1,
+        standby2
+        ) VALUES
+        <foreach collection="list" item="item" separator=",">
+            (
+            #{item.userid},
+            #{item.positionid},
+            #{item.award_achievements},
+            #{item.project_topics},
+            #{item.papers_works},
+            #{item.platform_construction},
+            #{item.intellectual_property},
+            #{item.society_positions},
+            #{item.important_scientific_achievements},
+            #{item.other_info},
+            #{item.createBy},
+            NOW(),
+            #{item.updateBy},
+            NOW(),
+            0,
+            #{item.status},
+            #{item.extJson},
+            #{item.standby1},
+            #{item.standby2}
+            )
+        </foreach>
+    </insert>
+
+    <update id="updateById" parameterType="org.dromara.appointment.domain.AchievementInfo">
+        UPDATE achievement_info
+        SET
+            userid = #{userid},
+            positionid = #{positionid},
+            award_achievements = #{award_achievements},
+            project_topics = #{project_topics},
+            papers_works = #{papers_works},
+            platform_construction = #{platform_construction},
+            intellectual_property = #{intellectual_property},
+            society_positions = #{society_positions},
+            important_scientific_achievements = #{important_scientific_achievements},
+            other_info = #{other_info},
+            update_by = #{updateBy},
+            update_time = NOW(),
+            status = #{status},
+            extJson = #{extJson},
+            standby1 = #{standby1},
+            standby2 = #{standby2}
+        WHERE
+            id = #{id}
+    </update>
+
+    <delete id="deleteByIds" parameterType="java.util.Collection">
+        DELETE FROM achievement_info
+        WHERE id IN
+        <foreach collection="collection" item="item" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </delete>
+
+</mapper>

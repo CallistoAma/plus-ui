@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+
+<mapper namespace="org.dromara.achievement.mapper.AchUserMapper">
+    <resultMap id="AchUserVoResultMap" type="org.dromara.achievement.domain.vo.AchUserVo">
+        <id property="id" column="id"/>
+        <result property="originDataId" column="origin_data_id"/>
+        <result property="achTitle" column="ach_title"/>
+        <result property="userIds" column="user_ids"
+                typeHandler="org.dromara.achievement.typehandler.StringToLongListTypeHandler"/>
+        <result property="userNames" column="user_names"
+                typeHandler="org.dromara.achievement.typehandler.StringToListTypeHandler"/>
+        <result property="deptIds" column="dept_ids"
+                typeHandler="org.dromara.achievement.typehandler.StringToLongListTypeHandler"/>
+        <result property="deptNames" column="dept_names"
+                typeHandler="org.dromara.achievement.typehandler.StringToListTypeHandler"/>
+        <result property="allAuthors" column="all_authors"/>
+        <result property="achType" column="ach_type"/>
+        <result property="tempId" column="temp_id"/>
+        <result property="userId" column="user_id"/>
+        <result property="deptId" column="dept_id"/>
+        <result property="dataSource" column="data_source"/>
+    </resultMap>
+
+    <select id="selectAchUserVoPage" resultMap="AchUserVoResultMap">
+        SELECT
+        au.id,
+        au.origin_data_id,
+        au.user_ids,
+        au.dept_ids,
+        au.ach_type,
+        au.data_source,
+        au.ach_title,
+        au.all_authors
+        FROM
+        ach_user au
+        <where>
+             <if test="dto.userId != null">
+                AND FIND_IN_SET(#{dto.userId}, au.user_ids) > 0
+            </if>
+            <if test="dto.deptId != null">
+                AND FIND_IN_SET(#{dto.deptId}, au.dept_ids) > 0
+            </if>
+            <if test="dto.achType != null">
+                AND au.ach_type = #{dto.achType}
+            </if>
+            <if test="dto.dataSource != null">
+                AND au.data_source = #{dto.dataSource}
+            </if>
+            <if test="dto.achTitle != null and dto.achTitle != ''">
+                AND au.ach_title LIKE CONCAT('%', #{dto.achTitle}, '%') COLLATE utf8mb4_general_ci
+            </if>
+        </where>
+
+    </select>
+
+    <select id="getAchUserByDataIdAndAchType" resultMap="AchUserVoResultMap">
+        SELECT au.id,
+               au.origin_data_id,
+               au.ach_type,
+               au.user_ids,
+               au.dept_ids,
+               au.data_source,
+               au.all_authors,
+               au.ach_title,
+               GROUP_CONCAT(DISTINCT su.nick_name) AS user_names,
+               GROUP_CONCAT(DISTINCT sd.dept_name) AS dept_names
+        FROM ach_user au
+                 LEFT JOIN
+             sys_user su ON FIND_IN_SET(su.user_id, au.user_ids) > 0
+                 LEFT JOIN
+             sys_dept sd ON FIND_IN_SET(sd.dept_id, au.dept_ids) > 0
+        WHERE au.origin_data_id = #{originDataId}
+          AND au.ach_type = #{achType}
+        GROUP BY au.id
+    </select>
+
+    <select id="selectAchUserVoByUser" resultMap="AchUserVoResultMap" parameterType="list">
+        <foreach collection="list" item="user" index="index" separator=" UNION ALL ">
+            <!-- 查询论文表 -->
+            SELECT
+            p.id AS origin_data_id,
+            p.author_full_names AS all_authors,
+            p.paper_title AS ach_title,
+            0 AS ach_type,
+            #{user.userId} AS user_id,
+            #{user.deptId} AS dept_id,
+            #{user.nickName} AS username,
+            REPLACE(UUID(), '-', '') AS temp_id
+            FROM
+            ach_paper_origin p
+            <where>
+                SUBSTRING_INDEX(p.author_full_names, ';', 1) LIKE CONCAT('%', #{user.nickName}, '%')
+                <if test="user.pinyinName != null and user.pinyinName.size() > 0">
+                    <foreach collection="user.pinyinName" item="pinyin" open=" OR " separator=" OR " close="">
+                        SUBSTRING_INDEX(p.author_full_names, ';', 1) LIKE CONCAT('%', #{pinyin}, '%')
+                    </foreach>
+                </if>
+            </where>
+
+            UNION ALL
+
+            <!-- 查询标准表 -->
+            SELECT
+            s.id AS origin_data_id,
+            s.draftsman AS all_authors,
+            s.name AS ach_title,
+            1 AS ach_type,
+            #{user.userId} AS user_id,
+            #{user.deptId} AS dept_id,
+            #{user.nickName} AS username,
+            REPLACE(UUID(), '-', '') AS temp_id
+            FROM
+            ach_standard s
+            <where>
+                (s.draftsman LIKE CONCAT('%', #{user.nickName}, '%')
+                <if test="user.pinyinName != null and user.pinyinName.size() > 0">
+                    <foreach collection="user.pinyinName" item="pinyin" open=" OR " separator=" OR " close="">
+                        s.draftsman LIKE CONCAT('%', #{pinyin}, '%')
+                    </foreach>
+                </if>
+                )
+            </where>
+
+            UNION ALL
+
+            <!-- 查询专利表 -->
+            SELECT
+            pt.id AS origin_data_id,
+            pt.author_full_names AS all_authors,
+            pt.title AS ach_title,
+            2 AS ach_type,
+            #{user.userId} AS user_id,
+            #{user.deptId} AS dept_id,
+            #{user.nickName} AS username,
+            REPLACE(UUID(), '-', '') AS temp_id
+            FROM
+            ach_patent pt
+            <where>
+                (pt.author_full_names LIKE CONCAT('%', #{user.nickName}, '%')
+                <if test="user.pinyinName != null and user.pinyinName.size() > 0">
+                    <foreach collection="user.pinyinName" item="pinyin" open=" OR " separator=" OR " close="">
+                        pt.author_full_names LIKE CONCAT('%', #{pinyin}, '%')
+                    </foreach>
+                </if>
+                )
+            </where>
+
+            UNION ALL
+
+            <!-- 查询获奖表 -->
+            SELECT
+            aw.id AS origin_data_id,
+            aw.primary_contributors AS all_authors,
+            aw.project_name AS ach_title,
+            3 AS ach_type,
+            #{user.userId} AS user_id,
+            #{user.deptId} AS dept_id,
+            #{user.nickName} AS username,
+            REPLACE(UUID(), '-', '') AS temp_id
+            FROM
+            ach_award aw
+            <where>
+                (aw.primary_contributors LIKE CONCAT('%', #{user.nickName}, '%')
+                <if test="user.pinyinName != null and user.pinyinName.size() > 0">
+                    <foreach collection="user.pinyinName" item="pinyin" open=" OR " separator=" OR " close="">
+                        aw.primary_contributors LIKE CONCAT('%', #{pinyin}, '%')
+                    </foreach>
+                </if>
+                )
+            </where>
+
+            UNION ALL
+
+            <!-- 查询指南表 -->
+            SELECT
+            g.id AS origin_data_id,
+            g.author AS all_authors,
+            g.name AS ach_title,
+            4 AS ach_type,
+            #{user.userId} AS user_id,
+            #{user.deptId} AS dept_id,
+            #{user.nickName} AS username,
+            REPLACE(UUID(), '-', '') AS temp_id
+            FROM
+            ach_guideline g
+            <where>
+                (g.author LIKE CONCAT('%', #{user.nickName}, '%')
+                <if test="user.pinyinName != null and user.pinyinName.size() > 0">
+                    <foreach collection="user.pinyinName" item="pinyin" open=" OR " separator=" OR " close="">
+                        g.author LIKE CONCAT('%', #{pinyin}, '%')
+                    </foreach>
+                </if>
+                )
+            </where>
+        </foreach>
+    </select>
+
+
+</mapper>
+
+

@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.dromara.appointment.mapper.PromiseMapper">
+
+    <select id="customPageList" resultType="org.dromara.appointment.domain.vo.PromiseVo">
+        SELECT
+            id,
+            userid,
+            positionid,
+            applicant,
+            appliedTitle
+              , appliedSubject
+              , canAcceptLowerTitle
+              , applicantSignature
+              , applicationDate
+              , status
+              , extJson
+              , standby1
+              , standby2
+              , createBy
+              , createTime
+              , updateBy
+              , updateTime
+              , delFlag
+        FROM
+            promise
+                ${ew.customSqlSegment}
+    </select>
+
+    <select id="selectVoById" resultType="org.dromara.appointment.domain.vo.PromiseVo">
+        SELECT
+            id,
+            userid,
+            positionid,
+            applicant,
+            appliedTitle,
+            appliedSubject,
+            canAcceptLowerTitle,
+            applicantSignature,
+            applicationDate,
+            status,
+            extJson,
+            standby1,
+            standby2,
+            createBy,
+            createTime,
+            updateBy,
+            updateTime,
+            delFlag
+        FROM
+            promise
+        WHERE
+            id = #{id}
+    </select>
+
+    <select id="selectVoPage" resultType="org.dromara.appointment.domain.vo.PromiseVo">
+        SELECT
+            id,
+            userid,
+            positionid,
+            applicant,
+            appliedTitle,
+            appliedSubject,
+            canAcceptLowerTitle,
+            applicantSignature,
+            applicationDate,
+            status,
+            extJson,
+            standby1,
+            standby2,
+            createBy,
+            createTime,
+            updateBy,
+            updateTime,
+            delFlag
+        FROM
+            promise
+                ${ew.customSqlSegment}
+    </select>
+
+    <select id="selectVoList" resultType="org.dromara.appointment.domain.vo.PromiseVo">
+        SELECT
+            id,
+            userid,
+            positionid,
+            applicant,
+            appliedTitle,
+            appliedSubject,
+            canAcceptLowerTitle,
+            applicantSignature,
+            applicationDate,
+            status,
+            extJson,
+            standby1,
+            standby2,
+            createBy,
+            createTime,
+            updateBy,
+            updateTime,
+            delFlag
+        FROM
+            promise
+                ${ew.customSqlSegment}
+    </select>
+
+    <insert id="insert" parameterType="org.dromara.appointment.domain.Promise">
+        INSERT INTO promise (
+            userid,
+            positionid,
+            applicant,
+            appliedTitle,
+            appliedSubject,
+            canAcceptLowerTitle,
+            applicantSignature,
+            applicationDate,
+            status,
+            extJson,
+            standby1,
+            standby2,
+            createBy,
+            createTime,
+            updateBy,
+            updateTime,
+            delFlag
+        ) VALUES (
+                     #{userid},
+                     #{positionid},
+                     #{applicant},
+                     #{appliedTitle},
+                     #{appliedSubject},
+                     #{canAcceptLowerTitle},
+                     #{applicantSignature},
+                     #{applicationDate},
+                     #{status},
+                     #{extJson},
+                     #{standby1},
+                     #{standby2},
+                     #{createBy},
+                     NOW(),
+                     #{updateBy},
+                     NOW(),
+                     0
+                 )
+    </insert>
+
+    <insert id="insertBatch" parameterType="java.util.List">
+        INSERT INTO promise (
+        userid,
+        positionid,
+        applicant,
+        appliedTitle,
+        appliedSubject,
+        canAcceptLowerTitle,
+        applicantSignature,
+        applicationDate,
+        status,
+        extJson,
+        standby1,
+        standby2,
+        createBy,
+        createTime,
+        updateBy,
+        updateTime,
+        delFlag
+        ) VALUES
+        <foreach collection="list" item="item" separator=",">
+            (
+            #{item.userid},
+            #{item.positionid},
+            #{item.applicant},
+            #{item.appliedTitle},
+            #{item.appliedSubject},
+            #{item.canAcceptLowerTitle},
+            #{item.applicantSignature},
+            #{item.applicationDate},
+            #{item.status},
+            #{item.extJson},
+            #{item.standby1},
+            #{item.standby2},
+            #{item.createBy},
+            NOW(),
+            #{item.updateBy},
+            NOW(),
+            0
+            )
+        </foreach>
+    </insert>
+
+    <update id="updateById" parameterType="org.dromara.appointment.domain.Promise">
+        UPDATE promise
+        SET
+            userid = #{userid},
+            positionid = #{positionid},
+            applicant = #{applicant},
+            appliedTitle = #{appliedTitle},
+            appliedSubject = #{appliedSubject},
+            canAcceptLowerTitle = #{canAcceptLowerTitle},
+            applicantSignature = #{applicantSignature},
+            applicationDate = #{applicationDate},
+            status = #{status},
+            extJson = #{extJson},
+            standby1 = #{standby1},
+            standby2 = #{standby2},
+            updateBy = #{updateBy},
+            updateTime = NOW()
+        WHERE
+            id = #{id}
+    </update>
+
+    <delete id="deleteByIds" parameterType="java.util.Collection">
+        DELETE FROM promise
+        WHERE id IN
+        <foreach collection="collection" item="item" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </delete>
+
+</mapper>

@@ -308,4 +308,12 @@ const getPositionLabel = (positionValue) => {
 onMounted(() => {
   getList();
 });
+
+const emits = defineEmits(['sendDataAch3']);
+
+// 触发自定义事件并传递数据
+const sendDataToParent = () => {
+  const data = { message: '这是来自子组件的数据' };
+  emits('sendDataAch3', data);
+};
 </script>

@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.dromara.appointment.mapper.TeachInfoMapper">
+
+    <select id="customPageList" resultType="org.dromara.appointment.domain.vo.TeachInfoVo">
+        SELECT
+            id,
+            userid,
+            positionid,
+            info1,
+            info2,
+            info3,
+            create_by
+              , create_time
+              , update_by
+              , update_time
+              , del_flag
+              , status
+              , extJson
+              , standby1
+              , standby2
+        FROM
+            teach_info
+                ${ew.customSqlSegment}
+    </select>
+
+    <select id="selectVoById" resultType="org.dromara.appointment.domain.vo.TeachInfoVo">
+        SELECT
+            id,
+            userid,
+            positionid,
+            info1,
+            info2,
+            info3,
+            create_by,
+            create_time,
+            update_by,
+            update_time,
+            del_flag,
+            status,
+            extJson,
+            standby1,
+            standby2
+        FROM
+            teach_info
+        WHERE
+            id = #{id}
+    </select>
+
+    <select id="selectVoPage" resultType="org.dromara.appointment.domain.vo.TeachInfoVo">
+        SELECT
+            id,
+            userid,
+            positionid,
+            info1,
+            info2,
+            info3,
+            create_by,
+            create_time,
+            update_by,
+            update_time,
+            del_flag,
+            status,
+            extJson,
+            standby1,
+            standby2
+        FROM
+            teach_info
+                ${ew.customSqlSegment}
+    </select>
+
+    <select id="selectVoList" resultType="org.dromara.appointment.domain.vo.TeachInfoVo">
+        SELECT
+            id,
+            userid,
+            positionid,
+            info1,
+            info2,
+            info3,
+            create_by,
+            create_time,
+            update_by,
+            update_time,
+            del_flag,
+            status,
+            extJson,
+            standby1,
+            standby2
+        FROM
+            teach_info
+                ${ew.customSqlSegment}
+    </select>
+
+    <insert id="insert" parameterType="org.dromara.appointment.domain.TeachInfo">
+        INSERT INTO teach_info (
+            userid,
+            positionid,
+            info1,
+            info2,
+            info3,
+            create_by,
+            create_time,
+            update_by,
+            update_time,
+            del_flag,
+            status,
+            extJson,
+            standby1,
+            standby2
+        ) VALUES (
+                     #{userid},
+                     #{positionid},
+                     #{info1},
+                     #{info2},
+                     #{info3},
+                     #{createBy},
+                     NOW(),
+                     #{updateBy},
+                     NOW(),
+                     0,
+                     #{status},
+                     #{extJson},
+                     #{standby1},
+                     #{standby2}
+                 )
+    </insert>
+
+    <insert id="insertBatch" parameterType="java.util.List">
+        INSERT INTO teach_info (
+        userid,
+        positionid,
+        info1,
+        info2,
+        info3,
+        create_by,
+        create_time,
+        update_by,
+        update_time,
+        del_flag,
+        status,
+        extJson,
+        standby1,
+        standby2
+        ) VALUES
+        <foreach collection="list" item="item" separator=",">
+            (
+            #{item.userid},
+            #{item.positionid},
+            #{item.info1},
+            #{item.info2},
+            #{item.info3},
+            #{item.createBy},
+            NOW(),
+            #{item.updateBy},
+            NOW(),
+            0,
+            #{item.status},
+            #{item.extJson},
+            #{item.standby1},
+            #{item.standby2}
+            )
+        </foreach>
+    </insert>
+
+    <update id="updateById" parameterType="org.dromara.appointment.domain.TeachInfo">
+        UPDATE teach_info
+        SET
+            userid = #{userid},
+            positionid = #{positionid},
+            info1 = #{info1},
+            info2 = #{info2},
+            info3 = #{info3},
+            update_by = #{updateBy},
+            update_time = NOW(),
+            status = #{status},
+            extJson = #{extJson},
+            standby1 = #{standby1},
+            standby2 = #{standby2}
+        WHERE
+            id = #{id}
+    </update>
+
+    <delete id="deleteByIds" parameterType="java.util.Collection">
+        DELETE FROM teach_info
+        WHERE id IN
+        <foreach collection="collection" item="item" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </delete>
+
+</mapper>

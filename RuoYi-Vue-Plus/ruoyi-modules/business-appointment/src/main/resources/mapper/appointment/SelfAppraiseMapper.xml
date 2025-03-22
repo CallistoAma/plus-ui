@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.dromara.appointment.mapper.SelfAppraiseMapper">
+
+    <select id="customPageList" resultType="org.dromara.appointment.domain.vo.SelfAppraiseVo">
+        SELECT
+            id,
+            userid,
+            positionid,
+            politicalAndEducation,
+            academicExpertise,
+            researchPlan,
+            expectedGoals,
+            status,
+            extJson,
+            standby1,
+            createBy,
+            createTime,
+            updateBy,
+            updateTime,
+            delFlag
+        FROM
+            self_appraise
+                ${ew.customSqlSegment}
+    </select>
+
+    <select id="selectVoById" resultType="org.dromara.appointment.domain.vo.SelfAppraiseVo">
+        SELECT
+            id,
+            userid,
+            positionid,
+            politicalAndEducation,
+            academicExpertise,
+            researchPlan,
+            expectedGoals,
+            status,
+            extJson,
+            standby1,
+            createBy,
+            createTime,
+            updateBy,
+            updateTime,
+            delFlag
+        FROM
+            self_appraise
+        WHERE
+            id = #{id}
+    </select>
+
+    <select id="selectVoPage" resultType="org.dromara.appointment.domain.vo.SelfAppraiseVo">
+        SELECT
+            id,
+            userid,
+            positionid,
+            politicalAndEducation,
+            academicExpertise,
+            researchPlan,
+            expectedGoals,
+            status,
+            extJson,
+            standby1,
+            createBy,
+            createTime,
+            updateBy,
+            updateTime,
+            delFlag
+        FROM
+            self_appraise
+                ${ew.customSqlSegment}
+    </select>
+
+    <select id="selectVoList" resultType="org.dromara.appointment.domain.vo.SelfAppraiseVo">
+        SELECT
+            id,
+            userid,
+            positionid,
+            politicalAndEducation,
+            academicExpertise,
+            researchPlan,
+            expectedGoals,
+            status,
+            extJson,
+            standby1,
+            createBy,
+            createTime,
+            updateBy,
+            updateTime,
+            delFlag
+        FROM
+            self_appraise
+                ${ew.customSqlSegment}
+    </select>
+
+    <insert id="insert" parameterType="org.dromara.appointment.domain.SelfAppraise">
+        INSERT INTO self_appraise (
+            userid,
+            positionid,
+            politicalAndEducation,
+            academicExpertise,
+            researchPlan,
+            expectedGoals,
+            status,
+            extJson,
+            standby1,
+            createBy,
+            createTime,
+            updateBy,
+            updateTime,
+            delFlag
+        ) VALUES (
+                     #{userid},
+                     #{positionid},
+                     #{politicalAndEducation},
+                     #{academicExpertise},
+                     #{researchPlan},
+                     #{expectedGoals},
+                     #{status},
+                     #{extJson},
+                     #{standby1},
+                     #{createBy},
+                     NOW(),
+                     #{updateBy},
+                     NOW(),
+                     0
+                 )
+    </insert>
+
+    <insert id="insertBatch" parameterType="java.util.List">
+        INSERT INTO self_appraise (
+        userid,
+        positionid,
+        politicalAndEducation,
+        academicExpertise,
+        researchPlan,
+        expectedGoals,
+        status,
+        extJson,
+        standby1,
+        createBy,
+        createTime,
+        updateBy,
+        updateTime,
+        delFlag
+        ) VALUES
+        <foreach collection="list" item="item" separator=",">
+            (
+            #{item.userid},
+            #{item.positionid},
+            #{item.politicalAndEducation},
+            #{item.academicExpertise},
+            #{item.researchPlan},
+            #{item.expectedGoals},
+            #{item.status},
+            #{item.extJson},
+            #{item.standby1},
+            #{item.createBy},
+            NOW(),
+            #{item.updateBy},
+            NOW(),
+            0
+            )
+        </foreach>
+    </insert>
+
+    <update id="updateById" parameterType="org.dromara.appointment.domain.SelfAppraise">
+        UPDATE self_appraise
+        SET
+            userid = #{userid},
+            positionid = #{positionid},
+            politicalAndEducation = #{politicalAndEducation},
+            academicExpertise = #{academicExpertise},
+            researchPlan = #{researchPlan},
+            expectedGoals = #{expectedGoals},
+            status = #{status},
+            extJson = #{extJson},
+            standby1 = #{standby1},
+            updateBy = #{updateBy},
+            updateTime = NOW()
+        WHERE
+            id = #{id}
+    </update>
+
+    <delete id="deleteByIds" parameterType="java.util.Collection">
+        DELETE FROM self_appraise
+        WHERE id IN
+        <foreach collection="collection" item="item" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </delete>
+
+</mapper>

@@ -312,4 +312,16 @@ const getPositionLabel = (positionValue) => {
 onMounted(() => {
   getList();
 });
+
+const emits = defineEmits(['sendDataTch']);
+
+// 触发自定义事件并传递数据
+const sendDataToParent = () => {
+  const data = {
+    index: 1,
+    description: '这是一个复杂的数据对象',
+    count: 10
+  };
+  emits('sendDataTch', data);
+};
 </script>

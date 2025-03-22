@@ -112,42 +112,12 @@
 
 <script setup name="AppointRequest" lang="ts">
 import { ref } from 'vue';
-import {
-  addAppointment,
-  updateAppointment
-
-} from '@/api/system/appointment';
 import {addPersonInfoData, listPersonInfo} from '@/api/appointmentRequest/personInfo';
 import { PersonInfoVO,PersonInfoQuery,PersonInfoForm } from '@/api/appointmentRequest/personInfo/types';
 import router from "@/router";
 import {listTenant} from "@/api/system/tenant";
 const personalInfoFormRef = ref(null);
-const formtest = ref({
-  name: '',
-  gender: '',
-  nationality: '',
-  birthDate: null,
-  nativePlace: '',
-  idNumber: '',
-  ethnicity: '',
-  politicalStatus: '',
-  graduatedSchool: '',
-  highestEducation: '',
-  highestDegree: '',
-  major: '',
-  contactPhone: '',
-  email: '',
-  department: '',
-  address: '',
-  administrativePosition: '',
-  professionalPosition: '',
-  startDate: null,
-  hasTeachingTitle: false,
-  teachingTitle: '',
-  titleObtainedInfo: '',
-  hasTeacherCertificate: false,
-  hasTrainingCertificate: false
-});
+
 
 const rulestetst = ref({
   name: [

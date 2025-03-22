@@ -310,7 +310,14 @@
 </template>
 <script setup lang="ts">
 import { AwardVO, AwardQuery } from '@/api/achievement/award/types';
-import { listAward, getAwardDetail, addAwardData, updateAwardData, delAwardData } from '@/api/achievement/award';
+import {
+  listAward,
+  getAwardDetail,
+  addAwardData,
+  updateAwardData,
+  delAwardData,
+  getAwardDatas
+} from "@/api/achievement/award";
 import { ref } from 'vue';
 import { ClaimStateConfig, ClaimStateEnum } from '@/api/achievement/type';
 import { globalHeaders } from '@/utils/request';
@@ -457,8 +464,7 @@ const handleAwardSelectionChange = (selection: AwardVO[]) => {
 const getList = async () => {
   loading.value = true;
   const res = await listAward(queryParams.value);
-  // awardList.value = res.data.records;
-  awardList.value = null;
+  awardList.value = res.data.records;
   total.value = res.data.total;
   loading.value = false;
 };
@@ -595,6 +601,6 @@ const handleView = (row?: AwardVO) => {
   });
 };
 onMounted(() => {
-  // getList();
+  getList();
 });
 </script>

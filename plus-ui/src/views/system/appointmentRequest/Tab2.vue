@@ -1,7 +1,7 @@
 <template>
   <div class="p-2">
     <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave">
-
+<!--教学信息-->
     </transition>
 
     <el-card shadow="hover">
@@ -145,7 +145,7 @@
     </el-card>
 
     <el-row style="display: flex; justify-content: flex-end;">
-      <el-button type="primary" @click="handleSyncAppointment">保存</el-button>
+      <el-button type="primary" @click="handleSyncTeachInfo">保存</el-button>
     </el-row>
 
 
@@ -202,22 +202,28 @@
   </div>
 </template>
 
-<script setup name="Tenant" lang="ts">
-import {
-  listAppointment,
-  getAppointment,
-  delAppointment,
-  addAppointment,
-  updateAppointment,
-  changeAppointmentStatus,
-  syncAppointmentPackage,
-} from '@/api/system/appointment';
-import { AppointmentForm, AppointmentQuery, AppointmentVO } from '@/api/system/appointment/types';
+<script setup name="AppointRequest" lang="ts">
+import { ref } from 'vue';
+import {addTeachInfoData, listTeachInfo} from '@/api/appointmentRequest/teachInfo';
+import { TeachInfoVO,TeachInfoQuery,TeachInfoForm } from '@/api/appointmentRequest/teachInfo/types';
 import router from "@/router";
+import {listTenant} from "@/api/system/tenant";
+const personalInfoFormRef = ref(null);
+
+
+const rulestetst = ref({
+  name: [
+    { required: true, message: '请输入姓名', trigger: 'blur' }
+  ]
+  // 可以根据需要添加更多验证规则
+});
+
+
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 
-const appointmentList = ref<AppointmentVO[]>([]);
+const appointmentList = ref<TeachInfoVO[]>([]);
+const packageList = ref<TeachInfoVO[]>([]);
 const buttonLoading = ref(false);
 const loading = ref(true);
 const showSearch = ref(true);
@@ -234,60 +240,62 @@ const dialog = reactive<DialogOption>({
   title: ''
 });
 
-const initFormData: AppointmentForm = {
-  positionId: undefined,
-  unitName : undefined,
-  jobCategory : undefined,
-  jobName: undefined,
-  deptId: undefined,
-  positionName: undefined,
-  talentProgram: undefined,
-  discipline: undefined,
-  contactPerson: undefined,
-  contactInfo: undefined,
-  creationTime: undefined,
-  deadline: undefined,
-  jobRequirements: undefined,
+const initFormData: TeachInfoForm = {
+  id: undefined,
+  userid: undefined,
+  positionid: undefined,
+  info1: undefined,
+  info2: undefined,
+  info3: undefined,
+  status: undefined,
+  extJson: undefined,
+  standby1: undefined,
+  standby2: undefined
 };
 // 定义本地数据源映射
 const positionMap = {
   1: '教授',
   2: '副教授'
 };
-const data = reactive<PageData<AppointmentForm, AppointmentQuery>>({
+const data = reactive<PageData<TeachInfoForm,TeachInfoQuery>>({
   form: { ...initFormData },
   queryParams: {
     pageNum: 1,
     pageSize: 10,
-    positionId: undefined,
-    unitName: undefined,
-    jobCategory: undefined,
-    jobName: undefined,
-    discipline: undefined,
-    positionName: undefined,
-    talentProgram: undefined,
+    // positionId: undefined,
+    // unitName: undefined,
+    // jobCategory: undefined,
+    // jobName: undefined,
+    // discipline: undefined,
+    // positionName: undefined,
+    // talentProgram: undefined,
   },
   rules: {
-    appointmentId: [{ required: false, true: '', trigger: 'blur' }],
-    unitName: [{ required: true, message: '', trigger: 'blur' }],
-    jobCategory: [{ required: true, message: '', trigger: 'blur' }],
-    jobName: [{ required: true, message: '', trigger: 'blur' }],
-    discipline:[
-      { required: true, message: '', trigger: 'blur' },
-      { min: 0, max: 20, message: '', trigger: 'blur' }
-    ],
+    // appointmentId: [{ required: false, true: '租户编号不能为空', trigger: 'blur' }],
+    // unitName: [{ required: true, message: '联系人不能为空', trigger: 'blur' }],
+    // jobCategory: [{ required: true, message: '联系电话不能为空', trigger: 'blur' }],
+    // jobName: [{ required: true, message: '企业名称不能为空', trigger: 'blur' }],
+    // discipline:[
+    //   { required: true, message: '用户名不能为空', trigger: 'blur' },
+    //   { min: 2, max: 20, message: '用户名称长度必须介于 2 和 20 之间', trigger: 'blur' }
+    // ],
 
   }
 });
 
 const { queryParams, form, rules } = toRefs(data);
 
+/** 查询所有租户套餐 */
+const getTenantPackage = async () => {
+  // const res = await selectTenantPackage();
+  // packageList.value = res.data;
+};
 
 /** 查询租户列表 */
 const getList = async () => {
   loading.value = true;
-  const res = await listAppointment(queryParams.value);
-  appointmentList.value = null;
+  const res = await listTeachInfo(queryParams.value);
+  appointmentList.value = res.rows;
   total.value = res.total;
   loading.value = false;
 };
@@ -299,7 +307,7 @@ const getPlaceholder = () => {
   return positionMap[selectedValue] || '未知职位';
 };
 // 租户套餐状态修改
-const handleStatusChange = async (row: AppointmentVO) => {
+const handleStatusChange = async (row: TeachInfoVO) => {
   // let text = row.status === '0' ? '启用' : '停用';
   // try {
   //   await proxy?.$modal.confirm('确认要"' + text + '""' + row.companyName + '"租户吗？');
@@ -335,7 +343,7 @@ const resetQuery = () => {
 };
 
 // 多选框选中数据
-const handleSelectionChange = (selection: AppointmentVO[]) => {
+const handleSelectionChange = (selection: TeachInfoVO[]) => {
   ids.value = selection.map((item) => item.positionId);
   single.value = selection.length != 1;
   multiple.value = !selection.length;
@@ -349,10 +357,10 @@ const handleAdd = () => {
 };
 
 /** 修改按钮操作 */
-const handleUpdate = async (row?: AppointmentVO) => {
+const handleUpdate = async (row?: TeachInfoVO) => {
   reset();
   const _id = row?.positionId || ids.value[0];
-  const res = await getAppointment(_id);
+  const res = await getTeachInfo(_id);
   Object.assign(form.value, res.data);
   dialog.visible = true;
   dialog.title = '修改岗位信息';
@@ -364,9 +372,9 @@ const submitForm = () => {
     if (valid) {
       buttonLoading.value = true;
       if (form.value.positionId) {
-        await updateAppointment(form.value).finally(() => (buttonLoading.value = false));
+        await updateTeachInfo(form.value).finally(() => (buttonLoading.value = false));
       } else {
-        await addAppointment(form.value).finally(() => (buttonLoading.value = false));
+        await addTeachInfo(form.value).finally(() => (buttonLoading.value = false));
       }
       proxy?.$modal.msgSuccess('操作成功');
       dialog.visible = false;
@@ -376,21 +384,28 @@ const submitForm = () => {
 };
 
 /** 删除按钮操作 */
-const handleDelete = async (row?: AppointmentVO) => {
+const handleDelete = async (row?: TeachInfoVO) => {
   const _ids = row?.positionId || ids.value;
   await proxy?.$modal.confirm('是否确认删除岗位id为"' + _ids + '"的数据项？');
   loading.value = true;
-  await delAppointment(_ids).finally(() => (loading.value = false));
+  await delTeachInfo(_ids).finally(() => (loading.value = false));
   await getList();
   proxy?.$modal.msgSuccess('删除成功');
 };
 
 /** 同步租户套餐按钮操作 */
-const handleSyncAppointment = async (row: AppointmentVO) => {
-  // 构建目标路由路径
-  const targetPath = `/system/appointment/positionInfo/index/${row.positionId}`;
-  // 使用路由实例的 push 方法进行跳转
-  router.push(targetPath);
+const handleSyncTenantPackage = async (row: TeachInfoVO) => {
+  try {
+    await proxy?.$modal.confirm('是否确认同步租户套餐租户编号为"' + row.positionId + '"的数据项？');
+    loading.value = true;
+    // await syncTenantPackage(row.positionIdId, row.packageId);
+    await getList();
+    proxy?.$modal.msgSuccess('同步成功');
+  } catch {
+    return;
+  } finally {
+    loading.value = false;
+  }
 };
 
 /** 导出按钮操作 */
@@ -403,6 +418,17 @@ const handleExport = () => {
       `tenant_${new Date().getTime()}.xlsx`
   );
 };
+const handleSyncTeachInfo = async (row: TeachInfoVO) => {
+
+
+  await addTeachInfoData(form.value).finally(() => (buttonLoading.value = false));
+
+  proxy?.$modal.msgSuccess('操作成功');
+  dialog.visible = false;
+  await getList();
+
+};
+
 const getPositionLabel = (positionValue) => {
   return positionMap[positionValue] || '未知职位';
 };
@@ -410,3 +436,7 @@ onMounted(() => {
   getList();
 });
 </script>
+
+<style scoped>
+
+</style>

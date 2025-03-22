@@ -179,8 +179,9 @@ const data = reactive<{
 import personInfo from './personInfo.vue';
 import Tab1 from './achievement.vue';
 import Tab2 from './teaching.vue';
-import Tab3 from './Tab3.vue';
+import Tab3 from './selfAppraise.vue';
 import promise from './promise.vue';
+import selfAppraise from "@/views/system/appointmentRequest/selfAppraise.vue";
 
 // 定义当前激活的标签页
 const activeTab = ref('psersonInfo');
@@ -195,7 +196,7 @@ const getComponent = (tab) => {
     case 'tab2':
       return Tab2;
     case 'tab3':
-      return Tab3;
+      return selfAppraise;
     case 'promise':
       return promise;
     default:

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.dromara.appointment.mapper.PositionMapper">
+
+    <select id="customPageList" resultType="org.dromara.demo.domain.vo.TestDemoVo">
+        SELECT * FROM test_demo ${ew.customSqlSegment}
+    </select>
+
+    <select id="selectPositionList" resultType="org.dromara.appointment.domain.Position">
+        SELECT
+        position_id,
+        unit_name,
+        job_category,
+        job_name,
+        talent_program,
+        discipline,
+        contact_person,
+        contact_info,
+        creation_time,
+        deadline,
+        job_requirements
+        FROM
+        appointment_positions
+        WHERE
+        1 = 1
+        <if test="param.jobName != null and param.jobName != ''">
+            AND job_name LIKE CONCAT('%', #{param.jobName}, '%')
+        </if>
+        <if test="param.type != null and param.type != ''">
+            AND job_category LIKE CONCAT('%', #{param.type}, '%')
+        </if>
+        <if test="param.department != null and param.department != ''">
+            AND unit_name LIKE CONCAT('%', #{param.department}, '%')
+        </if>
+        <if test="param.startDate != null">
+            AND creation_time >= #{param.startDate}
+        </if>
+<!--        <if test="param.endDate != null">-->
+<!--            AND creation_time <= #{param.endDate}-->
+<!--        </if>-->
+    </select>
+
+    <select id="selectPositionById" resultType="org.dromara.appointment.domain.Position">
+        SELECT
+            position_id,
+            unit_name,
+            job_category,
+            job_name,
+            talent_program,
+            discipline,
+            contact_person,
+            contact_info,
+            creation_time,
+            deadline,
+            job_requirements
+        FROM
+            position
+        WHERE
+            position_id = #{positionId}
+    </select>
+
+    <insert id="insertPosition" parameterType="org.dromara.appointment.domain.Position">
+        INSERT INTO position (unit_name, job_category, job_name, talent_program, discipline, contact_person, contact_info, creation_time, deadline, job_requirements)
+        VALUES (#{unitName}, #{jobCategory}, #{jobName}, #{talentProgram}, #{discipline}, #{contactPerson}, #{contactInfo}, NOW(), #{deadline}, #{jobRequirements})
+    </insert>
+
+    <update id="updatePosition" parameterType="org.dromara.appointment.domain.Position">
+        UPDATE position
+        SET unit_name = #{unitName},
+            job_category = #{jobCategory},
+            job_name = #{jobName},
+            talent_program = #{talentProgram},
+            discipline = #{discipline},
+            contact_person = #{contactPerson},
+            contact_info = #{contactInfo},
+            deadline = #{deadline},
+            job_requirements = #{jobRequirements}
+        WHERE position_id = #{positionId}
+    </update>
+
+    <delete id="deletePositionById" parameterType="java.lang.Integer">
+        DELETE FROM position WHERE position_id = #{positionId}
+    </delete>
+</mapper>

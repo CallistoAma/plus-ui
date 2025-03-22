@@ -35,11 +35,9 @@
         知识产权
       </button>
     </div>
-    <el-card shadow="hover" class="tab-content" v-if="true" >
-      <keep-alive>
-        <component :is="getComponent(activeTab)" />
-      </keep-alive>
-    </el-card>
+    <keep-alive>
+      <component :is="getComponent(activeTab)" @sendData="handleReceivedData" />
+    </keep-alive>
     <!-- 添加或修改岗位对话框 -->
     <el-dialog v-model="dialog.visible" :title="dialog.title" width="500px" append-to-body>
       <el-form ref="tenantFormRef" :model="form" :rules="rules" label-width="80px">
@@ -82,100 +80,13 @@
       </template>
     </el-dialog>
   </div>
+  <el-row style="display: flex; justify-content: flex-end;">
+    <el-button type="primary" @click="handleSyncAchievementInfo">保存</el-button>
+  </el-row>
 </template>
 
-<script setup lang="ts">
-import {
-  ref,
-  reactive,
-  onMounted,
-  toRefs,
-  getCurrentInstance
-} from 'vue';
-import {
-  listAppointment,
-  getAppointment,
-  delAppointment,
-  addAppointment,
-  updateAppointment,
-  changeAppointmentStatus,
-  syncAppointmentPackage
-} from '@/api/system/appointment';
-import { selectTenantPackage } from '@/api/system/tenantPackage';
-import { AppointmentForm, AppointmentQuery, AppointmentVO } from '@/api/system/appointment/types';
-import { TenantPkgVO } from '@/api/system/tenantPackage/types';
-import { ElFormInstance } from 'element-plus';
-import Pagination from '@/components/Pagination.vue'; // 假设 Pagination 组件路径
 
-const { proxy } = getCurrentInstance() as any;
-
-const appointmentList = ref<AppointmentVO[]>([]);
-const packageList = ref<TenantPkgVO[]>([]);
-const buttonLoading = ref(false);
-const loading = ref(true);
-const showSearch = ref(true);
-const ids = ref<Array<string | number>>([]);
-const single = ref(true);
-const multiple = ref(true);
-const total = ref(0);
-
-const queryFormRef = ref<ElFormInstance>();
-const tenantFormRef = ref<ElFormInstance>();
-
-const dialog = reactive<{ visible: boolean; title: string }>({
-  visible: false,
-  title: ''
-});
-
-const initFormData: AppointmentForm = {
-  positionId: undefined,
-  unitName: undefined,
-  jobCategory: undefined,
-  jobName: undefined,
-  deptId: undefined,
-  positionName: undefined,
-  talentProgram: undefined,
-  discipline: undefined,
-  contactPerson: undefined,
-  contactInfo: undefined,
-  creationTime: undefined,
-  deadline: undefined,
-  jobRequirements: undefined
-};
-// 定义本地数据源映射
-const positionMap = {
-  1: '教授',
-  2: '副教授'
-};
-const data = reactive<{
-  form: AppointmentForm;
-  queryParams: AppointmentQuery;
-  rules: Record<string, any>;
-}>({
-  form: { ...initFormData },
-  queryParams: {
-    pageNum: 1,
-    pageSize: 10,
-    positionId: undefined,
-    unitName: undefined,
-    jobCategory: undefined,
-    jobName: undefined,
-    discipline: undefined,
-    positionName: undefined,
-    talentProgram: undefined
-  },
-  rules: {
-    appointmentId: [{ required: false, message: '租户编号不能为空', trigger: 'blur' }],
-    unitName: [{ required: true, message: '联系人不能为空', trigger: 'blur' }],
-    jobCategory: [{ required: true, message: '联系电话不能为空', trigger: 'blur' }],
-    jobName: [{ required: true, message: '企业名称不能为空', trigger: 'blur' }],
-    discipline: [
-      { required: true, message: '用户名不能为空', trigger: 'blur' },
-      { min: 2, max: 20, message: '用户名称长度必须介于 2 和 20 之间', trigger: 'blur' }
-    ]
-  }
-});
-
+<script setup name="AppointRequest" lang="ts">
 import personInfo from './achievement/ach1.vue';
 import Tab1 from './achievement/ach2.vue';
 import Tab2 from './achievement/ach3.vue';
@@ -202,18 +113,103 @@ const getComponent = (tab) => {
       return personInfo;
   }
 };
+import { ref } from 'vue';
+import {addAchievementInfoData, listAchievementInfo} from '@/api/appointmentRequest/achievementInfo';
+import { AchievementInfoVO,AchievementInfoQuery,AchievementInfoForm } from '@/api/appointmentRequest/achievementInfo/types';
+import router from "@/router";
+import {listTenant} from "@/api/system/tenant";
+const personalInfoFormRef = ref(null);
+
+
+const rulestetst = ref({
+  name: [
+    { required: true, message: '请输入姓名', trigger: 'blur' }
+  ]
+  // 可以根据需要添加更多验证规则
+});
+
+
+
+const { proxy } = getCurrentInstance() as ComponentInternalInstance;
+
+const appointmentList = ref<AchievementInfoVO[]>([]);
+const packageList = ref<AchievementInfoVO[]>([]);
+const buttonLoading = ref(false);
+const loading = ref(true);
+const showSearch = ref(true);
+const ids = ref<Array<string | number>>([]);
+const single = ref(true);
+const multiple = ref(true);
+const total = ref(0);
+
+const queryFormRef = ref<ElFormInstance>();
+const tenantFormRef = ref<ElFormInstance>();
+
+const dialog = reactive<DialogOption>({
+  visible: false,
+  title: ''
+});
+
+const initFormData: AchievementInfoForm = {
+  id: undefined,
+  userid: undefined,
+  positionid: undefined,
+  award_achievements: undefined,
+  project_topics: undefined,
+  papers_works: undefined,
+  platform_construction: undefined,
+  intellectual_property: undefined,
+  society_positions: undefined,
+  important_scientific_achievements: undefined,
+  other_info: undefined,
+  status: undefined,
+  extJson: undefined,
+  standby1: undefined,
+  standby2: undefined
+};
+// 定义本地数据源映射
+const positionMap = {
+  1: '教授',
+  2: '副教授'
+};
+const data = reactive<PageData<AchievementInfoForm,AchievementInfoQuery>>({
+  form: { ...initFormData },
+  queryParams: {
+    pageNum: 1,
+    pageSize: 10,
+    // positionId: undefined,
+    // unitName: undefined,
+    // jobCategory: undefined,
+    // jobName: undefined,
+    // discipline: undefined,
+    // positionName: undefined,
+    // talentProgram: undefined,
+  },
+  rules: {
+    // appointmentId: [{ required: false, true: '租户编号不能为空', trigger: 'blur' }],
+    // unitName: [{ required: true, message: '联系人不能为空', trigger: 'blur' }],
+    // jobCategory: [{ required: true, message: '联系电话不能为空', trigger: 'blur' }],
+    // jobName: [{ required: true, message: '企业名称不能为空', trigger: 'blur' }],
+    // discipline:[
+    //   { required: true, message: '用户名不能为空', trigger: 'blur' },
+    //   { min: 2, max: 20, message: '用户名称长度必须介于 2 和 20 之间', trigger: 'blur' }
+    // ],
+
+  }
+});
+
 const { queryParams, form, rules } = toRefs(data);
 
 /** 查询所有租户套餐 */
 const getTenantPackage = async () => {
-  const res = await selectTenantPackage();
-  packageList.value = res.data;
+  // const res = await selectTenantPackage();
+  // packageList.value = res.data;
 };
 
 /** 查询租户列表 */
 const getList = async () => {
   loading.value = true;
-  const res = await listAppointment(queryParams.value);
+  const res = await listAchievementInfo(queryParams.value);
   appointmentList.value = res.rows;
   total.value = res.total;
   loading.value = false;
@@ -226,7 +222,7 @@ const getPlaceholder = () => {
   return positionMap[selectedValue] || '未知职位';
 };
 // 租户套餐状态修改
-const handleStatusChange = async (row: AppointmentVO) => {
+const handleStatusChange = async (row: AchievementInfoVO) => {
   // let text = row.status === '0' ? '启用' : '停用';
   // try {
   //   await proxy?.$modal.confirm('确认要"' + text + '""' + row.companyName + '"租户吗？');
@@ -262,7 +258,7 @@ const resetQuery = () => {
 };
 
 // 多选框选中数据
-const handleSelectionChange = (selection: AppointmentVO[]) => {
+const handleSelectionChange = (selection: AchievementInfoVO[]) => {
   ids.value = selection.map((item) => item.positionId);
   single.value = selection.length != 1;
   multiple.value = !selection.length;
@@ -276,10 +272,10 @@ const handleAdd = () => {
 };
 
 /** 修改按钮操作 */
-const handleUpdate = async (row?: AppointmentVO) => {
+const handleUpdate = async (row?: AchievementInfoVO) => {
   reset();
   const _id = row?.positionId || ids.value[0];
-  const res = await getAppointment(_id);
+  const res = await getAchievementInfo(_id);
   Object.assign(form.value, res.data);
   dialog.visible = true;
   dialog.title = '修改岗位信息';
@@ -291,9 +287,9 @@ const submitForm = () => {
     if (valid) {
       buttonLoading.value = true;
       if (form.value.positionId) {
-        await updateAppointment(form.value).finally(() => (buttonLoading.value = false));
+        await updateAchievementInfo(form.value).finally(() => (buttonLoading.value = false));
       } else {
-        await addAppointment(form.value).finally(() => (buttonLoading.value = false));
+        await addAchievementInfo(form.value).finally(() => (buttonLoading.value = false));
       }
       proxy?.$modal.msgSuccess('操作成功');
       dialog.visible = false;
@@ -303,17 +299,17 @@ const submitForm = () => {
 };
 
 /** 删除按钮操作 */
-const handleDelete = async (row?: AppointmentVO) => {
+const handleDelete = async (row?: AchievementInfoVO) => {
   const _ids = row?.positionId || ids.value;
   await proxy?.$modal.confirm('是否确认删除岗位id为"' + _ids + '"的数据项？');
   loading.value = true;
-  await delAppointment(_ids).finally(() => (loading.value = false));
+  await delAchievementInfo(_ids).finally(() => (loading.value = false));
   await getList();
   proxy?.$modal.msgSuccess('删除成功');
 };
 
 /** 同步租户套餐按钮操作 */
-const handleSyncTenantPackage = async (row: AppointmentVO) => {
+const handleSyncTenantPackage = async (row: AchievementInfoVO) => {
   try {
     await proxy?.$modal.confirm('是否确认同步租户套餐租户编号为"' + row.positionId + '"的数据项？');
     loading.value = true;
@@ -327,24 +323,38 @@ const handleSyncTenantPackage = async (row: AppointmentVO) => {
   }
 };
 
-/** 导出按钮操作 */
-const handleExport = () => {
-  proxy?.download(
-    'system/tenant/export',
-    {
-      ...queryParams.value
-    },
-    `tenant_${new Date().getTime()}.xlsx`
-  );
+
+const handleSyncAchievementInfo = async (row: AchievementInfoVO) => {
+  await addAchievementInfoData(form.value).finally(() => (buttonLoading.value = false));
+  proxy?.$modal.msgSuccess('操作成功');
+  dialog.visible = false;
+  // await getList();
 };
+
 const getPositionLabel = (positionValue) => {
   return positionMap[positionValue] || '未知职位';
 };
 onMounted(() => {
   getList();
 });
-</script>
 
+const handleReceivedData = (data) => {
+  console.log('接收到子组件的数据:', data);
+  if (data.index === 1) {
+    form.value.award_achievements = JSON.stringify(data.ids);
+  } else if (data.index === 2) {
+    form.value.award_achievements = JSON.stringify(data.ids);
+  } else if (data.index === 3) {
+    form.value.award_achievements = JSON.stringify(data.ids);
+  } else if (data.index === 4) {
+    console.log('123213据:', data);
+    form.value.award_achievements = JSON.stringify(data.ids);
+  } else if (data.index === 5) {
+    form.value.award_achievements = JSON.stringify(data.ids);
+  }
+};
+
+</script>
 <style scoped>
 .tab-nav button {
   margin-right: 10px;
