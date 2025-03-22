@@ -8,7 +8,7 @@ import org.dromara.common.mybatis.core.mapper.BaseMapperPlus;
  * 教工卡信息Mapper接口
  *
  * @author YangRong Lan
- * @date 2025-03-08
+ * @date 2025-03-17
  */
 public interface StaffProfileMapper extends BaseMapperPlus<StaffProfile, StaffProfileVo> {
 

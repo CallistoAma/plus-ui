@@ -4,10 +4,10 @@ import org.dromara.common.mybatis.core.domain.BaseEntity;
 import com.baomidou.mybatisplus.annotation.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
-
-import java.sql.Blob;
+import org.dromara.common.translation.annotation.Translation;
 import java.util.Date;
 import com.fasterxml.jackson.annotation.JsonFormat;
+import org.dromara.common.translation.constant.TransConstant;
 
 import java.io.Serial;
 
@@ -15,7 +15,7 @@ import java.io.Serial;
  * 教工卡信息对象 staff_profile
  *
  * @author YangRong Lan
- * @date 2025-03-08
+ * @date 2025-03-17
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
@@ -24,6 +24,11 @@ public class StaffProfile extends BaseEntity {
 
     @Serial
     private static final long serialVersionUID = 1L;
+
+    /**
+     * 教工号
+     */
+    private String staffNumber;
 
     /**
      * 用户id
@@ -94,7 +99,7 @@ public class StaffProfile extends BaseEntity {
     /**
      * 照片
      */
-    private Blob picture;
+    private String picture;
 
     /**
      * 流程状态

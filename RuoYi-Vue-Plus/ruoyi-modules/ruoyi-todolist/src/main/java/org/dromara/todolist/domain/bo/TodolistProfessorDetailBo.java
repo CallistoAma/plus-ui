@@ -50,6 +50,7 @@ public class TodolistProfessorDetailBo extends BaseEntity {
      * 出生日期
      */
     @NotNull(message = "出生日期不能为空", groups = { AddGroup.class, EditGroup.class })
+    @JsonFormat(pattern = "yyyy-MM-dd")
     private Date birthDay;
 
     /**
@@ -128,7 +129,8 @@ public class TodolistProfessorDetailBo extends BaseEntity {
     private String researchPerformance2;
 
     /**
-     * 校内担任社会工作及服务工作情况
+     * 校内担任社会工作及服务工作情况
+
      */
     private String socialPerformance1;
 
@@ -163,7 +165,7 @@ public class TodolistProfessorDetailBo extends BaseEntity {
     private String selfIntroduction3;
 
     /**
-     * 教学科研（专任教师）/技术支撑（实验技术人员）等工作计划 
+     * 教学科研（专任教师）/技术支撑（实验技术人员）等工作计划
      */
     private String selfIntroduction4;
 
@@ -178,7 +180,8 @@ public class TodolistProfessorDetailBo extends BaseEntity {
     private String educationBackgroundWorkExperience1;
 
     /**
-     * 工作简历 
+     *
+工作简历
      */
     private String educationBackgroundWorkExperience2;
 
@@ -223,7 +226,8 @@ public class TodolistProfessorDetailBo extends BaseEntity {
     private String researchSituation5;
 
     /**
-     * 咨询报告及采纳类成果
+     *
+咨询报告及采纳类成果
      */
     private String researchSituation6;
 
