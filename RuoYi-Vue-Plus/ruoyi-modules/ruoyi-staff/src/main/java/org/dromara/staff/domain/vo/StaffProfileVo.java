@@ -1,8 +1,9 @@
 package org.dromara.staff.domain.vo;
 
-import java.sql.Blob;
+import org.dromara.common.translation.annotation.Translation;
 import java.util.Date;
 import com.fasterxml.jackson.annotation.JsonFormat;
+import org.dromara.common.translation.constant.TransConstant;
 import org.dromara.staff.domain.StaffProfile;
 import com.alibaba.excel.annotation.ExcelIgnoreUnannotated;
 import com.alibaba.excel.annotation.ExcelProperty;
@@ -21,7 +22,7 @@ import java.util.Date;
  * 教工卡信息视图对象 staff_profile
  *
  * @author YangRong Lan
- * @date 2025-03-08
+ * @date 2025-03-17
  */
 @Data
 @ExcelIgnoreUnannotated
@@ -30,6 +31,12 @@ public class StaffProfileVo implements Serializable {
 
     @Serial
     private static final long serialVersionUID = 1L;
+
+    /**
+     * 教工号
+     */
+    @ExcelProperty(value = "教工号")
+    private String staffNumber;
 
     /**
      * 用户id
@@ -113,8 +120,13 @@ public class StaffProfileVo implements Serializable {
      * 照片
      */
     @ExcelProperty(value = "照片")
-    private Blob picture;
+    private String picture;
 
+    /**
+     * 照片Url
+     */
+    @Translation(type = TransConstant.OSS_ID_TO_URL, mapper = "picture")
+    private String pictureUrl;
     /**
      * 流程状态
      */

@@ -51,7 +51,7 @@
 
       <el-table v-loading="loading" :data="professorRecruitList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column label="序号" align="center" prop="id" v-if="true" />
+<!--        <el-table-column label="序号" align="center" prop="id" v-if="true" />-->
         <el-table-column label="申请人名称" align="center" prop="name" />
         <el-table-column label="性别" align="center" prop="sex" />
         <el-table-column label="聘任类型" align="center" prop="recruitType" />

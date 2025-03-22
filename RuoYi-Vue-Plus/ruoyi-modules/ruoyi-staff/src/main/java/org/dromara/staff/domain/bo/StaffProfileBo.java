@@ -8,21 +8,26 @@ import io.github.linpeilie.annotations.AutoMapper;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import jakarta.validation.constraints.*;
-
-import java.sql.Blob;
+import org.dromara.common.translation.annotation.Translation;
 import java.util.Date;
 import com.fasterxml.jackson.annotation.JsonFormat;
+import org.dromara.common.translation.constant.TransConstant;
 
 /**
  * 教工卡信息业务对象 staff_profile
  *
  * @author YangRong Lan
- * @date 2025-03-08
+ * @date 2025-03-17
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
 @AutoMapper(target = StaffProfile.class, reverseConvertGenerate = false)
 public class StaffProfileBo extends BaseEntity {
+
+    /**
+     * 教工号
+     */
+    private String staffNumber;
 
     /**
      * 用户id
@@ -98,7 +103,7 @@ public class StaffProfileBo extends BaseEntity {
     /**
      * 照片
      */
-    private Blob picture;
+    private String picture;
 
     /**
      * 流程状态
