@@ -6,7 +6,7 @@
     <parent>
         <groupId>org.dromara</groupId>
         <artifactId>ruoyi-modules</artifactId>
-        <version>5.2.3</version>
+        <version>${revision}</version>
     </parent>
     <dependencies>
         <dependency>
@@ -129,7 +129,7 @@
         <artifactId>ruoyi-common-websocket</artifactId>
     </dependency>
     </dependencies>
-    <artifactId>ruoyi-staff</artifactId>
+    <artifactId>business-staff</artifactId>
 
     <properties>
         <maven.compiler.source>20</maven.compiler.source>
