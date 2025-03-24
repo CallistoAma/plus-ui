@@ -1,6 +1,10 @@
 package org.dromara.assess.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import org.dromara.assess.domain.AssessDetail;
+import org.dromara.assess.mapper.AssessDetailMapper;
+import org.dromara.common.core.exception.ServiceException;
 import org.dromara.common.core.utils.MapstructUtils;
 import org.dromara.common.core.utils.StringUtils;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
@@ -16,6 +20,7 @@ import org.dromara.assess.domain.AssessTable;
 import org.dromara.assess.mapper.AssessTableMapper;
 import org.dromara.assess.service.IAssessTableService;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Collection;
@@ -31,7 +36,7 @@ import java.util.Collection;
 public class AssessTableServiceImpl implements IAssessTableService {
 
     private final AssessTableMapper baseMapper;
-
+    private final AssessDetailMapper detailMapper;
     /**
      * 查询考核
      *
@@ -113,7 +118,25 @@ public class AssessTableServiceImpl implements IAssessTableService {
      */
     private void validEntityBeforeSave(AssessTable entity){
         //TODO 做一些数据校验,如唯一约束
+        LambdaQueryWrapper<AssessTable> lqw = Wrappers.lambdaQuery();
+        lqw.eq(StringUtils.isNotBlank(entity.getAssessName()), AssessTable::getAssessName, entity.getAssessName());
+        if(!baseMapper.selectList(lqw).isEmpty()){
+            throw new ServiceException("该考核已存在");
+        }
     }
+//
+//    /**
+//     * 保存前的数据校验
+//     */
+//    private void validDetailBeforeSave(AssessDetail entity){
+//        //TODO 做一些数据校验,如唯一约束
+//        LambdaQueryWrapper<AssessDetail> lqw = Wrappers.lambdaQuery();
+//        lqw.eq(entity.getAssessId() != null, AssessDetail::getAssessId, entity.getAssessId());
+//        lqw.eq(entity.getUserId() != null, AssessDetail::getUserId, entity.getUserId());
+//        if(!detailMapper.selectList(lqw).isEmpty()){
+//            throw new ServiceException("该用户考核已存在");
+//        }
+//    }
 
     /**
      * 校验并批量删除考核信息
@@ -130,12 +153,41 @@ public class AssessTableServiceImpl implements IAssessTableService {
         return baseMapper.deleteByIds(ids) > 0;
     }
 
+    /**
+     * 当前考核选择发布用户
+     *
+     * @param userIds     待发布的用户集合
+     * @param assessId     当前考核
+     * @param isValid 是否进行有效性校验
+     * @return 是否删除成功
+     */
     @Override
-    public Boolean issueAssessByIds(Collection<Long> ids, Boolean isValid) {
+    public Boolean issueAssessByIds(Collection<Long> userIds, Long assessId, Boolean isValid) {
         if(isValid){
         }
-        return baseMapper.update(null, new LambdaUpdateWrapper<AssessTable>()
+        //每个考核发布多个用户
+        List<AssessDetail> adds = new ArrayList<>();
+        for(Long userId : userIds){
+            AssessDetail detail = new AssessDetail();
+            detail.setAssessId(assessId);
+            detail.setUserId(userId);
+            adds.add(detail);
+        }
+        baseMapper.update(null, new LambdaUpdateWrapper<AssessTable>()
             .set(AssessTable::getAssessState, 1) // 需要修改的字段
-            .in(AssessTable::getId, ids)) > 0;
+            .eq(AssessTable::getId, assessId)) ;
+        return detailMapper.insertBatch(adds) ;
+    }
+
+    /**
+     * 查看用户的所有考核
+     *
+     * @param userId     当前用户
+     * @return 考核列表
+     */
+    @Override
+    public TableDataInfo<AssessTableVo> queryListByUserId(Long userId, PageQuery pageQuery){
+        IPage<AssessTableVo> result = detailMapper.selectWithJoin(pageQuery.build(), userId);
+        return TableDataInfo.build(result);
     }
 }

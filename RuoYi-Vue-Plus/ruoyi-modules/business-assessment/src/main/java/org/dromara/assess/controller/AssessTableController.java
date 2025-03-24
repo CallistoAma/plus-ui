@@ -107,12 +107,23 @@ public class AssessTableController extends BaseController {
      * 发布考核
      */
     @SaCheckPermission("assess:manage:issue")
-    @PutMapping("/{ids}/issue")
+    @Log(title = "发布考核", businessType = BusinessType.INSERT)
+    @PutMapping("/issue/{assessId}/{userIds}")
     public R<Void> auditPass(@NotEmpty(message = "主键不能为空")
-                             @PathVariable Long[] ids) {
-        return toAjax(assessTableService.issueAssessByIds(List.of(ids), true));
+                             @PathVariable Long[] userIds,@PathVariable Long assessId) {
+        return toAjax(assessTableService.issueAssessByIds(List.of(userIds), assessId,true));
     }
 
+    /**
+     * 查看该用户下的考核
+     */
+    @SaCheckPermission("assess:manage:user:list")
+
+    @GetMapping("/list/{userId}")
+    public TableDataInfo<AssessTableVo> listMyAssessmentById(@NotEmpty(message = "主键不能为空")
+                             @PathVariable Long userId,PageQuery pageQuery) {
+        return assessTableService.queryListByUserId(userId,pageQuery);
+    }
 
 
 }

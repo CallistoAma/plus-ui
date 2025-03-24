@@ -34,13 +34,24 @@ public class AssessTableVo implements Serializable {
     /**
      * 序号
      */
-    @ExcelProperty(value = "序号")
+
     private Long id;
 
     /**
+     * 用户id
+     */
+
+    private Long userId;
+
+    /**
+     * 考核详情id
+     */
+
+    private Long detailId;
+    /**
      * 考核名称
      */
-    @ExcelProperty(value = "序号")
+    @ExcelProperty(value = "考核名称")
     private String assessName;
 
     /**

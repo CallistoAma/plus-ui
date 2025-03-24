@@ -55,21 +55,6 @@ public class AssessTeachInfo extends BaseEntity {
     private JSON info3;
 
     /**
-     * 平台建设
-     */
-    private JSON platformConstruction;
-
-    /**
-     * 知识产权
-     */
-    private JSON intellectualProperty;
-
-    /**
-     * 学会任职
-     */
-    private JSON societyPositions;
-
-    /**
      * 删除标志
      */
     @TableLogic

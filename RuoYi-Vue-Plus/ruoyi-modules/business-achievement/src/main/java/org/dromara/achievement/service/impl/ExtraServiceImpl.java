@@ -1,7 +1,9 @@
 package org.dromara.achievement.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
+import org.dromara.achievement.domain.Curriculum;
 import org.dromara.achievement.domain.Extra;
+import org.dromara.common.core.exception.ServiceException;
 import org.dromara.common.core.utils.MapstructUtils;
 import org.dromara.common.core.utils.StringUtils;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
@@ -10,6 +12,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import lombok.RequiredArgsConstructor;
+import org.dromara.system.service.impl.SysOssServiceImpl;
 import org.springframework.stereotype.Service;
 import org.dromara.achievement.domain.bo.ExtraBo;
 import org.dromara.achievement.domain.vo.ExtraVo;
@@ -20,6 +23,7 @@ import org.dromara.achievement.service.ExtraService;
 import java.util.List;
 import java.util.Map;
 import java.util.Collection;
+import java.util.stream.Collectors;
 
 /**
  * 课外教学Service业务层处理
@@ -32,6 +36,7 @@ import java.util.Collection;
 public class ExtraServiceImpl implements ExtraService {
 
     private final ExtraMapper baseMapper;
+    private final SysOssServiceImpl ossMapper;
 
     /**
      * 查询课外教学
@@ -114,6 +119,11 @@ public class ExtraServiceImpl implements ExtraService {
      */
     private void validEntityBeforeSave(Extra entity){
         //TODO 做一些数据校验,如唯一约束
+        LambdaQueryWrapper<Extra> lqw = Wrappers.lambdaQuery();
+        lqw.eq(StringUtils.isNotBlank(entity.getJobContent()), Extra::getJobContent, entity.getJobContent());
+        List<Extra> result = baseMapper.selectList(lqw);
+        if(!result.isEmpty())
+            throw new ServiceException("该教学工作量已存在");
     }
 
     /**
@@ -127,6 +137,14 @@ public class ExtraServiceImpl implements ExtraService {
     public Boolean deleteWithValidByIds(Collection<Long> ids, Boolean isValid) {
         if(isValid){
             //TODO 做一些业务上的校验,判断是否需要校验
+        }
+        List<Long> ossIds = baseMapper.selectByIds(ids)
+            .stream()
+            .map(Extra::getAttachment)
+            .map(Long::parseLong)
+            .collect(Collectors.toList());
+        if(!ossIds.isEmpty()){
+            ossMapper.deleteWithValidByIds(ossIds,true);
         }
         return baseMapper.deleteByIds(ids) > 0;
     }

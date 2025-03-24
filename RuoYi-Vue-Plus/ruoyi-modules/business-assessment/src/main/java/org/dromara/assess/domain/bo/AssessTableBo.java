@@ -14,7 +14,7 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 /**
  * 考核业务对象 assess_table
  *
- * @author Lion Li
+ * @author
  * @date 2025-03-03
  */
 @Data
@@ -31,7 +31,7 @@ public class AssessTableBo extends BaseEntity {
     /**
      * 考核名称
      */
-    @NotNull(message = "序号不能为空", groups = { EditGroup.class })
+    @NotNull(message = "序号不能为空", groups = { AddGroup.class, EditGroup.class })
     private String assessName;
 
     /**
