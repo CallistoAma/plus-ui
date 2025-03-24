@@ -325,10 +325,12 @@ const handleSyncTenantPackage = async (row: AchievementInfoVO) => {
 
 
 const handleSyncAchievementInfo = async (row: AchievementInfoVO) => {
-  await addAchievementInfoData(form.value).finally(() => (buttonLoading.value = false));
+  const res = await addAchievementInfoData(form.value).finally(() => (buttonLoading.value = false));
+  const id = res.data;
   proxy?.$modal.msgSuccess('操作成功');
   dialog.visible = false;
   // await getList();
+  sendDataToParent(id);
 };
 
 const getPositionLabel = (positionValue) => {
@@ -352,6 +354,18 @@ const handleReceivedData = (data) => {
   } else if (data.index === 5) {
     form.value.award_achievements = JSON.stringify(data.ids);
   }
+};
+
+const emits = defineEmits(['sendData']);
+
+// 触发自定义事件并传递数据
+const sendDataToParent = (id: number) => {
+  const data = {
+    index: 2,
+    id: id
+  };
+  console.log('发送子组件的数据:', data);
+  emits('sendData', data);
 };
 
 </script>

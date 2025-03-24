@@ -333,6 +333,18 @@ const getComponent = (tab) => {
       return tch1;
   }
 };
+
+const emits = defineEmits(['sendData']);
+
+// 触发自定义事件并传递数据
+const sendDataToParent = (id: number) => {
+  const data = {
+    index: 3,
+    id: id
+  };
+  console.log('发送子组件的数据:', data);
+  emits('sendData', data);
+};
 </script>
 
 <style scoped>

@@ -19,18 +19,18 @@
         <input v-model="isCrop" type="checkbox" />
       </div>
 
-<!--      <vue-esign-->
-<!--        style="border: 1px solid #ddd"-->
-<!--        ref="esign"-->
-<!--        :width="canWidth"-->
-<!--        :height="canHeight"-->
-<!--        :isCrop="isCrop"-->
-<!--        :lineWidth="lineWidth"-->
-<!--        :lineColor="lineColor"-->
-<!--        v-model:bgColor="bgColor"-->
-<!--        :isClearBgColor="isClearBgColor"-->
-<!--        @draw="handleDraw"-->
-<!--      />-->
+      <vue-esign
+        style="border: 1px solid #ddd"
+        ref="esign"
+        :width="canWidth"
+        :height="canHeight"
+        :isCrop="isCrop"
+        :lineWidth="lineWidth"
+        :lineColor="lineColor"
+        v-model:bgColor="bgColor"
+        :isClearBgColor="isClearBgColor"
+        @draw="handleDraw"
+      />
 
       <el-button @click="handleReset">清空</el-button>
       <el-button @click="handleGenerate">保存签名</el-button>
@@ -41,7 +41,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
-// import VueEsign from 'vue-esign';
+import VueEsign from 'vue-esign';
 import { globalHeaders } from '@/utils/request';
 import { updateResume } from '@/api/resume/resumeList/index';
 import { ResumeVO } from '@/api/resume/resumeList/types';
@@ -84,7 +84,7 @@ const resultImg = ref('');
 const history = ref<Array<string>>([]); // 存储绘制历史
 
 // 引用元素
-// const esign = ref<InstanceType<typeof VueEsign> | null>(null);
+const esign = ref<InstanceType<typeof VueEsign> | null>(null);
 
 // 绘制事件处理
 const handleDraw = (canvasData: string) => {
@@ -93,38 +93,38 @@ const handleDraw = (canvasData: string) => {
 
 // 清空画布
 const handleReset = () => {
-  // if (esign.value) {
-  //   esign.value.reset();
-  //
-  //   lineWidth.value = 3;
-  //   lineColor.value = '#000000';
-  //   bgColor.value = '#ffffff';
-  //   isCrop.value = false;
-  //   resultImg.value = '';
-  //   history.value = []; // 清空历史
-  // }
+  if (esign.value) {
+    esign.value.reset();
+
+    lineWidth.value = 3;
+    lineColor.value = '#000000';
+    bgColor.value = '#ffffff';
+    isCrop.value = false;
+    resultImg.value = '';
+    history.value = []; // 清空历史
+  }
 };
 
 // 生成签名图片并上传
 const handleGenerate = () => {
-  // if (!esign.value) {
-  //   proxy?.$modal.msgError('请先完成签名！');
-  //   return;
-  // }
-  //
-  // esign.value
-  //   .generate()
-  //   .then((res) => {
-  //     // 将 Base64 转换为文件
-  //     const file = base64ToFile(res, '电子签名.png');
-  //
-  //     // 调用上传文件的函数
-  //     uploadFile(file);
-  //   })
-  //   .catch((err) => {
-  //     console.log('生成签名失败', err);
-  //     proxy?.$modal.msgError('请先完成签名！');
-  //   });
+  if (!esign.value) {
+    proxy?.$modal.msgError('请先完成签名！');
+    return;
+  }
+
+  esign.value
+    .generate()
+    .then((res) => {
+      // 将 Base64 转换为文件
+      const file = base64ToFile(res, '电子签名.png');
+
+      // 调用上传文件的函数
+      uploadFile(file);
+    })
+    .catch((err) => {
+      console.log('生成签名失败', err);
+      proxy?.$modal.msgError('请先完成签名！');
+    });
 };
 
 // 将 Base64 字符串转换为文件

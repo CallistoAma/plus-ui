@@ -348,14 +348,12 @@ const handleExport = () => {
   );
 };
 const handleSyncPersonInfo = async (row: PersonInfoVO) => {
-
-
-      await addPersonInfoData(form.value).finally(() => (buttonLoading.value = false));
-
+      const res = await addPersonInfoData(form.value);
+      const id = res.rows;
       proxy?.$modal.msgSuccess('操作成功');
       dialog.visible = false;
-      await getList();
-
+      // await getList();
+      sendDataToParent(id);
 };
 
 const getPositionLabel = (positionValue) => {
@@ -364,6 +362,17 @@ const getPositionLabel = (positionValue) => {
 onMounted(() => {
   getList();
 });
+const emits = defineEmits(['sendData']);
+
+// 触发自定义事件并传递数据
+const sendDataToParent = (id: number) => {
+  const data = {
+    index: 4,
+    id: id
+  };
+  console.log('发送子组件的数据:', data);
+  emits('sendData', data);
+};
 </script>
 
 <style scoped>

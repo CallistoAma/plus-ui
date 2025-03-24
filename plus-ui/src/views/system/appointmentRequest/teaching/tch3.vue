@@ -183,34 +183,48 @@ const data = reactive<PageData<AppointmentForm, AppointmentQuery>>({
   }
 });
 
-const { queryParams, form, rules } = toRefs(data);
+const { form, rules } = toRefs(data);
 
+const handleAwardSelectionChange = (selection: AwardVO[]) => {
+  ids.value = selection.map((item) => item.id);
+  single.value = selection.length != 1;
+  multiple.value = !selection.length;
+};
 
+const handleConfirmSelect = async (row?: AwardVO) => {
+  const _ids = row?.id !== undefined ? [row.id] : Array.isArray(ids.value) ? ids.value : [];
+  // await proxy?.$modal.confirm('是否确认删除记录编号为"' + _ids + '"的数据项？');
+  await getAwardDatas(_ids);
+  proxy?.$modal.msgSuccess('添加成功');
+  dialog.visible = false;
+  await getListByids();
+};
 /** 查询租户列表 */
 const getList = async () => {
   loading.value = true;
-  const res = await listAppointment(queryParams.value);
-  appointmentList.value = null;
-  total.value = res.total;
+  const res = await listAward(queryParams.value);
+  awardList.value = res.data.records;
+  total.value = res.data.total;
   loading.value = false;
 };
-const getPlaceholder = () => {
-  const selectedValue = queryParams.value.positionName;
-  if (selectedValue === 0) {
-    return '请选择/输入数据源名称';
-  }
-  return positionMap[selectedValue] || '未知职位';
+const getAllList = async (row?: AwardVO) => {
+  const _ids = row?.id !== undefined ? [row.id] : Array.isArray(ids.value) ? ids.value : [];
+  loading.value = true;
+  const res = await getAwardDatas(_ids);
+  // awardListids.value = res.data.records;
+  // total.value = res.data.total;
+  loading.value = false;
 };
-// 租户套餐状态修改
-const handleStatusChange = async (row: AppointmentVO) => {
-  // let text = row.status === '0' ? '启用' : '停用';
-  // try {
-  //   await proxy?.$modal.confirm('确认要"' + text + '""' + row.companyName + '"租户吗？');
-  //   await changeTenantStatus(row.id, row.tenantId, row.status);
-  //   proxy?.$modal.msgSuccess(text + '成功');
-  // } catch {
-  //   row.status = row.status === '0' ? '1' : '0';
-  // }
+
+const getListByids = async (row?: AwardVO) => {
+  const _ids = row?.id !== undefined ? [row.id] : Array.isArray(ids.value) ? ids.value : [];
+  loading.value = true;
+  const res = await getAwardDatas(_ids);
+  awardListids.value = res.data;
+  // total2.value = res.data.total;
+  loading.value = false;
+
+  sendDataToParent(_ids);
 };
 
 // 取消按钮
@@ -238,8 +252,8 @@ const resetQuery = () => {
 };
 
 // 多选框选中数据
-const handleSelectionChange = (selection: AppointmentVO[]) => {
-  ids.value = selection.map((item) => item.positionId);
+const handleSelectionChange = (selection: AwardVO[]) => {
+  ids.value = selection.map((item) => item.id);
   single.value = selection.length != 1;
   multiple.value = !selection.length;
 };
@@ -251,77 +265,39 @@ const handleAdd = () => {
   dialog.title = '添加岗位';
 };
 
-/** 修改按钮操作 */
-const handleUpdate = async (row?: AppointmentVO) => {
-  reset();
-  const _id = row?.positionId || ids.value[0];
-  const res = await getAppointment(_id);
-  Object.assign(form.value, res.data);
-  dialog.visible = true;
-  dialog.title = '修改岗位信息';
-};
-
-/** 提交按钮 */
-const submitForm = () => {
-  tenantFormRef.value?.validate(async (valid: boolean) => {
-    if (valid) {
-      buttonLoading.value = true;
-      if (form.value.positionId) {
-        await updateAppointment(form.value).finally(() => (buttonLoading.value = false));
-      } else {
-        await addAppointment(form.value).finally(() => (buttonLoading.value = false));
-      }
-      proxy?.$modal.msgSuccess('操作成功');
-      dialog.visible = false;
-      await getList();
-    }
-  });
-};
-
 /** 删除按钮操作 */
-const handleDelete = async (row?: AppointmentVO) => {
-  const _ids = row?.positionId || ids.value;
+const handleDelete = async (row?: AwardVO) => {
+  // 处理从表格中删除
+  const _ids = row?.id || ids.value;
   await proxy?.$modal.confirm('是否确认删除岗位id为"' + _ids + '"的数据项？');
-  loading.value = true;
-  await delAppointment(_ids).finally(() => (loading.value = false));
-  await getList();
+  // loading.value = true;
+  // await delAward(_ids).finally(() => (loading.value = false));
+  ids.value = ids.value.filter((id) => id !== _ids);
+  await getListByids();
   proxy?.$modal.msgSuccess('删除成功');
 };
 
 /** 同步租户套餐按钮操作 */
-const handleSyncAppointment = async (row: AppointmentVO) => {
+const handleSyncAward = async (row: AwardVO) => {
   // 构建目标路由路径
-  const targetPath = `/system/appointment/positionInfo/index/${row.positionId}`;
+  const targetPath = `/system/award/positionInfo/index/${row.id}`;
   // 使用路由实例的 push 方法进行跳转
   router.push(targetPath);
 };
 
-/** 导出按钮操作 */
-const handleExport = () => {
-  proxy?.download(
-      'system/tenant/export',
-      {
-        ...queryParams.value
-      },
-      `tenant_${new Date().getTime()}.xlsx`
-  );
-};
-const getPositionLabel = (positionValue) => {
-  return positionMap[positionValue] || '未知职位';
-};
 onMounted(() => {
   getList();
 });
 
-const emits = defineEmits(['sendDataTch']);
+const emits = defineEmits(['sendData']);
 
 // 触发自定义事件并传递数据
-const sendDataToParent = () => {
+const sendDataToParent = (_ids: (string | number)[]) => {
   const data = {
-    index: 1,
-    description: '这是一个复杂的数据对象',
-    count: 10
+    index: 4,
+    ids: _ids
   };
-  emits('sendDataTch', data);
+  console.log('发送子组件的数据:', data);
+  emits('sendData', data);
 };
 </script>
