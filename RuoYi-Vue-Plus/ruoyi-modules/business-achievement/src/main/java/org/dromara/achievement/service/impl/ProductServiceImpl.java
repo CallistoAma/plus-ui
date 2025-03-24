@@ -121,7 +121,7 @@ public class ProductServiceImpl implements ProductService {
         //TODO 做一些数据校验,如唯一约束
         LambdaQueryWrapper<Product> lqw = Wrappers.lambdaQuery();
         lqw.eq(StringUtils.isNotBlank(entity.getProductContent()), Product::getProductContent, entity.getProductContent());
-        lqw.eq(StringUtils.isNotBlank((CharSequence) entity.getProductTime()), Product::getProductTime, entity.getProductTime());
+        lqw.eq(entity.getProductTime() != null, Product::getProductTime, entity.getProductTime());
         List<Product> result = baseMapper.selectList(lqw);
         if(!result.isEmpty())
             throw new ServiceException("该教学成果已存在");

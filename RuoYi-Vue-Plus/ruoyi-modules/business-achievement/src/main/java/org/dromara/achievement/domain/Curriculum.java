@@ -69,6 +69,11 @@ public class Curriculum extends BaseEntity {
     private String attachment;
 
     /**
+     * 附件名
+     */
+    private String attachmentName;
+
+    /**
      * 状态
      */
     private Long state;

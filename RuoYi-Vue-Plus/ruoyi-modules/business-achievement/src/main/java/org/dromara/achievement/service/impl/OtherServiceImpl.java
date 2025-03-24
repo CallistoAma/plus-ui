@@ -120,7 +120,7 @@ public class OtherServiceImpl implements OtherService {
         //TODO 做一些数据校验,如唯一约束
         LambdaQueryWrapper<Other> lqw = Wrappers.lambdaQuery();
         lqw.eq(StringUtils.isNotBlank(entity.getJobContent()), Other::getJobContent, entity.getJobContent());
-        lqw.eq(StringUtils.isNotBlank((CharSequence) entity.getJobTime()), Other::getJobTime, entity.getJobTime());
+        lqw.eq(entity.getJobTime() != null, Other::getJobTime, entity.getJobTime());
         List<Other> result = baseMapper.selectList(lqw);
         if(!result.isEmpty())
             throw new ServiceException("该教学工作量已存在");

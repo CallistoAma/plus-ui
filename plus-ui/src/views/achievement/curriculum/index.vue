@@ -59,10 +59,10 @@
         </el-table-column>
         <el-table-column label="授课学时" align="center" prop="courseHour" />
         <el-table-column label="附件" align="center" prop="attachment">
-          <template #default="scope">
+          <template #default="{ row }">
             <el-tooltip content="下载" placement="top">
-              <el-button link type="primary" @click="handleDownload(scope.row)">
-                {{ scope.row.fileName }}
+              <el-button link type="primary" @click="handleDownload(row)">
+                {{ row.attachmentName }}
               </el-button>
             </el-tooltip>
           </template>
@@ -226,6 +226,7 @@ const initFormData: CurriculumForm = {
   courseDate: undefined,
   courseHour: undefined,
   attachment: undefined,
+  attachmentName: undefined,
   state: undefined
 };
 const data = reactive<PageData<CurriculumForm, CurriculumQuery>>({
@@ -259,9 +260,6 @@ const getList = async () => {
   loading.value = true;
   const res = await listCurriculum(queryParams.value);
   curriculumList.value = res.rows;
-  for (const row of curriculumList.value) {
-    row.fileName = await getFileName(row.attachment);
-  }
   total.value = res.total;
   loading.value = false;
 };
@@ -319,6 +317,7 @@ const submitForm = () => {
   curriculumFormRef.value?.validate(async (valid: boolean) => {
     if (valid) {
       buttonLoading.value = true;
+      form.value.attachmentName = await getFileName(form.value.attachment);
       if (form.value.id) {
         await updateCurriculum(form.value).finally(() => (buttonLoading.value = false));
       } else {
@@ -334,7 +333,7 @@ const submitForm = () => {
 /** 删除按钮操作 */
 const handleDelete = async (row?: CurriculumVO) => {
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm('是否确认删除课堂教学编号为"' + _ids + '"的数据项？').finally(() => (loading.value = false));
+  await proxy?.$modal.confirm('是否确认删除该教学工作量').finally(() => (loading.value = false));
   await delCurriculum(_ids);
   proxy?.$modal.msgSuccess('删除成功');
   await getList();
@@ -419,7 +418,7 @@ const handleDownload = (row: CurriculumVO) => {
 /** 查询OSS对象名字 */
 const getFileName = async (row: string | number) => {
   const response = await listByIds(row);
-  console.log(response.data.at(0).originalName);
+  //console.log(response.data);
   return response.data.at(0).originalName;
 };
 

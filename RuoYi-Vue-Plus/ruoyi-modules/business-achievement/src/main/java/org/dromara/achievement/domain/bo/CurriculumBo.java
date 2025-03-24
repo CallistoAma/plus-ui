@@ -76,6 +76,12 @@ public class CurriculumBo extends BaseEntity {
     private String attachment;
 
     /**
+     * 附件名
+     */
+    @NotBlank(message = "附件不能为空", groups = { AddGroup.class, EditGroup.class })
+    private String attachmentName;
+
+    /**
      * 状态
      */
     private Long state;

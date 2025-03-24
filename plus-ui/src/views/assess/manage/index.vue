@@ -135,7 +135,7 @@
       </el-form>
       <template #footer>
         <el-button @click="issueDialog.visible = false">取消</el-button>
-        <el-button type="primary" @click="issueAssess(assessIds)">确认</el-button>
+        <el-button type="primary" @click="issueAssess(assessIds, selectedUserIds)">确认</el-button>
       </template>
     </el-dialog>
   </div>
@@ -169,6 +169,7 @@ const dialog = reactive<DialogOption>({
 });
 const checkAll = ref(false);
 const selectedOptions = ref<UserVO[]>([]);
+const selectedUserIds = computed(() => selectedOptions.value.map((user) => user.userId));
 const userOptions = ref<UserVO[]>([]);
 
 const assessIds = ref<string | number | (string | number)[]>([]);
@@ -284,8 +285,8 @@ const handleIssue = async (row?: ManageVO) => {
   issueDialog.title = '发布考核';
 };
 
-const issueAssess = async (id: string | number | (string | number)[]) => {
-  await issueAssessManage(id);
+const issueAssess = async (assessId: string | number, userIds: string | number | (string | number)[]) => {
+  await issueAssessManage(assessId, userIds);
   proxy?.$modal.msgSuccess('操作成功');
   await getList();
   issueDialog.visible = false;

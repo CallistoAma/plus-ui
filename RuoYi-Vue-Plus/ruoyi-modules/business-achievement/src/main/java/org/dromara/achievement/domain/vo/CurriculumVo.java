@@ -77,8 +77,13 @@ public class CurriculumVo implements Serializable {
     /**
      * 附件
      */
-    @ExcelProperty(value = "附件")
     private String attachment;
+
+    /**
+     * 附件名
+     */
+    @ExcelProperty(value = "附件")
+    private String attachmentName;
 
     /**
      * 状态

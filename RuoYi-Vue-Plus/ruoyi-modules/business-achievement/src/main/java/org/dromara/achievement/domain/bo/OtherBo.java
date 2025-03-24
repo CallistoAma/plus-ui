@@ -1,5 +1,6 @@
 package org.dromara.achievement.domain.bo;
 
+import com.alibaba.excel.annotation.ExcelProperty;
 import org.dromara.achievement.domain.Other;
 import org.dromara.common.mybatis.core.domain.BaseEntity;
 import org.dromara.common.core.validate.AddGroup;
@@ -63,6 +64,10 @@ public class OtherBo extends BaseEntity {
     @NotBlank(message = "附件不能为空", groups = { AddGroup.class, EditGroup.class })
     private String attachment;
 
+    /**
+     * 附件名
+     */
+    private String attachmentName;
 
     /**
      * 状态

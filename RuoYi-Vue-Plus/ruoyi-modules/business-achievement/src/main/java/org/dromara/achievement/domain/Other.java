@@ -1,5 +1,6 @@
 package org.dromara.achievement.domain;
 
+import com.alibaba.excel.annotation.ExcelProperty;
 import org.dromara.common.mybatis.core.domain.BaseEntity;
 import com.baomidou.mybatisplus.annotation.*;
 import lombok.Data;
@@ -58,6 +59,10 @@ public class Other extends BaseEntity {
      */
     private String attachment;
 
+    /**
+     * 附件名
+     */
+    private String attachmentName;
 
     /**
      * 状态
