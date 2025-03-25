@@ -25,14 +25,21 @@
         <el-table-column v-if="true" label="单位" align="center" prop="organization" />
         <el-table-column label="教工编号" align="center" prop="staffId" />
         <el-table-column label="姓名" align="center" prop="name" />
-        <el-table-column label="性别" align="center" prop="gender" />
-        <el-table-column label="受聘职称" align="center" prop="jobTitle" />
-        <el-table-column label="考核状态" align="center" prop="assessState">
+        <el-table-column label="性别" align="center" prop="gender">
           <template #default="scope">
-            <el-tag :type="'info'">
-              {{ scope.row.assessState }}
-            </el-tag>
+            <dict-tag :options="sys_user_sex" :value="scope.row.gender" />
           </template>
+        </el-table-column>
+        <el-table-column label="受聘职称" align="center" prop="teachingPosition" />
+        <el-table-column label="考核状态" align="center" prop="assessStatus">
+          <template #default="scope">
+            <dict-tag :options="assess_state" :value="scope.row.assessStatus" />
+          </template>
+          <!--          <template #default="scope">-->
+          <!--            <el-tag :type="'info'">-->
+          <!--              {{ scope.row.assessState }}-->
+          <!--            </el-tag>-->
+          <!--          </template>-->
         </el-table-column>
         <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
@@ -54,12 +61,15 @@
 <script setup name="Manage" lang="ts">
 import { listManage, getManage, delManage, addManage, updateManage, issueAssessManage } from '@/api/assess/manage';
 import { ManageVO, ManageQuery, ManageForm, assessDetailVO } from '@/api/assess/manage/types';
+import { getAssessUser } from '@/api/assess/detail';
+import { useRoute } from 'vue-router';
+import { AssessUserVO } from '@/api/assess/detail/types';
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
-const { assess_type } = toRefs<any>(proxy?.useDict('assess_type'));
+const { sys_user_sex } = toRefs<any>(proxy?.useDict('sys_user_sex'));
 const { assess_state } = toRefs<any>(proxy?.useDict('assess_state'));
 
-const assessDetailList = ref<assessDetailVO[]>([]);
+const assessDetailList = ref<AssessUserVO[]>([]);
 const buttonLoading = ref(false);
 const loading = ref(true);
 const showSearch = ref(true);
@@ -67,7 +77,7 @@ const ids = ref<Array<string | number>>([]);
 const single = ref(true);
 const multiple = ref(true);
 const total = ref(0);
-
+const router = useRoute();
 const queryFormRef = ref<ElFormInstance>();
 const manageFormRef = ref<ElFormInstance>();
 
@@ -136,11 +146,13 @@ const data = reactive<PageData<ManageForm, ManageQuery>>({
 
 const { queryParams, form, rules } = toRefs(data);
 
-/** 查询考核列表 */
+//获取该考核下的所有用户信息
 const getList = async () => {
   loading.value = true;
-  assessDetailList.value = deadData.value;
-  total.value = true;
+  const res = await getAssessUser(router.query.id, queryParams);
+  console.log(res.rows);
+  assessDetailList.value = res.rows;
+  total.value = res.total;
   loading.value = false;
 };
 
@@ -170,7 +182,7 @@ const resetQuery = () => {
 };
 
 /** 多选框选中数据 */
-const handleSelectionChange = (selection: ManageVO[]) => {
+const handleSelectionChange = (selection: AssessUserVO[]) => {
   ids.value = selection.map((item) => item.id);
   single.value = selection.length != 1;
   multiple.value = !selection.length;

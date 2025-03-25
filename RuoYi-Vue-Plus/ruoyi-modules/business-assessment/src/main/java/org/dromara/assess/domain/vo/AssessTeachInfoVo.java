@@ -45,19 +45,19 @@ public class AssessTeachInfoVo implements Serializable {
      * 课堂教学
      */
     @ExcelProperty(value = "课堂教学")
-    private JSON info1;
+    private JSON curriculum;
 
     /**
      * 课外教学
      */
     @ExcelProperty(value = "课外教学")
-    private JSON info2;
+    private JSON extra;
 
     /**
      * 其他教学
      */
     @ExcelProperty(value = "其他教学")
-    private JSON info3;
+    private JSON other;
 
 
 }

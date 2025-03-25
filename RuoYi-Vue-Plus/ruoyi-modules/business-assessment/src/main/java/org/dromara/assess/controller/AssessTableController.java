@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.constraints.*;
 import cn.dev33.satoken.annotation.SaCheckPermission;
+import org.dromara.assess.domain.vo.AssessUserInfoVo;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.validation.annotation.Validated;
 import org.dromara.common.idempotent.annotation.RepeatSubmit;
@@ -114,16 +115,6 @@ public class AssessTableController extends BaseController {
         return toAjax(assessTableService.issueAssessByIds(List.of(userIds), assessId,true));
     }
 
-    /**
-     * 查看该用户下的考核
-     */
-    @SaCheckPermission("assess:manage:user:list")
-
-    @GetMapping("/list/{userId}")
-    public TableDataInfo<AssessTableVo> listMyAssessmentById(@NotEmpty(message = "主键不能为空")
-                             @PathVariable Long userId,PageQuery pageQuery) {
-        return assessTableService.queryListByUserId(userId,pageQuery);
-    }
 
 
 }

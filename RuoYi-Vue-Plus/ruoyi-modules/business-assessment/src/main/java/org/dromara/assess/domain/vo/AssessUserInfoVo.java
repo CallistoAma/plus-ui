@@ -36,6 +36,22 @@ public class AssessUserInfoVo implements Serializable {
      */
     private Long userId;
 
+
+    /**
+     * 考核详情id
+     */
+    private Long detailId;
+
+    /**
+     * 教工号
+     */
+    private String staffId;
+
+    /**
+     * 考核状态
+     */
+    private Long assessStatus;
+
     /**
      * 单位
      */

@@ -6,6 +6,8 @@ import org.dromara.assess.domain.vo.*;
 import org.dromara.assess.mapper.AssessAchievementInfoMapper;
 import org.dromara.assess.mapper.AssessSelfAppraiseMapper;
 import org.dromara.assess.mapper.AssessTeachInfoMapper;
+import org.dromara.common.mybatis.core.page.PageQuery;
+import org.dromara.common.mybatis.core.page.TableDataInfo;
 
 /**
  * 考核填写Service接口
@@ -30,6 +32,20 @@ public interface IAssessDetailService {
      */
     AssessDetailVo queryDetailById(Long id);
 
+    /**
+     * 查看该用户的所有考核
+     *
+     * @param userId     当前用户
+     * @return 该用户关联的考核列表
+     */
+    public TableDataInfo<AssessTableVo> queryListByUserId(Long userId, PageQuery pageQuery);
 
+    /**
+     * 查看该考核的所有用户
+     *
+     * @param assessId     当前考核
+     * @return 该考核关联的所有用户列表
+     */
+    public TableDataInfo<AssessUserInfoVo> queryListByAssessId(Long assessId, PageQuery pageQuery);
 
 }

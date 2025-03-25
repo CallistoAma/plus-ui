@@ -260,6 +260,7 @@ const getList = async () => {
   loading.value = true;
   const res = await listCurriculum(queryParams.value);
   curriculumList.value = res.rows;
+  console.log(curriculumList.value);
   total.value = res.total;
   loading.value = false;
 };

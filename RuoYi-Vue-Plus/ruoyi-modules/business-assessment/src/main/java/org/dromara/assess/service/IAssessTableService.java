@@ -2,6 +2,7 @@ package org.dromara.assess.service;
 
 import org.dromara.assess.domain.vo.AssessTableVo;
 import org.dromara.assess.domain.bo.AssessTableBo;
+import org.dromara.assess.domain.vo.AssessUserInfoVo;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
 import org.dromara.common.mybatis.core.page.PageQuery;
 
@@ -76,12 +77,5 @@ public interface IAssessTableService {
      */
     public Boolean issueAssessByIds(Collection<Long> userIds, Long assessId, Boolean isValid);
 
-    /**
-     * 校验并发布考核
-     *
-     * @param userId     当前用户
-     * @return 该用户关联的考核列表
-     */
-    public TableDataInfo<AssessTableVo> queryListByUserId(Long userId, PageQuery pageQuery);
 
 }

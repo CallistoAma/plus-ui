@@ -9,6 +9,7 @@ import cn.dev33.satoken.annotation.SaCheckPermission;
 import org.dromara.assess.domain.AssessDetail;
 import org.dromara.assess.domain.bo.AssessDetailBo;
 import org.dromara.assess.domain.vo.AssessDetailVo;
+import org.dromara.assess.domain.vo.AssessUserInfoVo;
 import org.dromara.assess.service.IAssessDetailService;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.validation.annotation.Validated;
@@ -63,6 +64,26 @@ public class AssessDetailController extends BaseController {
         return R.ok(assessDetailService.queryDetailById(id));
     }
 
+    /**
+     * 查看该用户下的考核
+     */
+    @SaCheckPermission("assess:detail:user:list")
 
+    @GetMapping("/list/assessments/{userId}")
+    public TableDataInfo<AssessTableVo> listMyAssessmentById(@NotEmpty(message = "主键不能为空")
+                                                             @PathVariable Long userId,PageQuery pageQuery) {
+        return assessDetailService.queryListByUserId(userId,pageQuery);
+    }
+
+    /**
+     * 查看该考核下的所有用户
+     */
+    @SaCheckPermission("assess:detail:assess:list")
+
+    @GetMapping("/list/users/{assessId}")
+    public TableDataInfo<AssessUserInfoVo> listUsersByAssessId(@NotNull(message = "主键不能为空")
+                                                               @PathVariable Long assessId, PageQuery pageQuery) {
+        return assessDetailService.queryListByAssessId(assessId,pageQuery);
+    }
 
 }

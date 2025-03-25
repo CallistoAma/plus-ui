@@ -1,18 +1,18 @@
 package org.dromara.assess.service.impl;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import lombok.RequiredArgsConstructor;
 import org.dromara.assess.domain.*;
 import org.dromara.assess.domain.bo.*;
-import org.dromara.assess.domain.vo.AssessAchievementInfoVo;
-import org.dromara.assess.domain.vo.AssessDetailVo;
-import org.dromara.assess.domain.vo.AssessPersonInfoVo;
-import org.dromara.assess.domain.vo.AssessTeachInfoVo;
+import org.dromara.assess.domain.vo.*;
 import org.dromara.assess.mapper.*;
 import org.dromara.assess.service.IAssessDetailService;
 import org.dromara.common.core.exception.ServiceException;
 import org.dromara.common.core.utils.MapstructUtils;
 import org.dromara.common.mybatis.core.mapper.BaseMapperPlus;
+import org.dromara.common.mybatis.core.page.PageQuery;
+import org.dromara.common.mybatis.core.page.TableDataInfo;
 import org.springframework.stereotype.Service;
 
 import java.lang.reflect.Method;
@@ -124,5 +124,29 @@ public class AssessDetailServiceImpl implements IAssessDetailService {
         result.setAssessSelfAppraise(selfAppraise);
         result.setTeach(teachInfo);
         return result;
+    }
+
+    /**
+     * 查看用户的所有考核
+     *
+     * @param userId     当前用户
+     * @return 考核列表
+     */
+    @Override
+    public TableDataInfo<AssessTableVo> queryListByUserId(Long userId, PageQuery pageQuery){
+        IPage<AssessTableVo> result = detailMapper.selectDetailWithUserId(pageQuery.build(), userId);
+        return TableDataInfo.build(result);
+    }
+
+    /**
+     * 查看该考核的所有用户
+     *
+     * @param assessId     当前考核
+     * @return 考核列表
+     */
+    @Override
+    public TableDataInfo<AssessUserInfoVo> queryListByAssessId(Long assessId, PageQuery pageQuery) {
+        IPage<AssessUserInfoVo> result = detailMapper.selectDetailWithAssessId(pageQuery.build(), assessId);
+        return TableDataInfo.build(result);
     }
 }

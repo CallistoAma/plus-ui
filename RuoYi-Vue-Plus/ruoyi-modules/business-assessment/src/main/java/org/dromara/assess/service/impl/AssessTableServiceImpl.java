@@ -3,6 +3,7 @@ package org.dromara.assess.service.impl;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import org.dromara.assess.domain.AssessDetail;
+import org.dromara.assess.domain.vo.AssessUserInfoVo;
 import org.dromara.assess.mapper.AssessDetailMapper;
 import org.dromara.common.core.exception.ServiceException;
 import org.dromara.common.core.utils.MapstructUtils;
@@ -179,15 +180,5 @@ public class AssessTableServiceImpl implements IAssessTableService {
         return detailMapper.insertBatch(adds) ;
     }
 
-    /**
-     * 查看用户的所有考核
-     *
-     * @param userId     当前用户
-     * @return 考核列表
-     */
-    @Override
-    public TableDataInfo<AssessTableVo> queryListByUserId(Long userId, PageQuery pageQuery){
-        IPage<AssessTableVo> result = detailMapper.selectWithJoin(pageQuery.build(), userId);
-        return TableDataInfo.build(result);
-    }
+
 }
