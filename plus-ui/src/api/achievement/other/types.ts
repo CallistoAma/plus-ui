@@ -35,14 +35,14 @@ export interface OtherVO {
   attachment: string;
 
   /**
+   * 附件名
+   */
+  attachmentName?: string;
+
+  /**
    * 状态
    */
   state?: string;
-
-  /**
-   * 文件名
-   */
-  fileName: string;
 }
 
 export interface OtherForm extends BaseEntity {
@@ -80,6 +80,11 @@ export interface OtherForm extends BaseEntity {
    * 附件
    */
   attachment?: string;
+
+  /**
+   * 附件名
+   */
+  attachmentName?: string;
 }
 
 export interface OtherQuery extends PageQuery {

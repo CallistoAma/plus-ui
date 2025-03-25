@@ -68,10 +68,10 @@
         </el-table-column>
         <el-table-column label="认定等级" align="center" prop="productLevel" />
         <el-table-column label="附件" align="center" prop="attachment">
-          <template #default="scope">
+          <template #default="{ row }">
             <el-tooltip content="下载" placement="top">
-              <el-button link type="primary" @click="handleDownload(scope.row)">
-                {{ scope.row.fileName }}
+              <el-button link type="primary" @click="handleDownload(row)">
+                {{ row.attachmentName }}
               </el-button>
             </el-tooltip>
           </template>
@@ -131,7 +131,7 @@
           </el-select>
         </el-form-item>
         <el-form-item label="具体描述" prop="productDecription">
-          <el-input v-model="form.productDecription" placeholder="请输入具体描述" />
+          <el-input v-model="form.productDecription" type="textarea" placeholder="请输入具体描述" />
         </el-form-item>
         <el-form-item label="获得时间" prop="productTime">
           <el-date-picker v-model="form.productTime" clearable type="datetime" value-format="YYYY-MM-DD HH:mm:ss" placeholder="请选择获得时间">
@@ -219,6 +219,7 @@ const initFormData: ProductForm = {
   productTime: undefined,
   productLevel: undefined,
   attachment: undefined,
+  attachmentName: undefined,
   state: undefined
 };
 const data = reactive<PageData<ProductForm, ProductQuery>>({
@@ -249,9 +250,6 @@ const getList = async () => {
   loading.value = true;
   const res = await listProduct(queryParams.value);
   productList.value = res.rows;
-  for (const row of productList.value) {
-    row.fileName = await getFileName(row.attachment);
-  }
   total.value = res.total;
   loading.value = false;
 };
@@ -309,6 +307,7 @@ const submitForm = () => {
   productFormRef.value?.validate(async (valid: boolean) => {
     if (valid) {
       buttonLoading.value = true;
+      form.value.attachmentName = await getFileName(form.value.attachment);
       if (form.value.id) {
         await updateProduct(form.value).finally(() => (buttonLoading.value = false));
       } else {
@@ -324,7 +323,7 @@ const submitForm = () => {
 /** 删除按钮操作 */
 const handleDelete = async (row?: ProductVO) => {
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm('是否确认删除教学成果编号为"' + _ids + '"的数据项？').finally(() => (loading.value = false));
+  await proxy?.$modal.confirm('是否确认删除该教学工作量').finally(() => (loading.value = false));
   await delProduct(_ids);
   proxy?.$modal.msgSuccess('删除成功');
   await getList();
@@ -409,7 +408,6 @@ const handleDownload = (row: ProductVO) => {
 /** 查询OSS对象名字 */
 const getFileName = async (row: string | number) => {
   const response = await listByIds(row);
-  console.log(response.data.at(0).originalName);
   return response.data.at(0).originalName;
 };
 

@@ -102,6 +102,11 @@ export interface CurriculumForm extends BaseEntity {
   attachment?: string;
 
   /**
+   * 附件名
+   */
+  attachmentName?: string;
+
+  /**
    * 状态
    */
   state?: string;
