@@ -48,7 +48,15 @@
       </template>
 
       <el-table v-loading="loading" :data="manageList" @selection-change="handleSelectionChange">
-        <el-table-column type="selection" width="55" align="center" />
+        <el-table-column type="selection" width="40" align="center" />
+        <el-table-column label="考核名称" align="center" prop="assessName" />
+        <el-table-column label="考核描述" min-width="250" align="left" prop="assessDescription">
+          <template #default="{ row }">
+            <div style="white-space: pre-line">
+              {{ row.assessDescription }}
+            </div>
+          </template>
+        </el-table-column>
         <el-table-column label="考核类型" align="center" prop="assessType">
           <template #default="scope">
             <dict-tag :options="assess_type" :value="scope.row.assessType" />
@@ -92,6 +100,12 @@
     <!-- 添加或修改考核对话框 -->
     <el-dialog v-model="dialog.visible" :title="dialog.title" width="500px" append-to-body>
       <el-form ref="manageFormRef" :model="form" :rules="rules" label-width="80px">
+        <el-form-item label="考核名称" prop="assessName">
+          <el-input v-model="form.assessName" placeholder="请输入考核名称" />
+        </el-form-item>
+        <el-form-item label="考核描述" prop="assessDescription">
+          <el-input v-model="form.assessDescription" type="textarea" placeholder="请输入考核名称" />
+        </el-form-item>
         <el-form-item label="考核类型" prop="assessType">
           <el-select v-model="form.assessType" placeholder="请选择考核类型">
             <el-option v-for="dict in assess_type" :key="dict.value" :label="dict.label" :value="parseInt(dict.value)"></el-option>
@@ -122,7 +136,7 @@
         <!-- 选项列表，垂直排列 -->
         <el-form-item class="options-container" prop="userId">
           <el-checkbox-group v-model="selectedOptions" @change="handleCheckedChange">
-            <el-checkbox v-for="user in userOptions" :key="user.userId" :label="user.nickName" :value="user.userId" class="option-item">
+            <el-checkbox v-for="user in userOptions" :key="user.userId" :label="user.nickName" :value="user" class="option-item">
               {{ user.nickName }}
             </el-checkbox>
           </el-checkbox-group>
@@ -135,7 +149,7 @@
       </el-form>
       <template #footer>
         <el-button @click="issueDialog.visible = false">取消</el-button>
-        <el-button type="primary" @click="issueAssess(assessIds)">确认</el-button>
+        <el-button type="primary" @click="issueAssess(assessIds, selectedUserIds)">确认</el-button>
       </template>
     </el-dialog>
   </div>
@@ -146,6 +160,7 @@ import { listManage, getManage, delManage, addManage, updateManage, issueAssessM
 import { ManageVO, ManageQuery, ManageForm } from '@/api/assess/manage/types';
 import { UserVO } from '@/api/system/user/types';
 import api from '@/api/system/user';
+import { getAssessUser } from '@/api/assess/detail';
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 const { assess_type } = toRefs<any>(proxy?.useDict('assess_type'));
@@ -169,6 +184,7 @@ const dialog = reactive<DialogOption>({
 });
 const checkAll = ref(false);
 const selectedOptions = ref<UserVO[]>([]);
+const selectedUserIds = computed(() => selectedOptions.value.map((user) => user.userId));
 const userOptions = ref<UserVO[]>([]);
 
 const assessIds = ref<string | number | (string | number)[]>([]);
@@ -180,6 +196,8 @@ const issueDialog = reactive<DialogOption>({
 
 const initFormData: ManageForm = {
   id: undefined,
+  assessName: undefined,
+  assessDescription: undefined,
   assessType: undefined,
   startDate: undefined,
   endDate: undefined
@@ -196,6 +214,8 @@ const data = reactive<PageData<ManageForm, ManageQuery>>({
   },
   rules: {
     id: [{ required: true, message: '序号不能为空', trigger: 'blur' }],
+    assessName: [{ required: true, message: '考核名称不能为空', trigger: 'blur' }],
+    assessDescription: [{ required: true, message: '考核描述不能为空', trigger: 'blur' }],
     assessType: [{ required: true, message: '考核类型不能为空', trigger: 'change' }],
     startDate: [{ required: true, message: '开始日期不能为空', trigger: 'blur' }],
     endDate: [{ required: true, message: '截止日期不能为空', trigger: 'blur' }]
@@ -284,8 +304,8 @@ const handleIssue = async (row?: ManageVO) => {
   issueDialog.title = '发布考核';
 };
 
-const issueAssess = async (id: string | number | (string | number)[]) => {
-  await issueAssessManage(id);
+const issueAssess = async (assessId: string | number, userIds: string | number | (string | number)[]) => {
+  await issueAssessManage(assessId, userIds);
   proxy?.$modal.msgSuccess('操作成功');
   await getList();
   issueDialog.visible = false;
@@ -323,7 +343,7 @@ const handleView = (row?: ManageVO) => {
 /** 删除按钮操作 */
 const handleDelete = async (row?: ManageVO) => {
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm('是否确认删除考核编号为"' + _ids + '"的数据项？').finally(() => (loading.value = false));
+  await proxy?.$modal.confirm('是否确认删除该考核').finally(() => (loading.value = false));
   await delManage(_ids);
   proxy?.$modal.msgSuccess('删除成功');
   await getList();
@@ -333,7 +353,6 @@ const handleDelete = async (row?: ManageVO) => {
 const getUserSelect = async () => {
   const res = await api.listUser();
   userOptions.value = res.rows;
-  console.log(res.rows);
 };
 
 /** 导出按钮操作 */

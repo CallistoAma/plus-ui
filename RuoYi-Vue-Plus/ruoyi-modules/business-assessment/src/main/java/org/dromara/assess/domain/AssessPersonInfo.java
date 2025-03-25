@@ -10,7 +10,7 @@ import java.io.Serial;
 import java.util.Date;
 
 /**
- * 考核填写单 assess_detail
+ * 考核个人信息填写单 assess_person_info
  *
  * @author
  * @date 2025-03-03
@@ -38,6 +38,11 @@ public class AssessPersonInfo extends BaseEntity {
      * 用户id
      */
     private Long userId;
+
+    /**
+     * 教工号
+     */
+    private String staffId;
 
     /**
      * 单位

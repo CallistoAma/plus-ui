@@ -42,32 +42,17 @@ public class AssessTeachInfo extends BaseEntity {
     /**
      * 课堂教学
      */
-    private JSON info1;
+    private JSON curriculum;
 
     /**
      * 课外教学
      */
-    private JSON info2;
+    private JSON extra;
 
     /**
      * 其他教学
      */
-    private JSON info3;
-
-    /**
-     * 平台建设
-     */
-    private JSON platformConstruction;
-
-    /**
-     * 知识产权
-     */
-    private JSON intellectualProperty;
-
-    /**
-     * 学会任职
-     */
-    private JSON societyPositions;
+    private JSON other;
 
     /**
      * 删除标志

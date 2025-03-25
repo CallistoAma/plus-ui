@@ -1,7 +1,10 @@
 package org.dromara.achievement.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
+import org.dromara.achievement.domain.Curriculum;
+import org.dromara.achievement.domain.Other;
 import org.dromara.achievement.domain.Product;
+import org.dromara.common.core.exception.ServiceException;
 import org.dromara.common.core.utils.MapstructUtils;
 import org.dromara.common.core.utils.StringUtils;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
@@ -10,6 +13,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import lombok.RequiredArgsConstructor;
+import org.dromara.system.service.impl.SysOssServiceImpl;
 import org.springframework.stereotype.Service;
 import org.dromara.achievement.domain.bo.ProductBo;
 import org.dromara.achievement.domain.vo.ProductVo;
@@ -20,6 +24,7 @@ import org.dromara.achievement.service.ProductService;
 import java.util.List;
 import java.util.Map;
 import java.util.Collection;
+import java.util.stream.Collectors;
 
 /**
  * 教学成果Service业务层处理
@@ -32,7 +37,7 @@ import java.util.Collection;
 public class ProductServiceImpl implements ProductService {
 
     private final ProductMapper baseMapper;
-
+    private final SysOssServiceImpl ossMapper;
     /**
      * 查询教学成果
      *
@@ -114,6 +119,12 @@ public class ProductServiceImpl implements ProductService {
      */
     private void validEntityBeforeSave(Product entity){
         //TODO 做一些数据校验,如唯一约束
+        LambdaQueryWrapper<Product> lqw = Wrappers.lambdaQuery();
+        lqw.eq(StringUtils.isNotBlank(entity.getProductContent()), Product::getProductContent, entity.getProductContent());
+        lqw.eq(entity.getProductTime() != null, Product::getProductTime, entity.getProductTime());
+        List<Product> result = baseMapper.selectList(lqw);
+        if(!result.isEmpty())
+            throw new ServiceException("该教学成果已存在");
     }
 
     /**
@@ -127,6 +138,14 @@ public class ProductServiceImpl implements ProductService {
     public Boolean deleteWithValidByIds(Collection<Long> ids, Boolean isValid) {
         if(isValid){
             //TODO 做一些业务上的校验,判断是否需要校验
+        }
+        List<Long> ossIds = baseMapper.selectByIds(ids)
+            .stream()
+            .map(Product::getAttachment)
+            .map(Long::parseLong)
+            .collect(Collectors.toList());
+        if(!ossIds.isEmpty()){
+            ossMapper.deleteWithValidByIds(ossIds,true);
         }
         return baseMapper.deleteByIds(ids) > 0;
     }

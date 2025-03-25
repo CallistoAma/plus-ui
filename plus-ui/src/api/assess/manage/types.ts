@@ -5,6 +5,16 @@ export interface ManageVO {
   id: string | number;
 
   /**
+   * 考核名称
+   */
+  assessName: string;
+
+  /**
+   * 考核描述
+   */
+  assessDescription: string;
+
+  /**
    * 考核类型
    */
   assessType: number;
@@ -30,6 +40,16 @@ export interface ManageForm extends BaseEntity {
    * 序号
    */
   id?: string | number;
+
+  /**
+   * 考核名称
+   */
+  assessName: string;
+
+  /**
+   * 考核描述
+   */
+  assessDescription: string;
 
   /**
    * 考核类型

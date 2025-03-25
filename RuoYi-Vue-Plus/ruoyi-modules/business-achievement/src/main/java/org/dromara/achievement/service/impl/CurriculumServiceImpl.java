@@ -3,6 +3,7 @@ package org.dromara.achievement.service.impl;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import lombok.extern.slf4j.Slf4j;
 import org.dromara.achievement.domain.bo.CurriculumBo;
+import org.dromara.common.core.exception.ServiceException;
 import org.dromara.common.core.utils.MapstructUtils;
 import org.dromara.common.core.utils.StringUtils;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
@@ -11,15 +12,18 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import lombok.RequiredArgsConstructor;
+import org.dromara.system.service.impl.SysOssServiceImpl;
 import org.springframework.stereotype.Service;
 import org.dromara.achievement.domain.vo.CurriculumVo;
 import org.dromara.achievement.domain.Curriculum;
 import org.dromara.achievement.mapper.CurriculumMapper;
 import org.dromara.achievement.service.CurriculumService;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Collection;
+import java.util.stream.Collectors;
 
 /**
  * 课堂教学Service业务层处理
@@ -33,6 +37,7 @@ import java.util.Collection;
 public class CurriculumServiceImpl implements CurriculumService {
 
     private final CurriculumMapper baseMapper;
+    private final SysOssServiceImpl ossMapper;
 
     /**
      * 查询课堂教学
@@ -118,6 +123,12 @@ public class CurriculumServiceImpl implements CurriculumService {
      */
     private void validEntityBeforeSave(Curriculum entity){
         //TODO 做一些数据校验,如唯一约束
+        LambdaQueryWrapper<Curriculum> lqw = Wrappers.lambdaQuery();
+        lqw.eq(StringUtils.isNotBlank(entity.getCourseName()), Curriculum::getCourseName, entity.getCourseName());
+        lqw.eq(StringUtils.isNotBlank(entity.getCourseSemester()), Curriculum::getCourseSemester, entity.getCourseSemester());
+        List<Curriculum> result = baseMapper.selectList(lqw);
+        if(!result.isEmpty())
+            throw new ServiceException("该课程已存在");
     }
 
     /**
@@ -131,6 +142,14 @@ public class CurriculumServiceImpl implements CurriculumService {
     public Boolean deleteWithValidByIds(Collection<Long> ids, Boolean isValid) {
         if(isValid){
             //TODO 做一些业务上的校验,判断是否需要校验
+        }
+        List<Long> ossIds = baseMapper.selectByIds(ids)
+            .stream()
+            .map(Curriculum::getAttachment)
+            .map(Long::parseLong)
+            .collect(Collectors.toList());
+        if(!ossIds.isEmpty()){
+            ossMapper.deleteWithValidByIds(ossIds,true);
         }
         return baseMapper.deleteByIds(ids) > 0;
     }

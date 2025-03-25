@@ -35,9 +35,9 @@ export interface ExtracurricularVO {
   attachment: string;
 
   /**
-   * 文件名
+   * 附件名
    */
-  fileName: string;
+  attachmentName?: string;
 
   /**
    * 状态
@@ -80,6 +80,11 @@ export interface ExtracurricularForm extends BaseEntity {
    * 附件
    */
   attachment?: string;
+
+  /**
+   * 附件名
+   */
+  attachmentName?: string;
 
   /**
    * 状态

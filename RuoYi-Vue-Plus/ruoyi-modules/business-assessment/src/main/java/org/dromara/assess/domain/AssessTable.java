@@ -37,6 +37,11 @@ public class AssessTable extends BaseEntity {
     private String assessName;
 
     /**
+     * 考核描述
+     */
+    private String assessDescription;
+
+    /**
      * 考核类型
      */
     private Long assessType;

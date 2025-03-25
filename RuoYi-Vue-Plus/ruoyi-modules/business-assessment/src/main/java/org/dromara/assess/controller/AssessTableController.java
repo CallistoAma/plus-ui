@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.constraints.*;
 import cn.dev33.satoken.annotation.SaCheckPermission;
+import org.dromara.assess.domain.vo.AssessUserInfoVo;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.validation.annotation.Validated;
 import org.dromara.common.idempotent.annotation.RepeatSubmit;
@@ -107,10 +108,11 @@ public class AssessTableController extends BaseController {
      * 发布考核
      */
     @SaCheckPermission("assess:manage:issue")
-    @PutMapping("/{ids}/issue")
+    @Log(title = "发布考核", businessType = BusinessType.INSERT)
+    @PutMapping("/issue/{assessId}/{userIds}")
     public R<Void> auditPass(@NotEmpty(message = "主键不能为空")
-                             @PathVariable Long[] ids) {
-        return toAjax(assessTableService.issueAssessByIds(List.of(ids), true));
+                             @PathVariable Long[] userIds,@PathVariable Long assessId) {
+        return toAjax(assessTableService.issueAssessByIds(List.of(userIds), assessId,true));
     }
 
 
