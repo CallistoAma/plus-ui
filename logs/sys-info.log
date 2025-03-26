@@ -1,433 +1,167 @@
-2025-03-20 10:32:26 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
-2025-03-20 10:32:26 [main] INFO  org.dromara.DromaraApplication - Starting DromaraApplication using Java 20.0.1 with PID 3340 (E:\lyr\graduation_project\RuoYi\RuoYi-Vue-Plus\ruoyi-admin\target\classes started by 名称 in E:\lyr\graduation_project\RuoYi)
-2025-03-20 10:32:26 [main] INFO  org.dromara.DromaraApplication - The following 1 profile is active: "dev"
-2025-03-20 10:32:38 [main] INFO  io.undertow.servlet - Initializing Spring embedded WebApplicationContext
-2025-03-20 10:32:39 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource detect P6SPY plugin and enabled it
-2025-03-20 10:32:39 [main] INFO  com.zaxxer.hikari.HikariDataSource - master - Starting...
-2025-03-20 10:32:40 [main] INFO  com.zaxxer.hikari.pool.HikariPool - master - Added connection com.mysql.cj.jdbc.ConnectionImpl@5a983f8a
-2025-03-20 10:32:40 [main] INFO  com.zaxxer.hikari.HikariDataSource - master - Start completed.
-2025-03-20 10:32:40 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource - add a datasource named [slave] success
-2025-03-20 10:32:40 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource - add a datasource named [master] success
-2025-03-20 10:32:40 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource initial loaded [2] datasource,primary datasource named [master]
-2025-03-20 10:32:48 [main] INFO  o.d.common.redis.config.RedisConfig - 初始化 redis 配置
-2025-03-20 10:32:49 [main] INFO  org.redisson.Version - Redisson 3.37.0
-2025-03-20 10:32:54 [main] INFO  o.d.c.core.config.ThreadPoolConfig - ====关闭后台任务任务线程池====
-2025-03-20 10:32:54 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource start closing ....
-2025-03-20 10:32:54 [main] INFO  c.b.d.d.d.DefaultDataSourceDestroyer - dynamic-datasource close the datasource named [slave] success,
-2025-03-20 10:32:54 [main] INFO  com.zaxxer.hikari.HikariDataSource - master - Shutdown initiated...
-2025-03-20 10:32:54 [main] INFO  com.zaxxer.hikari.HikariDataSource - master - Shutdown completed.
-2025-03-20 10:32:54 [main] INFO  c.b.d.d.d.DefaultDataSourceDestroyer - dynamic-datasource close the datasource named [master] success,
-2025-03-20 10:32:54 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource all closed success,bye
-2025-03-20 10:33:23 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
-2025-03-20 10:33:23 [main] INFO  org.dromara.DromaraApplication - Starting DromaraApplication using Java 20.0.1 with PID 26080 (E:\lyr\graduation_project\RuoYi\RuoYi-Vue-Plus\ruoyi-admin\target\classes started by 名称 in E:\lyr\graduation_project\RuoYi)
-2025-03-20 10:33:23 [main] INFO  org.dromara.DromaraApplication - The following 1 profile is active: "dev"
-2025-03-20 10:33:31 [main] INFO  io.undertow.servlet - Initializing Spring embedded WebApplicationContext
-2025-03-20 10:33:32 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource detect P6SPY plugin and enabled it
-2025-03-20 10:33:32 [main] INFO  com.zaxxer.hikari.HikariDataSource - master - Starting...
-2025-03-20 10:33:33 [main] INFO  com.zaxxer.hikari.pool.HikariPool - master - Added connection com.mysql.cj.jdbc.ConnectionImpl@389fad5b
-2025-03-20 10:33:33 [main] INFO  com.zaxxer.hikari.HikariDataSource - master - Start completed.
-2025-03-20 10:33:33 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource - add a datasource named [slave] success
-2025-03-20 10:33:33 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource - add a datasource named [master] success
-2025-03-20 10:33:33 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource initial loaded [2] datasource,primary datasource named [master]
-2025-03-20 10:33:36 [main] INFO  o.d.common.redis.config.RedisConfig - 初始化 redis 配置
-2025-03-20 10:33:36 [main] INFO  org.redisson.Version - Redisson 3.37.0
-2025-03-20 10:33:37 [redisson-netty-1-5] INFO  o.r.connection.ConnectionsHolder - 1 connections initialized for localhost/127.0.0.1:6379
-2025-03-20 10:33:37 [redisson-netty-1-4] INFO  o.r.connection.ConnectionsHolder - 8 connections initialized for localhost/127.0.0.1:6379
-2025-03-20 10:33:39 [main] INFO  o.f.s.b.e.EventRegistryAutoConfiguration - No deployment resources were found for autodeployment
-2025-03-20 10:33:39 [main] INFO  o.d.common.json.config.JacksonConfig - 初始化 jackson 配置
-2025-03-20 10:33:40 [main] INFO  o.f.s.b.ProcessEngineAutoConfiguration - No deployment resources were found for autodeployment
-2025-03-20 10:33:40 [main] INFO  o.f.s.SpringProcessEngineConfiguration - Found 1 Engine Configurators in total:
-2025-03-20 10:33:40 [main] INFO  o.f.s.SpringProcessEngineConfiguration - class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
-2025-03-20 10:33:40 [main] INFO  o.f.s.SpringProcessEngineConfiguration - Executing beforeInit() of class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
-2025-03-20 10:33:42 [main] INFO  o.f.s.SpringProcessEngineConfiguration - Executing configure() of class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
-2025-03-20 10:33:45 [main] INFO  liquibase.changelog - Reading from ruoyi.FLW_EV_DATABASECHANGELOG
-2025-03-20 10:33:45 [main] INFO  liquibase.changelog - Reading from ruoyi.FLW_EV_DATABASECHANGELOG
-2025-03-20 10:33:45 [main] INFO  liquibase.util - UPDATE SUMMARY
-2025-03-20 10:33:45 [main] INFO  liquibase.util - Run:                          0
-2025-03-20 10:33:45 [main] INFO  liquibase.util - Previously run:               3
-2025-03-20 10:33:45 [main] INFO  liquibase.util - Filtered out:                 0
-2025-03-20 10:33:45 [main] INFO  liquibase.util - -------------------------------
-2025-03-20 10:33:45 [main] INFO  liquibase.util - Total change sets:            3
-2025-03-20 10:33:45 [main] INFO  liquibase.util - Update summary generated
-2025-03-20 10:33:46 [main] INFO  liquibase.lockservice - Successfully released change log lock
-2025-03-20 10:33:46 [main] INFO  liquibase.command - Command execution complete
-2025-03-20 10:33:46 [main] INFO  o.f.e.impl.EventRegistryEngineImpl - EventRegistryEngine default created
-2025-03-20 10:33:47 [main] INFO  o.f.engine.impl.ProcessEngineImpl - ProcessEngine default created
-2025-03-20 10:33:47 [main] INFO  o.f.e.impl.cmd.ValidateV5EntitiesCmd - Total of v5 deployments found: 0
-2025-03-20 10:34:06 [main] INFO  io.undertow - starting server: Undertow - 2.3.17.Final
-2025-03-20 10:34:06 [main] INFO  org.xnio - XNIO version 3.8.16.Final
-2025-03-20 10:34:06 [main] INFO  org.xnio.nio - XNIO NIO Implementation Version 3.8.16.Final
-2025-03-20 10:34:06 [main] INFO  org.jboss.threads - JBoss Threads version 3.5.0.Final
-2025-03-20 10:34:06 [main] INFO  org.dromara.DromaraApplication - Started DromaraApplication in 45.066 seconds (process running for 47.613)
-2025-03-20 10:34:07 [main] INFO  o.d.c.sse.listener.SseTopicListener - 初始化SSE主题订阅监听器成功
-2025-03-20 10:34:07 [main] INFO  c.a.s.c.c.init.SnailJobStartListener - snail-job client is preparing to start... v1.1.2
-2025-03-20 10:34:07 [Thread-4] INFO  c.a.s.c.c.r.s.SnailNettyHttpServer - ------> snail-job client remoting server start success, nettype = com.aizuda.snailjob.client.common.rpc.server.SnailNettyHttpServer, port = 28080
-2025-03-20 10:34:08 [main] INFO  c.a.s.c.c.init.SnailJobStartListener - snail-job client started successfully v1.1.2
-2025-03-20 10:34:08 [main] INFO  o.d.s.runner.SystemApplicationRunner - 初始化OSS配置成功
-2025-03-20 10:34:09 [RMI TCP Connection(3)-192.168.1.103] INFO  io.undertow.servlet - Initializing Spring DispatcherServlet 'dispatcherServlet'
-2025-03-20 10:34:17 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/sse/close],无参数
-2025-03-20 10:34:17 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[POST /auth/logout],无参数
-2025-03-20 10:34:18 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /resource/sse/close],耗时:[556]毫秒
-2025-03-20 10:34:18 [XNIO-1 task-4] INFO  o.d.web.listener.UserActionListener - user doLogout, userId:sys_user:1, token:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJsb2dpblR5cGUiOiJsb2dpbiIsImxvZ2luSWQiOiJzeXNfdXNlcjoxIiwicm5TdHIiOiJWV0xPVUVvbDlYM2NYQVBqY2YzT0ZtQUpEaTFOOWR5WSIsImNsaWVudGlkIjoiZTVjZDdlNDg5MWJmOTVkMWQxOTIwNmNlMjRhN2IzMmUiLCJ0ZW5hbnRJZCI6IjAwMDAwMCIsInVzZXJJZCI6MSwidXNlck5hbWUiOiJhZG1pbiIsImRlcHRJZCI6MTAzLCJkZXB0TmFtZSI6IueglOWPkemDqOmXqCIsImRlcHRDYXRlZ29yeSI6IiJ9.Vfq2xxRp44w7QmawI3ltn4cGBIhto8wlDmHPrXf7YwY
-2025-03-20 10:34:18 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[POST /auth/logout],耗时:[626]毫秒
-2025-03-20 10:34:19 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /auth/code],无参数
-2025-03-20 10:34:19 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /auth/tenant/list],无参数
-2025-03-20 10:34:19 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /auth/tenant/list],耗时:[5]毫秒
-2025-03-20 10:34:19 [XNIO-1 task-4] INFO  o.d.c.r.aspectj.RateLimiterAspect - 限制令牌 => 10, 剩余令牌 => 9, 缓存key => 'global:rate_limit:/auth/code:0:0:0:0:0:0:0:1:'
-2025-03-20 10:34:19 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /auth/code],耗时:[376]毫秒
-2025-03-20 10:34:21 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[POST /auth/login],参数类型[json],参数:[{"tenantId":"000000","username":"admin","password":"admin123","rememberMe":false,"uuid":"10afb62dab7f4a9eaf494d4bc25c626b","code":"0","clientId":"e5cd7e4891bf95d1d19206ce24a7b32e","grantType":"password"}]
-2025-03-20 10:34:22 [schedule-pool-1] INFO  o.d.s.s.i.SysLogininforServiceImpl - [0:0:0:0:0:0:0:1]内网IP[admin][Success][登录成功]
-2025-03-20 10:34:22 [XNIO-1 task-4] INFO  o.d.web.listener.UserActionListener - user doLogin, userId:sys_user:1, token:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJsb2dpblR5cGUiOiJsb2dpbiIsImxvZ2luSWQiOiJzeXNfdXNlcjoxIiwicm5TdHIiOiJDR3dTWFpYdFhkalF0ZVZnazZaRVh2bFZwemJhWEdJMiIsImNsaWVudGlkIjoiZTVjZDdlNDg5MWJmOTVkMWQxOTIwNmNlMjRhN2IzMmUiLCJ0ZW5hbnRJZCI6IjAwMDAwMCIsInVzZXJJZCI6MSwidXNlck5hbWUiOiJhZG1pbiIsImRlcHRJZCI6MTAzLCJkZXB0TmFtZSI6IueglOWPkemDqOmXqCIsImRlcHRDYXRlZ29yeSI6IiJ9.tFCMI6fl1UmbIKUHeUJBo58SlMfDsA-9hyzOytgeaNk
-2025-03-20 10:34:22 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[POST /auth/login],耗时:[616]毫秒
-2025-03-20 10:34:22 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/user/getInfo],无参数
-2025-03-20 10:34:22 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/user/getInfo],耗时:[248]毫秒
-2025-03-20 10:34:22 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/menu/getRouters],无参数
-2025-03-20 10:34:22 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/menu/getRouters],耗时:[92]毫秒
-2025-03-20 10:34:24 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /auth/tenant/list],无参数
-2025-03-20 10:34:24 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /auth/tenant/list],耗时:[1]毫秒
-2025-03-20 10:34:24 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/sse],参数类型[param],参数:[{"Authorization":["Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJsb2dpblR5cGUiOiJsb2dpbiIsImxvZ2luSWQiOiJzeXNfdXNlcjoxIiwicm5TdHIiOiJDR3dTWFpYdFhkalF0ZVZnazZaRVh2bFZwemJhWEdJMiIsImNsaWVudGlkIjoiZTVjZDdlNDg5MWJmOTVkMWQxOTIwNmNlMjRhN2IzMmUiLCJ0ZW5hbnRJZCI6IjAwMDAwMCIsInVzZXJJZCI6MSwidXNlck5hbWUiOiJhZG1pbiIsImRlcHRJZCI6MTAzLCJkZXB0TmFtZSI6IueglOWPkemDqOmXqCIsImRlcHRDYXRlZ29yeSI6IiJ9.tFCMI6fl1UmbIKUHeUJBo58SlMfDsA-9hyzOytgeaNk"],"clientid":["e5cd7e4891bf95d1d19206ce24a7b32e"]}]
-2025-03-20 10:34:27 [schedule-pool-2] INFO  o.d.c.sse.core.SseEmitterManager - SSE发送主题订阅消息topic:global:sse session keys:[1] message:欢迎登录RuoYi-Vue-Plus后台管理系统
-2025-03-20 10:34:27 [redisson-3-2] INFO  o.d.c.sse.listener.SseTopicListener - SSE主题订阅收到消息session keys=[1] message=欢迎登录RuoYi-Vue-Plus后台管理系统
-2025-03-20 10:54:58 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/user/getInfo],无参数
-2025-03-20 10:54:59 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/user/getInfo],耗时:[317]毫秒
-2025-03-20 10:54:59 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/menu/getRouters],无参数
-2025-03-20 10:54:59 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/menu/getRouters],耗时:[80]毫秒
-2025-03-20 10:54:59 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /auth/tenant/list],无参数
-2025-03-20 10:54:59 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /auth/tenant/list],耗时:[1]毫秒
-2025-03-20 10:54:59 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/sse],参数类型[param],参数:[{"Authorization":["Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJsb2dpblR5cGUiOiJsb2dpbiIsImxvZ2luSWQiOiJzeXNfdXNlcjoxIiwicm5TdHIiOiJDR3dTWFpYdFhkalF0ZVZnazZaRVh2bFZwemJhWEdJMiIsImNsaWVudGlkIjoiZTVjZDdlNDg5MWJmOTVkMWQxOTIwNmNlMjRhN2IzMmUiLCJ0ZW5hbnRJZCI6IjAwMDAwMCIsInVzZXJJZCI6MSwidXNlck5hbWUiOiJhZG1pbiIsImRlcHRJZCI6MTAzLCJkZXB0TmFtZSI6IueglOWPkemDqOmXqCIsImRlcHRDYXRlZ29yeSI6IiJ9.tFCMI6fl1UmbIKUHeUJBo58SlMfDsA-9hyzOytgeaNk"],"clientid":["e5cd7e4891bf95d1d19206ce24a7b32e"]}]
-2025-03-20 10:55:03 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /workflow/category/list],参数类型[param],参数:[{"pageSize":["10"],"pageNum":["1"]}]
-2025-03-20 10:55:03 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /workflow/category/list],耗时:[110]毫秒
-2025-03-20 10:55:09 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /workflow/processDefinition/list],参数类型[param],参数:[{"pageSize":["10"],"pageNum":["1"]}]
-2025-03-20 10:55:09 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /workflow/category/list],无参数
-2025-03-20 10:55:09 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /workflow/category/list],耗时:[86]毫秒
-2025-03-20 10:55:09 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /workflow/model/list],参数类型[param],参数:[{"pageSize":["10"],"pageNum":["1"]}]
-2025-03-20 10:55:09 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /workflow/category/list],无参数
-2025-03-20 10:55:09 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /workflow/category/list],耗时:[46]毫秒
-2025-03-20 10:55:09 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /workflow/model/list],耗时:[545]毫秒
-2025-03-20 10:55:09 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /workflow/processDefinition/list],耗时:[660]毫秒
-2025-03-20 10:55:10 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /workflow/processDefinition/list],参数类型[param],参数:[{"pageSize":["10"],"pageNum":["1"]}]
-2025-03-20 10:55:10 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /workflow/category/list],无参数
-2025-03-20 10:55:10 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /workflow/category/list],耗时:[103]毫秒
-2025-03-20 10:55:11 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /workflow/processDefinition/list],耗时:[601]毫秒
-2025-03-20 10:55:11 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /workflow/model/list],参数类型[param],参数:[{"pageSize":["10"],"pageNum":["1"]}]
-2025-03-20 10:55:11 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /workflow/category/list],无参数
-2025-03-20 10:55:11 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /workflow/category/list],耗时:[103]毫秒
-2025-03-20 10:55:11 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /workflow/model/list],耗时:[345]毫秒
-2025-03-20 10:55:12 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /workflow/category/list],参数类型[param],参数:[{"pageSize":["10"],"pageNum":["1"]}]
-2025-03-20 10:55:12 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /workflow/category/list],耗时:[86]毫秒
-2025-03-20 11:00:02 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /todolist/announcement/list],参数类型[param],参数:[{"pageSize":["10"],"pageNum":["1"]}]
-2025-03-20 11:00:03 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /todolist/announcement/list],耗时:[279]毫秒
-2025-03-20 11:00:04 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /todolist/recruitType/list],参数类型[param],参数:[{"pageSize":["10"],"pageNum":["1"]}]
-2025-03-20 11:00:04 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /todolist/recruitType/list],耗时:[142]毫秒
-2025-03-20 11:00:05 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /todolist/professorRecruit/list],参数类型[param],参数:[{"pageSize":["10"],"pageNum":["1"]}]
-2025-03-20 11:00:05 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /todolist/professorRecruit/list],耗时:[150]毫秒
-2025-03-20 11:00:07 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /todolist/professorDetail/1],无参数
-2025-03-20 11:00:07 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /todolist/professorDetail/1],耗时:[111]毫秒
-2025-03-20 11:01:13 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[PUT /todolist/professorDetail],参数类型[json],参数:[{"id":1,"name":"教授1","sex":"女","region":"中国","birthDay":"2003-04-23","nationality":"汉族","nativePlace":"福建省厦门市湖里区","phone":"18559283396","email":"2402077254@qq.com","licenseType":"身份证","maritalStatus":"未婚","contactAddress":"厦门大学翔安校区","insider":"否","subject":"临床医学","position":"教授","applyMethod":"正常申请","researchDirection":"无","highestEducation":"大学本科毕业","researchPerformance1":"主动对接国家或地方战略需求，承担科技攻关科研情况","researchPerformance2":"阐述科研业绩中代表性成果的创新点和意义","socialPerformance1":"校内担任社会工作及服务工作情况\r","socialPerformance2":"校外担任社会工作及服务工作情况","socialPerformance3":"从事科技开发、成果推广、科技扶贫等情况及证明材料","socialPerformance4":"重要学术组织任职及重要学术报告","selfIntroduction1":"英语母语水平","selfIntroduction2":"思想端正","selfIntroduction3":"教学科研工作进展顺利","selfIntroduction4":"希望早日当上院长","selfIntroduction5":"本人保证以上填写和提交的所有信息和材料真实、准确，所填入业绩无重复使用问题，并愿意承担由于信息或材料不真实、不准确、业绩重复使用或个人疏漏所引起的一切后果。","educationBackgroundWorkExperience1":"厦门某专科院校","educationBackgroundWorkExperience2":"未知","teachingSituation1":"教学工作进展顺利","teachingSituation2":"与临床医学方向有关的教学项目","teachingSituation3":"全国模范教师奖","researchSituation1":"","researchSituation2":"n篇顶会一作","researchSituation3":"保密","researchSituation4":"无","researchSituation5":"500billion$","researchSituation6":"无","researchSituation7":"无","other1":"没有其他业绩","other2":"当过一年辅导员","other3":"无配偶"}]
-2025-03-20 11:01:13 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[PUT /todolist/professorDetail],耗时:[252]毫秒
-2025-03-20 11:01:40 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/user/profile],无参数
-2025-03-20 11:01:40 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/user/profile],耗时:[262]毫秒
-2025-03-20 11:01:40 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /staff/staffProfile/1],无参数
-2025-03-20 11:01:43 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/user/getInfo],无参数
-2025-03-20 11:01:43 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/user/getInfo],耗时:[183]毫秒
-2025-03-20 11:01:43 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/menu/getRouters],无参数
-2025-03-20 11:01:43 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/menu/getRouters],耗时:[72]毫秒
-2025-03-20 11:01:44 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /auth/tenant/list],无参数
-2025-03-20 11:01:44 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/user/profile],无参数
-2025-03-20 11:01:44 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /auth/tenant/list],耗时:[1]毫秒
-2025-03-20 11:01:44 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/sse],参数类型[param],参数:[{"Authorization":["Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJsb2dpblR5cGUiOiJsb2dpbiIsImxvZ2luSWQiOiJzeXNfdXNlcjoxIiwicm5TdHIiOiJDR3dTWFpYdFhkalF0ZVZnazZaRVh2bFZwemJhWEdJMiIsImNsaWVudGlkIjoiZTVjZDdlNDg5MWJmOTVkMWQxOTIwNmNlMjRhN2IzMmUiLCJ0ZW5hbnRJZCI6IjAwMDAwMCIsInVzZXJJZCI6MSwidXNlck5hbWUiOiJhZG1pbiIsImRlcHRJZCI6MTAzLCJkZXB0TmFtZSI6IueglOWPkemDqOmXqCIsImRlcHRDYXRlZ29yeSI6IiJ9.tFCMI6fl1UmbIKUHeUJBo58SlMfDsA-9hyzOytgeaNk"],"clientid":["e5cd7e4891bf95d1d19206ce24a7b32e"]}]
-2025-03-20 11:01:44 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/user/profile],耗时:[236]毫秒
-2025-03-20 11:01:44 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /staff/staffProfile/1],无参数
-2025-03-20 11:01:58 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/user/getInfo],无参数
-2025-03-20 11:01:59 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/user/getInfo],耗时:[159]毫秒
-2025-03-20 11:01:59 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/menu/getRouters],无参数
-2025-03-20 11:01:59 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/menu/getRouters],耗时:[65]毫秒
-2025-03-20 11:01:59 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/user/profile],无参数
-2025-03-20 11:01:59 [XNIO-1 task-5] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /auth/tenant/list],无参数
-2025-03-20 11:01:59 [XNIO-1 task-5] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /auth/tenant/list],耗时:[1]毫秒
-2025-03-20 11:01:59 [XNIO-1 task-5] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/sse],参数类型[param],参数:[{"Authorization":["Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJsb2dpblR5cGUiOiJsb2dpbiIsImxvZ2luSWQiOiJzeXNfdXNlcjoxIiwicm5TdHIiOiJDR3dTWFpYdFhkalF0ZVZnazZaRVh2bFZwemJhWEdJMiIsImNsaWVudGlkIjoiZTVjZDdlNDg5MWJmOTVkMWQxOTIwNmNlMjRhN2IzMmUiLCJ0ZW5hbnRJZCI6IjAwMDAwMCIsInVzZXJJZCI6MSwidXNlck5hbWUiOiJhZG1pbiIsImRlcHRJZCI6MTAzLCJkZXB0TmFtZSI6IueglOWPkemDqOmXqCIsImRlcHRDYXRlZ29yeSI6IiJ9.tFCMI6fl1UmbIKUHeUJBo58SlMfDsA-9hyzOytgeaNk"],"clientid":["e5cd7e4891bf95d1d19206ce24a7b32e"]}]
-2025-03-20 11:01:59 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/user/profile],耗时:[201]毫秒
-2025-03-20 11:01:59 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /staff/staffProfile/1],无参数
-2025-03-20 11:02:00 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /staff/staffProfile/1],耗时:[19984]毫秒
-2025-03-20 11:02:09 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/user/getInfo],无参数
-2025-03-20 11:02:09 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/user/getInfo],耗时:[153]毫秒
-2025-03-20 11:02:09 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/menu/getRouters],无参数
-2025-03-20 11:02:09 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/menu/getRouters],耗时:[68]毫秒
-2025-03-20 11:02:10 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/user/profile],无参数
-2025-03-20 11:02:10 [XNIO-1 task-5] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /auth/tenant/list],无参数
-2025-03-20 11:02:10 [XNIO-1 task-5] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /auth/tenant/list],耗时:[0]毫秒
-2025-03-20 11:02:10 [XNIO-1 task-5] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/sse],参数类型[param],参数:[{"Authorization":["Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJsb2dpblR5cGUiOiJsb2dpbiIsImxvZ2luSWQiOiJzeXNfdXNlcjoxIiwicm5TdHIiOiJDR3dTWFpYdFhkalF0ZVZnazZaRVh2bFZwemJhWEdJMiIsImNsaWVudGlkIjoiZTVjZDdlNDg5MWJmOTVkMWQxOTIwNmNlMjRhN2IzMmUiLCJ0ZW5hbnRJZCI6IjAwMDAwMCIsInVzZXJJZCI6MSwidXNlck5hbWUiOiJhZG1pbiIsImRlcHRJZCI6MTAzLCJkZXB0TmFtZSI6IueglOWPkemDqOmXqCIsImRlcHRDYXRlZ29yeSI6IiJ9.tFCMI6fl1UmbIKUHeUJBo58SlMfDsA-9hyzOytgeaNk"],"clientid":["e5cd7e4891bf95d1d19206ce24a7b32e"]}]
-2025-03-20 11:02:10 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/user/profile],耗时:[206]毫秒
-2025-03-20 11:02:10 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /staff/staffProfile/1],无参数
-2025-03-20 11:02:16 [XNIO-1 task-5] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/user/getInfo],无参数
-2025-03-20 11:02:16 [XNIO-1 task-5] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/user/getInfo],耗时:[152]毫秒
-2025-03-20 11:02:16 [XNIO-1 task-5] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/menu/getRouters],无参数
-2025-03-20 11:02:16 [XNIO-1 task-5] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/menu/getRouters],耗时:[62]毫秒
-2025-03-20 11:02:17 [XNIO-1 task-5] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/user/profile],无参数
-2025-03-20 11:02:17 [XNIO-1 task-6] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /auth/tenant/list],无参数
-2025-03-20 11:02:17 [XNIO-1 task-6] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /auth/tenant/list],耗时:[0]毫秒
-2025-03-20 11:02:17 [XNIO-1 task-6] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/sse],参数类型[param],参数:[{"Authorization":["Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJsb2dpblR5cGUiOiJsb2dpbiIsImxvZ2luSWQiOiJzeXNfdXNlcjoxIiwicm5TdHIiOiJDR3dTWFpYdFhkalF0ZVZnazZaRVh2bFZwemJhWEdJMiIsImNsaWVudGlkIjoiZTVjZDdlNDg5MWJmOTVkMWQxOTIwNmNlMjRhN2IzMmUiLCJ0ZW5hbnRJZCI6IjAwMDAwMCIsInVzZXJJZCI6MSwidXNlck5hbWUiOiJhZG1pbiIsImRlcHRJZCI6MTAzLCJkZXB0TmFtZSI6IueglOWPkemDqOmXqCIsImRlcHRDYXRlZ29yeSI6IiJ9.tFCMI6fl1UmbIKUHeUJBo58SlMfDsA-9hyzOytgeaNk"],"clientid":["e5cd7e4891bf95d1d19206ce24a7b32e"]}]
-2025-03-20 11:02:17 [XNIO-1 task-5] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/user/profile],耗时:[195]毫秒
-2025-03-20 11:02:17 [XNIO-1 task-5] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /staff/staffProfile/1],无参数
-2025-03-20 11:02:26 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /staff/staffProfile/1],耗时:[42194]毫秒
-2025-03-20 11:02:28 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/user/getInfo],无参数
-2025-03-20 11:02:28 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/user/getInfo],耗时:[176]毫秒
-2025-03-20 11:02:28 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/menu/getRouters],无参数
-2025-03-20 11:02:29 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/menu/getRouters],耗时:[62]毫秒
-2025-03-20 11:02:29 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/user/profile],无参数
-2025-03-20 11:02:29 [XNIO-1 task-6] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /auth/tenant/list],无参数
-2025-03-20 11:02:29 [XNIO-1 task-6] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /auth/tenant/list],耗时:[0]毫秒
-2025-03-20 11:02:29 [XNIO-1 task-6] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/sse],参数类型[param],参数:[{"Authorization":["Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJsb2dpblR5cGUiOiJsb2dpbiIsImxvZ2luSWQiOiJzeXNfdXNlcjoxIiwicm5TdHIiOiJDR3dTWFpYdFhkalF0ZVZnazZaRVh2bFZwemJhWEdJMiIsImNsaWVudGlkIjoiZTVjZDdlNDg5MWJmOTVkMWQxOTIwNmNlMjRhN2IzMmUiLCJ0ZW5hbnRJZCI6IjAwMDAwMCIsInVzZXJJZCI6MSwidXNlck5hbWUiOiJhZG1pbiIsImRlcHRJZCI6MTAzLCJkZXB0TmFtZSI6IueglOWPkemDqOmXqCIsImRlcHRDYXRlZ29yeSI6IiJ9.tFCMI6fl1UmbIKUHeUJBo58SlMfDsA-9hyzOytgeaNk"],"clientid":["e5cd7e4891bf95d1d19206ce24a7b32e"]}]
-2025-03-20 11:02:29 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/user/profile],耗时:[228]毫秒
-2025-03-20 11:02:29 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /staff/staffProfile/1],无参数
-2025-03-20 11:02:51 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /staff/staffProfile/1],耗时:[51215]毫秒
-2025-03-20 11:02:52 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/user/getInfo],无参数
-2025-03-20 11:02:52 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/user/getInfo],耗时:[161]毫秒
-2025-03-20 11:02:52 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/menu/getRouters],无参数
-2025-03-20 11:02:52 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/menu/getRouters],耗时:[63]毫秒
-2025-03-20 11:02:52 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/user/profile],无参数
-2025-03-20 11:02:52 [XNIO-1 task-6] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /auth/tenant/list],无参数
-2025-03-20 11:02:52 [XNIO-1 task-6] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /auth/tenant/list],耗时:[1]毫秒
-2025-03-20 11:02:52 [XNIO-1 task-6] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/sse],参数类型[param],参数:[{"Authorization":["Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJsb2dpblR5cGUiOiJsb2dpbiIsImxvZ2luSWQiOiJzeXNfdXNlcjoxIiwicm5TdHIiOiJDR3dTWFpYdFhkalF0ZVZnazZaRVh2bFZwemJhWEdJMiIsImNsaWVudGlkIjoiZTVjZDdlNDg5MWJmOTVkMWQxOTIwNmNlMjRhN2IzMmUiLCJ0ZW5hbnRJZCI6IjAwMDAwMCIsInVzZXJJZCI6MSwidXNlck5hbWUiOiJhZG1pbiIsImRlcHRJZCI6MTAzLCJkZXB0TmFtZSI6IueglOWPkemDqOmXqCIsImRlcHRDYXRlZ29yeSI6IiJ9.tFCMI6fl1UmbIKUHeUJBo58SlMfDsA-9hyzOytgeaNk"],"clientid":["e5cd7e4891bf95d1d19206ce24a7b32e"]}]
-2025-03-20 11:02:53 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/user/profile],耗时:[210]毫秒
-2025-03-20 11:02:53 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /staff/staffProfile/1],无参数
-2025-03-20 11:03:06 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /staff/staffProfile/1],耗时:[56382]毫秒
-2025-03-20 11:03:15 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/user/getInfo],无参数
-2025-03-20 11:03:15 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/user/getInfo],耗时:[155]毫秒
-2025-03-20 11:03:15 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/menu/getRouters],无参数
-2025-03-20 11:03:15 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/menu/getRouters],耗时:[57]毫秒
-2025-03-20 11:03:16 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/user/profile],无参数
-2025-03-20 11:03:16 [XNIO-1 task-6] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /auth/tenant/list],无参数
-2025-03-20 11:03:16 [XNIO-1 task-6] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /auth/tenant/list],耗时:[0]毫秒
-2025-03-20 11:03:16 [XNIO-1 task-6] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/sse],参数类型[param],参数:[{"Authorization":["Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJsb2dpblR5cGUiOiJsb2dpbiIsImxvZ2luSWQiOiJzeXNfdXNlcjoxIiwicm5TdHIiOiJDR3dTWFpYdFhkalF0ZVZnazZaRVh2bFZwemJhWEdJMiIsImNsaWVudGlkIjoiZTVjZDdlNDg5MWJmOTVkMWQxOTIwNmNlMjRhN2IzMmUiLCJ0ZW5hbnRJZCI6IjAwMDAwMCIsInVzZXJJZCI6MSwidXNlck5hbWUiOiJhZG1pbiIsImRlcHRJZCI6MTAzLCJkZXB0TmFtZSI6IueglOWPkemDqOmXqCIsImRlcHRDYXRlZ29yeSI6IiJ9.tFCMI6fl1UmbIKUHeUJBo58SlMfDsA-9hyzOytgeaNk"],"clientid":["e5cd7e4891bf95d1d19206ce24a7b32e"]}]
-2025-03-20 11:03:16 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/user/profile],耗时:[196]毫秒
-2025-03-20 11:03:16 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /staff/staffProfile/1],无参数
-2025-03-20 11:03:29 [XNIO-1 task-6] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/user/getInfo],无参数
-2025-03-20 11:03:29 [XNIO-1 task-6] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/user/getInfo],耗时:[176]毫秒
-2025-03-20 11:03:29 [XNIO-1 task-5] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /staff/staffProfile/1],耗时:[72577]毫秒
-2025-03-20 11:03:29 [XNIO-1 task-6] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/menu/getRouters],无参数
-2025-03-20 11:03:29 [XNIO-1 task-6] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/menu/getRouters],耗时:[62]毫秒
-2025-03-20 11:03:30 [XNIO-1 task-6] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/user/profile],无参数
-2025-03-20 11:03:30 [XNIO-1 task-5] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /auth/tenant/list],无参数
-2025-03-20 11:03:30 [XNIO-1 task-5] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /auth/tenant/list],耗时:[1]毫秒
-2025-03-20 11:03:30 [XNIO-1 task-5] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/sse],参数类型[param],参数:[{"Authorization":["Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJsb2dpblR5cGUiOiJsb2dpbiIsImxvZ2luSWQiOiJzeXNfdXNlcjoxIiwicm5TdHIiOiJDR3dTWFpYdFhkalF0ZVZnazZaRVh2bFZwemJhWEdJMiIsImNsaWVudGlkIjoiZTVjZDdlNDg5MWJmOTVkMWQxOTIwNmNlMjRhN2IzMmUiLCJ0ZW5hbnRJZCI6IjAwMDAwMCIsInVzZXJJZCI6MSwidXNlck5hbWUiOiJhZG1pbiIsImRlcHRJZCI6MTAzLCJkZXB0TmFtZSI6IueglOWPkemDqOmXqCIsImRlcHRDYXRlZ29yeSI6IiJ9.tFCMI6fl1UmbIKUHeUJBo58SlMfDsA-9hyzOytgeaNk"],"clientid":["e5cd7e4891bf95d1d19206ce24a7b32e"]}]
-2025-03-20 11:03:30 [XNIO-1 task-6] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/user/profile],耗时:[219]毫秒
-2025-03-20 11:03:30 [XNIO-1 task-6] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /staff/staffProfile/1],无参数
-2025-03-20 11:03:52 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /staff/staffProfile/1],耗时:[82924]毫秒
-2025-03-20 11:03:59 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/user/getInfo],无参数
-2025-03-20 11:03:59 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/user/getInfo],耗时:[160]毫秒
-2025-03-20 11:03:59 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/user/getInfo],无参数
-2025-03-20 11:04:00 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/user/getInfo],耗时:[109]毫秒
-2025-03-20 11:04:00 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/menu/getRouters],无参数
-2025-03-20 11:04:00 [XNIO-1 task-5] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/user/getInfo],无参数
-2025-03-20 11:04:00 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/menu/getRouters],耗时:[56]毫秒
-2025-03-20 11:04:00 [XNIO-1 task-5] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/user/getInfo],耗时:[150]毫秒
-2025-03-20 11:04:00 [XNIO-1 task-5] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/menu/getRouters],无参数
-2025-03-20 11:04:00 [XNIO-1 task-5] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/menu/getRouters],耗时:[58]毫秒
-2025-03-20 11:04:01 [XNIO-1 task-5] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/user/profile],无参数
-2025-03-20 11:04:01 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /auth/tenant/list],无参数
-2025-03-20 11:04:01 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /auth/tenant/list],耗时:[10]毫秒
-2025-03-20 11:04:01 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/sse],参数类型[param],参数:[{"Authorization":["Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJsb2dpblR5cGUiOiJsb2dpbiIsImxvZ2luSWQiOiJzeXNfdXNlcjoxIiwicm5TdHIiOiJDR3dTWFpYdFhkalF0ZVZnazZaRVh2bFZwemJhWEdJMiIsImNsaWVudGlkIjoiZTVjZDdlNDg5MWJmOTVkMWQxOTIwNmNlMjRhN2IzMmUiLCJ0ZW5hbnRJZCI6IjAwMDAwMCIsInVzZXJJZCI6MSwidXNlck5hbWUiOiJhZG1pbiIsImRlcHRJZCI6MTAzLCJkZXB0TmFtZSI6IueglOWPkemDqOmXqCIsImRlcHRDYXRlZ29yeSI6IiJ9.tFCMI6fl1UmbIKUHeUJBo58SlMfDsA-9hyzOytgeaNk"],"clientid":["e5cd7e4891bf95d1d19206ce24a7b32e"]}]
-2025-03-20 11:04:01 [XNIO-1 task-5] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/user/profile],耗时:[319]毫秒
-2025-03-20 11:04:01 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /auth/tenant/list],无参数
-2025-03-20 11:04:01 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /auth/tenant/list],耗时:[1]毫秒
-2025-03-20 11:04:01 [XNIO-1 task-5] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /staff/staffProfile/1],无参数
-2025-03-20 11:04:01 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/sse],参数类型[param],参数:[{"Authorization":["Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJsb2dpblR5cGUiOiJsb2dpbiIsImxvZ2luSWQiOiJzeXNfdXNlcjoxIiwicm5TdHIiOiJDR3dTWFpYdFhkalF0ZVZnazZaRVh2bFZwemJhWEdJMiIsImNsaWVudGlkIjoiZTVjZDdlNDg5MWJmOTVkMWQxOTIwNmNlMjRhN2IzMmUiLCJ0ZW5hbnRJZCI6IjAwMDAwMCIsInVzZXJJZCI6MSwidXNlck5hbWUiOiJhZG1pbiIsImRlcHRJZCI6MTAzLCJkZXB0TmFtZSI6IueglOWPkemDqOmXqCIsImRlcHRDYXRlZ29yeSI6IiJ9.tFCMI6fl1UmbIKUHeUJBo58SlMfDsA-9hyzOytgeaNk"],"clientid":["e5cd7e4891bf95d1d19206ce24a7b32e"]}]
-2025-03-20 11:04:04 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/user/profile],无参数
-2025-03-20 11:04:05 [XNIO-1 task-2] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/user/profile],耗时:[238]毫秒
-2025-03-20 11:04:15 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /staff/staffProfile/1],耗时:[82090]毫秒
-2025-03-20 11:04:25 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /staff/staffProfile/1],无参数
-2025-03-20 11:04:37 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /staff/staffProfile/1],耗时:[80656]毫秒
-2025-03-20 11:05:00 [XNIO-1 task-6] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /staff/staffProfile/1],耗时:[89929]毫秒
-2025-03-20 11:05:25 [XNIO-1 task-5] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /staff/staffProfile/1],耗时:[83993]毫秒
-2025-03-20 11:05:42 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /staff/staffProfile/1],耗时:[76630]毫秒
-2025-03-20 11:05:43 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/user/getInfo],无参数
-2025-03-20 11:05:43 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/user/getInfo],耗时:[157]毫秒
-2025-03-20 11:05:43 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/menu/getRouters],无参数
-2025-03-20 11:05:44 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/menu/getRouters],耗时:[55]毫秒
-2025-03-20 11:05:44 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/user/profile],无参数
-2025-03-20 11:05:44 [XNIO-1 task-5] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /auth/tenant/list],无参数
-2025-03-20 11:05:44 [XNIO-1 task-5] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /auth/tenant/list],耗时:[1]毫秒
-2025-03-20 11:05:44 [XNIO-1 task-5] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/sse],参数类型[param],参数:[{"Authorization":["Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJsb2dpblR5cGUiOiJsb2dpbiIsImxvZ2luSWQiOiJzeXNfdXNlcjoxIiwicm5TdHIiOiJDR3dTWFpYdFhkalF0ZVZnazZaRVh2bFZwemJhWEdJMiIsImNsaWVudGlkIjoiZTVjZDdlNDg5MWJmOTVkMWQxOTIwNmNlMjRhN2IzMmUiLCJ0ZW5hbnRJZCI6IjAwMDAwMCIsInVzZXJJZCI6MSwidXNlck5hbWUiOiJhZG1pbiIsImRlcHRJZCI6MTAzLCJkZXB0TmFtZSI6IueglOWPkemDqOmXqCIsImRlcHRDYXRlZ29yeSI6IiJ9.tFCMI6fl1UmbIKUHeUJBo58SlMfDsA-9hyzOytgeaNk"],"clientid":["e5cd7e4891bf95d1d19206ce24a7b32e"]}]
-2025-03-20 11:05:44 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/user/profile],耗时:[193]毫秒
-2025-03-20 11:05:44 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /staff/staffProfile/1],无参数
-2025-03-20 11:06:01 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /staff/staffProfile/1],耗时:[17131]毫秒
-2025-03-20 11:06:02 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/oss/listByIds/1901533447968444417],无参数
-2025-03-20 11:06:25 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /resource/oss/listByIds/1901533447968444417],耗时:[23507]毫秒
-2025-03-20 11:08:35 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[POST /resource/oss/upload],无参数
-2025-03-20 11:08:35 [XNIO-1 task-4] INFO  o.d.common.oss.factory.OssFactory - 创建OSS实例 key => minio
-2025-03-20 11:08:35 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[POST /resource/oss/upload],耗时:[386]毫秒
-2025-03-20 11:08:36 [XNIO-1 task-5] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/oss/listByIds/1902557857856761857],无参数
-2025-03-20 11:08:36 [XNIO-1 task-5] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /resource/oss/listByIds/1902557857856761857],耗时:[101]毫秒
-2025-03-20 11:08:37 [XNIO-1 task-5] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[DELETE /resource/oss/1902557857856761857],无参数
-2025-03-20 11:08:37 [XNIO-1 task-5] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[DELETE /resource/oss/1902557857856761857],耗时:[212]毫秒
-2025-03-20 11:08:47 [XNIO-1 task-5] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[POST /resource/oss/upload],无参数
-2025-03-20 11:08:47 [XNIO-1 task-5] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[POST /resource/oss/upload],耗时:[154]毫秒
-2025-03-20 11:08:47 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/oss/listByIds/1902557905390809090],无参数
-2025-03-20 11:08:47 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /resource/oss/listByIds/1902557905390809090],耗时:[49]毫秒
-2025-03-20 11:08:57 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[PUT /staff/staffProfile],参数类型[json],参数:[{"userId":1,"name":"1","sex":"男","region":"1","birthDay":"2025-03-11","nationality":"1","nativePlace":"1","phone":"1","email":"1","department":"1","maritalStatus":"未婚","contactAddress":"1","insider":"是","picture":"1902557905390809090","status":"1"}]
-2025-03-20 11:08:57 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[PUT /staff/staffProfile],耗时:[156]毫秒
-2025-03-20 11:08:57 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/user/profile],无参数
-2025-03-20 11:08:58 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/user/profile],耗时:[201]毫秒
-2025-03-20 11:08:58 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /staff/staffProfile/1],无参数
-2025-03-20 11:08:58 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /staff/staffProfile/1],耗时:[47]毫秒
-2025-03-20 11:08:58 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/oss/listByIds/1902557905390809090],无参数
-2025-03-20 11:08:58 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /resource/oss/listByIds/1902557905390809090],耗时:[1]毫秒
-2025-03-20 11:12:57 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[POST /resource/oss/upload],无参数
-2025-03-20 11:12:58 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[POST /resource/oss/upload],耗时:[163]毫秒
-2025-03-20 11:12:58 [XNIO-1 task-5] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/oss/listByIds/1902558957439692801],无参数
-2025-03-20 11:12:58 [XNIO-1 task-5] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /resource/oss/listByIds/1902558957439692801],耗时:[91]毫秒
-2025-03-20 11:12:59 [XNIO-1 task-5] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[DELETE /resource/oss/1902558957439692801],无参数
-2025-03-20 11:12:59 [XNIO-1 task-5] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[DELETE /resource/oss/1902558957439692801],耗时:[177]毫秒
-2025-03-20 11:14:37 [XNIO-1 task-5] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[POST /resource/oss/upload],无参数
-2025-03-20 11:14:37 [XNIO-1 task-5] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[POST /resource/oss/upload],耗时:[157]毫秒
-2025-03-20 11:14:37 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/oss/listByIds/1902559374747774977],无参数
-2025-03-20 11:14:37 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /resource/oss/listByIds/1902559374747774977],耗时:[49]毫秒
-2025-03-20 11:14:50 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[PUT /staff/staffProfile],参数类型[json],参数:[{"userId":1,"name":"1","sex":"男","region":"1","birthDay":"2025-03-14","nationality":"1","nativePlace":"1","phone":"1","email":"1","department":"1","maritalStatus":"未婚","contactAddress":"1","insider":"是","picture":"1902559374747774977","status":"1"}]
-2025-03-20 11:14:50 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[PUT /staff/staffProfile],耗时:[139]毫秒
-2025-03-20 11:14:50 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/user/profile],无参数
-2025-03-20 11:14:50 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/user/profile],耗时:[194]毫秒
-2025-03-20 11:14:51 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /staff/staffProfile/1],无参数
-2025-03-20 11:14:51 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /staff/staffProfile/1],耗时:[46]毫秒
-2025-03-20 11:14:51 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/oss/listByIds/1902559374747774977],无参数
-2025-03-20 11:14:51 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /resource/oss/listByIds/1902559374747774977],耗时:[1]毫秒
-2025-03-20 11:15:43 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[POST /resource/oss/upload],无参数
-2025-03-20 11:15:43 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[POST /resource/oss/upload],耗时:[160]毫秒
-2025-03-20 11:15:43 [XNIO-1 task-5] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/oss/listByIds/1902559650519068673],无参数
-2025-03-20 11:15:43 [XNIO-1 task-5] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /resource/oss/listByIds/1902559650519068673],耗时:[87]毫秒
-2025-03-20 11:19:11 [SpringApplicationShutdownHook] INFO  c.a.s.c.c.init.SnailJobCloseListener - snail-job client about to shutdown v1.1.2
-2025-03-20 11:19:11 [Thread-4] INFO  c.a.s.c.c.r.s.SnailNettyHttpServer - --------> snail-job client remoting server stop.
-2025-03-20 11:19:11 [SpringApplicationShutdownHook] INFO  c.a.s.c.c.l.report.AbstractLogReport - AsyncReport Log about to shutdown
-2025-03-20 11:19:11 [SpringApplicationShutdownHook] INFO  c.a.s.c.c.l.report.AbstractLogReport - AsyncReport Log has been shutdown
-2025-03-20 11:19:11 [SpringApplicationShutdownHook] INFO  c.a.s.c.c.init.SnailJobCloseListener - snail-job client closed successfully v1.1.2
-2025-03-20 11:19:11 [SpringApplicationShutdownHook] INFO  io.undertow - stopping server: Undertow - 2.3.17.Final
-2025-03-20 11:19:11 [SpringApplicationShutdownHook] INFO  io.undertow.servlet - Destroying Spring FrameworkServlet 'dispatcherServlet'
-2025-03-20 21:27:33 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
-2025-03-20 21:27:33 [main] INFO  org.dromara.DromaraApplication - Starting DromaraApplication using Java 20.0.1 with PID 15092 (E:\lyr\graduation_project\RuoYi\RuoYi-Vue-Plus\ruoyi-admin\target\classes started by 名称 in E:\lyr\graduation_project\RuoYi)
-2025-03-20 21:27:33 [main] INFO  org.dromara.DromaraApplication - The following 1 profile is active: "dev"
-2025-03-20 21:27:45 [main] INFO  io.undertow.servlet - Initializing Spring embedded WebApplicationContext
-2025-03-20 21:27:47 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource detect P6SPY plugin and enabled it
-2025-03-20 21:27:47 [main] INFO  com.zaxxer.hikari.HikariDataSource - master - Starting...
-2025-03-20 21:27:48 [main] INFO  com.zaxxer.hikari.pool.HikariPool - master - Added connection com.mysql.cj.jdbc.ConnectionImpl@1ead6e20
-2025-03-20 21:27:48 [main] INFO  com.zaxxer.hikari.HikariDataSource - master - Start completed.
-2025-03-20 21:27:48 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource - add a datasource named [slave] success
-2025-03-20 21:27:48 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource - add a datasource named [master] success
-2025-03-20 21:27:48 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource initial loaded [2] datasource,primary datasource named [master]
-2025-03-20 21:27:51 [main] INFO  o.d.common.redis.config.RedisConfig - 初始化 redis 配置
-2025-03-20 21:27:51 [main] INFO  org.redisson.Version - Redisson 3.37.0
-2025-03-20 21:27:51 [redisson-netty-1-5] INFO  o.r.connection.ConnectionsHolder - 1 connections initialized for localhost/127.0.0.1:6379
-2025-03-20 21:27:51 [redisson-netty-1-4] INFO  o.r.connection.ConnectionsHolder - 8 connections initialized for localhost/127.0.0.1:6379
-2025-03-20 21:27:52 [main] INFO  o.f.s.b.e.EventRegistryAutoConfiguration - No deployment resources were found for autodeployment
-2025-03-20 21:27:53 [main] INFO  o.d.common.json.config.JacksonConfig - 初始化 jackson 配置
-2025-03-20 21:27:53 [main] INFO  o.f.s.b.ProcessEngineAutoConfiguration - No deployment resources were found for autodeployment
-2025-03-20 21:27:54 [main] INFO  o.f.s.SpringProcessEngineConfiguration - Found 1 Engine Configurators in total:
-2025-03-20 21:27:54 [main] INFO  o.f.s.SpringProcessEngineConfiguration - class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
-2025-03-20 21:27:54 [main] INFO  o.f.s.SpringProcessEngineConfiguration - Executing beforeInit() of class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
-2025-03-20 21:27:55 [main] INFO  o.f.s.SpringProcessEngineConfiguration - Executing configure() of class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
-2025-03-20 21:27:58 [main] INFO  liquibase.changelog - Reading from ruoyi.FLW_EV_DATABASECHANGELOG
-2025-03-20 21:27:58 [main] INFO  liquibase.changelog - Reading from ruoyi.FLW_EV_DATABASECHANGELOG
-2025-03-20 21:27:58 [main] INFO  liquibase.util - UPDATE SUMMARY
-2025-03-20 21:27:58 [main] INFO  liquibase.util - Run:                          0
-2025-03-20 21:27:58 [main] INFO  liquibase.util - Previously run:               3
-2025-03-20 21:27:58 [main] INFO  liquibase.util - Filtered out:                 0
-2025-03-20 21:27:58 [main] INFO  liquibase.util - -------------------------------
-2025-03-20 21:27:58 [main] INFO  liquibase.util - Total change sets:            3
-2025-03-20 21:27:58 [main] INFO  liquibase.util - Update summary generated
-2025-03-20 21:27:58 [main] INFO  liquibase.lockservice - Successfully released change log lock
-2025-03-20 21:27:58 [main] INFO  liquibase.command - Command execution complete
-2025-03-20 21:27:58 [main] INFO  o.f.e.impl.EventRegistryEngineImpl - EventRegistryEngine default created
-2025-03-20 21:28:00 [main] INFO  o.f.engine.impl.ProcessEngineImpl - ProcessEngine default created
-2025-03-20 21:28:00 [main] INFO  o.f.e.impl.cmd.ValidateV5EntitiesCmd - Total of v5 deployments found: 0
-2025-03-20 21:28:11 [main] INFO  io.undertow - starting server: Undertow - 2.3.17.Final
-2025-03-20 21:28:12 [main] INFO  org.xnio - XNIO version 3.8.16.Final
-2025-03-20 21:28:12 [main] INFO  org.xnio.nio - XNIO NIO Implementation Version 3.8.16.Final
-2025-03-20 21:28:12 [main] INFO  org.jboss.threads - JBoss Threads version 3.5.0.Final
-2025-03-20 21:28:12 [main] INFO  org.dromara.DromaraApplication - Started DromaraApplication in 40.184 seconds (process running for 43.038)
-2025-03-20 21:28:12 [main] INFO  o.d.c.sse.listener.SseTopicListener - 初始化SSE主题订阅监听器成功
-2025-03-20 21:28:12 [main] INFO  c.a.s.c.c.init.SnailJobStartListener - snail-job client is preparing to start... v1.1.2
-2025-03-20 21:28:12 [Thread-4] INFO  c.a.s.c.c.r.s.SnailNettyHttpServer - ------> snail-job client remoting server start success, nettype = com.aizuda.snailjob.client.common.rpc.server.SnailNettyHttpServer, port = 28080
-2025-03-20 21:28:13 [main] INFO  c.a.s.c.c.init.SnailJobStartListener - snail-job client started successfully v1.1.2
-2025-03-20 21:28:13 [main] INFO  o.d.s.runner.SystemApplicationRunner - 初始化OSS配置成功
-2025-03-20 21:34:41 [XNIO-1 task-2] INFO  io.undertow.servlet - Initializing Spring DispatcherServlet 'dispatcherServlet'
-2025-03-20 21:34:42 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/sse/close],无参数
-2025-03-20 21:34:42 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[POST /auth/logout],无参数
-2025-03-20 21:34:43 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /resource/sse/close],耗时:[1003]毫秒
-2025-03-20 21:34:43 [XNIO-1 task-3] INFO  o.d.web.listener.UserActionListener - user doLogout, userId:sys_user:1, token:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJsb2dpblR5cGUiOiJsb2dpbiIsImxvZ2luSWQiOiJzeXNfdXNlcjoxIiwicm5TdHIiOiJDR3dTWFpYdFhkalF0ZVZnazZaRVh2bFZwemJhWEdJMiIsImNsaWVudGlkIjoiZTVjZDdlNDg5MWJmOTVkMWQxOTIwNmNlMjRhN2IzMmUiLCJ0ZW5hbnRJZCI6IjAwMDAwMCIsInVzZXJJZCI6MSwidXNlck5hbWUiOiJhZG1pbiIsImRlcHRJZCI6MTAzLCJkZXB0TmFtZSI6IueglOWPkemDqOmXqCIsImRlcHRDYXRlZ29yeSI6IiJ9.tFCMI6fl1UmbIKUHeUJBo58SlMfDsA-9hyzOytgeaNk
-2025-03-20 21:34:43 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[POST /auth/logout],耗时:[1592]毫秒
-2025-03-20 21:34:45 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /auth/code],无参数
-2025-03-20 21:34:45 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /auth/tenant/list],无参数
-2025-03-20 21:34:45 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /auth/tenant/list],耗时:[8]毫秒
-2025-03-20 21:34:45 [XNIO-1 task-3] INFO  o.d.c.r.aspectj.RateLimiterAspect - 限制令牌 => 10, 剩余令牌 => 9, 缓存key => 'global:rate_limit:/auth/code:0:0:0:0:0:0:0:1:'
-2025-03-20 21:34:45 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /auth/code],耗时:[432]毫秒
-2025-03-20 21:36:01 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[POST /auth/login],参数类型[json],参数:[{"tenantId":"000000","username":"admin","password":"admin123","rememberMe":false,"uuid":"c667fdfc887d472db528191bf087a0b0","code":"10","clientId":"e5cd7e4891bf95d1d19206ce24a7b32e","grantType":"password"}]
-2025-03-20 21:36:01 [schedule-pool-1] INFO  o.d.s.s.i.SysLogininforServiceImpl - [0:0:0:0:0:0:0:1]内网IP[admin][Success][登录成功]
-2025-03-20 21:36:01 [XNIO-1 task-3] INFO  o.d.web.listener.UserActionListener - user doLogin, userId:sys_user:1, token:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJsb2dpblR5cGUiOiJsb2dpbiIsImxvZ2luSWQiOiJzeXNfdXNlcjoxIiwicm5TdHIiOiI0ZjJWSXQ5VFNmcjI1ZFNFc2pnb3NEWEN0YjBXM3pWVCIsImNsaWVudGlkIjoiZTVjZDdlNDg5MWJmOTVkMWQxOTIwNmNlMjRhN2IzMmUiLCJ0ZW5hbnRJZCI6IjAwMDAwMCIsInVzZXJJZCI6MSwidXNlck5hbWUiOiJhZG1pbiIsImRlcHRJZCI6MTAzLCJkZXB0TmFtZSI6IueglOWPkemDqOmXqCIsImRlcHRDYXRlZ29yeSI6IiJ9.spr8wg5kH6dsSvdU63vl6w2sjeoFOHTXHhWaKdeYXb8
-2025-03-20 21:36:01 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[POST /auth/login],耗时:[784]毫秒
-2025-03-20 21:36:01 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/user/getInfo],无参数
-2025-03-20 21:36:02 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/user/getInfo],耗时:[451]毫秒
-2025-03-20 21:36:02 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/menu/getRouters],无参数
-2025-03-20 21:36:02 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/menu/getRouters],耗时:[159]毫秒
-2025-03-20 21:36:03 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /auth/tenant/list],无参数
-2025-03-20 21:36:03 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /auth/tenant/list],耗时:[1]毫秒
-2025-03-20 21:36:03 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/sse],参数类型[param],参数:[{"Authorization":["Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJsb2dpblR5cGUiOiJsb2dpbiIsImxvZ2luSWQiOiJzeXNfdXNlcjoxIiwicm5TdHIiOiI0ZjJWSXQ5VFNmcjI1ZFNFc2pnb3NEWEN0YjBXM3pWVCIsImNsaWVudGlkIjoiZTVjZDdlNDg5MWJmOTVkMWQxOTIwNmNlMjRhN2IzMmUiLCJ0ZW5hbnRJZCI6IjAwMDAwMCIsInVzZXJJZCI6MSwidXNlck5hbWUiOiJhZG1pbiIsImRlcHRJZCI6MTAzLCJkZXB0TmFtZSI6IueglOWPkemDqOmXqCIsImRlcHRDYXRlZ29yeSI6IiJ9.spr8wg5kH6dsSvdU63vl6w2sjeoFOHTXHhWaKdeYXb8"],"clientid":["e5cd7e4891bf95d1d19206ce24a7b32e"]}]
-2025-03-20 21:36:06 [schedule-pool-2] INFO  o.d.c.sse.core.SseEmitterManager - SSE发送主题订阅消息topic:global:sse session keys:[1] message:欢迎登录RuoYi-Vue-Plus后台管理系统
-2025-03-20 21:36:06 [redisson-3-2] INFO  o.d.c.sse.listener.SseTopicListener - SSE主题订阅收到消息session keys=[1] message=欢迎登录RuoYi-Vue-Plus后台管理系统
-2025-03-20 22:04:08 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /todolist/announcement/list],参数类型[param],参数:[{"pageSize":["10"],"pageNum":["1"]}]
-2025-03-20 22:04:09 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /todolist/announcement/list],耗时:[658]毫秒
-2025-03-20 22:11:37 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /todolist/recruitType/list],参数类型[param],参数:[{"pageSize":["10"],"pageNum":["1"]}]
-2025-03-20 22:11:37 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /todolist/recruitType/list],耗时:[168]毫秒
-2025-03-20 22:14:23 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /todolist/professorRecruit/list],参数类型[param],参数:[{"pageSize":["10"],"pageNum":["1"]}]
-2025-03-20 22:14:24 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /todolist/professorRecruit/list],耗时:[170]毫秒
-2025-03-20 22:16:41 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /todolist/professorDetail/1],无参数
-2025-03-20 22:16:41 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /todolist/professorDetail/1],耗时:[144]毫秒
-2025-03-20 22:20:50 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/user/profile],无参数
-2025-03-20 22:20:50 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/user/profile],耗时:[287]毫秒
-2025-03-20 22:20:50 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /staff/staffProfile/1],无参数
-2025-03-20 22:21:16 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /staff/staffProfile/1],耗时:[25616]毫秒
-2025-03-20 22:21:16 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/oss/listByIds/1902559374747774977],无参数
-2025-03-20 22:21:31 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /resource/oss/listByIds/1902559374747774977],耗时:[15723]毫秒
-2025-03-20 22:24:12 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[POST /resource/oss/upload],无参数
-2025-03-20 22:24:13 [XNIO-1 task-3] INFO  o.d.common.oss.factory.OssFactory - 创建OSS实例 key => minio
-2025-03-20 22:24:13 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[POST /resource/oss/upload],耗时:[351]毫秒
-2025-03-20 22:24:13 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/oss/listByIds/1902727883939266561],无参数
-2025-03-20 22:24:13 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /resource/oss/listByIds/1902727883939266561],耗时:[61]毫秒
-2025-03-20 22:24:22 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[PUT /staff/staffProfile],参数类型[json],参数:[{"userId":1,"name":"1","sex":"男","region":"1","birthDay":"2025-03-14","nationality":"1","nativePlace":"1","phone":"1","email":"1","department":"1","maritalStatus":"未婚","contactAddress":"1","insider":"是","picture":"1902727883939266561","status":"1"}]
-2025-03-20 22:24:22 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[PUT /staff/staffProfile],耗时:[192]毫秒
-2025-03-20 22:24:23 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/user/profile],无参数
-2025-03-20 22:24:23 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/user/profile],耗时:[220]毫秒
-2025-03-20 22:24:23 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /staff/staffProfile/1],无参数
-2025-03-20 22:24:23 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /staff/staffProfile/1],耗时:[51]毫秒
-2025-03-20 22:24:24 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/oss/listByIds/1902727883939266561],无参数
-2025-03-20 22:24:24 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /resource/oss/listByIds/1902727883939266561],耗时:[1]毫秒
-2025-03-20 22:27:04 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[POST /resource/oss/upload],无参数
-2025-03-20 22:27:04 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[POST /resource/oss/upload],耗时:[177]毫秒
-2025-03-20 22:27:04 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/oss/listByIds/1902728601932808193],无参数
-2025-03-20 22:27:04 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /resource/oss/listByIds/1902728601932808193],耗时:[56]毫秒
-2025-03-20 22:27:05 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[DELETE /resource/oss/1902728601932808193],无参数
-2025-03-20 22:27:05 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[DELETE /resource/oss/1902728601932808193],耗时:[245]毫秒
-2025-03-20 22:27:08 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[POST /resource/oss/upload],无参数
-2025-03-20 22:27:08 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[POST /resource/oss/upload],耗时:[175]毫秒
-2025-03-20 22:27:09 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/oss/listByIds/1902728619444027394],无参数
-2025-03-20 22:27:09 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /resource/oss/listByIds/1902728619444027394],耗时:[56]毫秒
-2025-03-20 22:28:12 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[PUT /staff/staffProfile],参数类型[json],参数:[{"userId":1,"name":"1","sex":"女","region":"1","birthDay":"2025-02-27","nationality":"1","nativePlace":"1","phone":"1","email":"1","department":"1","maritalStatus":"未婚","contactAddress":"1","insider":"是","picture":"1902728619444027394","status":"1"}]
-2025-03-20 22:28:12 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[PUT /staff/staffProfile],耗时:[163]毫秒
-2025-03-20 22:28:13 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/user/profile],无参数
-2025-03-20 22:28:13 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/user/profile],耗时:[223]毫秒
-2025-03-20 22:28:13 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /staff/staffProfile/1],无参数
-2025-03-20 22:28:13 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /staff/staffProfile/1],耗时:[56]毫秒
-2025-03-20 22:28:14 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/oss/listByIds/1902728619444027394],无参数
-2025-03-20 22:28:14 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /resource/oss/listByIds/1902728619444027394],耗时:[2]毫秒
-2025-03-20 22:42:06 [SpringApplicationShutdownHook] INFO  c.a.s.c.c.init.SnailJobCloseListener - snail-job client about to shutdown v1.1.2
-2025-03-20 22:42:06 [Thread-4] INFO  c.a.s.c.c.r.s.SnailNettyHttpServer - --------> snail-job client remoting server stop.
-2025-03-20 22:42:06 [SpringApplicationShutdownHook] INFO  c.a.s.c.c.l.report.AbstractLogReport - AsyncReport Log about to shutdown
-2025-03-20 22:42:06 [SpringApplicationShutdownHook] INFO  c.a.s.c.c.l.report.AbstractLogReport - AsyncReport Log has been shutdown
-2025-03-20 22:42:06 [SpringApplicationShutdownHook] INFO  c.a.s.c.c.init.SnailJobCloseListener - snail-job client closed successfully v1.1.2
-2025-03-20 22:42:06 [SpringApplicationShutdownHook] INFO  io.undertow - stopping server: Undertow - 2.3.17.Final
-2025-03-20 22:42:06 [SpringApplicationShutdownHook] INFO  io.undertow.servlet - Destroying Spring FrameworkServlet 'dispatcherServlet'
-2025-03-20 22:42:06 [SpringApplicationShutdownHook] INFO  o.d.c.core.config.ThreadPoolConfig - ====关闭后台任务任务线程池====
-2025-03-20 22:42:06 [SpringApplicationShutdownHook] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource start closing ....
-2025-03-20 22:42:06 [SpringApplicationShutdownHook] INFO  c.b.d.d.d.DefaultDataSourceDestroyer - dynamic-datasource close the datasource named [slave] success,
-2025-03-20 22:42:06 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - master - Shutdown initiated...
-2025-03-20 22:42:07 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - master - Shutdown completed.
-2025-03-20 22:42:07 [SpringApplicationShutdownHook] INFO  c.b.d.d.d.DefaultDataSourceDestroyer - dynamic-datasource close the datasource named [master] success,
-2025-03-20 22:42:07 [SpringApplicationShutdownHook] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource all closed success,bye
+2025-03-26 19:37:57 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2025-03-26 19:37:58 [main] INFO  org.dromara.DromaraApplication - Starting DromaraApplication using Java 20.0.1 with PID 18024 (E:\lyr\graduation_project\RuoYi\RuoYi-Vue-Plus\ruoyi-admin\target\classes started by 名称 in E:\lyr\graduation_project\RuoYi)
+2025-03-26 19:37:58 [main] INFO  org.dromara.DromaraApplication - The following 1 profile is active: "dev"
+2025-03-26 19:38:05 [main] INFO  io.undertow.servlet - Initializing Spring embedded WebApplicationContext
+2025-03-26 19:38:05 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource detect P6SPY plugin and enabled it
+2025-03-26 19:38:05 [main] INFO  com.zaxxer.hikari.HikariDataSource - master - Starting...
+2025-03-26 19:38:06 [main] INFO  com.zaxxer.hikari.pool.HikariPool - master - Added connection com.mysql.cj.jdbc.ConnectionImpl@51f31fad
+2025-03-26 19:38:06 [main] INFO  com.zaxxer.hikari.HikariDataSource - master - Start completed.
+2025-03-26 19:38:06 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource - add a datasource named [slave] success
+2025-03-26 19:38:06 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource - add a datasource named [master] success
+2025-03-26 19:38:06 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource initial loaded [2] datasource,primary datasource named [master]
+2025-03-26 19:38:10 [main] INFO  o.d.common.redis.config.RedisConfig - 初始化 redis 配置
+2025-03-26 19:38:11 [main] INFO  org.redisson.Version - Redisson 3.37.0
+2025-03-26 19:38:11 [redisson-netty-1-6] INFO  o.r.connection.ConnectionsHolder - 1 connections initialized for 101.42.41.47/101.42.41.47:6379
+2025-03-26 19:38:12 [redisson-netty-1-3] INFO  o.r.connection.ConnectionsHolder - 8 connections initialized for 101.42.41.47/101.42.41.47:6379
+2025-03-26 19:38:13 [main] INFO  o.f.s.b.e.EventRegistryAutoConfiguration - No deployment resources were found for autodeployment
+2025-03-26 19:38:13 [main] INFO  o.d.common.json.config.JacksonConfig - 初始化 jackson 配置
+2025-03-26 19:38:14 [main] INFO  o.f.s.b.ProcessEngineAutoConfiguration - No deployment resources were found for autodeployment
+2025-03-26 19:38:15 [main] INFO  o.f.s.SpringProcessEngineConfiguration - Found 1 Engine Configurators in total:
+2025-03-26 19:38:15 [main] INFO  o.f.s.SpringProcessEngineConfiguration - class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
+2025-03-26 19:38:15 [main] INFO  o.f.s.SpringProcessEngineConfiguration - Executing beforeInit() of class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
+2025-03-26 19:38:16 [main] INFO  o.f.s.SpringProcessEngineConfiguration - Executing configure() of class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
+2025-03-26 19:38:19 [main] INFO  liquibase.changelog - Reading from ruoyi.FLW_EV_DATABASECHANGELOG
+2025-03-26 19:38:19 [main] INFO  liquibase.changelog - Reading from ruoyi.FLW_EV_DATABASECHANGELOG
+2025-03-26 19:38:20 [main] INFO  liquibase.util - UPDATE SUMMARY
+2025-03-26 19:38:20 [main] INFO  liquibase.util - Run:                          0
+2025-03-26 19:38:20 [main] INFO  liquibase.util - Previously run:               3
+2025-03-26 19:38:20 [main] INFO  liquibase.util - Filtered out:                 0
+2025-03-26 19:38:20 [main] INFO  liquibase.util - -------------------------------
+2025-03-26 19:38:20 [main] INFO  liquibase.util - Total change sets:            3
+2025-03-26 19:38:20 [main] INFO  liquibase.util - Update summary generated
+2025-03-26 19:38:20 [main] INFO  liquibase.lockservice - Successfully released change log lock
+2025-03-26 19:38:20 [main] INFO  liquibase.command - Command execution complete
+2025-03-26 19:38:20 [main] INFO  o.f.e.impl.EventRegistryEngineImpl - EventRegistryEngine default created
+2025-03-26 19:38:21 [main] INFO  o.f.engine.impl.ProcessEngineImpl - ProcessEngine default created
+2025-03-26 19:38:21 [main] INFO  o.f.e.impl.cmd.ValidateV5EntitiesCmd - Total of v5 deployments found: 0
+2025-03-26 19:38:34 [main] INFO  io.undertow - starting server: Undertow - 2.3.17.Final
+2025-03-26 19:38:34 [main] INFO  org.xnio - XNIO version 3.8.16.Final
+2025-03-26 19:38:34 [main] INFO  org.xnio.nio - XNIO NIO Implementation Version 3.8.16.Final
+2025-03-26 19:38:34 [main] INFO  org.jboss.threads - JBoss Threads version 3.5.0.Final
+2025-03-26 19:38:34 [main] INFO  org.dromara.DromaraApplication - Started DromaraApplication in 37.719 seconds (process running for 39.73)
+2025-03-26 19:38:34 [main] INFO  o.d.c.sse.listener.SseTopicListener - 初始化SSE主题订阅监听器成功
+2025-03-26 19:38:34 [main] INFO  c.a.s.c.c.init.SnailJobStartListener - snail-job client is preparing to start... v1.1.2
+2025-03-26 19:38:34 [Thread-4] INFO  c.a.s.c.c.r.s.SnailNettyHttpServer - ------> snail-job client remoting server start success, nettype = com.aizuda.snailjob.client.common.rpc.server.SnailNettyHttpServer, port = 28080
+2025-03-26 19:38:35 [SpringApplicationShutdownHook] INFO  c.a.s.c.c.init.SnailJobCloseListener - snail-job client about to shutdown v1.1.2
+2025-03-26 19:38:35 [Thread-4] INFO  c.a.s.c.c.r.s.SnailNettyHttpServer - --------> snail-job client remoting server stop.
+2025-03-26 19:38:35 [SpringApplicationShutdownHook] INFO  c.a.s.c.c.init.SnailJobCloseListener - snail-job client closed successfully v1.1.2
+2025-03-26 19:38:35 [SpringApplicationShutdownHook] INFO  io.undertow - stopping server: Undertow - 2.3.17.Final
+2025-03-26 19:38:35 [SpringApplicationShutdownHook] INFO  o.d.c.core.config.ThreadPoolConfig - ====关闭后台任务任务线程池====
+2025-03-26 19:38:35 [SpringApplicationShutdownHook] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource start closing ....
+2025-03-26 19:38:35 [SpringApplicationShutdownHook] INFO  c.b.d.d.d.DefaultDataSourceDestroyer - dynamic-datasource close the datasource named [slave] success,
+2025-03-26 19:38:35 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - master - Shutdown initiated...
+2025-03-26 19:38:36 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - master - Shutdown completed.
+2025-03-26 19:38:36 [SpringApplicationShutdownHook] INFO  c.b.d.d.d.DefaultDataSourceDestroyer - dynamic-datasource close the datasource named [master] success,
+2025-03-26 19:38:36 [SpringApplicationShutdownHook] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource all closed success,bye
+2025-03-26 19:38:42 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2025-03-26 19:38:42 [main] INFO  org.dromara.DromaraApplication - Starting DromaraApplication using Java 20.0.1 with PID 25744 (E:\lyr\graduation_project\RuoYi\RuoYi-Vue-Plus\ruoyi-admin\target\classes started by 名称 in E:\lyr\graduation_project\RuoYi)
+2025-03-26 19:38:42 [main] INFO  org.dromara.DromaraApplication - The following 1 profile is active: "dev"
+2025-03-26 19:38:48 [main] INFO  io.undertow.servlet - Initializing Spring embedded WebApplicationContext
+2025-03-26 19:38:48 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource detect P6SPY plugin and enabled it
+2025-03-26 19:38:48 [main] INFO  com.zaxxer.hikari.HikariDataSource - master - Starting...
+2025-03-26 19:38:49 [main] INFO  com.zaxxer.hikari.pool.HikariPool - master - Added connection com.mysql.cj.jdbc.ConnectionImpl@41ad6c00
+2025-03-26 19:38:49 [main] INFO  com.zaxxer.hikari.HikariDataSource - master - Start completed.
+2025-03-26 19:38:49 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource - add a datasource named [slave] success
+2025-03-26 19:38:49 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource - add a datasource named [master] success
+2025-03-26 19:38:49 [main] INFO  c.b.d.d.DynamicRoutingDataSource - dynamic-datasource initial loaded [2] datasource,primary datasource named [master]
+2025-03-26 19:38:52 [main] INFO  o.d.common.redis.config.RedisConfig - 初始化 redis 配置
+2025-03-26 19:38:53 [main] INFO  org.redisson.Version - Redisson 3.37.0
+2025-03-26 19:38:53 [redisson-netty-1-1] INFO  o.r.connection.ConnectionsHolder - 1 connections initialized for 101.42.41.47/101.42.41.47:6379
+2025-03-26 19:38:54 [redisson-netty-1-3] INFO  o.r.connection.ConnectionsHolder - 8 connections initialized for 101.42.41.47/101.42.41.47:6379
+2025-03-26 19:38:55 [main] INFO  o.f.s.b.e.EventRegistryAutoConfiguration - No deployment resources were found for autodeployment
+2025-03-26 19:38:55 [main] INFO  o.d.common.json.config.JacksonConfig - 初始化 jackson 配置
+2025-03-26 19:38:55 [main] INFO  o.f.s.b.ProcessEngineAutoConfiguration - No deployment resources were found for autodeployment
+2025-03-26 19:38:56 [main] INFO  o.f.s.SpringProcessEngineConfiguration - Found 1 Engine Configurators in total:
+2025-03-26 19:38:56 [main] INFO  o.f.s.SpringProcessEngineConfiguration - class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
+2025-03-26 19:38:56 [main] INFO  o.f.s.SpringProcessEngineConfiguration - Executing beforeInit() of class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
+2025-03-26 19:38:57 [main] INFO  o.f.s.SpringProcessEngineConfiguration - Executing configure() of class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
+2025-03-26 19:39:00 [main] INFO  liquibase.changelog - Reading from ruoyi.FLW_EV_DATABASECHANGELOG
+2025-03-26 19:39:00 [main] INFO  liquibase.changelog - Reading from ruoyi.FLW_EV_DATABASECHANGELOG
+2025-03-26 19:39:00 [main] INFO  liquibase.util - UPDATE SUMMARY
+2025-03-26 19:39:00 [main] INFO  liquibase.util - Run:                          0
+2025-03-26 19:39:00 [main] INFO  liquibase.util - Previously run:               3
+2025-03-26 19:39:00 [main] INFO  liquibase.util - Filtered out:                 0
+2025-03-26 19:39:00 [main] INFO  liquibase.util - -------------------------------
+2025-03-26 19:39:00 [main] INFO  liquibase.util - Total change sets:            3
+2025-03-26 19:39:00 [main] INFO  liquibase.util - Update summary generated
+2025-03-26 19:39:00 [main] INFO  liquibase.lockservice - Successfully released change log lock
+2025-03-26 19:39:00 [main] INFO  liquibase.command - Command execution complete
+2025-03-26 19:39:00 [main] INFO  o.f.e.impl.EventRegistryEngineImpl - EventRegistryEngine default created
+2025-03-26 19:39:02 [main] INFO  o.f.engine.impl.ProcessEngineImpl - ProcessEngine default created
+2025-03-26 19:39:02 [main] INFO  o.f.e.impl.cmd.ValidateV5EntitiesCmd - Total of v5 deployments found: 0
+2025-03-26 19:39:14 [main] INFO  io.undertow - starting server: Undertow - 2.3.17.Final
+2025-03-26 19:39:14 [main] INFO  org.xnio - XNIO version 3.8.16.Final
+2025-03-26 19:39:14 [main] INFO  org.xnio.nio - XNIO NIO Implementation Version 3.8.16.Final
+2025-03-26 19:39:14 [main] INFO  org.jboss.threads - JBoss Threads version 3.5.0.Final
+2025-03-26 19:39:14 [main] INFO  org.dromara.DromaraApplication - Started DromaraApplication in 33.487 seconds (process running for 35.521)
+2025-03-26 19:39:14 [main] INFO  o.d.c.sse.listener.SseTopicListener - 初始化SSE主题订阅监听器成功
+2025-03-26 19:39:15 [main] INFO  o.d.s.runner.SystemApplicationRunner - 初始化OSS配置成功
+2025-03-26 19:39:15 [main] INFO  c.a.s.c.c.init.SnailJobStartListener - snail-job client is preparing to start... v1.1.2
+2025-03-26 19:39:15 [Thread-4] INFO  c.a.s.c.c.r.s.SnailNettyHttpServer - ------> snail-job client remoting server start success, nettype = com.aizuda.snailjob.client.common.rpc.server.SnailNettyHttpServer, port = 28080
+2025-03-26 19:39:15 [main] INFO  c.a.s.c.c.init.SnailJobStartListener - snail-job client started successfully v1.1.2
+2025-03-26 19:42:43 [XNIO-1 task-2] INFO  io.undertow.servlet - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-03-26 19:42:43 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/sse/close],无参数
+2025-03-26 19:42:43 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[POST /auth/logout],无参数
+2025-03-26 19:42:43 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /resource/sse/close],耗时:[311]毫秒
+2025-03-26 19:42:43 [XNIO-1 task-4] INFO  o.d.web.listener.UserActionListener - user doLogout, userId:sys_user:1, token:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJsb2dpblR5cGUiOiJsb2dpbiIsImxvZ2luSWQiOiJzeXNfdXNlcjoxIiwicm5TdHIiOiJOOXA5MWRxZEE4RmVFU1JERG5ZaVpCakkyZFBnblFGbSIsImNsaWVudGlkIjoiZTVjZDdlNDg5MWJmOTVkMWQxOTIwNmNlMjRhN2IzMmUiLCJ0ZW5hbnRJZCI6IjAwMDAwMCIsInVzZXJJZCI6MSwidXNlck5hbWUiOiJhZG1pbiIsImRlcHRJZCI6MTAzLCJkZXB0TmFtZSI6IueglOWPkemDqOmXqCIsImRlcHRDYXRlZ29yeSI6IiJ9.LdjIQ9M8euUI50S13Qo5d-iCyBa4LOr0frJq99PpKKU
+2025-03-26 19:42:43 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[POST /auth/logout],耗时:[540]毫秒
+2025-03-26 19:42:44 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /auth/code],无参数
+2025-03-26 19:42:44 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /auth/tenant/list],无参数
+2025-03-26 19:42:44 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /auth/tenant/list],耗时:[4]毫秒
+2025-03-26 19:42:44 [XNIO-1 task-4] INFO  o.d.c.r.aspectj.RateLimiterAspect - 限制令牌 => 10, 剩余令牌 => 9, 缓存key => 'global:rate_limit:/auth/code:0:0:0:0:0:0:0:1:'
+2025-03-26 19:42:44 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /auth/code],耗时:[492]毫秒
+2025-03-26 19:42:54 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[POST /auth/login],参数类型[json],参数:[{"tenantId":"000000","username":"admin","password":"admin123","rememberMe":false,"uuid":"641e0839ba5143819acd8dbcfc049be1","code":"10","clientId":"e5cd7e4891bf95d1d19206ce24a7b32e","grantType":"password"}]
+2025-03-26 19:42:55 [schedule-pool-1] INFO  o.d.s.s.i.SysLogininforServiceImpl - [0:0:0:0:0:0:0:1]内网IP[admin][Success][登录成功]
+2025-03-26 19:42:55 [XNIO-1 task-4] INFO  o.d.web.listener.UserActionListener - user doLogin, userId:sys_user:1, token:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJsb2dpblR5cGUiOiJsb2dpbiIsImxvZ2luSWQiOiJzeXNfdXNlcjoxIiwicm5TdHIiOiJvaDdqQ3pMd1RidnJOMWxKOGNXa1RXNTRuWm5XQzhBOCIsImNsaWVudGlkIjoiZTVjZDdlNDg5MWJmOTVkMWQxOTIwNmNlMjRhN2IzMmUiLCJ0ZW5hbnRJZCI6IjAwMDAwMCIsInVzZXJJZCI6MSwidXNlck5hbWUiOiJhZG1pbiIsImRlcHRJZCI6MTAzLCJkZXB0TmFtZSI6IueglOWPkemDqOmXqCIsImRlcHRDYXRlZ29yeSI6IiJ9.I_KpLglCe0k-5pOVxAz_JhRRmwf6WVxfJYe4huT_gNc
+2025-03-26 19:42:56 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[POST /auth/login],耗时:[1845]毫秒
+2025-03-26 19:42:56 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/user/getInfo],无参数
+2025-03-26 19:42:57 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/user/getInfo],耗时:[1281]毫秒
+2025-03-26 19:42:58 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/menu/getRouters],无参数
+2025-03-26 19:42:58 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/menu/getRouters],耗时:[136]毫秒
+2025-03-26 19:42:58 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /auth/tenant/list],无参数
+2025-03-26 19:42:58 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /auth/tenant/list],耗时:[2]毫秒
+2025-03-26 19:42:59 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/sse],参数类型[param],参数:[{"Authorization":["Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJsb2dpblR5cGUiOiJsb2dpbiIsImxvZ2luSWQiOiJzeXNfdXNlcjoxIiwicm5TdHIiOiJvaDdqQ3pMd1RidnJOMWxKOGNXa1RXNTRuWm5XQzhBOCIsImNsaWVudGlkIjoiZTVjZDdlNDg5MWJmOTVkMWQxOTIwNmNlMjRhN2IzMmUiLCJ0ZW5hbnRJZCI6IjAwMDAwMCIsInVzZXJJZCI6MSwidXNlck5hbWUiOiJhZG1pbiIsImRlcHRJZCI6MTAzLCJkZXB0TmFtZSI6IueglOWPkemDqOmXqCIsImRlcHRDYXRlZ29yeSI6IiJ9.I_KpLglCe0k-5pOVxAz_JhRRmwf6WVxfJYe4huT_gNc"],"clientid":["e5cd7e4891bf95d1d19206ce24a7b32e"]}]
+2025-03-26 19:43:01 [schedule-pool-1] INFO  o.d.c.sse.core.SseEmitterManager - SSE发送主题订阅消息topic:global:sse session keys:[1] message:欢迎登录RuoYi-Vue-Plus后台管理系统
+2025-03-26 19:43:01 [redisson-3-2] INFO  o.d.c.sse.listener.SseTopicListener - SSE主题订阅收到消息session keys=[1] message=欢迎登录RuoYi-Vue-Plus后台管理系统
+2025-03-26 19:43:08 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /todolist/announcement/list],参数类型[param],参数:[{"pageSize":["10"],"pageNum":["1"]}]
+2025-03-26 19:43:08 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /todolist/announcement/list],耗时:[550]毫秒
+2025-03-26 19:43:09 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /todolist/recruitType/list],参数类型[param],参数:[{"pageSize":["10"],"pageNum":["1"]}]
+2025-03-26 19:43:09 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /todolist/recruitType/list],耗时:[179]毫秒
+2025-03-26 19:43:13 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /todolist/professorRecruit/list],参数类型[param],参数:[{"pageSize":["10"],"pageNum":["1"]}]
+2025-03-26 19:43:13 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /todolist/professorRecruit/list],耗时:[166]毫秒
+2025-03-26 19:43:16 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /todolist/professorDetail/1],无参数
+2025-03-26 19:43:16 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /todolist/professorDetail/1],耗时:[108]毫秒
+2025-03-26 19:43:25 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /todolist/professorRecruit/list],参数类型[param],参数:[{"pageSize":["10"],"pageNum":["1"]}]
+2025-03-26 19:43:25 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /todolist/professorRecruit/list],耗时:[152]毫秒
+2025-03-26 19:48:23 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/user/profile],无参数
+2025-03-26 19:48:24 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/user/profile],耗时:[1216]毫秒
+2025-03-26 19:48:25 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /staff/staffProfile/1],无参数
+2025-03-26 19:48:47 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /staff/staffProfile/1],耗时:[22621]毫秒
+2025-03-26 19:48:48 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/oss/listByIds/1902728619444027394],无参数
+2025-03-26 19:49:14 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /resource/oss/listByIds/1902728619444027394],耗时:[26226]毫秒
+2025-03-26 19:49:21 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/user/getInfo],无参数
+2025-03-26 19:49:23 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/user/getInfo],耗时:[1360]毫秒
+2025-03-26 19:49:23 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/menu/getRouters],无参数
+2025-03-26 19:49:23 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/menu/getRouters],耗时:[131]毫秒
+2025-03-26 19:49:23 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /auth/tenant/list],无参数
+2025-03-26 19:49:23 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /auth/tenant/list],耗时:[1]毫秒
+2025-03-26 19:49:23 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/sse],参数类型[param],参数:[{"Authorization":["Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJsb2dpblR5cGUiOiJsb2dpbiIsImxvZ2luSWQiOiJzeXNfdXNlcjoxIiwicm5TdHIiOiJvaDdqQ3pMd1RidnJOMWxKOGNXa1RXNTRuWm5XQzhBOCIsImNsaWVudGlkIjoiZTVjZDdlNDg5MWJmOTVkMWQxOTIwNmNlMjRhN2IzMmUiLCJ0ZW5hbnRJZCI6IjAwMDAwMCIsInVzZXJJZCI6MSwidXNlck5hbWUiOiJhZG1pbiIsImRlcHRJZCI6MTAzLCJkZXB0TmFtZSI6IueglOWPkemDqOmXqCIsImRlcHRDYXRlZ29yeSI6IiJ9.I_KpLglCe0k-5pOVxAz_JhRRmwf6WVxfJYe4huT_gNc"],"clientid":["e5cd7e4891bf95d1d19206ce24a7b32e"]}]
+2025-03-26 19:49:23 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/user/profile],无参数
+2025-03-26 19:49:25 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/user/profile],耗时:[1118]毫秒
+2025-03-26 19:49:25 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /staff/staffProfile/1],无参数
+2025-03-26 19:49:44 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /staff/staffProfile/1],耗时:[19200]毫秒
+2025-03-26 19:49:45 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/oss/listByIds/1902728619444027394],无参数
+2025-03-26 19:50:06 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /resource/oss/listByIds/1902728619444027394],耗时:[21576]毫秒
+2025-03-26 19:50:42 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/user/getInfo],无参数
+2025-03-26 19:50:43 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/user/getInfo],耗时:[1295]毫秒
+2025-03-26 19:50:43 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/menu/getRouters],无参数
+2025-03-26 19:50:43 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/menu/getRouters],耗时:[123]毫秒
+2025-03-26 19:50:44 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /auth/tenant/list],无参数
+2025-03-26 19:50:44 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /auth/tenant/list],耗时:[2]毫秒
+2025-03-26 19:50:44 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /system/user/profile],无参数
+2025-03-26 19:50:44 [XNIO-1 task-4] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/sse],参数类型[param],参数:[{"Authorization":["Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJsb2dpblR5cGUiOiJsb2dpbiIsImxvZ2luSWQiOiJzeXNfdXNlcjoxIiwicm5TdHIiOiJvaDdqQ3pMd1RidnJOMWxKOGNXa1RXNTRuWm5XQzhBOCIsImNsaWVudGlkIjoiZTVjZDdlNDg5MWJmOTVkMWQxOTIwNmNlMjRhN2IzMmUiLCJ0ZW5hbnRJZCI6IjAwMDAwMCIsInVzZXJJZCI6MSwidXNlck5hbWUiOiJhZG1pbiIsImRlcHRJZCI6MTAzLCJkZXB0TmFtZSI6IueglOWPkemDqOmXqCIsImRlcHRDYXRlZ29yeSI6IiJ9.I_KpLglCe0k-5pOVxAz_JhRRmwf6WVxfJYe4huT_gNc"],"clientid":["e5cd7e4891bf95d1d19206ce24a7b32e"]}]
+2025-03-26 19:50:45 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /system/user/profile],耗时:[1139]毫秒
+2025-03-26 19:50:45 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /staff/staffProfile/1],无参数
+2025-03-26 19:51:06 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /staff/staffProfile/1],耗时:[20716]毫秒
+2025-03-26 19:51:07 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]开始请求 => URL[GET /resource/oss/listByIds/1902728619444027394],无参数
+2025-03-26 19:51:27 [XNIO-1 task-3] INFO  o.d.c.w.i.PlusWebInvokeTimeInterceptor - [PLUS]结束请求 => URL[GET /resource/oss/listByIds/1902728619444027394],耗时:[19840]毫秒
