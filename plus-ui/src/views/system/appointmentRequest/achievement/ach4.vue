@@ -1,9 +1,6 @@
 <template>
   <div class="p-2">
-    <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave">
-
-    </transition>
-
+    <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave"> </transition>
 
     <el-card shadow="hover">
       <template #header>
@@ -22,10 +19,10 @@
               删除
             </el-button>
           </el-col>
-          <el-col :span="1.5">
-            <el-button v-hasPermi="['system:tenant:export']" type="warning" plain icon="Download" @click="handleExport">导出</el-button>
-          </el-col>
-          <right-toolbar v-model:showSearch="showSearch" @query-table="getList"></right-toolbar>
+<!--          <el-col :span="1.5">-->
+<!--            <el-button v-hasPermi="['system:tenant:export']" type="warning" plain icon="Download" @click="handleExport">导出</el-button>-->
+<!--          </el-col>-->
+<!--          <right-toolbar v-model:showSearch="showSearch" @query-table="getList"></right-toolbar>-->
         </el-row>
       </template>
 
@@ -39,22 +36,21 @@
         <el-table-column label="项目名称" align="center" width="300" prop="projectName" />
         <el-table-column label="所有完成人" align="center" width="400" prop="primaryContributors" />
 
-        <el-table-column width="150" label="操作" align="center" fixed="right" class-name="small-padding fixed-width">
-          <template #default="scope">
-            <el-tooltip content="修改" placement="top">
-              <el-button v-hasPermi="['system:tenant:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>
-            </el-tooltip>
-            <el-tooltip content="查看投递情况" placement="top">
-              <el-button v-hasPermi="['system:tenant:edit']" link type="primary" icon="Refresh" @click="handleSyncAppointment(scope.row)">
-              </el-button>
-            </el-tooltip>
-            <el-tooltip content="删除" placement="top">
-              <el-button v-hasPermi="['system:tenant:remove']" link type="primary" icon="Delete" @click="handleDelete(scope.row)"></el-button>
-            </el-tooltip>
-          </template>
-        </el-table-column>
+<!--        <el-table-column width="150" label="操作" align="center" fixed="right" class-name="small-padding fixed-width">-->
+<!--          <template #default="scope">-->
+<!--            <el-tooltip content="修改" placement="top">-->
+<!--              <el-button v-hasPermi="['system:tenant:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>-->
+<!--            </el-tooltip>-->
+<!--            <el-tooltip content="查看投递情况" placement="top">-->
+<!--              <el-button v-hasPermi="['system:tenant:edit']" link type="primary" icon="Refresh" @click="handleSyncAward(scope.row)"> </el-button>-->
+<!--            </el-tooltip>-->
+<!--            <el-tooltip content="删除" placement="top">-->
+<!--              <el-button v-hasPermi="['system:tenant:remove']" link type="primary" icon="Delete" @click="handleDelete(scope.row)"></el-button>-->
+<!--            </el-tooltip>-->
+<!--          </template>-->
+<!--        </el-table-column>-->
       </el-table>
-<!--      <pagination v-show="total2 > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total2" />-->
+      <!--      <pagination v-show="total2 > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total2" />-->
     </el-card>
 
     <!-- 添加或修改岗位对话框 -->
@@ -63,10 +59,10 @@
         <el-table-column type="selection" width="55" align="center" fixed />
         <el-table-column label="颁奖日期" align="center" prop="awardDate" />
         <el-table-column label="奖项等级" align="center" prop="level" />
-        <el-table-column label="奖项类型" align="center"  prop="type" />
+        <el-table-column label="奖项类型" align="center" prop="type" />
         <el-table-column label="项目编号" align="center" prop="projectCode" />
         <el-table-column label="项目名称" align="center" width="300" prop="projectName" />
-<!--        <el-table-column label="所有完成人" align="center" width="400" prop="primaryContributors" />-->
+        <!--        <el-table-column label="所有完成人" align="center" width="400" prop="primaryContributors" />-->
         <!--        <el-table-column label="推荐单位" align="center" width="250" prop="recommendOrganization" />-->
       </el-table>
       <template #footer>
@@ -80,24 +76,13 @@
 </template>
 
 <script setup name="Tenant" lang="ts">
-import {
-  listAppointment,
-  getAppointment,
-  delAppointment,
-  addAppointment,
-  updateAppointment,
-  changeAppointmentStatus,
-  syncAppointmentPackage,
-} from '@/api/system/appointment';
-import { AppointmentForm, AppointmentQuery, AppointmentVO } from '@/api/system/appointment/types';
-import router from "@/router";
-import { ref } from "vue";
-import { AwardQuery, AwardVO } from "@/api/achievement/award/types";
-import { getAwardDatas, listAward } from "@/api/achievement/award";
+import router from '@/router';
+import { ref } from 'vue';
+import { AwardForm, AwardQuery, AwardVO } from '@/api/achievement/award/types';
+import { getAwardDatas, listAward } from '@/api/achievement/award';
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 
-const appointmentList = ref<AppointmentVO[]>([]);
 const buttonLoading = ref(false);
 const loading = ref(true);
 const showSearch = ref(true);
@@ -117,38 +102,38 @@ const dialog = reactive<DialogOption>({
   title: ''
 });
 
-const initFormData: AppointmentForm = {
-  positionId: undefined,
-  unitName : undefined,
-  jobCategory : undefined,
-  jobName: undefined,
-  deptId: undefined,
-  positionName: undefined,
-  talentProgram: undefined,
-  discipline: undefined,
-  contactPerson: undefined,
-  contactInfo: undefined,
-  creationTime: undefined,
-  deadline: undefined,
-  jobRequirements: undefined,
+const initFormData: AwardForm = {
+  awardDate: undefined,
+  category: undefined,
+  claimState: undefined,
+  completionUnit: undefined,
+  file: undefined,
+  id: undefined,
+  level: undefined,
+  organization: undefined,
+  primaryContributors: undefined,
+  primaryContributorsJson: undefined,
+  projectCode: undefined,
+  projectName: undefined,
+  recommendOrganization: undefined,
+  type: undefined
 };
 // 定义本地数据源映射
 const positionMap = {
   1: '教授',
   2: '副教授'
 };
-const data = reactive<PageData<AppointmentForm, AppointmentQuery>>({
+const data = reactive<PageData<AwardForm, AwardQuery>>({
   form: { ...initFormData },
   rules: {
-    appointmentId: [{ required: false, true: '', trigger: 'blur' }],
+    awardId: [{ required: false, true: '', trigger: 'blur' }],
     unitName: [{ required: true, message: '', trigger: 'blur' }],
     jobCategory: [{ required: true, message: '', trigger: 'blur' }],
     jobName: [{ required: true, message: '', trigger: 'blur' }],
-    discipline:[
+    discipline: [
       { required: true, message: '', trigger: 'blur' },
       { min: 0, max: 20, message: '', trigger: 'blur' }
-    ],
-
+    ]
   }
 });
 
@@ -164,7 +149,7 @@ const queryParams = ref<AwardQuery>({
   claimState: undefined
 });
 
-const {form, rules } = toRefs(data);
+const { form, rules } = toRefs(data);
 
 const handleAwardSelectionChange = (selection: AwardVO[]) => {
   ids.value = selection.map((item) => item.id);
@@ -197,7 +182,6 @@ const getAllList = async (row?: AwardVO) => {
   loading.value = false;
 };
 
-
 const getListByids = async (row?: AwardVO) => {
   const _ids = row?.id !== undefined ? [row.id] : Array.isArray(ids.value) ? ids.value : [];
   loading.value = true;
@@ -207,24 +191,6 @@ const getListByids = async (row?: AwardVO) => {
   loading.value = false;
 
   sendDataToParent(_ids);
-};
-const getPlaceholder = () => {
-  const selectedValue = queryParams.value.positionName;
-  if (selectedValue === 0) {
-    return '请选择/输入数据源名称';
-  }
-  return positionMap[selectedValue] || '未知职位';
-};
-// 租户套餐状态修改
-const handleStatusChange = async (row: AppointmentVO) => {
-  // let text = row.status === '0' ? '启用' : '停用';
-  // try {
-  //   await proxy?.$modal.confirm('确认要"' + text + '""' + row.companyName + '"租户吗？');
-  //   await changeTenantStatus(row.id, row.tenantId, row.status);
-  //   proxy?.$modal.msgSuccess(text + '成功');
-  // } catch {
-  //   row.status = row.status === '0' ? '1' : '0';
-  // }
 };
 
 // 取消按钮
@@ -252,8 +218,8 @@ const resetQuery = () => {
 };
 
 // 多选框选中数据
-const handleSelectionChange = (selection: AppointmentVO[]) => {
-  ids.value = selection.map((item) => item.positionId);
+const handleSelectionChange = (selection: AwardVO[]) => {
+  ids.value = selection.map((item) => item.id);
   single.value = selection.length != 1;
   multiple.value = !selection.length;
 };
@@ -262,67 +228,21 @@ const handleSelectionChange = (selection: AppointmentVO[]) => {
 const handleAdd = () => {
   reset();
   dialog.visible = true;
-  dialog.title = '添加岗位';
-};
-
-/** 修改按钮操作 */
-const handleUpdate = async (row?: AppointmentVO) => {
-  reset();
-  const _id = row?.positionId || ids.value[0];
-  const res = await getAppointment(_id);
-  Object.assign(form.value, res.data);
-  dialog.visible = true;
-  dialog.title = '修改岗位信息';
-};
-
-/** 提交按钮 */
-const submitForm = () => {
-  tenantFormRef.value?.validate(async (valid: boolean) => {
-    if (valid) {
-      buttonLoading.value = true;
-      if (form.value.positionId) {
-        await updateAppointment(form.value).finally(() => (buttonLoading.value = false));
-      } else {
-        await addAppointment(form.value).finally(() => (buttonLoading.value = false));
-      }
-      proxy?.$modal.msgSuccess('操作成功');
-      dialog.visible = false;
-      await getList();
-    }
-  });
+  dialog.title = '选择';
 };
 
 /** 删除按钮操作 */
-const handleDelete = async (row?: AppointmentVO) => {
-  const _ids = row?.positionId || ids.value;
+const handleDelete = async (row?: AwardVO) => {
+  // 处理从表格中删除
+  const _ids = row?.id || ids.value;
   await proxy?.$modal.confirm('是否确认删除岗位id为"' + _ids + '"的数据项？');
   // loading.value = true;
-  await delAppointment(_ids).finally(() => (loading.value = false));
-  await getList();
+  // await delAward(_ids).finally(() => (loading.value = false));
+  ids.value = ids.value.filter((id) => id !== _ids);
+  await getListByids();
   proxy?.$modal.msgSuccess('删除成功');
 };
 
-/** 同步租户套餐按钮操作 */
-const handleSyncAppointment = async (row: AppointmentVO) => {
-  // 构建目标路由路径
-  const targetPath = `/system/appointment/positionInfo/index/${row.positionId}`;
-  // 使用路由实例的 push 方法进行跳转
-  router.push(targetPath);
-};
-
-/** 导出按钮操作 */
-const handleExport = () => {
-  proxy?.download(
-      'system/tenant/export',
-      {
-        ...queryParams.value
-      },
-      `tenant_${new Date().getTime()}.xlsx`
-  );
-};
-const getPositionLabel = (positionValue) => {
-  return positionMap[positionValue] || '未知职位';
-};
 onMounted(() => {
   getList();
 });

@@ -175,15 +175,15 @@
                 <template #label><span style="color: red">*</span>电子签名</template>
                 <el-form-item prop="signatureOssId">
                   <el-image v-if="hasImage" :src="imageUrl" :fit="fit" :style="{ width: '200px', height: '100px' }" />
-<!--                  <vueEsign v-if="!hasImage" :basic-info="basicInfo" @update-basic-info="handleUpdateBasicInfo" />-->
-<!--                  <el-button v-if="hasImage" style="margin-left: 10px" @click="changeImage">修改</el-button>-->
-<!--                  <vueEsign-->
-<!--                    v-if="!isView"-->
-<!--                    :basic-info="basicInfo"-->
-<!--                    :is-view="isView"-->
-<!--                    @update-basic-info="handleUpdateBasicInfo"-->
-<!--                    @update-is-view="handleUpdateIsView"-->
-<!--                  />-->
+                  <vueEsign v-if="!hasImage" :basic-info="basicInfo" @update-basic-info="handleUpdateBasicInfo" />
+                  <el-button v-if="hasImage" style="margin-left: 10px" @click="changeImage">修改</el-button>
+                  <vueEsign
+                    v-if="!isView"
+                    :basic-info="basicInfo"
+                    :is-view="isView"
+                    @update-basic-info="handleUpdateBasicInfo"
+                    @update-is-view="handleUpdateIsView"
+                  />
                   <el-button v-if="!hasImage" type="primary" plain icon="Upload" @click="handleSimageN">上传签名</el-button>
                   <el-button v-if="hasImage" type="primary" plain icon="Upload" @click="handleSimage">更换签名</el-button>
                 </el-form-item>
@@ -1596,10 +1596,10 @@ const updGcpExpiration = () => {
 };
 
 onMounted(() => {
-  // getResumeInfoByUserId();
-  // fetchOptions();
-  // initAchCountMap(userId); // 初始化个人成果统计数
-   initUserInfoAuthStatusMap(userId); // 初始化用户信息的认证状态
+  getResumeInfoByUserId();
+  fetchOptions();
+  initAchCountMap(userId); // 初始化个人成果统计数
+  initUserInfoAuthStatusMap(userId); // 初始化用户信息的认证状态
 });
 // 表单提交和取消
 </script>

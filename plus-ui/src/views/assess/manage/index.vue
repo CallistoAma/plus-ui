@@ -49,7 +49,6 @@
 
       <el-table v-loading="loading" :data="manageList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column v-if="true" label="序号" align="center" prop="id" />
         <el-table-column label="考核类型" align="center" prop="assessType">
           <template #default="scope">
             <dict-tag :options="assess_type" :value="scope.row.assessType" />

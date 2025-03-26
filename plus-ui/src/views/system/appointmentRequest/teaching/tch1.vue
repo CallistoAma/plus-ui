@@ -30,30 +30,14 @@
         </el-row>
       </template>
 
-      <el-table v-loading="loading" :data="appointmentList" @selection-change="handleSelectionChange">
+      <el-table v-loading="loading" :data="curriculumList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column v-if="true" label="序号" align="center" prop="positionId" />
-        <el-table-column label="课程名称" align="center" prop="unitName" />
-        <el-table-column label="授课对象" align="center" prop="jobCategory" />
-        <el-table-column label="授课专业" align="center" prop="jobName" />
-        <el-table-column label="授课年级" align="center" prop="talentProgram" />
-        <el-table-column label="课程类型" align="center" prop="discipline" />
-        <el-table-column label="课程学期" align="center" prop="discipline" />
-        <el-table-column label="课程学时" align="center" prop="discipline" />
-        <!--        <el-table-column width="150" label="操作" align="center" fixed="right" class-name="small-padding fixed-width">-->
-        <!--          <template #default="scope">-->
-        <!--            <el-tooltip content="修改" placement="top">-->
-        <!--              <el-button v-hasPermi="['system:tenant:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>-->
-        <!--            </el-tooltip>-->
-        <!--            <el-tooltip content="查看投递情况" placement="top">-->
-        <!--              <el-button v-hasPermi="['system:tenant:edit']" link type="primary" icon="Refresh" @click="handleSyncAppointment(scope.row)">-->
-        <!--              </el-button>-->
-        <!--            </el-tooltip>-->
-        <!--            <el-tooltip content="删除" placement="top">-->
-        <!--              <el-button v-hasPermi="['system:tenant:remove']" link type="primary" icon="Delete" @click="handleDelete(scope.row)"></el-button>-->
-        <!--            </el-tooltip>-->
-        <!--          </template>-->
-        <!--        </el-table-column>-->
+        <el-table-column label="课程名称" align="center" prop="courseName" />
+        <el-table-column label="授课对象" align="center" prop="courseStudent" />
+        <el-table-column label="授课专业" align="center" prop="courseMajor" />
+        <el-table-column label="课程类型" align="center" prop="courseType" />
+        <el-table-column label="授课学期" align="center" prop="courseSemester" />
+        <el-table-column label="具体日期" align="center" prop="courseDate" width="180">
       </el-table>
 
       <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
@@ -64,52 +48,19 @@
     </el-row>
 
 
-
-
-
-
-
-
     <!-- 添加或修改岗位对话框 -->
     <el-dialog v-model="dialog.visible" :title="dialog.title" width="500px" append-to-body>
-      <el-form ref="tenantFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="单位名称" prop="unitName">
-          <el-input v-model="form.unitName" placeholder="请输入单位名称" />
-        </el-form-item>
-        <el-form-item label="职位类别" prop="jobCategory">
-          <el-input v-model="form.jobCategory" placeholder="请输入职位类别" />
-        </el-form-item>
-        <el-form-item label="职位名称" prop="jobName">
-          <el-input v-model="form.jobName" placeholder="请输入职位类别" />
-        </el-form-item>
-        <!--        <el-form-item label="部门id" prop="jobName">-->
-        <!--          <el-input v-model="form.jobCategory" placeholder="请输入职位类别" />-->
-        <!--        </el-form-item>-->
-        <el-form-item label="职位类型" prop="positionName">
-          <el-select v-model="queryParams.positionName" filterable clearable placeholder="请选择/输入数据源名称">
-            <el-option key="" label="全部" value="" />
-            <el-option v-for="(label, value) in positionMap" :key="value" :label="label" :value="value"></el-option>
-          </el-select>
-        </el-form-item>
-        <el-form-item label="人才计划" prop="talentProgram">
-          <el-input v-model="form.talentProgram" placeholder="请输入人才计划" />
-        </el-form-item>
-        <el-form-item label="设岗学科" prop="discipline">
-          <el-input v-model="form.discipline" placeholder="请输入设岗学科" />
-        </el-form-item>
-        <el-form-item label="岗位要求" prop="jobRequirements">
-          <el-input v-model="form.jobRequirements" placeholder="岗位要求" />
-        </el-form-item>
-        <el-form-item label="联系人" prop="contactPerson">
-          <el-input v-model="form.contactPerson" placeholder="请输入联系人" />
-        </el-form-item>
-        <el-form-item label="联系电话" prop="contactInfo">
-          <el-input v-model="form.contactInfo" placeholder="请输入联系电话" />
-        </el-form-item>
-      </el-form>
+      <el-table v-loading="loading" :data="curriculumList" @selection-change="handleSelectionChange">
+        <el-table-column type="selection" width="55" align="center" />
+        <el-table-column label="课程名称" align="center" prop="courseName" />
+        <el-table-column label="授课对象" align="center" prop="courseStudent" />
+        <el-table-column label="授课专业" align="center" prop="courseMajor" />
+        <el-table-column label="课程类型" align="center" prop="courseType" />
+        <el-table-column label="授课学期" align="center" prop="courseSemester" />
+        <el-table-column label="具体日期" align="center" prop="courseDate" width="180">
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="handleConfirmSelect">确 定</el-button>
           <el-button @click="cancel">取 消</el-button>
         </div>
       </template>
@@ -129,6 +80,10 @@ import {
 } from '@/api/system/appointment';
 import { AppointmentForm, AppointmentQuery, AppointmentVO } from '@/api/system/appointment/types';
 import router from "@/router";
+import { CurriculumVO } from '@/api/achievement/curriculum/types';
+import { getCurriculumDatas, listCurriculum } from '@/api/achievement/curriculum';
+import { AwardVO } from '@/api/achievement/award/types';
+import { getAwardDatas } from '@/api/achievement/award';
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 
@@ -143,6 +98,8 @@ const total = ref(0);
 
 const queryFormRef = ref<ElFormInstance>();
 const tenantFormRef = ref<ElFormInstance>();
+const curriculumList = ref<CurriculumVO[]>([]);
+const curriculumListids = ref<CurriculumVO[]>([]);
 
 const dialog = reactive<DialogOption>({
   visible: false,
@@ -198,31 +155,29 @@ const data = reactive<PageData<AppointmentForm, AppointmentQuery>>({
 const { queryParams, form, rules } = toRefs(data);
 
 
-/** 查询租户列表 */
+/** 查询课堂教学列表 */
 const getList = async () => {
   loading.value = true;
-  const res = await listAppointment(queryParams.value);
-  appointmentList.value = null;
+  const res = await listCurriculum(queryParams.value);
+  curriculumList.value = res.rows;
+  for (const row of curriculumList.value) {
+    row.fileName = await getFileName(row.attachment);
+  }
   total.value = res.total;
   loading.value = false;
 };
-const getPlaceholder = () => {
-  const selectedValue = queryParams.value.positionName;
-  if (selectedValue === 0) {
-    return '请选择/输入数据源名称';
-  }
-  return positionMap[selectedValue] || '未知职位';
-};
-// 租户套餐状态修改
-const handleStatusChange = async (row: AppointmentVO) => {
-  // let text = row.status === '0' ? '启用' : '停用';
-  // try {
-  //   await proxy?.$modal.confirm('确认要"' + text + '""' + row.companyName + '"租户吗？');
-  //   await changeTenantStatus(row.id, row.tenantId, row.status);
-  //   proxy?.$modal.msgSuccess(text + '成功');
-  // } catch {
-  //   row.status = row.status === '0' ? '1' : '0';
-  // }
+
+
+
+const getListByids = async (row?: CurriculumVO) => {
+  const _ids = row?.id !== undefined ? [row.id] : Array.isArray(ids.value) ? ids.value : [];
+  loading.value = true;
+  const res = await getCurriculumDatas(_ids);
+  curriculumListids.value = res.data;
+  // total2.value = res.data.total;
+  loading.value = false;
+
+  sendDataToParent(_ids);
 };
 
 // 取消按钮
@@ -250,10 +205,19 @@ const resetQuery = () => {
 };
 
 // 多选框选中数据
-const handleSelectionChange = (selection: AppointmentVO[]) => {
-  ids.value = selection.map((item) => item.positionId);
+const handleSelectionChange = (selection: CurriculumVO[]) => {
+  ids.value = selection.map((item) => item.id);
   single.value = selection.length != 1;
   multiple.value = !selection.length;
+};
+
+const handleConfirmSelect = async (row?: CurriculumVO) => {
+  const _ids = row?.id !== undefined ? [row.id] : Array.isArray(ids.value) ? ids.value : [];
+  // await proxy?.$modal.confirm('是否确认删除记录编号为"' + _ids + '"的数据项？');
+  await getCurriculumDatas(_ids);
+  proxy?.$modal.msgSuccess('添加成功');
+  dialog.visible = false;
+  await getListByids();
 };
 
 /** 新增按钮操作 */
@@ -263,73 +227,39 @@ const handleAdd = () => {
   dialog.title = '添加岗位';
 };
 
-/** 修改按钮操作 */
-const handleUpdate = async (row?: AppointmentVO) => {
-  reset();
-  const _id = row?.positionId || ids.value[0];
-  const res = await getAppointment(_id);
-  Object.assign(form.value, res.data);
-  dialog.visible = true;
-  dialog.title = '修改岗位信息';
-};
-
-/** 提交按钮 */
-const submitForm = () => {
-  tenantFormRef.value?.validate(async (valid: boolean) => {
-    if (valid) {
-      buttonLoading.value = true;
-      if (form.value.positionId) {
-        await updateAppointment(form.value).finally(() => (buttonLoading.value = false));
-      } else {
-        await addAppointment(form.value).finally(() => (buttonLoading.value = false));
-      }
-      proxy?.$modal.msgSuccess('操作成功');
-      dialog.visible = false;
-      await getList();
-    }
-  });
-};
-
 /** 删除按钮操作 */
-const handleDelete = async (row?: AppointmentVO) => {
-  const _ids = row?.positionId || ids.value;
+const handleDelete = async (row?: AwardVO) => {
+  // 处理从表格中删除
+  const _ids = row?.id || ids.value;
   await proxy?.$modal.confirm('是否确认删除岗位id为"' + _ids + '"的数据项？');
-  loading.value = true;
-  await delAppointment(_ids).finally(() => (loading.value = false));
-  await getList();
+  // loading.value = true;
+  // await delAward(_ids).finally(() => (loading.value = false));
+  ids.value = ids.value.filter((id) => id !== _ids);
+  await getListByids();
   proxy?.$modal.msgSuccess('删除成功');
 };
 
 /** 同步租户套餐按钮操作 */
-const handleSyncAppointment = async (row: AppointmentVO) => {
+const handleSyncAward = async (row: AwardVO) => {
   // 构建目标路由路径
-  const targetPath = `/system/appointment/positionInfo/index/${row.positionId}`;
+  const targetPath = `/system/award/positionInfo/index/${row.id}`;
   // 使用路由实例的 push 方法进行跳转
   router.push(targetPath);
 };
 
-/** 导出按钮操作 */
-const handleExport = () => {
-  proxy?.download(
-      'system/tenant/export',
-      {
-        ...queryParams.value
-      },
-      `tenant_${new Date().getTime()}.xlsx`
-  );
-};
-const getPositionLabel = (positionValue) => {
-  return positionMap[positionValue] || '未知职位';
-};
 onMounted(() => {
   getList();
 });
 
-const emits = defineEmits(['sendDataTch']);
+const emits = defineEmits(['sendData']);
 
 // 触发自定义事件并传递数据
-const sendDataToParent = () => {
-  const data = { message: '这是来自子组件的数据' };
-  emits('sendDataTch', data);
+const sendDataToParent = (_ids: (string | number)[]) => {
+  const data = {
+    index: 1,
+    ids: _ids
+  };
+  console.log('发送子组件的数据:', data);
+  emits('sendData', data);
 };
 </script>

@@ -2,7 +2,7 @@ import request from '@/utils/request';
 import { AppointmentForm, AppointmentQuery, AppointmentVO } from './types';
 import { AxiosPromise } from 'axios';
 
-// 查询租户列表
+// 查询列表
 export function listAppointment(query: AppointmentQuery): AxiosPromise<AppointmentVO[]> {
   return request({
     url: '/appointment/positions/list',
@@ -11,7 +11,7 @@ export function listAppointment(query: AppointmentQuery): AxiosPromise<Appointme
   });
 }
 
-// 查询租户详细
+// 查询详情
 export function getAppointment(id: string | number): AxiosPromise<AppointmentVO> {
   return request({
     url: '/appointment/positions/' + id,
@@ -19,7 +19,7 @@ export function getAppointment(id: string | number): AxiosPromise<AppointmentVO>
   });
 }
 
-// 新增租户
+// 新增
 export function addAppointment(data: AppointmentForm) {
   return request({
     url: '/appointment/positions',

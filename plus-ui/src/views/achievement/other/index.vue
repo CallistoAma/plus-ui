@@ -50,7 +50,6 @@
 
       <el-table v-loading="loading" :data="otherList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column v-if="true" label="序号" align="center" prop="id" />
         <el-table-column label="工作类型" align="center" prop="jobType" />
         <el-table-column label="具体内容" align="center" prop="jobContent" />
         <el-table-column label="起止时间" align="center" prop="jobTime" width="180">

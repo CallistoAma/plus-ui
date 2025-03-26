@@ -37,50 +37,12 @@
     </div>
     <el-card shadow="hover" class="tab-content" v-if="true" >
       <keep-alive>
-        <component :is="getComponent(activeTab)" />
+        <component :is="getComponent(activeTab)" @sendData="handleReceivedData" />
       </keep-alive>
     </el-card>
-    <!-- 添加或修改岗位对话框 -->
-    <el-dialog v-model="dialog.visible" :title="dialog.title" width="500px" append-to-body>
-      <el-form ref="tenantFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="单位名称" prop="unitName">
-          <el-input v-model="form.unitName" placeholder="请输入单位名称" />
-        </el-form-item>
-        <el-form-item label="职位类别" prop="jobCategory">
-          <el-input v-model="form.jobCategory" placeholder="请输入职位类别" />
-        </el-form-item>
-        <el-form-item label="职位名称" prop="jobName">
-          <el-input v-model="form.jobName" placeholder="请输入职位类别" />
-        </el-form-item>
-        <el-form-item label="职位类型" prop="positionName">
-          <el-select v-model="queryParams.positionName" filterable clearable placeholder="请选择/输入数据源名称">
-            <el-option key="" label="全部" value="" />
-            <el-option v-for="(label, value) in positionMap" :key="value" :label="label" :value="value"></el-option>
-          </el-select>
-        </el-form-item>
-        <el-form-item label="人才计划" prop="talentProgram">
-          <el-input v-model="form.talentProgram" placeholder="请输入人才计划" />
-        </el-form-item>
-        <el-form-item label="设岗学科" prop="discipline">
-          <el-input v-model="form.discipline" placeholder="请输入设岗学科" />
-        </el-form-item>
-        <el-form-item label="岗位要求" prop="jobRequirements">
-          <el-input v-model="form.jobRequirements" placeholder="岗位要求" />
-        </el-form-item>
-        <el-form-item label="联系人" prop="contactPerson">
-          <el-input v-model="form.contactPerson" placeholder="请输入联系人" />
-        </el-form-item>
-        <el-form-item label="联系电话" prop="contactInfo">
-          <el-input v-model="form.contactInfo" placeholder="请输入联系电话" />
-        </el-form-item>
-      </el-form>
-      <template #footer>
-        <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
-          <el-button @click="cancel">取 消</el-button>
-        </div>
-      </template>
-    </el-dialog>
+    <el-row style="display: flex; justify-content: flex-end;">
+      <el-button type="primary" @click="handleSyncSubmit">提交</el-button>
+    </el-row>
   </div>
 </template>
 
@@ -92,24 +54,17 @@ import {
   toRefs,
   getCurrentInstance
 } from 'vue';
-import {
-  listAppointment,
-  getAppointment,
-  delAppointment,
-  addAppointment,
-  updateAppointment,
-  changeAppointmentStatus,
-  syncAppointmentPackage
-} from '@/api/system/appointment';
-import { selectTenantPackage } from '@/api/system/tenantPackage';
-import { AppointmentForm, AppointmentQuery, AppointmentVO } from '@/api/system/appointment/types';
+
+import router from "@/router/index.js";
+import { useRoute } from 'vue-router';
+import { AppointmentTableForm,  AppointmentTableVO } from '@/api/appointmentRequest/types';
 import { TenantPkgVO } from '@/api/system/tenantPackage/types';
 import { ElFormInstance } from 'element-plus';
 import Pagination from '@/components/Pagination.vue'; // 假设 Pagination 组件路径
 
 const { proxy } = getCurrentInstance() as any;
+const route = useRoute();
 
-const appointmentList = ref<AppointmentVO[]>([]);
 const packageList = ref<TenantPkgVO[]>([]);
 const buttonLoading = ref(false);
 const loading = ref(true);
@@ -127,61 +82,40 @@ const dialog = reactive<{ visible: boolean; title: string }>({
   title: ''
 });
 
-const initFormData: AppointmentForm = {
-  positionId: undefined,
-  unitName: undefined,
-  jobCategory: undefined,
-  jobName: undefined,
-  deptId: undefined,
-  positionName: undefined,
-  talentProgram: undefined,
-  discipline: undefined,
-  contactPerson: undefined,
-  contactInfo: undefined,
-  creationTime: undefined,
-  deadline: undefined,
-  jobRequirements: undefined
-};
-// 定义本地数据源映射
-const positionMap = {
-  1: '教授',
-  2: '副教授'
+const initFormData: AppointmentTableForm = {
+  appointmentId: undefined,   // 主键（创建时不需要传）
+  positionId: undefined,      // 申请的职位id
+  positionName: undefined,    // 职位名称
+  appointmentType: undefined, // 聘任类型
+  positionmentType: undefined,
+  userId: undefined,          // 用户id
+  userName: undefined,        // 用户名
+  teachingWorkloadId: undefined,
+  achievementId: undefined,
+  selfEvaluationId: undefined,
+  applicantCommitmentId: undefined,
+  hospitalQualificationReviewId: undefined,
+  teachingAffairsReviewId: undefined,
+  hospitalRecommendationId: undefined,
+  status: undefined,          // 状态
+  standby1: undefined,        // 备用字段1
+  standby2: undefined,        // 备用字段2
+  reservedField: undefined    // 预留字段
+
 };
 const data = reactive<{
-  form: AppointmentForm;
-  queryParams: AppointmentQuery;
+  form: AppointmentTableForm;
   rules: Record<string, any>;
 }>({
-  form: { ...initFormData },
-  queryParams: {
-    pageNum: 1,
-    pageSize: 10,
-    positionId: undefined,
-    unitName: undefined,
-    jobCategory: undefined,
-    jobName: undefined,
-    discipline: undefined,
-    positionName: undefined,
-    talentProgram: undefined
-  },
-  rules: {
-    appointmentId: [{ required: false, message: '租户编号不能为空', trigger: 'blur' }],
-    unitName: [{ required: true, message: '联系人不能为空', trigger: 'blur' }],
-    jobCategory: [{ required: true, message: '联系电话不能为空', trigger: 'blur' }],
-    jobName: [{ required: true, message: '企业名称不能为空', trigger: 'blur' }],
-    discipline: [
-      { required: true, message: '用户名不能为空', trigger: 'blur' },
-      { min: 2, max: 20, message: '用户名称长度必须介于 2 和 20 之间', trigger: 'blur' }
-    ]
-  }
+  form: { ...initFormData }
 });
 
 import personInfo from './personInfo.vue';
 import Tab1 from './achievement.vue';
 import Tab2 from './teaching.vue';
-import Tab3 from './selfAppraise.vue';
 import promise from './promise.vue';
-import selfAppraise from "@/views/system/appointmentRequest/selfAppraise.vue";
+import selfAppraise from "./selfAppraise.vue";
+import { addAppointmentTableData } from '@/api/appointmentRequest';
 
 // 定义当前激活的标签页
 const activeTab = ref('psersonInfo');
@@ -203,46 +137,9 @@ const getComponent = (tab) => {
       return personInfo;
   }
 };
-const { queryParams, form, rules } = toRefs(data);
+const { form, rules } = toRefs(data);
 
-/** 查询所有租户套餐 */
-const getTenantPackage = async () => {
-  const res = await selectTenantPackage();
-  packageList.value = res.data;
-};
 
-/** 查询租户列表 */
-const getList = async () => {
-  loading.value = true;
-  const res = await listAppointment(queryParams.value);
-  appointmentList.value = res.rows;
-  total.value = res.total;
-  loading.value = false;
-};
-const getPlaceholder = () => {
-  const selectedValue = queryParams.value.positionName;
-  if (selectedValue === 0) {
-    return '请选择/输入数据源名称';
-  }
-  return positionMap[selectedValue] || '未知职位';
-};
-// 租户套餐状态修改
-const handleStatusChange = async (row: AppointmentVO) => {
-  // let text = row.status === '0' ? '启用' : '停用';
-  // try {
-  //   await proxy?.$modal.confirm('确认要"' + text + '""' + row.companyName + '"租户吗？');
-  //   await changeTenantStatus(row.id, row.tenantId, row.status);
-  //   proxy?.$modal.msgSuccess(text + '成功');
-  // } catch {
-  //   row.status = row.status === '0' ? '1' : '0';
-  // }
-};
-
-// 取消按钮
-const cancel = () => {
-  reset();
-  dialog.visible = false;
-};
 
 // 表单重置
 const reset = () => {
@@ -250,100 +147,36 @@ const reset = () => {
   tenantFormRef.value?.resetFields();
 };
 
-/** 搜索按钮操作 */
-const handleQuery = () => {
-  queryParams.value.pageNum = 1;
-  getList();
-};
+onMounted(() => {
+  form.value.positionId = route.query.positionId;
+  form.value.positionName = route.query.positionId;
+  form.value.appointmentType = route.query.positionId;  // 聘任类型（新聘、续聘）
+  form.value.positionmentType = route.query.positionId; // 职位类型
 
-/** 重置按钮操作 */
-const resetQuery = () => {
-  queryFormRef.value?.resetFields();
-  handleQuery();
-};
+  console.log(route.query.param1); // "value1"
+  console.log(route.query.param2); // "value2"
+});
 
-// 多选框选中数据
-const handleSelectionChange = (selection: AppointmentVO[]) => {
-  ids.value = selection.map((item) => item.positionId);
-  single.value = selection.length != 1;
-  multiple.value = !selection.length;
+const handleSyncSubmit = async () => {
+  const res = await addAppointmentTableData(form.value);
+  proxy?.$modal.msgSuccess('操作成功');
+  dialog.visible = false;
+  // 是否要跳转到列表页
 };
-
-/** 新增按钮操作 */
-const handleAdd = () => {
-  reset();
-  dialog.visible = true;
-  dialog.title = '添加岗位';
-};
-
-/** 修改按钮操作 */
-const handleUpdate = async (row?: AppointmentVO) => {
-  reset();
-  const _id = row?.positionId || ids.value[0];
-  const res = await getAppointment(_id);
-  Object.assign(form.value, res.data);
-  dialog.visible = true;
-  dialog.title = '修改岗位信息';
-};
-
-/** 提交按钮 */
-const submitForm = () => {
-  tenantFormRef.value?.validate(async (valid: boolean) => {
-    if (valid) {
-      buttonLoading.value = true;
-      if (form.value.positionId) {
-        await updateAppointment(form.value).finally(() => (buttonLoading.value = false));
-      } else {
-        await addAppointment(form.value).finally(() => (buttonLoading.value = false));
-      }
-      proxy?.$modal.msgSuccess('操作成功');
-      dialog.visible = false;
-      await getList();
-    }
-  });
-};
-
-/** 删除按钮操作 */
-const handleDelete = async (row?: AppointmentVO) => {
-  const _ids = row?.positionId || ids.value;
-  await proxy?.$modal.confirm('是否确认删除岗位id为"' + _ids + '"的数据项？');
-  loading.value = true;
-  await delAppointment(_ids).finally(() => (loading.value = false));
-  await getList();
-  proxy?.$modal.msgSuccess('删除成功');
-};
-
-/** 同步租户套餐按钮操作 */
-const handleSyncTenantPackage = async (row: AppointmentVO) => {
-  try {
-    await proxy?.$modal.confirm('是否确认同步租户套餐租户编号为"' + row.positionId + '"的数据项？');
-    loading.value = true;
-    // await syncTenantPackage(row.positionIdId, row.packageId);
-    await getList();
-    proxy?.$modal.msgSuccess('同步成功');
-  } catch {
-    return;
-  } finally {
-    loading.value = false;
+const handleReceivedData = (data) => {
+  console.log('接收到子组件的数据:', data);
+  if (data.index === 1) {
+    form.value.standby1 = data.id;
+  } else if (data.index === 2) {
+    form.value.achievementId = data.id;
+  } else if (data.index === 3) {
+    form.value.teachingWorkloadId = data.id;
+  } else if (data.index === 4) {
+    form.value.selfEvaluationId = data.id;
+  } else if (data.index === 5) {
+    form.value.applicantCommitmentId = data.id;
   }
 };
-
-/** 导出按钮操作 */
-const handleExport = () => {
-  proxy?.download(
-      'system/tenant/export',
-      {
-        ...queryParams.value
-      },
-      `tenant_${new Date().getTime()}.xlsx`
-  );
-};
-const getPositionLabel = (positionValue) => {
-  return positionMap[positionValue] || '未知职位';
-};
-onMounted(() => {
-  getList();
-});
 </script>
 
 <style scoped>

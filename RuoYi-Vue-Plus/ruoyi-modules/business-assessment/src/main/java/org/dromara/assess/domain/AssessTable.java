@@ -1,5 +1,6 @@
 package org.dromara.assess.domain;
 
+import com.alibaba.excel.annotation.ExcelProperty;
 import org.dromara.common.mybatis.core.domain.BaseEntity;
 import com.baomidou.mybatisplus.annotation.*;
 import lombok.Data;
@@ -28,6 +29,12 @@ public class AssessTable extends BaseEntity {
      */
     @TableId(value = "id",type = IdType.AUTO)
     private Long id;
+
+
+    /**
+     * 考核名称
+     */
+    private String assessName;
 
     /**
      * 考核类型

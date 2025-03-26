@@ -52,12 +52,6 @@
 
         <dependency>
             <groupId>org.dromara</groupId>
-            <artifactId>business-appointment</artifactId>
-        </dependency>
-
-
-        <dependency>
-            <groupId>org.dromara</groupId>
             <artifactId>ruoyi-common-social</artifactId>
         </dependency>
 
@@ -76,11 +70,6 @@
             <artifactId>ruoyi-system</artifactId>
         </dependency>
 
-        <dependency>
-            <groupId>org.dromara</groupId>
-            <artifactId>ruoyi-job</artifactId>
-        </dependency>
-
         <!-- 代码生成-->
         <dependency>
             <groupId>org.dromara</groupId>
@@ -93,28 +82,22 @@
             <artifactId>ruoyi-demo</artifactId>
         </dependency>
 
+        <!--  工作流模块  -->
+        <dependency>
+            <groupId>org.dromara</groupId>
+            <artifactId>ruoyi-workflow</artifactId>
+        </dependency>
+
         <!--  todolist模块  -->
         <dependency>
             <groupId>org.dromara</groupId>
-            <artifactId>ruoyi-todolist</artifactId>
+            <artifactId>business-todolist</artifactId>
         </dependency>
 
         <!--  staff模块  -->
         <dependency>
             <groupId>org.dromara</groupId>
-            <artifactId>ruoyi-staff</artifactId>
-        </dependency>
-
-        <!--  service模块  -->
-        <dependency>
-            <groupId>org.dromara</groupId>
-            <artifactId>service</artifactId>
-        </dependency>
-
-        <!--  工作流模块  -->
-        <dependency>
-            <groupId>org.dromara</groupId>
-            <artifactId>ruoyi-workflow</artifactId>
+            <artifactId>business-staff</artifactId>
         </dependency>
 
         <!-- 业绩模块 -->
@@ -130,8 +113,14 @@
         </dependency>
 
         <dependency>
-            <groupId>de.codecentric</groupId>
-            <artifactId>spring-boot-admin-starter-client</artifactId>
+            <groupId>org.dromara</groupId>
+            <artifactId>business-appointment</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.dromara</groupId>
+            <artifactId>business-resume</artifactId>
+            <version>${revision}</version>
         </dependency>
 
         <dependency>

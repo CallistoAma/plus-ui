@@ -58,7 +58,6 @@
 
       <el-table v-loading="loading" :data="productList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column v-if="true" label="序号" align="center" prop="id" />
         <el-table-column label="成果内容" align="center" prop="productContent" />
         <el-table-column label="成果类型" align="center" prop="productType" />
         <el-table-column label="具体描述" align="center" prop="productDecription" />

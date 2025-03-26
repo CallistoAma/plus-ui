@@ -208,7 +208,7 @@ const handleFormRef = (eventName) => {
     } else if (eventName === 'workForm') {
       workForm.value = formRef;
     } else if (eventName === 'eduForm') {
-      eduForm.value = formRef;
+      eduForm.value = formRef; 
     } else if (eventName === 'awardForm') {
       awardForm.value = formRef;
     } else if (eventName === 'clinicalForm') {

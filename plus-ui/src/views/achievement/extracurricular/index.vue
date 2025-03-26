@@ -56,7 +56,7 @@
 
       <el-table v-loading="loading" :data="extracurricularList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column v-if="true" label="序号" align="center" prop="id" />
+
         <el-table-column label="工作内容" align="center" prop="jobContent" />
         <el-table-column label="工作类型" align="center" prop="jobType" />
         <el-table-column label="指导学生专业、姓名及人数" align="center" prop="student" />

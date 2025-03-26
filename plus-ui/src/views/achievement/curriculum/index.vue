@@ -47,7 +47,6 @@
 
       <el-table v-loading="loading" :data="curriculumList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column v-if="true" label="序号" align="center" prop="id" />
         <el-table-column label="课程名称" align="center" prop="courseName" />
         <el-table-column label="授课对象" align="center" prop="courseStudent" />
         <el-table-column label="授课专业" align="center" prop="courseMajor" />

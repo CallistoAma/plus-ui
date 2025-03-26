@@ -33,14 +33,14 @@
         </el-row>
       </template>
 
-      <el-table v-loading="loading" :data="appointmentList" @selection-change="handleSelectionChange">
-        <el-table-column type="selection" width="55" align="center" />
-        <el-table-column v-if="true" label="序号" align="center" prop="positionId" />
-        <el-table-column label="书名" align="center" prop="unitName" />
-        <el-table-column label="出版社" align="center" prop="jobCategory" />
-        <el-table-column label="著作类别" align="center" prop="jobCategory" />
-        <el-table-column label="个人排名" align="center" prop="jobName" />
-        <el-table-column label="全书字数" align="center" prop="talentProgram" />
+      <el-table v-loading="loading" :data="bookList" @selection-change="handleBookSelectionChange">
+        <el-table-column type="selection" width="55" align="center" fixed />
+        <el-table-column label="著作名称" align="center" prop="bookName" width="150" />
+        <el-table-column label="作者" align="center" width="150" prop="author" />
+        <el-table-column label="作者署名单位" align="center" prop="authorAffiliation" />
+        <el-table-column label="书号" align="center" prop="isbn" />
+        <el-table-column label="出版社" align="center" prop="publisher" />
+        <el-table-column label="出版日期" align="center" prop="publishDate" />
 
         <el-table-column width="150" label="操作" align="center" fixed="right" class-name="small-padding fixed-width">
           <template #default="scope">
@@ -68,28 +68,14 @@
 
     <!-- 添加或修改岗位对话框 -->
     <el-dialog v-model="dialog.visible" :title="dialog.title" width="1000px" append-to-body>
-      <el-table v-loading="loading" :data="appointmentList" @selection-change="handleSelectionChange">
-        <el-table-column type="selection" width="55" align="center" />
-        <el-table-column v-if="true" label="序号" align="center" prop="positionId" />
-        <el-table-column label="论文题目" align="center" prop="unitName" />
-        <el-table-column label="发表期刊" align="center" prop="jobCategory" />
-        <el-table-column label="论文类别" align="center" prop="jobName" />
-        <el-table-column label="个人排名" align="center" prop="talentProgram" />
-        <el-table-column label="发表时间" align="center" prop="discipline" />
-        <el-table-column width="150" label="操作" align="center" fixed="right" class-name="small-padding fixed-width">
-          <template #default="scope">
-            <el-tooltip content="修改" placement="top">
-              <el-button v-hasPermi="['system:tenant:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>
-            </el-tooltip>
-            <el-tooltip content="查看投递情况" placement="top">
-              <el-button v-hasPermi="['system:tenant:edit']" link type="primary" icon="Refresh" @click="handleSyncAppointment(scope.row)">
-              </el-button>
-            </el-tooltip>
-            <el-tooltip content="删除" placement="top">
-              <el-button v-hasPermi="['system:tenant:remove']" link type="primary" icon="Delete" @click="handleDelete(scope.row)"></el-button>
-            </el-tooltip>
-          </template>
-        </el-table-column>
+      <el-table v-loading="loading" :data="bookList" @selection-change="handleBookSelectionChange">
+        <el-table-column type="selection" width="55" align="center" fixed />
+        <el-table-column label="著作名称" align="center" prop="bookName" width="150" />
+        <el-table-column label="作者" align="center" width="150" prop="author" />
+        <el-table-column label="作者署名单位" align="center" prop="authorAffiliation" />
+        <el-table-column label="书号" align="center" prop="isbn" />
+        <el-table-column label="出版社" align="center" prop="publisher" />
+        <el-table-column label="出版日期" align="center" prop="publishDate" />
       </el-table>
       <template #footer>
         <div class="dialog-footer">
@@ -113,6 +99,7 @@ import {
 } from '@/api/system/appointment';
 import { AppointmentForm, AppointmentQuery, AppointmentVO } from '@/api/system/appointment/types';
 import router from "@/router";
+import { BookVO } from '@/api/achievement/book/type';
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 
@@ -124,6 +111,7 @@ const ids = ref<Array<string | number>>([]);
 const single = ref(true);
 const multiple = ref(true);
 const total = ref(0);
+const bookList = ref<BookVO[]>([]);
 
 const queryFormRef = ref<ElFormInstance>();
 const tenantFormRef = ref<ElFormInstance>();
@@ -179,34 +167,48 @@ const data = reactive<PageData<AppointmentForm, AppointmentQuery>>({
   }
 });
 
-const { queryParams, form, rules } = toRefs(data);
+const { form, rules } = toRefs(data);
 
+const handleAwardSelectionChange = (selection: AwardVO[]) => {
+  ids.value = selection.map((item) => item.id);
+  single.value = selection.length != 1;
+  multiple.value = !selection.length;
+};
 
+const handleConfirmSelect = async (row?: AwardVO) => {
+  const _ids = row?.id !== undefined ? [row.id] : Array.isArray(ids.value) ? ids.value : [];
+  // await proxy?.$modal.confirm('是否确认删除记录编号为"' + _ids + '"的数据项？');
+  await getAwardDatas(_ids);
+  proxy?.$modal.msgSuccess('添加成功');
+  dialog.visible = false;
+  await getListByids();
+};
 /** 查询租户列表 */
 const getList = async () => {
   loading.value = true;
-  const res = await listAppointment(queryParams.value);
-  appointmentList.value = null;
-  total.value = res.total;
+  const res = await listAward(queryParams.value);
+  awardList.value = res.data.records;
+  total.value = res.data.total;
   loading.value = false;
 };
-const getPlaceholder = () => {
-  const selectedValue = queryParams.value.positionName;
-  if (selectedValue === 0) {
-    return '请选择/输入数据源名称';
-  }
-  return positionMap[selectedValue] || '未知职位';
+const getAllList = async (row?: AwardVO) => {
+  const _ids = row?.id !== undefined ? [row.id] : Array.isArray(ids.value) ? ids.value : [];
+  loading.value = true;
+  const res = await getAwardDatas(_ids);
+  // awardListids.value = res.data.records;
+  // total.value = res.data.total;
+  loading.value = false;
 };
-// 租户套餐状态修改
-const handleStatusChange = async (row: AppointmentVO) => {
-  // let text = row.status === '0' ? '启用' : '停用';
-  // try {
-  //   await proxy?.$modal.confirm('确认要"' + text + '""' + row.companyName + '"租户吗？');
-  //   await changeTenantStatus(row.id, row.tenantId, row.status);
-  //   proxy?.$modal.msgSuccess(text + '成功');
-  // } catch {
-  //   row.status = row.status === '0' ? '1' : '0';
-  // }
+
+const getListByids = async (row?: AwardVO) => {
+  const _ids = row?.id !== undefined ? [row.id] : Array.isArray(ids.value) ? ids.value : [];
+  loading.value = true;
+  const res = await getAwardDatas(_ids);
+  awardListids.value = res.data;
+  // total2.value = res.data.total;
+  loading.value = false;
+
+  sendDataToParent(_ids);
 };
 
 // 取消按钮
@@ -234,8 +236,8 @@ const resetQuery = () => {
 };
 
 // 多选框选中数据
-const handleSelectionChange = (selection: AppointmentVO[]) => {
-  ids.value = selection.map((item) => item.positionId);
+const handleSelectionChange = (selection: AwardVO[]) => {
+  ids.value = selection.map((item) => item.id);
   single.value = selection.length != 1;
   multiple.value = !selection.length;
 };
@@ -247,73 +249,45 @@ const handleAdd = () => {
   dialog.title = '添加岗位';
 };
 
-/** 修改按钮操作 */
-const handleUpdate = async (row?: AppointmentVO) => {
-  reset();
-  const _id = row?.positionId || ids.value[0];
-  const res = await getAppointment(_id);
-  Object.assign(form.value, res.data);
-  dialog.visible = true;
-  dialog.title = '修改岗位信息';
-};
-
-/** 提交按钮 */
-const submitForm = () => {
-  tenantFormRef.value?.validate(async (valid: boolean) => {
-    if (valid) {
-      buttonLoading.value = true;
-      if (form.value.positionId) {
-        await updateAppointment(form.value).finally(() => (buttonLoading.value = false));
-      } else {
-        await addAppointment(form.value).finally(() => (buttonLoading.value = false));
-      }
-      proxy?.$modal.msgSuccess('操作成功');
-      dialog.visible = false;
-      await getList();
-    }
-  });
-};
-
 /** 删除按钮操作 */
-const handleDelete = async (row?: AppointmentVO) => {
-  const _ids = row?.positionId || ids.value;
+const handleDelete = async (row?: AwardVO) => {
+  // 处理从表格中删除
+  const _ids = row?.id || ids.value;
   await proxy?.$modal.confirm('是否确认删除岗位id为"' + _ids + '"的数据项？');
-  loading.value = true;
-  await delAppointment(_ids).finally(() => (loading.value = false));
-  await getList();
+  // loading.value = true;
+  // await delAward(_ids).finally(() => (loading.value = false));
+  ids.value = ids.value.filter((id) => id !== _ids);
+  await getListByids();
   proxy?.$modal.msgSuccess('删除成功');
 };
 
 /** 同步租户套餐按钮操作 */
-const handleSyncAppointment = async (row: AppointmentVO) => {
+const handleSyncAward = async (row: AwardVO) => {
   // 构建目标路由路径
-  const targetPath = `/system/appointment/positionInfo/index/${row.positionId}`;
+  const targetPath = `/system/award/positionInfo/index/${row.id}`;
   // 使用路由实例的 push 方法进行跳转
   router.push(targetPath);
 };
 
-/** 导出按钮操作 */
-const handleExport = () => {
-  proxy?.download(
-      'system/tenant/export',
-      {
-        ...queryParams.value
-      },
-      `tenant_${new Date().getTime()}.xlsx`
-  );
-};
-const getPositionLabel = (positionValue) => {
-  return positionMap[positionValue] || '未知职位';
-};
 onMounted(() => {
   getList();
 });
 
-const emits = defineEmits(['sendDataAch3']);
+const emits = defineEmits(['sendData']);
 
 // 触发自定义事件并传递数据
-const sendDataToParent = () => {
-  const data = { message: '这是来自子组件的数据' };
-  emits('sendDataAch3', data);
+const sendDataToParent = (_ids: (string | number)[]) => {
+  const data = {
+    index: 4,
+    ids: _ids
+  };
+  console.log('发送子组件的数据:', data);
+  emits('sendData', data);
+};
+
+const handleBookSelectionChange = (selection: BookVO[]) => {
+  ids.value = selection.map((item) => item.id);
+  single.value = selection.length != 1;
+  multiple.value = !selection.length;
 };
 </script>

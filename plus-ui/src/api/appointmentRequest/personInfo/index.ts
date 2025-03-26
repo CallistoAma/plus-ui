@@ -17,7 +17,7 @@ export const getPersonInfoDetail = (id: string | number): AxiosPromise<PersonInf
   });
 }
 
-export const addPersonInfoData = (data: PersonInfoVO) => {
+export function addPersonInfoData(data: PersonInfoVO): AxiosPromise<any>  {
   return request({
     url: '/appointment/personinfo/save',
     method: 'post',
