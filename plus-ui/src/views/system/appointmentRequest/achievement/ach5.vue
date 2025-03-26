@@ -31,14 +31,20 @@
         </el-row>
       </template>
 
-      <el-table v-loading="loading" :data="appointmentList" @selection-change="handleSelectionChange">
-        <el-table-column type="selection" width="55" align="center" />
-        <el-table-column v-if="true" label="序号" align="center" prop="positionId" />
-        <el-table-column label="专利名称" align="center" prop="unitName" />
-        <el-table-column label="专利号" align="center" prop="jobCategory" />
-        <el-table-column label="转化情况" align="center" prop="jobCategory" />
-        <el-table-column label="个人排名" align="center" prop="jobName" />
-        <el-table-column label="起止时间" align="center" prop="talentProgram" />
+      <el-table v-loading="loading" :data="patentList" @selection-change="handlePatentSelectionChange">
+        <el-table-column type="selection" width="55" align="center" fixed />
+        <el-table-column label="专利号" align="center" prop="publishId" width="150" />
+        <el-table-column label="专利标题" align="center" width="300" prop="title" />
+        <el-table-column label="发明人" align="center" width="350" prop="authorFullNames" />
+        <el-table-column label="首次公开日期" align="center" width="150" prop="firstPubDate" />
+        <!--        <el-table-column label="专利摘要" align="center" width="600" prop="summary" />-->
+        <el-table-column label="专利码" align="center" prop="code" />
+        <el-table-column label="专利类型" align="center" prop="type" />
+        <!--        <el-table-column label="IPC" align="center" width="250" prop="ipc" />-->
+        <!--        <el-table-column label="法律状态" align="center" width="250" prop="legalStatus" />-->
+        <!--        <el-table-column label="价值估算" align="center" width="150" prop="worth" />-->
+        <!--        <el-table-column label="受理机构" align="center" width="150" prop="office" />-->
+        <el-table-column label="认领状态" align="center" width="100" prop="claimState">
 
         <el-table-column width="150" label="操作" align="center" fixed="right" class-name="small-padding fixed-width">
           <template #default="scope">
@@ -63,29 +69,15 @@
     </el-row>
 
     <!-- 添加或修改岗位对话框 -->
-    <el-dialog v-model="dialog.visible" :title="dialog.title" width="1000px" append-to-body>
-      <el-table v-loading="loading" :data="appointmentList" @selection-change="handleSelectionChange">
-        <el-table-column type="selection" width="55" align="center" />
-        <el-table-column v-if="true" label="序号" align="center" prop="positionId" />
-        <el-table-column label="论文题目" align="center" prop="unitName" />
-        <el-table-column label="发表期刊" align="center" prop="jobCategory" />
-        <el-table-column label="论文类别" align="center" prop="jobName" />
-        <el-table-column label="个人排名" align="center" prop="talentProgram" />
-        <el-table-column label="发表时间" align="center" prop="discipline" />
-        <el-table-column width="150" label="操作" align="center" fixed="right" class-name="small-padding fixed-width">
-          <template #default="scope">
-            <el-tooltip content="修改" placement="top">
-              <el-button v-hasPermi="['system:tenant:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>
-            </el-tooltip>
-            <el-tooltip content="查看投递情况" placement="top">
-              <el-button v-hasPermi="['system:tenant:edit']" link type="primary" icon="Refresh" @click="handleSyncAppointment(scope.row)">
-              </el-button>
-            </el-tooltip>
-            <el-tooltip content="删除" placement="top">
-              <el-button v-hasPermi="['system:tenant:remove']" link type="primary" icon="Delete" @click="handleDelete(scope.row)"></el-button>
-            </el-tooltip>
-          </template>
-        </el-table-column>
+    <el-table v-loading="loading" :data="patentList" @selection-change="handlePatentSelectionChange">
+      <el-table-column type="selection" width="55" align="center" fixed />
+      <el-table-column label="专利号" align="center" prop="publishId" width="150" />
+      <el-table-column label="专利标题" align="center" width="300" prop="title" />
+      <el-table-column label="发明人" align="center" width="350" prop="authorFullNames" />
+      <el-table-column label="首次公开日期" align="center" width="150" prop="firstPubDate" />
+      <el-table-column label="专利码" align="center" prop="code" />
+      <el-table-column label="专利类型" align="center" prop="type" />
+      <el-table-column label="认领状态" align="center" width="100" prop="claimState">
       </el-table>
       <template #footer>
         <div class="dialog-footer">
@@ -109,6 +101,7 @@ import {
 } from '@/api/system/appointment';
 import { AppointmentForm, AppointmentQuery, AppointmentVO } from '@/api/system/appointment/types';
 import router from "@/router";
+import { PatentVO } from '@/api/achievement/patent/types';
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 
@@ -120,6 +113,7 @@ const ids = ref<Array<string | number>>([]);
 const single = ref(true);
 const multiple = ref(true);
 const total = ref(0);
+const patentList = ref<PatentVO[]>([]);
 
 const queryFormRef = ref<ElFormInstance>();
 const tenantFormRef = ref<ElFormInstance>();
@@ -269,17 +263,18 @@ const handleDelete = async (row?: AwardVO) => {
   proxy?.$modal.msgSuccess('删除成功');
 };
 
-/** 同步租户套餐按钮操作 */
-const handleSyncAward = async (row: AwardVO) => {
-  // 构建目标路由路径
-  const targetPath = `/system/award/positionInfo/index/${row.id}`;
-  // 使用路由实例的 push 方法进行跳转
-  router.push(targetPath);
-};
 
 onMounted(() => {
   getList();
 });
+
+//多选框选中数据
+const handlePatentSelectionChange = (selection: PatentVO[]) => {
+  ids.value = selection.map((item) => item.id);
+  console.log(ids.value);
+  single.value = selection.length != 1;
+  multiple.value = !selection.length;
+};
 
 const emits = defineEmits(['sendData']);
 

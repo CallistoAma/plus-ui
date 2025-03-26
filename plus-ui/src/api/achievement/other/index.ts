@@ -90,3 +90,11 @@ export const auditPassOther = (id: string | number | Array<string | number>) => 
     method: 'put'
   });
 };
+
+export function getOtherDatas(ids: any): AxiosPromise<any> {
+  return request({
+    url: '/achievement/other/listByIds',
+    data: ids,
+    method: 'post'
+  });
+}

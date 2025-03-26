@@ -90,3 +90,11 @@ export const auditPassExtracurricular = (id: string | number | Array<string | nu
     method: 'put'
   });
 };
+export function getextracurricularmDatas(ids: any): AxiosPromise<any> {
+  return request({
+    url: '/achievement/extracurricular/listByIds',
+    data: ids,
+    method: 'post'
+  });
+}
+

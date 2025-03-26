@@ -90,3 +90,11 @@ export const auditPassCurriculum = (id: string | number | Array<string | number>
     method: 'put'
   });
 };
+
+export function getCurriculumDatas(ids: any): AxiosPromise<any> {
+  return request({
+    url: '/achievement/curriculum/listByIds',
+    data: ids,
+    method: 'post'
+  });
+}

@@ -2,6 +2,7 @@ package org.dromara.todolist.controller;
 
 import java.util.List;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.constraints.*;
@@ -75,7 +76,7 @@ public class TodolistProfessorDetailController extends BaseController {
     @Log(title = "教授聘任详细信息", businessType = BusinessType.INSERT)
     @RepeatSubmit()
     @PostMapping()
-    public R<Void> add(@Validated(AddGroup.class) @RequestBody TodolistProfessorDetailBo bo) {
+    public R<Void> add(@Validated(AddGroup.class) @RequestBody @Valid TodolistProfessorDetailBo bo) {
         return toAjax(todolistProfessorDetailService.insertByBo(bo));
     }
 
@@ -86,7 +87,7 @@ public class TodolistProfessorDetailController extends BaseController {
     @Log(title = "教授聘任详细信息", businessType = BusinessType.UPDATE)
     @RepeatSubmit()
     @PutMapping()
-    public R<Void> edit(@Validated(EditGroup.class) @RequestBody TodolistProfessorDetailBo bo) {
+    public R<Void> edit(@Validated(EditGroup.class) @RequestBody @Valid TodolistProfessorDetailBo bo) {
         return toAjax(todolistProfessorDetailService.updateByBo(bo));
     }
 
