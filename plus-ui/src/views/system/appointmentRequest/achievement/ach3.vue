@@ -33,14 +33,14 @@
         </el-row>
       </template>
 
-      <el-table v-loading="loading" :data="appointmentList" @selection-change="handleSelectionChange">
-        <el-table-column type="selection" width="55" align="center" />
-        <el-table-column v-if="true" label="序号" align="center" prop="positionId" />
-        <el-table-column label="书名" align="center" prop="unitName" />
-        <el-table-column label="出版社" align="center" prop="jobCategory" />
-        <el-table-column label="著作类别" align="center" prop="jobCategory" />
-        <el-table-column label="个人排名" align="center" prop="jobName" />
-        <el-table-column label="全书字数" align="center" prop="talentProgram" />
+      <el-table v-loading="loading" :data="bookList" @selection-change="handleBookSelectionChange">
+        <el-table-column type="selection" width="55" align="center" fixed />
+        <el-table-column label="著作名称" align="center" prop="bookName" width="150" />
+        <el-table-column label="作者" align="center" width="150" prop="author" />
+        <el-table-column label="作者署名单位" align="center" prop="authorAffiliation" />
+        <el-table-column label="书号" align="center" prop="isbn" />
+        <el-table-column label="出版社" align="center" prop="publisher" />
+        <el-table-column label="出版日期" align="center" prop="publishDate" />
 
         <el-table-column width="150" label="操作" align="center" fixed="right" class-name="small-padding fixed-width">
           <template #default="scope">
@@ -68,28 +68,14 @@
 
     <!-- 添加或修改岗位对话框 -->
     <el-dialog v-model="dialog.visible" :title="dialog.title" width="1000px" append-to-body>
-      <el-table v-loading="loading" :data="appointmentList" @selection-change="handleSelectionChange">
-        <el-table-column type="selection" width="55" align="center" />
-        <el-table-column v-if="true" label="序号" align="center" prop="positionId" />
-        <el-table-column label="论文题目" align="center" prop="unitName" />
-        <el-table-column label="发表期刊" align="center" prop="jobCategory" />
-        <el-table-column label="论文类别" align="center" prop="jobName" />
-        <el-table-column label="个人排名" align="center" prop="talentProgram" />
-        <el-table-column label="发表时间" align="center" prop="discipline" />
-        <el-table-column width="150" label="操作" align="center" fixed="right" class-name="small-padding fixed-width">
-          <template #default="scope">
-            <el-tooltip content="修改" placement="top">
-              <el-button v-hasPermi="['system:tenant:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>
-            </el-tooltip>
-            <el-tooltip content="查看投递情况" placement="top">
-              <el-button v-hasPermi="['system:tenant:edit']" link type="primary" icon="Refresh" @click="handleSyncAppointment(scope.row)">
-              </el-button>
-            </el-tooltip>
-            <el-tooltip content="删除" placement="top">
-              <el-button v-hasPermi="['system:tenant:remove']" link type="primary" icon="Delete" @click="handleDelete(scope.row)"></el-button>
-            </el-tooltip>
-          </template>
-        </el-table-column>
+      <el-table v-loading="loading" :data="bookList" @selection-change="handleBookSelectionChange">
+        <el-table-column type="selection" width="55" align="center" fixed />
+        <el-table-column label="著作名称" align="center" prop="bookName" width="150" />
+        <el-table-column label="作者" align="center" width="150" prop="author" />
+        <el-table-column label="作者署名单位" align="center" prop="authorAffiliation" />
+        <el-table-column label="书号" align="center" prop="isbn" />
+        <el-table-column label="出版社" align="center" prop="publisher" />
+        <el-table-column label="出版日期" align="center" prop="publishDate" />
       </el-table>
       <template #footer>
         <div class="dialog-footer">
@@ -113,6 +99,7 @@ import {
 } from '@/api/system/appointment';
 import { AppointmentForm, AppointmentQuery, AppointmentVO } from '@/api/system/appointment/types';
 import router from "@/router";
+import { BookVO } from '@/api/achievement/book/type';
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 
@@ -124,6 +111,7 @@ const ids = ref<Array<string | number>>([]);
 const single = ref(true);
 const multiple = ref(true);
 const total = ref(0);
+const bookList = ref<BookVO[]>([]);
 
 const queryFormRef = ref<ElFormInstance>();
 const tenantFormRef = ref<ElFormInstance>();
@@ -295,5 +283,11 @@ const sendDataToParent = (_ids: (string | number)[]) => {
   };
   console.log('发送子组件的数据:', data);
   emits('sendData', data);
+};
+
+const handleBookSelectionChange = (selection: BookVO[]) => {
+  ids.value = selection.map((item) => item.id);
+  single.value = selection.length != 1;
+  multiple.value = !selection.length;
 };
 </script>

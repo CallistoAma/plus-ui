@@ -54,24 +54,17 @@ import {
   toRefs,
   getCurrentInstance
 } from 'vue';
-import {
-  listAppointment,
-  getAppointment,
-  delAppointment,
-  addAppointment,
-  updateAppointment,
-  changeAppointmentStatus,
-  syncAppointmentPackage
-} from '@/api/system/appointment';
-import { selectTenantPackage } from '@/api/system/tenantPackage';
+
+import router from "@/router/index.js";
+import { useRoute } from 'vue-router';
 import { AppointmentTableForm,  AppointmentTableVO } from '@/api/appointmentRequest/types';
 import { TenantPkgVO } from '@/api/system/tenantPackage/types';
 import { ElFormInstance } from 'element-plus';
 import Pagination from '@/components/Pagination.vue'; // 假设 Pagination 组件路径
 
 const { proxy } = getCurrentInstance() as any;
+const route = useRoute();
 
-const appointmentList = ref<AppointmentRequestVO[]>([]);
 const packageList = ref<TenantPkgVO[]>([]);
 const buttonLoading = ref(false);
 const loading = ref(true);
@@ -114,17 +107,7 @@ const data = reactive<{
   form: AppointmentTableForm;
   rules: Record<string, any>;
 }>({
-  form: { ...initFormData },
-  rules: {
-    appointmentId: [{ required: false, message: '租户编号不能为空', trigger: 'blur' }],
-    unitName: [{ required: true, message: '联系人不能为空', trigger: 'blur' }],
-    jobCategory: [{ required: true, message: '联系电话不能为空', trigger: 'blur' }],
-    jobName: [{ required: true, message: '企业名称不能为空', trigger: 'blur' }],
-    discipline: [
-      { required: true, message: '用户名不能为空', trigger: 'blur' },
-      { min: 2, max: 20, message: '用户名称长度必须介于 2 和 20 之间', trigger: 'blur' }
-    ]
-  }
+  form: { ...initFormData }
 });
 
 import personInfo from './personInfo.vue';
@@ -132,7 +115,7 @@ import Tab1 from './achievement.vue';
 import Tab2 from './teaching.vue';
 import promise from './promise.vue';
 import selfAppraise from "./selfAppraise.vue";
-import { addAppointmentRequestData } from '@/api/appointmentRequest';
+import { addAppointmentTableData } from '@/api/appointmentRequest';
 
 // 定义当前激活的标签页
 const activeTab = ref('psersonInfo');
@@ -164,8 +147,18 @@ const reset = () => {
   tenantFormRef.value?.resetFields();
 };
 
+onMounted(() => {
+  form.value.positionId = route.query.positionId;
+  form.value.positionName = route.query.positionId;
+  form.value.appointmentType = route.query.positionId;  // 聘任类型（新聘、续聘）
+  form.value.positionmentType = route.query.positionId; // 职位类型
+
+  console.log(route.query.param1); // "value1"
+  console.log(route.query.param2); // "value2"
+});
+
 const handleSyncSubmit = async () => {
-  const res = await addAppointmentRequestData(form.value);
+  const res = await addAppointmentTableData(form.value);
   proxy?.$modal.msgSuccess('操作成功');
   dialog.visible = false;
   // 是否要跳转到列表页

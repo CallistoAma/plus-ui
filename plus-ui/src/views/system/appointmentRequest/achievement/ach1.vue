@@ -30,31 +30,17 @@
         </el-row>
       </template>
 
-      <el-table v-loading="loading" :data="appointmentList" @selection-change="handleSelectionChange">
+      <el-table v-loading="loading" :data="paperAllList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
         <el-table-column v-if="true" label="序号" align="center" prop="positionId" />
-        <el-table-column label="论文题目" align="center" prop="unitName" />
-        <el-table-column label="发表期刊" align="center" prop="jobCategory" />
-        <el-table-column label="论文类别" align="center" prop="jobName" />
-        <el-table-column label="个人排名" align="center" prop="talentProgram" />
-        <el-table-column label="发表时间" align="center" prop="discipline" />
-        <el-table-column width="150" label="操作" align="center" fixed="right" class-name="small-padding fixed-width">
-          <template #default="scope">
-            <el-tooltip content="修改" placement="top">
-              <el-button v-hasPermi="['system:tenant:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>
-            </el-tooltip>
-            <el-tooltip content="查看投递情况" placement="top">
-              <el-button v-hasPermi="['system:tenant:edit']" link type="primary" icon="Refresh" @click="handleSyncPaperOriginData(scope.row)">
-              </el-button>
-            </el-tooltip>
-            <el-tooltip content="删除" placement="top">
-              <el-button v-hasPermi="['system:tenant:remove']" link type="primary" icon="Delete" @click="handleDelete(scope.row)"></el-button>
-            </el-tooltip>
-          </template>
-        </el-table-column>
+        <el-table-column label="论文题目" align="center" prop="paperTitle" />
+        <el-table-column label="发表期刊" align="center" prop="sourceTitle" />
+        <el-table-column label="论文类别" align="center" prop="publicationType" />
+<!--        <el-table-column label="个人排名" align="center" prop="talentProgram" />-->
+        <el-table-column label="发表时间" align="center" prop="publicationYear" />
       </el-table>
 
-      <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
+<!--      <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />-->
     </el-card>
 
 
@@ -66,15 +52,14 @@
 
     <!-- 添加或修改岗位对话框 -->
     <el-dialog v-model="dialog.visible" :title="dialog.title" width="1000px" append-to-body>
-      <el-table v-loading="loading" :data="awardList" @selection-change="handleAwardSelectionChange">
-        <el-table-column type="selection" width="55" align="center" fixed />
-        <el-table-column label="颁奖日期" align="center" prop="awardDate" />
-        <el-table-column label="奖项等级" align="center" prop="level" />
-        <el-table-column label="奖项类型" align="center" prop="type" />
-        <el-table-column label="项目编号" align="center" prop="projectCode" />
-        <el-table-column label="项目名称" align="center" width="300" prop="projectName" />
-        <!--        <el-table-column label="所有完成人" align="center" width="400" prop="primaryContributors" />-->
-        <!--        <el-table-column label="推荐单位" align="center" width="250" prop="recommendOrganization" />-->
+      <el-table v-loading="loading" :data="paperList" @selection-change="handleSelectionChange">
+        <el-table-column type="selection" width="55" align="center" />
+        <el-table-column v-if="true" label="序号" align="center" prop="positionId" />
+        <el-table-column label="论文题目" align="center" prop="paperTitle" />
+        <el-table-column label="发表期刊" align="center" prop="sourceTitle" />
+        <el-table-column label="论文类别" align="center" prop="publicationType" />
+        <!--        <el-table-column label="个人排名" align="center" prop="talentProgram" />-->
+        <el-table-column label="发表时间" align="center" prop="publicationYear" />
       </el-table>
       <template #footer>
         <div class="dialog-footer">
@@ -96,14 +81,14 @@ import {
   changePaperOriginDataStatus,
   syncPaperOriginDataPackage,
 } from '@/api/system/appointment';
-import { PaperOriginDataForm, PaperOriginDataQuery, PaperOriginDataVO } from '@/api/system/appointment/types';
+import { PaperOriginDataForm,  PaperOriginDataVO } from '@/api/achievement/paper/type';
 import router from "@/router";
-import { PaperOriginDataVO } from '@/api/achievement/paper/type';
 import {getPaperOriginDataDatas} from "@/api/achievement/paper";
+import { AwardVO } from '@/api/achievement/award/types';
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 
-const appointmentList = ref<PaperOriginDataVO[]>([]);
+const paperAllList = ref<PaperOriginDataVO[]>([]);
 const buttonLoading = ref(false);
 const loading = ref(true);
 const showSearch = ref(true);
@@ -111,6 +96,7 @@ const ids = ref<Array<string | number>>([]);
 const single = ref(true);
 const multiple = ref(true);
 const total = ref(0);
+const paperList = ref<PaperOriginDataVO[]>([]);
 
 const queryFormRef = ref<ElFormInstance>();
 const tenantFormRef = ref<ElFormInstance>();

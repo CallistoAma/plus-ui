@@ -71,25 +71,10 @@
       <el-table v-loading="loading" :data="appointmentList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
         <el-table-column v-if="true" label="序号" align="center" prop="positionId" />
-        <el-table-column label="论文题目" align="center" prop="unitName" />
-        <el-table-column label="发表期刊" align="center" prop="jobCategory" />
-        <el-table-column label="论文类别" align="center" prop="jobName" />
-        <el-table-column label="个人排名" align="center" prop="talentProgram" />
-        <el-table-column label="发表时间" align="center" prop="discipline" />
-        <el-table-column width="150" label="操作" align="center" fixed="right" class-name="small-padding fixed-width">
-          <template #default="scope">
-            <el-tooltip content="修改" placement="top">
-              <el-button v-hasPermi="['system:tenant:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>
-            </el-tooltip>
-            <el-tooltip content="查看投递情况" placement="top">
-              <el-button v-hasPermi="['system:tenant:edit']" link type="primary" icon="Refresh" @click="handleSyncAppointment(scope.row)">
-              </el-button>
-            </el-tooltip>
-            <el-tooltip content="删除" placement="top">
-              <el-button v-hasPermi="['system:tenant:remove']" link type="primary" icon="Delete" @click="handleDelete(scope.row)"></el-button>
-            </el-tooltip>
-          </template>
-        </el-table-column>
+        <el-table-column label="项目名称" align="center" prop="unitName" />
+        <el-table-column label="总经费" align="center" prop="jobCategory" />
+        <el-table-column label="个人排名" align="center" prop="jobName" />
+        <el-table-column label="起止时间" align="center" prop="talentProgram" />
       </el-table>
       <template #footer>
         <div class="dialog-footer">

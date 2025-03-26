@@ -228,7 +228,7 @@ const handleSelectionChange = (selection: AwardVO[]) => {
 const handleAdd = () => {
   reset();
   dialog.visible = true;
-  dialog.title = '添加岗位';
+  dialog.title = '选择';
 };
 
 /** 删除按钮操作 */
@@ -241,14 +241,6 @@ const handleDelete = async (row?: AwardVO) => {
   ids.value = ids.value.filter((id) => id !== _ids);
   await getListByids();
   proxy?.$modal.msgSuccess('删除成功');
-};
-
-/** 同步租户套餐按钮操作 */
-const handleSyncAward = async (row: AwardVO) => {
-  // 构建目标路由路径
-  const targetPath = `/system/award/positionInfo/index/${row.id}`;
-  // 使用路由实例的 push 方法进行跳转
-  router.push(targetPath);
 };
 
 onMounted(() => {
