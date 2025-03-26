@@ -2,6 +2,7 @@ package org.dromara.staff.controller;
 
 import java.util.List;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.constraints.*;
@@ -75,7 +76,7 @@ public class StaffProfileController extends BaseController {
     @Log(title = "教工卡信息", businessType = BusinessType.INSERT)
     @RepeatSubmit()
     @PostMapping()
-    public R<Void> add(@Validated(AddGroup.class) @RequestBody StaffProfileBo bo) {
+    public R<Void> add(@Validated(AddGroup.class) @RequestBody @Valid  StaffProfileBo bo) {
         return toAjax(staffProfileService.insertByBo(bo));
     }
 
@@ -86,7 +87,7 @@ public class StaffProfileController extends BaseController {
     @Log(title = "教工卡信息", businessType = BusinessType.UPDATE)
     @RepeatSubmit()
     @PutMapping()
-    public R<Void> edit(@Validated(EditGroup.class) @RequestBody StaffProfileBo bo) {
+    public R<Void> edit(@Validated(EditGroup.class) @RequestBody @Valid StaffProfileBo bo) {
         return toAjax(staffProfileService.updateByBo(bo));
     }
 

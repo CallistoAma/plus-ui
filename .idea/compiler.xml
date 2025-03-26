@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="CompilerConfiguration">
+    <excludeFromCompile>
+      <directory url="file://$PROJECT_DIR$/RuoYi-Vue-Plus/ruoyi-modules/business-appointment/src/main/resources/archetype-resources" includeSubdirectories="true" />
+    </excludeFromCompile>
     <annotationProcessing>
+      <profile default="true" name="Default" enabled="true" />
       <profile name="Maven default annotation processors profile" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
@@ -25,6 +29,7 @@
           <entry name="D:/Software/apache-maven-3.9.6/repository/org/mapstruct/tools/gem/gem-api/1.0.0.Alpha3/gem-api-1.0.0.Alpha3.jar" />
           <entry name="D:/Software/apache-maven-3.9.6/repository/org/projectlombok/lombok-mapstruct-binding/0.2.0/lombok-mapstruct-binding-0.2.0.jar" />
         </processorPath>
+        <module name="business-appointment" />
         <module name="ruoyi-common-job" />
         <module name="ruoyi-job" />
         <module name="ruoyi-system" />
@@ -48,6 +53,7 @@
         <module name="ruoyi-admin" />
         <module name="ruoyi-common-mybatis" />
         <module name="ruoyi-monitor-admin" />
+        <module name="business-resume" />
         <module name="ruoyi-common-sms" />
         <module name="ruoyi-common-json" />
         <module name="ruoyi-common-mail" />
@@ -68,7 +74,9 @@
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
       <module name="business-achievement" options="-parameters" />
+      <module name="business-appointment" options="-parameters" />
       <module name="business-assessment" options="-parameters" />
+      <module name="business-resume" options="-parameters" />
       <module name="ruoyi-admin" options="-parameters" />
       <module name="ruoyi-common" options="-parameters" />
       <module name="ruoyi-common-core" options="-parameters" />
