@@ -4,7 +4,7 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item label="申请人名称" prop="name">
+            <el-form-item label="申请人名称" prop="name" label-width="100px">
               <el-input v-model="queryParams.name" placeholder="请输入申请人名称" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item label="聘任类型" prop="recruitType">
