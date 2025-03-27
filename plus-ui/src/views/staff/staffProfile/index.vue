@@ -43,7 +43,7 @@
               </el-col>
               <el-col :span="8">
                 <el-form-item label="民族" label-width="80px">
-                  <el-input v-model="staffProfile.nationality" readonly />
+                  <el-input v-model="staffProfile.nationality" readonly/>
                 </el-form-item>
               </el-col>
               <el-col :span="8">
@@ -90,10 +90,10 @@
       <div style="display: flex; justify-content: center; margin-top: 20px;">
         <el-tooltip
           v-if="staffProfile"
-         content ="流程进行中"
-         placement="top"
-         effect="dark"
-         :disabled="isEditButtonEnabled"
+          content ="流程进行中"
+          placement="top"
+          effect="dark"
+          :disabled="isEditButtonEnabled"
         >
           <div> <!-- 外层 div，用于触发 tooltip -->
             <el-button
@@ -106,11 +106,11 @@
           </div>
         </el-tooltip>
         <el-button style="margin-left: 20px"
-          v-if="staffProfile"
-          v-show="!isEditButtonEnabled"
-          type="danger"
-          @click="cancelChange"
-          >撤回修改</el-button>
+                   v-if="staffProfile"
+                   v-show="!isEditButtonEnabled"
+                   type="danger"
+                   @click="cancelChange"
+        >撤回修改</el-button>
 
       </div>
     </el-card>
@@ -143,29 +143,6 @@
               <image-upload v-model="form.picture"/>
             </el-form-item>
           </el-form>
-<!--          <el-card class="upload-card">-->
-
-<!--            <div class="upload-container">-->
-
-<!--              <el-upload-->
-<!--                class="avatar-uploader"-->
-<!--                action="https://your-upload-endpoint"-->
-<!--                :show-file-list="false"-->
-<!--                :on-success="handleAvatarSuccess"-->
-<!--                :before-upload="beforeAvatarUpload"-->
-<!--              >-->
-<!--                &lt;!&ndash; 上传后的头像 &ndash;&gt;-->
-<!--                <img v-if="form.picture" :src="form.picture" class="avatar" />-->
-<!--                &lt;!&ndash; 上传前的占位符 &ndash;&gt;-->
-<!--                <div v-else class="upload-placeholder">-->
-<!--                  <el-icon class="avatar-uploader-icon">-->
-<!--                    <Plus />-->
-<!--                  </el-icon>-->
-<!--                  <span class="upload-text">点击上传头像</span>-->
-<!--                </div>-->
-<!--              </el-upload>-->
-<!--            </div>-->
-<!--          </el-card>-->
         </el-col>
 
         <!-- 右侧：表单内容 -->
@@ -204,7 +181,17 @@
             </el-col>
             <el-col :span="8">
               <el-form-item label="民族" prop="nationality">
-                <el-input v-model="form.nationality" placeholder="请输入民族" />
+                <el-select
+                  v-model="form.nationality"
+                  placeholder="请选择民族"
+                >
+                  <el-option
+                    v-for="option in nationalityOptions"
+                    :key="option"
+                    :label="option"
+                    :value="option"
+                  />
+                </el-select>
               </el-form-item>
             </el-col>
             <el-col :span="8">
@@ -225,7 +212,10 @@
             </el-col>
             <el-col :span="8">
               <el-form-item label="科室" prop="department">
-                <el-input v-model="form.department" placeholder="请输入科室" />
+                <el-select v-model="form.department" placeholder="请输入科室" >
+                  <el-option label="耳鼻咽喉科" value="耳鼻咽喉科"/>
+                  <el-option label="皮肤科" value="皮肤科"/>
+                </el-select>
               </el-form-item>
             </el-col>
             <!-- 第四行 -->
@@ -303,7 +293,14 @@ const dialog = reactive<DialogOption>({
   visible: false,
   title: ''
 });
-
+const nationalityOptions = [
+  "汉族", "蒙古族", "回族", "藏族", "维吾尔族", "苗族", "彝族", "壮族", "布依族", "朝鲜族",
+  "满族", "侗族", "瑶族", "白族", "土家族", "哈尼族", "哈萨克族", "傣族", "黎族", "傈僳族",
+  "佤族", "畲族", "高山族", "拉祜族", "水族", "东乡族", "纳西族", "景颇族", "柯尔克孜族", "土族",
+  "达斡尔族", "仫佬族", "羌族", "布朗族", "撒拉族", "毛南族", "仡佬族", "锡伯族", "阿昌族", "普米族",
+  "塔吉克族", "怒族", "乌孜别克族", "俄罗斯族", "鄂温克族", "德昂族", "保安族", "裕固族", "京族", "塔塔尔族",
+  "独龙族", "鄂伦春族", "赫哲族", "门巴族", "珞巴族", "基诺族"
+];
 const cancelDialog = reactive<DialogOption>({
   visible: false,
   title: ''
@@ -442,7 +439,6 @@ const getStepStatus = (stepIndex:number) => {
 };
 
 onMounted(() => {
-  console.log("组件已挂载");
   getProfile();
 });
 </script>
