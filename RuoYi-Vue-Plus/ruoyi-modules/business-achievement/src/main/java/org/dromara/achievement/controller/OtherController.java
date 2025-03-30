@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.constraints.*;
 import cn.dev33.satoken.annotation.SaCheckPermission;
+import org.dromara.achievement.domain.vo.ExtraVo;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.validation.annotation.Validated;
 import org.dromara.common.idempotent.annotation.RepeatSubmit;
@@ -43,6 +44,17 @@ public class OtherController extends BaseController {
     @GetMapping("/list")
     public TableDataInfo<OtherVo> list(OtherBo bo, PageQuery pageQuery) {
         return worktime3Service.queryPageList(bo, pageQuery);
+    }
+
+    /**
+     * 批量
+     * @param ids
+     * @return
+     */
+    @SaCheckPermission("achievement:other:listByIds")
+    @GetMapping("/listByIds")
+    public R<List<OtherVo>> listByIds(@RequestBody List<Long> ids) {
+        return R.ok(worktime3Service.listDataByids(ids));
     }
 
     /**

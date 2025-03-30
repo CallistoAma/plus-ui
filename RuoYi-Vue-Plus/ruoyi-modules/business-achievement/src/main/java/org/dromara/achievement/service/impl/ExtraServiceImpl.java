@@ -75,6 +75,11 @@ public class ExtraServiceImpl implements ExtraService {
         return baseMapper.selectVoList(lqw);
     }
 
+    @Override
+    public List<ExtraVo> listDataByids(List<Long> ids) {
+        return baseMapper.selectVoByIds(ids);
+    }
+
     private LambdaQueryWrapper<Extra> buildQueryWrapper(ExtraBo bo) {
         Map<String, Object> params = bo.getParams();
         LambdaQueryWrapper<Extra> lqw = Wrappers.lambdaQuery();

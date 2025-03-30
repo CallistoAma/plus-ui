@@ -1,5 +1,6 @@
 package org.dromara.achievement.service;
 
+import org.dromara.achievement.domain.vo.OtherVo;
 import org.dromara.achievement.domain.vo.ProductVo;
 import org.dromara.achievement.domain.bo.ProductBo;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
@@ -40,6 +41,14 @@ public interface ProductService {
      * @return 教学成果列表
      */
     List<ProductVo> queryList(ProductBo bo);
+
+    /**
+     * 批量查询其他教学工作列表
+     *
+     * @param ids id集合
+     * @return 其他教学工作列表
+     */
+    List<ProductVo> listDataByids(List<Long> ids);
 
     /**
      * 新增教学成果

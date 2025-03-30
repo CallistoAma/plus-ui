@@ -7,6 +7,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.constraints.*;
 import cn.dev33.satoken.annotation.SaCheckPermission;
 import org.dromara.achievement.domain.bo.CurriculumBo;
+import org.dromara.achievement.domain.vo.AwardVo;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.validation.annotation.Validated;
 import org.dromara.common.idempotent.annotation.RepeatSubmit;
@@ -57,6 +58,7 @@ public class CurriculumController extends BaseController {
         ExcelUtil.exportExcel(list, "课堂教学", CurriculumVo.class, response);
     }
 
+
     /**
      * 获取课堂教学详细信息
      *
@@ -103,6 +105,18 @@ public class CurriculumController extends BaseController {
                           @PathVariable Long[] ids) {
         return toAjax(worktime1Service.deleteWithValidByIds(List.of(ids), true));
     }
+
+    /**
+     * 批量
+     * @param ids
+     * @return
+     */
+    @SaCheckPermission("achievement:curriculum:listByIds")
+    @GetMapping("/listByIds")
+    public R<List<CurriculumVo>> listByIds(@RequestBody List<Long> ids) {
+        return R.ok(worktime1Service.listDataByids(ids));
+    }
+
 
     /**
      * 提交课堂教学

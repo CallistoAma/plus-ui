@@ -76,6 +76,17 @@ public class CurriculumServiceImpl implements CurriculumService {
         return baseMapper.selectVoList(lqw);
     }
 
+    /**
+     * 批量查询课堂教学列表
+     *
+     * @param ids id集合
+     * @return 课堂教学列表
+     */
+    @Override
+    public List<CurriculumVo> listDataByids(List<Long> ids) {
+        return baseMapper.selectVoByIds(ids);
+    }
+
     private LambdaQueryWrapper<Curriculum> buildQueryWrapper(CurriculumBo bo) {
         Map<String, Object> params = bo.getParams();
         LambdaQueryWrapper<Curriculum> lqw = Wrappers.lambdaQuery();

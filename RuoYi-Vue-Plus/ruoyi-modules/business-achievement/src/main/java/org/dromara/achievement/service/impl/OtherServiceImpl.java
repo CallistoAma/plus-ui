@@ -74,6 +74,17 @@ public class OtherServiceImpl implements OtherService {
         return baseMapper.selectVoList(lqw);
     }
 
+    /**
+     * 批量查询其他教学工作列表
+     *
+     * @param ids id集合
+     * @return 其他教学工作列表
+     */
+    @Override
+    public List<OtherVo> listDataByids(List<Long> ids) {
+        return baseMapper.selectVoByIds(ids);
+    }
+
     private LambdaQueryWrapper<Other> buildQueryWrapper(OtherBo bo) {
         Map<String, Object> params = bo.getParams();
         LambdaQueryWrapper<Other> lqw = Wrappers.lambdaQuery();

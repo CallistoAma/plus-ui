@@ -75,6 +75,17 @@ public class ProductServiceImpl implements ProductService {
         return baseMapper.selectVoList(lqw);
     }
 
+    /**
+     * 批量查询教学成果列表
+     *
+     * @param ids id集合
+     * @return 教学成果列表
+     */
+    @Override
+    public List<ProductVo> listDataByids(List<Long> ids) {
+        return baseMapper.selectVoByIds(ids);
+    }
+
     private LambdaQueryWrapper<Product> buildQueryWrapper(ProductBo bo) {
         Map<String, Object> params = bo.getParams();
         LambdaQueryWrapper<Product> lqw = Wrappers.lambdaQuery();
