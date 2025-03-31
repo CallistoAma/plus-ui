@@ -19,12 +19,6 @@
                       <el-tab-pane label="教学有关情况" name="teachingSituation"></el-tab-pane>
                       <el-tab-pane label="科研有关情况" name="researchSituation"></el-tab-pane>
                     </el-tabs>
-                    <div style="display: flex; justify-content: center; gap: 5px; margin-top: 20px">
-                      <el-button :loading="buttonLoading" type="primary" @click="handleEditOrSave">
-                        {{ isEditMode ? '保存' : '修改' }}
-                      </el-button>
-                      <el-button @click="cancel">取 消</el-button>
-                    </div>
                   </el-col>
                 </div>
               </el-card>
@@ -35,9 +29,9 @@
               <el-card style="margin-left: 20px">
                 <div v-if="professorDetail">
                   <div v-if="activeTab==='basicInfo'">
-                  <!-- 个人基本信息 -->
+                    <!-- 个人基本信息 -->
                     <b style="font-size: 18px">个人基本信息</b>
-                    <el-card class="box-card">
+                    <div class="info_board">
                       <el-row :gutter="20" class="collapse-item">
                         <el-col :span="8">
                           <el-form-item label="姓名">
@@ -113,14 +107,14 @@
                           </el-form-item>
                         </el-col>
                       </el-row>
-                    </el-card>
+                    </div>
                   </div>
 
                   <!-- 岗位信息 -->
 
                   <div v-if="activeTab==='positionInfo'">
                     <b style="font-size: 18px">岗位信息</b>
-                    <el-card class="box-card">
+                    <div class="info_board">
                       <el-row :gutter="20" class="collapse-item">
                         <el-col :span="8">
                           <el-form-item label="应聘学科">
@@ -151,12 +145,12 @@
                           </el-form-item>
                         </el-col>
                       </el-row>
-                    </el-card>
+                    </div>
                   </div>
 
                   <!-- 教育背景及工作情况 -->
                   <div v-if="activeTab==='educationInfo'">
-                  <b style="font-size: 18px">教育背景及工作情况</b>
+                    <b style="font-size: 18px">教育背景及工作情况</b>
                     <el-card class="box-card">
                       <el-row :gutter="20" class="collapse-item">
                         <el-col :span="24">
@@ -178,7 +172,7 @@
                   <!-- 科研业绩 -->
                   <div v-if="activeTab==='researchPerformance'">
                     <b style="font-size: 18px">科研业绩</b>
-                    <el-card class="box-card">
+                    <div class="info_board">
                       <el-row :gutter="20" class="collapse-item">
                         <el-col :span="24">
                           <el-form-item label="主动对接国家或地方战略需求，承担科技攻关科研情况：">
@@ -191,13 +185,13 @@
                           </el-form-item>
                         </el-col>
                       </el-row>
-                    </el-card>
+                    </div>
                   </div>
 
                   <!-- 社会服务情况 -->
                   <div v-if="activeTab==='socialPerformance'">
                     <b style="font-size: 18px">社会服务情况</b>
-                    <el-card class="box-card">
+                    <div class="info_board">
                       <el-row :gutter="20" class="collapse-item">
                         <el-col :span="24">
                           <el-form-item label="校内担任社会工作及服务工作情况：">
@@ -220,13 +214,13 @@
                           </el-form-item>
                         </el-col>
                       </el-row>
-                    </el-card>
+                    </div>
                   </div>
 
                   <!-- 自我评价 -->
                   <div v-if="activeTab==='selfIntroduction'">
                     <b style="font-size: 18px">自我评价</b>
-                    <el-card class="box-card">
+                    <div class="info_board">
                       <el-row :gutter="20" class="collapse-item">
                         <el-col :span="24">
                           <el-form-item label="外语掌握情况：">
@@ -254,13 +248,13 @@
                           </el-form-item>
                         </el-col>
                       </el-row>
-                    </el-card>
+                    </div>
                   </div>
 
                   <!-- 教学有关情况 -->
                   <div v-if="activeTab==='teachingSituation'">
                     <b style="font-size: 18px">教学有关情况</b>
-                    <el-card class="box-card">
+                    <div class="info_board">
                       <el-row :gutter="20" class="collapse-item">
                         <el-col :span="24">
                           <el-form-item label="教学情况：">
@@ -278,13 +272,13 @@
                           </el-form-item>
                         </el-col>
                       </el-row>
-                    </el-card>
+                    </div>
                   </div>
 
                   <!-- 科研有关情况 -->
                   <div v-if="activeTab==='researchSituation'">
                     <b style="font-size: 18px">科研有关情况</b>
-                    <el-card class="box-card">
+                    <div class="info_board">
                       <el-row :gutter="20" class="collapse-item">
                         <el-col :span="24">
                           <el-form-item label="科研项目：">
@@ -322,8 +316,14 @@
                           </el-form-item>
                         </el-col>
                       </el-row>
-                    </el-card>
+                    </div>
                   </div>
+                </div>
+                <div style="display: flex; justify-content: center; gap: 5px; margin-top: 20px">
+                  <el-button :loading="buttonLoading" type="primary" @click="handleEditOrSave">
+                    {{ isEditMode ? '保存' : '修改' }}
+                  </el-button>
+                  <el-button @click="cancel">取 消</el-button>
                 </div>
               </el-card>
             </el-col>
@@ -351,6 +351,14 @@ const activeCollapse = ref(['basicInfo']); // 当前展开的折叠面板
 
 // 从路由参数中获取 id
 const id = route.query.id as string;
+const nationalityOptions = [
+  "汉族", "蒙古族", "回族", "藏族", "维吾尔族", "苗族", "彝族", "壮族", "布依族", "朝鲜族",
+  "满族", "侗族", "瑶族", "白族", "土家族", "哈尼族", "哈萨克族", "傣族", "黎族", "傈僳族",
+  "佤族", "畲族", "高山族", "拉祜族", "水族", "东乡族", "纳西族", "景颇族", "柯尔克孜族", "土族",
+  "达斡尔族", "仫佬族", "羌族", "布朗族", "撒拉族", "毛南族", "仡佬族", "锡伯族", "阿昌族", "普米族",
+  "塔吉克族", "怒族", "乌孜别克族", "俄罗斯族", "鄂温克族", "德昂族", "保安族", "裕固族", "京族", "塔塔尔族",
+  "独龙族", "鄂伦春族", "赫哲族", "门巴族", "珞巴族", "基诺族"
+];
 
 // 根据 id 获取详情数据
 const fetchData = async () => {
@@ -431,5 +439,9 @@ onMounted(() => {
 
 .sticky-tabs{
   position: sticky;
+}
+
+.info_board{
+  margin-top:25px;
 }
 </style>

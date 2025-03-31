@@ -42,6 +42,14 @@ public interface ExtraService {
     List<ExtraVo> queryList(ExtraBo bo);
 
     /**
+     * 批量查询课外教学列表
+     *
+     * @param ids id集合
+     * @return 课外教学列表
+     */
+    List<ExtraVo> listDataByids(List<Long> ids);
+
+    /**
      * 新增课外教学
      *
      * @param bo 课外教学

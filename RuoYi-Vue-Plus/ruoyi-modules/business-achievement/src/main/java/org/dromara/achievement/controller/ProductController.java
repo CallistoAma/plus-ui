@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.constraints.*;
 import cn.dev33.satoken.annotation.SaCheckPermission;
+import org.dromara.achievement.domain.vo.OtherVo;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.validation.annotation.Validated;
 import org.dromara.common.idempotent.annotation.RepeatSubmit;
@@ -66,6 +67,17 @@ public class ProductController extends BaseController {
     public R<ProductVo> getInfo(@NotNull(message = "主键不能为空")
                                      @PathVariable Long id) {
         return R.ok(worktime4Service.queryById(id));
+    }
+
+    /**
+     * 批量
+     * @param ids
+     * @return
+     */
+    @SaCheckPermission("achievement:product:listByIds")
+    @GetMapping("/listByIds")
+    public R<List<ProductVo>> listByIds(@RequestBody List<Long> ids) {
+        return R.ok(worktime4Service.listDataByids(ids));
     }
 
     /**

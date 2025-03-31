@@ -1,5 +1,6 @@
 package org.dromara.assess.domain.bo;
 
+import com.alibaba.excel.annotation.ExcelProperty;
 import org.dromara.assess.domain.AssessTable;
 import org.dromara.common.mybatis.core.domain.BaseEntity;
 import org.dromara.common.core.validate.AddGroup;
@@ -14,7 +15,7 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 /**
  * 考核业务对象 assess_table
  *
- * @author Lion Li
+ * @author
  * @date 2025-03-03
  */
 @Data
@@ -31,8 +32,14 @@ public class AssessTableBo extends BaseEntity {
     /**
      * 考核名称
      */
-    @NotNull(message = "序号不能为空", groups = { EditGroup.class })
+    @NotNull(message = "考核名称不能为空", groups = { AddGroup.class, EditGroup.class })
     private String assessName;
+
+    /**
+     * 考核描述
+     */
+    @NotNull(message = "考核描述不能为空", groups = { AddGroup.class, EditGroup.class })
+    private String assessDescription;
 
     /**
      * 考核类型

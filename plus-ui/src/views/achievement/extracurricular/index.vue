@@ -63,10 +63,10 @@
         <el-table-column label="周数、级别、项目数、场数" align="center" prop="jobMeasure" />
         <el-table-column label="折算学时" align="center" prop="jobHour" />
         <el-table-column label="附件" align="center" prop="attachment">
-          <template #default="scope">
+          <template #default="{ row }">
             <el-tooltip content="下载" placement="top">
-              <el-button link type="primary" @click="handleDownload(scope.row)">
-                {{ scope.row.fileName }}
+              <el-button link type="primary" @click="handleDownload(row)">
+                {{ row.attachmentName }}
               </el-button>
             </el-tooltip>
           </template>
@@ -138,13 +138,13 @@
           </el-select>
         </el-form-item>
         <el-form-item label="指导学生" prop="student">
-          <el-input v-model="form.student" placeholder="请输入指导学生专业、姓名及人数" />
+          <el-input v-model="form.student" type="textarea" placeholder="请输入指导学生专业、姓名及人数" />
         </el-form-item>
         <el-form-item label="数量/等级" prop="jobMeasure">
-          <el-input v-model="form.jobMeasure" placeholder="请输入周数、级别、项目数、场数" />
+          <el-input v-model="form.jobMeasure" type="number" placeholder="请输入周数、级别、项目数、场数" />
         </el-form-item>
         <el-form-item label="折算学时" prop="jobHour">
-          <el-input v-model="form.jobHour" placeholder="请输入折算学时" />
+          <el-input v-model="form.jobHour" type="number" placeholder="请输入折算学时" />
         </el-form-item>
         <el-form-item label="附件" prop="attachment">
           <file-upload v-model="form.attachment" />
@@ -220,6 +220,7 @@ const initFormData: ExtracurricularForm = {
   jobMeasure: undefined,
   jobHour: undefined,
   attachment: undefined,
+  attachmentName: undefined,
   state: undefined
 };
 const data = reactive<PageData<ExtracurricularForm, ExtracurricularQuery>>({
@@ -250,9 +251,6 @@ const getList = async () => {
   loading.value = true;
   const res = await listExtracurricular(queryParams.value);
   extracurricularList.value = res.rows;
-  for (const row of extracurricularList.value) {
-    row.fileName = await getFileName(row.attachment);
-  }
   total.value = res.total;
   loading.value = false;
   console.log(extracurricularList);
@@ -312,6 +310,7 @@ const submitForm = () => {
     console.log(form);
     if (valid) {
       buttonLoading.value = true;
+      form.value.attachmentName = await getFileName(form.value.attachment);
       if (form.value.id) {
         await updateExtracurricular(form.value).finally(() => (buttonLoading.value = false));
       } else {
@@ -327,7 +326,7 @@ const submitForm = () => {
 /** 删除按钮操作 */
 const handleDelete = async (row?: ExtracurricularVO) => {
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm('是否确认删除课外教学编号为"' + _ids + '"的数据项？').finally(() => (loading.value = false));
+  await proxy?.$modal.confirm('是否确认删除该课外教学').finally(() => (loading.value = false));
   await delExtracurricular(_ids);
   proxy?.$modal.msgSuccess('删除成功');
   await getList();
@@ -412,7 +411,6 @@ const handleDownload = (row: ExtracurricularVO) => {
 /** 查询OSS对象名字 */
 const getFileName = async (row: string | number) => {
   const response = await listByIds(row);
-  console.log(response.data.at(0).originalName);
   return response.data.at(0).originalName;
 };
 

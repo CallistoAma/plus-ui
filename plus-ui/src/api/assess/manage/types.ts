@@ -5,6 +5,16 @@ export interface ManageVO {
   id: string | number;
 
   /**
+   * 考核名称
+   */
+  assessName: string;
+
+  /**
+   * 考核描述
+   */
+  assessDescription: string;
+
+  /**
    * 考核类型
    */
   assessType: number;
@@ -32,9 +42,24 @@ export interface ManageForm extends BaseEntity {
   id?: string | number;
 
   /**
+   * 考核名称
+   */
+  assessName: string;
+
+  /**
+   * 考核描述
+   */
+  assessDescription: string;
+
+  /**
    * 考核类型
    */
   assessType?: number;
+
+  /**
+   * 考核状态
+   */
+  assessState?: number;
 
   /**
    * 开始日期
@@ -52,6 +77,11 @@ export interface ManageQuery extends PageQuery {
    * 考核类型
    */
   assessType?: number;
+
+  /**
+   * 考核状态
+   */
+  assessState?: number;
 
   /**
    * 开始日期

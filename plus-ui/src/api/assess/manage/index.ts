@@ -28,6 +28,16 @@ export const getManage = (id: string | number): AxiosPromise<ManageVO> => {
 };
 
 /**
+ * 查询部门下拉树结构
+ */
+export const assessTreeSelect = (): AxiosPromise<ManageVO[]> => {
+  return request({
+    url: '/assess/manage/assessTree',
+    method: 'get'
+  });
+};
+
+/**
  * 新增考核
  * @param data
  */
@@ -40,14 +50,14 @@ export const addManage = (data: ManageForm) => {
 };
 
 /**
- * 查询考核列表
+ * 发布考核
  * @param query
  * @returns {*}
  */
 
-export const issueAssessManage = (id: string | number | Array<string | number>) => {
+export const issueAssessManage = (assessId: string | number, userIds: string | number | Array<string | number>) => {
   return request({
-    url: '/assess/manage/' + id + '/issue',
+    url: '/assess/manage/issue/' + assessId + '/' + userIds,
     method: 'put'
   });
 };

@@ -2,10 +2,13 @@ package org.dromara.staff.controller;
 
 import java.util.List;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.constraints.*;
 import cn.dev33.satoken.annotation.SaCheckPermission;
+import org.dromara.staff.domain.dto.changeStatusDto;
+import org.springframework.beans.BeanUtils;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.validation.annotation.Validated;
 import org.dromara.common.idempotent.annotation.RepeatSubmit;
@@ -75,7 +78,7 @@ public class StaffProfileController extends BaseController {
     @Log(title = "教工卡信息", businessType = BusinessType.INSERT)
     @RepeatSubmit()
     @PostMapping()
-    public R<Void> add(@Validated(AddGroup.class) @RequestBody StaffProfileBo bo) {
+    public R<Void> add(@Validated(AddGroup.class) @RequestBody @Valid  StaffProfileBo bo) {
         return toAjax(staffProfileService.insertByBo(bo));
     }
 
@@ -86,7 +89,22 @@ public class StaffProfileController extends BaseController {
     @Log(title = "教工卡信息", businessType = BusinessType.UPDATE)
     @RepeatSubmit()
     @PutMapping()
-    public R<Void> edit(@Validated(EditGroup.class) @RequestBody StaffProfileBo bo) {
+    public R<Void> edit(@Validated(EditGroup.class) @RequestBody @Valid StaffProfileBo bo) {
+        return toAjax(staffProfileService.updateByBo(bo));
+    }
+
+    /**
+     * 修改教工卡状态
+     */
+    @SaCheckPermission("staff:staffProfile:edit")
+    @Log(title = "教工卡状态", businessType = BusinessType.UPDATE)
+    @RepeatSubmit()
+    @PutMapping("/{userId}")
+    public R<Void> changeStatus(@Validated(EditGroup.class) @PathVariable Long userId, @RequestBody changeStatusDto changeStatusDto) {
+        StaffProfileVo staffProfileVo = staffProfileService.queryById(userId);
+        StaffProfileBo bo=new StaffProfileBo();
+        BeanUtils.copyProperties(staffProfileVo,bo);
+        bo.setStatus(changeStatusDto.getStatus());
         return toAjax(staffProfileService.updateByBo(bo));
     }
 

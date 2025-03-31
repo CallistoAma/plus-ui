@@ -1,9 +1,13 @@
 package org.dromara.assess.service;
 
+import cn.hutool.core.lang.tree.Tree;
+import org.dromara.assess.domain.AssessTable;
 import org.dromara.assess.domain.vo.AssessTableVo;
 import org.dromara.assess.domain.bo.AssessTableBo;
+import org.dromara.assess.domain.vo.AssessUserInfoVo;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
 import org.dromara.common.mybatis.core.page.PageQuery;
+import org.dromara.system.domain.bo.SysDeptBo;
 
 import java.util.Collection;
 import java.util.List;
@@ -11,7 +15,7 @@ import java.util.List;
 /**
  * 考核Service接口
  *
- * @author Lion Li
+ * @author
  * @date 2025-03-03
  */
 public interface IAssessTableService {
@@ -69,9 +73,26 @@ public interface IAssessTableService {
     /**
      * 校验并发布考核
      *
-     * @param ids     待删除的主键集合
+     * @param userIds     待发布的用户集合
+     * @param assessId     该次考核
      * @param isValid 是否进行有效性校验
      * @return 是否删除成功
      */
-    Boolean issueAssessByIds(Collection<Long> ids, Boolean isValid);
+    public Boolean issueAssessByIds(Collection<Long> userIds, Long assessId, Boolean isValid);
+
+    /**
+     * 查询考核树结构信息
+     *
+     * @param assess 考核信息
+     * @return 考核树信息集合
+     */
+    List<Tree<Long>> selectAssessTreeList(AssessTableBo assess);
+
+    /**
+     * 构建考核树结构
+     *
+     * @param assess
+     * @return 考核树信息集合
+     */
+    public List<Tree<Long>> buildAssessTreeSelect(List<AssessTable> assess);
 }

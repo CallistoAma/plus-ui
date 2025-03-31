@@ -43,6 +43,14 @@ public interface CurriculumService {
     List<CurriculumVo> queryList(CurriculumBo bo);
 
     /**
+     * 批量查询
+     *
+     * @param ids 查询条件
+     * @return 课堂教学列表
+     */
+    List<CurriculumVo> listDataByids(List<Long> ids);
+
+    /**
      * 新增课堂教学
      *
      * @param bo 课堂教学

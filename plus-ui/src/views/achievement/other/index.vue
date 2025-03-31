@@ -60,10 +60,10 @@
         <el-table-column label="履职情况" align="center" prop="jobContition" />
         <el-table-column label="折算学时" align="center" prop="jobHour" />
         <el-table-column label="附件" align="center" prop="attachment">
-          <template #default="scope">
+          <template #default="{ row }">
             <el-tooltip content="下载" placement="top">
-              <el-button link type="primary" @click="handleDownload(scope.row)">
-                {{ scope.row.fileName }}
+              <el-button link type="primary" @click="handleDownload(row)">
+                {{ row.attachmentName }}
               </el-button>
             </el-tooltip>
           </template>
@@ -111,7 +111,7 @@
     <el-dialog v-model="dialog.visible" :title="dialog.title" width="500px" append-to-body>
       <el-form ref="otherFormRef" :model="form" :rules="rules" label-width="80px">
         <el-form-item label="具体内容" prop="jobContent">
-          <el-input v-model="form.jobContent" placeholder="请输入内容" />
+          <el-input v-model="form.jobContent" type="textarea" placeholder="请输入内容" />
         </el-form-item>
         <el-form-item label="工作类型" prop="jobType">
           <el-select v-model="form.jobType" placeholder="请选择工作类型">
@@ -127,10 +127,10 @@
           </el-date-picker>
         </el-form-item>
         <el-form-item label="履职情况" prop="jobContition">
-          <el-input v-model="form.jobContition" placeholder="请输入履职情况" />
+          <el-input v-model="form.jobContition" type="textarea" placeholder="请输入履职情况" />
         </el-form-item>
         <el-form-item label="折算学时" prop="jobHour">
-          <el-input v-model="form.jobHour" placeholder="请输入折算学时" />
+          <el-input v-model="form.jobHour" type="number" placeholder="请输入折算学时" />
         </el-form-item>
         <el-form-item label="附件" prop="attachment">
           <file-upload v-model="form.attachment" />
@@ -197,6 +197,7 @@ const initFormData: OtherForm = {
   jobContition: undefined,
   jobHour: undefined,
   attachment: undefined,
+  attachmentName: undefined,
   state: undefined
 };
 const data = reactive<PageData<OtherForm, OtherQuery>>({
@@ -227,9 +228,6 @@ const getList = async () => {
   loading.value = true;
   const res = await listOther(queryParams.value);
   otherList.value = res.rows;
-  for (const row of otherList.value) {
-    row.fileName = await getFileName(row.attachment);
-  }
   total.value = res.total;
   loading.value = false;
 };
@@ -287,6 +285,7 @@ const submitForm = () => {
   otherFormRef.value?.validate(async (valid: boolean) => {
     if (valid) {
       buttonLoading.value = true;
+      form.value.attachmentName = await getFileName(form.value.attachment);
       if (form.value.id) {
         await updateOther(form.value).finally(() => (buttonLoading.value = false));
       } else {
@@ -302,7 +301,7 @@ const submitForm = () => {
 /** 删除按钮操作 */
 const handleDelete = async (row?: OtherVO) => {
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm('是否确认删除其他教学工作编号为"' + _ids + '"的数据项？').finally(() => (loading.value = false));
+  await proxy?.$modal.confirm('是否确认删除该教学工作量的数据项？').finally(() => (loading.value = false));
   await delOther(_ids);
   proxy?.$modal.msgSuccess('删除成功');
   await getList();
@@ -387,7 +386,6 @@ const handleDownload = (row: OtherVO) => {
 /** 查询OSS对象名字 */
 const getFileName = async (row: string | number) => {
   const response = await listByIds(row);
-  console.log(response.data.at(0).originalName);
   return response.data.at(0).originalName;
 };
 

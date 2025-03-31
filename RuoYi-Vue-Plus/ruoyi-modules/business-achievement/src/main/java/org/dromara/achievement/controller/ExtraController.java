@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.constraints.*;
 import cn.dev33.satoken.annotation.SaCheckPermission;
+import org.dromara.achievement.domain.vo.CurriculumVo;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.validation.annotation.Validated;
 import org.dromara.common.idempotent.annotation.RepeatSubmit;
@@ -43,6 +44,18 @@ public class ExtraController extends BaseController {
     @GetMapping("/list")
     public TableDataInfo<ExtraVo> list(ExtraBo bo, PageQuery pageQuery) {
         return worktime2Service.queryPageList(bo, pageQuery);
+    }
+
+
+    /**
+     * 批量
+     * @param ids
+     * @return
+     */
+    @SaCheckPermission("achievement:extracurricular:listByIds")
+    @GetMapping("/listByIds")
+    public R<List<ExtraVo>> listByIds(@RequestBody List<Long> ids) {
+        return R.ok(worktime2Service.listDataByids(ids));
     }
 
     /**

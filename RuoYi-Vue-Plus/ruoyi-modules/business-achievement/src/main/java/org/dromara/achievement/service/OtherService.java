@@ -42,6 +42,14 @@ public interface OtherService {
     List<OtherVo> queryList(OtherBo bo);
 
     /**
+     * 批量查询其他教学工作列表
+     *
+     * @param ids id集合
+     * @return 其他教学工作列表
+     */
+    List<OtherVo> listDataByids(List<Long> ids);
+
+    /**
      * 新增其他教学工作
      *
      * @param bo 其他教学工作

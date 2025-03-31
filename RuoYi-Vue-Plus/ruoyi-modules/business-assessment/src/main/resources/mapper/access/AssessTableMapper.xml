@@ -4,4 +4,17 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="org.dromara.assess.mapper.AssessTableMapper">
 
+    <resultMap type="org.dromara.assess.domain.vo.AssessTableVo" id="SysAssessResult">
+    </resultMap>
+
+    <select id="selectAssessList" resultMap="SysAssessResult">
+        select
+        <if test="ew.getSqlSelect != null">
+            ${ew.getSqlSelect}
+        </if>
+        <if test="ew.getSqlSelect == null">
+            *
+        </if>
+        from assess_table ${ew.getCustomSqlSegment}
+    </select>
 </mapper>
