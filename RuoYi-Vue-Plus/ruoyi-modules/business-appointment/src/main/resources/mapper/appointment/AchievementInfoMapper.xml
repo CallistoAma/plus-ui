@@ -113,7 +113,8 @@
                 ${ew.customSqlSegment}
     </select>
 
-    <insert id="insert" parameterType="org.dromara.appointment.domain.AchievementInfo">
+    <insert id="insert" parameterType="org.dromara.appointment.domain.AchievementInfo"
+            useGeneratedKeys="true" keyProperty="id"> <!-- 新增配置 -->
         INSERT INTO achievement_info (
             userid,
             positionid,

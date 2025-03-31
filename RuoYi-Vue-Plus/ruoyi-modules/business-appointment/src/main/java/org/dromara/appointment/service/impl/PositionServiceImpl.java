@@ -147,7 +147,7 @@ public class PositionServiceImpl implements IPositionService {
      * @param entity 实体类数据
      */
     private void validEntityBeforeSave(Position entity) {
-        //TODO 做一些数据校验,如唯一约束
+
     }
 
     @Override

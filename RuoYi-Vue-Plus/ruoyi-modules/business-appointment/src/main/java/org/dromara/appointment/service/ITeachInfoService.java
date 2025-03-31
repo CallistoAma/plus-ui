@@ -57,7 +57,7 @@ public interface ITeachInfoService {
      * @param bo 教学信息新增业务对象
      * @return 是否插入成功
      */
-    Boolean insertByBo(TeachInfoBo bo);
+    Integer insertByBo(TeachInfoBo bo);
 
     /**
      * 根据编辑业务对象修改教学信息

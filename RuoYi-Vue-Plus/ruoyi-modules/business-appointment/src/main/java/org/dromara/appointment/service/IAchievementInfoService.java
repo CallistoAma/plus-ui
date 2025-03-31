@@ -57,7 +57,7 @@ public interface IAchievementInfoService {
      * @param bo 业绩成果新增业务对象
      * @return 是否插入成功
      */
-    Boolean insertByBo(AchievementInfoBo bo);
+    Integer insertByBo(AchievementInfoBo bo);
 
     /**
      * 根据编辑业务对象修改业绩成果

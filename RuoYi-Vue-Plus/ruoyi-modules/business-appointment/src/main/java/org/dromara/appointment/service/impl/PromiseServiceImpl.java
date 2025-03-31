@@ -76,14 +76,14 @@ public class PromiseServiceImpl implements IPromiseService {
     }
 
     @Override
-    public Boolean insertByBo(PromiseBo bo) {
+    public Integer insertByBo(PromiseBo bo) {
         Promise add = MapstructUtils.convert(bo, Promise.class);
         validEntityBeforeSave(add);
         boolean flag = baseMapper.insert(add) > 0;
         if (flag) {
             bo.setId(add.getId());
         }
-        return flag;
+        return add.getId();
     }
 
     @Override
@@ -99,15 +99,15 @@ public class PromiseServiceImpl implements IPromiseService {
      * @param entity 实体类数据
      */
     private void validEntityBeforeSave(Promise entity) {
-        if (StringUtils.isBlank(entity.getApplicant())) {
-            throw new ServiceException("申请人姓名不能为空");
-        }
-        if (StringUtils.isBlank(entity.getAppliedTitle())) {
-            throw new ServiceException("申请的职称不能为空");
-        }
-        if (StringUtils.isBlank(entity.getAppliedSubject())) {
-            throw new ServiceException("申请的学科不能为空");
-        }
+//        if (StringUtils.isBlank(entity.getApplicant())) {
+//            throw new ServiceException("申请人姓名不能为空");
+//        }
+//        if (StringUtils.isBlank(entity.getAppliedTitle())) {
+//            throw new ServiceException("申请的职称不能为空");
+//        }
+//        if (StringUtils.isBlank(entity.getAppliedSubject())) {
+//            throw new ServiceException("申请的学科不能为空");
+//        }
     }
 
     @Override

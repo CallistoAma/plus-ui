@@ -1,0 +1,146 @@
+package org.dromara.appointment.service.impl;
+
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import lombok.RequiredArgsConstructor;
+import org.dromara.common.core.exception.ServiceException;
+import org.dromara.common.core.utils.MapstructUtils;
+import org.dromara.common.core.utils.StringUtils;
+import org.dromara.common.mybatis.core.page.PageQuery;
+import org.dromara.common.mybatis.core.page.TableDataInfo;
+import org.dromara.appointment.domain.AppointmentTable;
+import org.dromara.appointment.domain.bo.AppointmentTableBo;
+import org.dromara.appointment.domain.vo.AppointmentTableVo;
+import org.dromara.appointment.mapper.AppointmentTableMapper;
+import org.dromara.appointment.service.IAppointmentTableService;
+import org.springframework.stereotype.Service;
+
+import java.util.Collection;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * 聘任表 Service 业务层处理
+ *
+ * @author
+ * @date 2025-03-24
+ */
+@RequiredArgsConstructor
+@Service
+public class AppointmentTableServiceImpl implements IAppointmentTableService {
+    private final AppointmentTableMapper baseMapper;
+
+    @Override
+    public AppointmentTableVo queryById(Integer appointmentId) {
+        return baseMapper.selectVoById(appointmentId);
+    }
+
+    @Override
+    public TableDataInfo<AppointmentTableVo> queryPageList(AppointmentTableBo bo, PageQuery pageQuery) {
+        LambdaQueryWrapper<AppointmentTable> lqw = buildQueryWrapper(bo);
+        Page<AppointmentTableVo> result = baseMapper.selectVoPage(pageQuery.build(), lqw);
+        return TableDataInfo.build(result);
+    }
+
+    @Override
+    public TableDataInfo<AppointmentTableVo> queryPageListByPositionId(AppointmentTableBo bo, PageQuery pageQuery) {
+        LambdaQueryWrapper<AppointmentTable> lqw = new LambdaQueryWrapper<>();
+
+        lqw.eq(bo.getAppointmentId() != null, AppointmentTable::getAppointmentId, bo.getAppointmentId());
+        //lqw.eq(bo.getStatus() != null, AppointmentTable::getStatus, bo.getStatus());
+
+        lqw.eq(bo.getPositionId() != null, AppointmentTable::getPositionId, bo.getPositionId());
+
+        Page<AppointmentTableVo> result = baseMapper.selectVoPage(pageQuery.build(), lqw);
+        return TableDataInfo.build(result);
+    }
+
+    @Override
+    public TableDataInfo<AppointmentTableVo> customPageList(AppointmentTableBo bo, PageQuery pageQuery) {
+        LambdaQueryWrapper<AppointmentTable> lqw = buildQueryWrapper(bo);
+        Page<AppointmentTableVo> result = baseMapper.customPageList(pageQuery.build(), lqw);
+        return TableDataInfo.build(result);
+    }
+
+    @Override
+    public List<AppointmentTableVo> queryList(AppointmentTableBo bo) {
+        return baseMapper.selectVoList(buildQueryWrapper(bo));
+    }
+
+    private LambdaQueryWrapper<AppointmentTable> buildQueryWrapper(AppointmentTableBo bo) {
+        Map<String, Object> params = bo.getParams();
+        LambdaQueryWrapper<AppointmentTable> lqw = Wrappers.lambdaQuery();
+        lqw.eq(bo.getPositionId() != null, AppointmentTable::getPositionId, bo.getPositionId());
+        lqw.like(StringUtils.isNotBlank(bo.getPositionName()), AppointmentTable::getPositionName, bo.getPositionName());
+        lqw.like(StringUtils.isNotBlank(bo.getAppointmentType()), AppointmentTable::getAppointmentType, bo.getAppointmentType());
+        lqw.like(StringUtils.isNotBlank(bo.getPositionmentType()), AppointmentTable::getPositionmentType, bo.getPositionmentType());
+        lqw.eq(bo.getUserId() != null, AppointmentTable::getUserId, bo.getUserId());
+        lqw.like(StringUtils.isNotBlank(bo.getUserName()), AppointmentTable::getUserName, bo.getUserName());
+        lqw.eq(bo.getTeachingWorkloadId() != null, AppointmentTable::getTeachingWorkloadId, bo.getTeachingWorkloadId());
+        lqw.eq(bo.getAchievementId() != null, AppointmentTable::getAchievementId, bo.getAchievementId());
+        lqw.eq(bo.getSelfEvaluationId() != null, AppointmentTable::getSelfEvaluationId, bo.getSelfEvaluationId());
+        lqw.eq(bo.getApplicantCommitmentId() != null, AppointmentTable::getApplicantCommitmentId, bo.getApplicantCommitmentId());
+        lqw.eq(bo.getHospitalQualificationReviewId() != null, AppointmentTable::getHospitalQualificationReviewId, bo.getHospitalQualificationReviewId());
+        lqw.eq(bo.getTeachingAffairsReviewId() != null, AppointmentTable::getTeachingAffairsReviewId, bo.getTeachingAffairsReviewId());
+        lqw.eq(bo.getHospitalRecommendationId() != null, AppointmentTable::getHospitalRecommendationId, bo.getHospitalRecommendationId());
+        lqw.eq(bo.getStatus() != null, AppointmentTable::getStatus, bo.getStatus());
+        lqw.eq(bo.getStandby1() != null, AppointmentTable::getStandby1, bo.getStandby1());
+        lqw.like(StringUtils.isNotBlank(bo.getStandby2()), AppointmentTable::getStandby2, bo.getStandby2());
+        lqw.like(StringUtils.isNotBlank(bo.getReservedField()), AppointmentTable::getReservedField, bo.getReservedField());
+        lqw.between(params.get("beginCreateTime") != null && params.get("endCreateTime") != null,
+            AppointmentTable::getCreateTime, params.get("beginCreateTime"), params.get("endCreateTime"));
+        lqw.orderByAsc(AppointmentTable::getAppointmentId);
+        return lqw;
+    }
+
+    @Override
+    public Boolean insertByBo(AppointmentTableBo bo) {
+        // 要判断是新聘还是续聘
+        // 职位信息（教授，副教授），是申请人填写，还是系统手动判断
+        AppointmentTable add = MapstructUtils.convert(bo, AppointmentTable.class);
+        validEntityBeforeSave(add);
+        boolean flag = baseMapper.insert(add) > 0;
+        if (flag) {
+            bo.setAppointmentId(add.getAppointmentId());
+        }
+        return flag;
+    }
+
+    @Override
+    public Boolean updateByBo(AppointmentTableBo bo) {
+        AppointmentTable update = MapstructUtils.convert(bo, AppointmentTable.class);
+        validEntityBeforeSave(update);
+        return baseMapper.updateById(update) > 0;
+    }
+
+    /**
+     * 保存前的数据校验
+     *
+     * @param entity 聘任表实体
+     */
+    private void validEntityBeforeSave(AppointmentTable entity) {
+        if (entity.getPositionId() == null) {
+            throw new ServiceException("申请的职位id不能为空");
+        }
+        if (entity.getUserId() == null) {
+            throw new ServiceException("用户id不能为空");
+        }
+    }
+
+    @Override
+    public Boolean deleteWithValidByIds(Collection<Integer> ids, Boolean isValid) {
+        if (isValid) {
+            List<AppointmentTable> list = baseMapper.selectByIds(ids);
+            if (list.size() != ids.size()) {
+                throw new ServiceException("您没有删除权限!");
+            }
+        }
+        return baseMapper.deleteByIds(ids) > 0;
+    }
+
+    @Override
+    public Boolean saveBatch(List<AppointmentTable> list) {
+        return baseMapper.insertBatch(list);
+    }
+}

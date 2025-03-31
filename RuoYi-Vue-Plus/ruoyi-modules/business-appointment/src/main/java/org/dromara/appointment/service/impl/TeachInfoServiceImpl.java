@@ -74,14 +74,14 @@ public class TeachInfoServiceImpl implements ITeachInfoService {
     }
 
     @Override
-    public Boolean insertByBo(TeachInfoBo bo) {
+    public Integer insertByBo(TeachInfoBo bo) {
         TeachInfo add = MapstructUtils.convert(bo, TeachInfo.class);
         validEntityBeforeSave(add);
         boolean flag = baseMapper.insert(add) > 0;
         if (flag) {
             bo.setId(add.getId());
         }
-        return flag;
+        return add.getId();
     }
 
     @Override
@@ -97,12 +97,12 @@ public class TeachInfoServiceImpl implements ITeachInfoService {
      * @param entity 教学信息实体
      */
     private void validEntityBeforeSave(TeachInfo entity) {
-        if (entity.getUserid() == null) {
-            throw new ServiceException("用户 ID 不能为空");
-        }
-        if (entity.getPositionid() == null) {
-            throw new ServiceException("职位 ID 不能为空");
-        }
+//        if (entity.getUserid() == null) {
+//            throw new ServiceException("用户 ID 不能为空");
+//        }
+//        if (entity.getPositionid() == null) {
+//            throw new ServiceException("职位 ID 不能为空");
+//        }
     }
 
     @Override

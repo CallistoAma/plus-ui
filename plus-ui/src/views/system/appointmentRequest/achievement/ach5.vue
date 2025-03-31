@@ -1,9 +1,6 @@
 <template>
   <div class="p-2">
-    <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave">
-
-    </transition>
-
+    <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave"> </transition>
 
     <el-card shadow="hover">
       <template #header>
@@ -22,12 +19,7 @@
               删除
             </el-button>
           </el-col>
-          <el-col :span="1.5">
-            <el-button v-hasPermi="['system:tenant:export']" type="warning" plain icon="Download" @click="handleExport">导出</el-button>
-          </el-col>
-          <right-toolbar v-model:showSearch="showSearch" @query-table="getList">
-
-          </right-toolbar>
+          <right-toolbar v-model:showSearch="showSearch" @query-table="getList"> </right-toolbar>
         </el-row>
       </template>
 
@@ -44,7 +36,7 @@
         <!--        <el-table-column label="法律状态" align="center" width="250" prop="legalStatus" />-->
         <!--        <el-table-column label="价值估算" align="center" width="150" prop="worth" />-->
         <!--        <el-table-column label="受理机构" align="center" width="150" prop="office" />-->
-        <el-table-column label="认领状态" align="center" width="100" prop="claimState">
+        <el-table-column label="认领状态" align="center" width="100" prop="claimState" />
 
         <el-table-column width="150" label="操作" align="center" fixed="right" class-name="small-padding fixed-width">
           <template #default="scope">
@@ -64,20 +56,21 @@
 
       <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
     </el-card>
-    <el-row style="display: flex; justify-content: flex-end;">
+    <el-row style="display: flex; justify-content: flex-end">
       <el-button type="primary" @click="handleSyncAppointment">保存</el-button>
     </el-row>
 
     <!-- 添加或修改岗位对话框 -->
-    <el-table v-loading="loading" :data="patentList" @selection-change="handlePatentSelectionChange">
-      <el-table-column type="selection" width="55" align="center" fixed />
-      <el-table-column label="专利号" align="center" prop="publishId" width="150" />
-      <el-table-column label="专利标题" align="center" width="300" prop="title" />
-      <el-table-column label="发明人" align="center" width="350" prop="authorFullNames" />
-      <el-table-column label="首次公开日期" align="center" width="150" prop="firstPubDate" />
-      <el-table-column label="专利码" align="center" prop="code" />
-      <el-table-column label="专利类型" align="center" prop="type" />
-      <el-table-column label="认领状态" align="center" width="100" prop="claimState">
+    <el-dialog>
+      <el-table v-loading="loading" :data="patentList" @selection-change="handlePatentSelectionChange">
+        <el-table-column type="selection" width="55" align="center" fixed />
+        <el-table-column label="专利号" align="center" prop="publishId" width="150" />
+        <el-table-column label="专利标题" align="center" width="300" prop="title" />
+        <el-table-column label="发明人" align="center" width="350" prop="authorFullNames" />
+        <el-table-column label="首次公开日期" align="center" width="150" prop="firstPubDate" />
+        <el-table-column label="专利码" align="center" prop="code" />
+        <el-table-column label="专利类型" align="center" prop="type" />
+        <el-table-column label="认领状态" align="center" width="100" prop="claimState" />
       </el-table>
       <template #footer>
         <div class="dialog-footer">
@@ -90,17 +83,7 @@
 </template>
 
 <script setup name="Tenant" lang="ts">
-import {
-  listAppointment,
-  getAppointment,
-  delAppointment,
-  addAppointment,
-  updateAppointment,
-  changeAppointmentStatus,
-  syncAppointmentPackage,
-} from '@/api/system/appointment';
-import { AppointmentForm, AppointmentQuery, AppointmentVO } from '@/api/system/appointment/types';
-import router from "@/router";
+import router from '@/router';
 import { PatentVO } from '@/api/achievement/patent/types';
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
@@ -125,8 +108,8 @@ const dialog = reactive<DialogOption>({
 
 const initFormData: AppointmentForm = {
   positionId: undefined,
-  unitName : undefined,
-  jobCategory : undefined,
+  unitName: undefined,
+  jobCategory: undefined,
   jobName: undefined,
   deptId: undefined,
   positionName: undefined,
@@ -136,7 +119,7 @@ const initFormData: AppointmentForm = {
   contactInfo: undefined,
   creationTime: undefined,
   deadline: undefined,
-  jobRequirements: undefined,
+  jobRequirements: undefined
 };
 // 定义本地数据源映射
 const positionMap = {
@@ -154,18 +137,17 @@ const data = reactive<PageData<AppointmentForm, AppointmentQuery>>({
     jobName: undefined,
     discipline: undefined,
     positionName: undefined,
-    talentProgram: undefined,
+    talentProgram: undefined
   },
   rules: {
     appointmentId: [{ required: false, true: '', trigger: 'blur' }],
     unitName: [{ required: true, message: '', trigger: 'blur' }],
     jobCategory: [{ required: true, message: '', trigger: 'blur' }],
     jobName: [{ required: true, message: '', trigger: 'blur' }],
-    discipline:[
+    discipline: [
       { required: true, message: '', trigger: 'blur' },
       { min: 0, max: 20, message: '', trigger: 'blur' }
-    ],
-
+    ]
   }
 });
 
@@ -248,7 +230,7 @@ const handleSelectionChange = (selection: AwardVO[]) => {
 const handleAdd = () => {
   reset();
   dialog.visible = true;
-  dialog.title = '添加岗位';
+  dialog.title = '选择';
 };
 
 /** 删除按钮操作 */
@@ -262,7 +244,6 @@ const handleDelete = async (row?: AwardVO) => {
   await getListByids();
   proxy?.$modal.msgSuccess('删除成功');
 };
-
 
 onMounted(() => {
   getList();

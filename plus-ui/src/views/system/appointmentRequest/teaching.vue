@@ -3,28 +3,12 @@
     <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave">
 
     </transition>
-    <div class="tab-nav">
-      <button
-          :class="{ active: activeTab === 'personInfo' }"
-          @click="activeTab = 'personInfo'"
-      >
-        课堂教学
-      </button>
-      <button
-          :class="{ active: activeTab === 'tab1' }"
-          @click="activeTab = 'tab1'"
-      >
-        课堂外教学
-      </button>
-      <button
-          :class="{ active: activeTab === 'tab2' }"
-          @click="activeTab = 'tab2'"
-      >
-        其他教学工作
-      </button>
-
+    <div class="tab-nav2">
+      <button :class="{ active: activeTab === 'personInfo' }" @click="activeTab = 'personInfo'">课堂教学</button>
+      <button :class="{ active: activeTab === 'tab1' }" @click="activeTab = 'tab1'">课堂外教学</button>
+      <button :class="{ active: activeTab === 'tab2' }" @click="activeTab = 'tab2'">其他教学工作</button>
     </div>
-    <el-card shadow="hover" class="tab-content" v-if="true" >
+    <el-card shadow="hover" class="tab-content2" v-if="true" >
       <keep-alive>
         <component :is="getComponent(activeTab)" @sendData="handleReceivedData" />
       </keep-alive>
@@ -161,12 +145,15 @@ const handleSelectionChange = (selection: TeachInfoVO[]) => {
   multiple.value = !selection.length;
 };
 
-
-const getPositionLabel = (positionValue) => {
-  return positionMap[positionValue] || '未知职位';
-};
+const props = defineProps({
+  achievementData: {
+    type: Number,
+    required: true
+  }
+});
 onMounted(() => {
-  // getList();
+  form.value.positionid = props.achievementData;
+  console.log('test' + form.value.positionid);
 });
 // 处理接收到的数据
 const handleReceivedData = (data) => {
@@ -185,7 +172,7 @@ import tch3 from './teaching/tch3.vue';
 import { TeachInfoVO } from '@/api/appointmentRequest/teachInfo/types';
 
 // 定义当前激活的标签页
-const activeTab = ref('psersonInfo');
+const activeTab = ref('personInfo');
 
 // 根据激活的标签页返回对应的组件
 const getComponent = (tab) => {
@@ -215,7 +202,7 @@ const sendDataToParent = (id: number) => {
 </script>
 
 <style scoped>
-.tab-nav button {
+.tab-nav2 button {
   margin-right: 10px;
   padding: 8px 16px;
   border: none;
@@ -223,12 +210,12 @@ const sendDataToParent = (id: number) => {
   cursor: pointer;
 }
 
-.tab-nav button.active {
+.tab-nav2 button.active {
   background-color: #007bff;
   color: white;
 }
 
-.tab-content {
+.tab-content2 {
   margin-top: 20px;
   padding: 20px;
   border: 1px solid #ccc;

@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.dromara.appointment.mapper.AppointmentTableMapper">
+
+    <select id="customPageList" resultType="org.dromara.appointment.domain.vo.AppointmentTableVo">
+        SELECT
+            appointment_id,
+            position_id,
+            position_name,
+            appointment_type,
+            positionment_type,
+            user_id,
+            user_name,
+            teaching_workload_id,
+            achievement_id,
+            self_evaluation_id,
+            applicant_commitment_id,
+            hospital_qualification_review_id,
+            teaching_affairs_review_id,
+            hospital_recommendation_id,
+            status,
+            standby1,
+            standby2,
+            reserved_field,
+            create_by,
+            create_time,
+            update_by,
+            update_time,
+            del_flag
+        FROM
+            appointment_table
+                ${ew.customSqlSegment}
+    </select>
+
+    <select id="selectVoById" resultType="org.dromara.appointment.domain.vo.AppointmentTableVo">
+        SELECT
+            appointment_id,
+            position_id,
+            position_name,
+            appointment_type,
+            positionment_type,
+            user_id,
+            user_name,
+            teaching_workload_id,
+            achievement_id,
+            self_evaluation_id,
+            applicant_commitment_id,
+            hospital_qualification_review_id,
+            teaching_affairs_review_id,
+            hospital_recommendation_id,
+            status,
+            standby1,
+            standby2,
+            reserved_field,
+            create_by,
+            create_time,
+            update_by,
+            update_time,
+            del_flag
+        FROM
+            appointment_table
+        WHERE
+            appointment_id = #{appointmentId}
+    </select>
+
+    <select id="selectVoPage" resultType="org.dromara.appointment.domain.vo.AppointmentTableVo">
+        SELECT
+            appointment_id,
+            position_id,
+            position_name,
+            appointment_type,
+            positionment_type,
+            user_id,
+            user_name,
+            teaching_workload_id,
+            achievement_id,
+            self_evaluation_id,
+            applicant_commitment_id,
+            hospital_qualification_review_id,
+            teaching_affairs_review_id,
+            hospital_recommendation_id,
+            status,
+            standby1,
+            standby2,
+            reserved_field,
+            create_by,
+            create_time,
+            update_by,
+            update_time,
+            del_flag
+        FROM
+            appointment_table
+                ${ew.customSqlSegment}
+    </select>
+
+    <select id="selectVoList" resultType="org.dromara.appointment.domain.vo.AppointmentTableVo">
+        SELECT
+            appointment_id,
+            position_id,
+            position_name,
+            appointment_type,
+            positionment_type,
+            user_id,
+            user_name,
+            teaching_workload_id,
+            achievement_id,
+            self_evaluation_id,
+            applicant_commitment_id,
+            hospital_qualification_review_id,
+            teaching_affairs_review_id,
+            hospital_recommendation_id,
+            status,
+            standby1,
+            standby2,
+            reserved_field,
+            create_by,
+            create_time,
+            update_by,
+            update_time,
+            del_flag
+        FROM
+            appointment_table
+                ${ew.customSqlSegment}
+    </select>
+
+    <insert id="insert" parameterType="org.dromara.appointment.domain.AppointmentTable">
+        INSERT INTO appointment_table (
+            position_id,
+            position_name,
+            appointment_type,
+            positionment_type,
+            user_id,
+            user_name,
+            teaching_workload_id,
+            achievement_id,
+            self_evaluation_id,
+            applicant_commitment_id,
+            hospital_qualification_review_id,
+            teaching_affairs_review_id,
+            hospital_recommendation_id,
+            status,
+            standby1,
+            standby2,
+            reserved_field,
+            create_by,
+            create_time,
+            update_by,
+            update_time,
+            del_flag
+        ) VALUES (
+                     #{positionId},
+                     #{positionName},
+                     #{appointmentType},
+                     #{positionmentType},
+                     #{userId},
+                     #{userName},
+                     #{teachingWorkloadId},
+                     #{achievementId},
+                     #{selfEvaluationId},
+                     #{applicantCommitmentId},
+                     #{hospitalQualificationReviewId},
+                     #{teachingAffairsReviewId},
+                     #{hospitalRecommendationId},
+                     #{status},
+                     #{standby1},
+                     #{standby2},
+                     #{reservedField},
+                     #{createBy},
+                     NOW(),
+                     #{updateBy},
+                     NOW(),
+                     0
+                 )
+    </insert>
+
+    <insert id="insertBatch" parameterType="java.util.List">
+        INSERT INTO appointment_table (
+        position_id,
+        position_name,
+        appointment_type,
+        positionment_type,
+        user_id,
+        user_name,
+        teaching_workload_id,
+        achievement_id,
+        self_evaluation_id,
+        applicant_commitment_id,
+        hospital_qualification_review_id,
+        teaching_affairs_review_id,
+        hospital_recommendation_id,
+        status,
+        standby1,
+        standby2,
+        reserved_field,
+        create_by,
+        create_time,
+        update_by,
+        update_time,
+        del_flag
+        ) VALUES
+        <foreach collection="list" item="item" separator=",">
+            (
+            #{item.positionId},
+            #{item.positionName},
+            #{item.appointmentType},
+            #{item.positionmentType},
+            #{item.userId},
+            #{item.userName},
+            #{item.teachingWorkloadId},
+            #{item.achievementId},
+            #{item.selfEvaluationId},
+            #{item.applicantCommitmentId},
+            #{item.hospitalQualificationReviewId},
+            #{item.teachingAffairsReviewId},
+            #{item.hospitalRecommendationId},
+            #{item.status},
+            #{item.standby1},
+            #{item.standby2},
+            #{item.reservedField},
+            #{item.createBy},
+            NOW(),
+            #{item.updateBy},
+            NOW(),
+            0
+            )
+        </foreach>
+    </insert>
+
+    <update id="updateById" parameterType="org.dromara.appointment.domain.AppointmentTable">
+        UPDATE appointment_table
+        SET
+            position_id = #{positionId},
+            position_name = #{positionName},
+            appointment_type = #{appointmentType},
+            positionment_type = #{positionmentType},
+            user_id = #{userId},
+            user_name = #{userName},
+            teaching_workload_id = #{teachingWorkloadId},
+            achievement_id = #{achievementId},
+            self_evaluation_id = #{selfEvaluationId},
+            applicant_commitment_id = #{applicantCommitmentId},
+            hospital_qualification_review_id = #{hospitalQualificationReviewId},
+            teaching_affairs_review_id = #{teachingAffairsReviewId},
+            hospital_recommendation_id = #{hospitalRecommendationId},
+            status = #{status},
+            standby1 = #{standby1},
+            standby2 = #{standby2},
+            reserved_field = #{reservedField},
+            update_by = #{updateBy},
+            update_time = NOW(),
+            del_flag = #{delFlag}
+        WHERE
+            appointment_id = #{appointmentId}
+    </update>
+
+    <delete id="deleteByIds" parameterType="java.util.Collection">
+        DELETE FROM appointment_table
+        WHERE appointment_id IN
+        <foreach collection="collection" item="item" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </delete>
+
+</mapper>

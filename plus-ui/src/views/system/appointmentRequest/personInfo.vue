@@ -349,7 +349,7 @@ const handleExport = () => {
 };
 const handleSyncPersonInfo = async (row: PersonInfoVO) => {
       const res = await addPersonInfoData(form.value);
-      const id = res.rows;
+      const id = res.data;
       proxy?.$modal.msgSuccess('操作成功');
       dialog.visible = false;
       // await getList();
@@ -367,7 +367,7 @@ const emits = defineEmits(['sendData']);
 // 触发自定义事件并传递数据
 const sendDataToParent = (id: number) => {
   const data = {
-    index: 4,
+    index: 1,
     id: id
   };
   console.log('发送子组件的数据:', data);

@@ -79,14 +79,14 @@ public class AchievementInfoServiceImpl implements IAchievementInfoService {
     }
 
     @Override
-    public Boolean insertByBo(AchievementInfoBo bo) {
+    public Integer insertByBo(AchievementInfoBo bo) {
         AchievementInfo add = MapstructUtils.convert(bo, AchievementInfo.class);
         validEntityBeforeSave(add);
         boolean flag = baseMapper.insert(add) > 0;
         if (flag) {
             bo.setId(add.getId());
         }
-        return flag;
+        return add.getId();
     }
 
     @Override
@@ -103,12 +103,12 @@ public class AchievementInfoServiceImpl implements IAchievementInfoService {
      */
     private void validEntityBeforeSave(AchievementInfo entity) {
         // 可根据实际需求添加更多校验逻辑
-        if (entity.getUserid() == null) {
-            throw new ServiceException("用户 ID 不能为空");
-        }
-        if (entity.getPositionid() == null) {
-            throw new ServiceException("职位 ID 不能为空");
-        }
+//        if (entity.getUserid() == null) {
+//            throw new ServiceException("用户 ID 不能为空");
+//        }
+//        if (entity.getPositionid() == null) {
+//            throw new ServiceException("职位 ID 不能为空");
+//        }
     }
 
     @Override

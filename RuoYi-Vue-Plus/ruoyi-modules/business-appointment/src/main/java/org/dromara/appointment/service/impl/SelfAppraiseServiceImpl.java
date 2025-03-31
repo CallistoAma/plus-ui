@@ -77,14 +77,14 @@ public class SelfAppraiseServiceImpl implements ISelfAppraiseService {
     }
 
     @Override
-    public Boolean insertByBo(SelfAppraiseBo bo) {
+    public Integer insertByBo(SelfAppraiseBo bo) {
         SelfAppraise add = MapstructUtils.convert(bo, SelfAppraise.class);
         validEntityBeforeSave(add);
         boolean flag = baseMapper.insert(add) > 0;
         if (flag) {
             bo.setId(add.getId());
         }
-        return flag;
+        return add.getId();
     }
 
     @Override
@@ -100,11 +100,10 @@ public class SelfAppraiseServiceImpl implements ISelfAppraiseService {
      * @param entity 实体类数据
      */
     private void validEntityBeforeSave(SelfAppraise entity) {
-        // 可以在这里添加数据校验逻辑，例如唯一性检查等
-        // 示例：如果 politicalAndEducation 字段不能为空
-        if (StringUtils.isBlank(entity.getPoliticalAndEducation())) {
-            throw new ServiceException("思想政治与师德师风情况不能为空");
-        }
+//
+//        if (StringUtils.isBlank(entity.getPoliticalAndEducation())) {
+//            throw new ServiceException("思想政治与师德师风情况不能为空");
+//        }
     }
 
     @Override

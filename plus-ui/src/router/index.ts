@@ -178,6 +178,34 @@ export const dynamicRoutes: RouteRecordRaw[] = [
     ]
   },
   {
+    path: '/system/appointment/positionApplyInfo',
+    component: Layout,
+    hidden: true,
+    permissions: ['system:tenant:list'],
+    children: [
+      {
+        path: 'index',
+        component: () => import('@/views/system/appointment/positionApplyInfo.vue'),
+        name: 'positionApplyInfo',
+        meta: { title: '岗位申请详情', activeMenu: '', icon: '' }
+      }
+    ]
+  },
+  {
+    path: '/system/appointment/applyInfoDisplay/appointmentRequest',
+    component: Layout,
+    hidden: true,
+    permissions: ['system:tenant:list'],
+    children: [
+      {
+        path: 'index',
+        component: () => import('@/views/system/appointment/applyInfoDisplay/appointmentRequest.vue'),
+        name: 'applyInfoDisplay',
+        meta: { title: '投递详情', activeMenu: '', icon: '' }
+      }
+    ]
+  },
+  {
     path: '/system/oss-config',
     component: Layout,
     hidden: true,

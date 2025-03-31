@@ -93,7 +93,8 @@
                 ${ew.customSqlSegment}
     </select>
 
-    <insert id="insert" parameterType="org.dromara.appointment.domain.SelfAppraise">
+    <insert id="insert" parameterType="org.dromara.appointment.domain.SelfAppraise"
+            useGeneratedKeys="true" keyProperty="id"> <!-- 新增配置 -->
         INSERT INTO self_appraise (
             userid,
             positionid,

@@ -125,7 +125,8 @@ const reset = () => {
 
 
 const handleSyncPromise = async (row: PromiseVO) => {
-  const id =  addPromiseData(form.value).finally(() => (buttonLoading.value = false));
+  const res = addPromiseData(form.value).finally(() => (buttonLoading.value = false));
+  const id = res.data;
   proxy?.$modal.msgSuccess('操作成功');
   dialog.visible = false;
   await getList();

@@ -4,7 +4,7 @@ import {TeachInfoQuery, TeachInfoVO} from '@/api/appointmentRequest/teachInfo/ty
 
 export function listTeachInfo(query: TeachInfoQuery): AxiosPromise<any> {
   return request({
-    url: `/appointment/teachinfo/list`,
+    url: `/appointment/teachInfo/list`,
     method: 'get',
     params: query,
   });
@@ -12,14 +12,14 @@ export function listTeachInfo(query: TeachInfoQuery): AxiosPromise<any> {
 
 export const getTeachInfoDetail = (id: string | number): AxiosPromise<TeachInfoVO> =>  {
   return request({
-    url: '/appointment/teachinfo/' + id,
+    url: '/appointment/teachInfo/' + id,
     method: 'get'
   });
 }
 
 export const addTeachInfoData = (data: TeachInfoVO) => {
   return request({
-    url: '/appointment/teachinfo/save',
+    url: '/appointment/teachInfo/save',
     method: 'post',
     data: data
   });
@@ -27,7 +27,7 @@ export const addTeachInfoData = (data: TeachInfoVO) => {
 
 export const updateTeachInfoData = (data: TeachInfoVO) => {
   return request({
-    url: '/appointment/teachinfo/update',
+    url: '/appointment/teachInfo/update',
     method: 'put',
     data: data
   });
@@ -36,7 +36,7 @@ export const updateTeachInfoData = (data: TeachInfoVO) => {
 
 export function delTeachInfoData(ids: any): AxiosPromise<any> {
   return request({
-    url: '/appointment/teachinfo/delete',
+    url: '/appointment/teachInfo/delete',
     data: ids,
     method: 'delete'
   });

@@ -93,7 +93,8 @@
                 ${ew.customSqlSegment}
     </select>
 
-    <insert id="insert" parameterType="org.dromara.appointment.domain.TeachInfo">
+    <insert id="insert" parameterType="org.dromara.appointment.domain.TeachInfo"
+            useGeneratedKeys="true" keyProperty="id"> <!-- 新增配置 -->
         INSERT INTO teach_info (
             userid,
             positionid,

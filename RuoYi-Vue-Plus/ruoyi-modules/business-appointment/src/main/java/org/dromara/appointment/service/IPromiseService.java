@@ -45,7 +45,7 @@ public interface IPromiseService {
      * @param bo 申请承诺新增业务对象
      * @return
      */
-    Boolean insertByBo(PromiseBo bo);
+    Integer insertByBo(PromiseBo bo);
 
     /**
      * 根据编辑业务对象修改申请承诺

@@ -45,7 +45,7 @@ public interface IPersonInfoService {
      * @param bo 人员信息新增业务对象
      * @return
      */
-    Boolean insertByBo(PersonInfoBo bo);
+    Integer insertByBo(PersonInfoBo bo);
 
     /**
      * 根据编辑业务对象修改人员信息

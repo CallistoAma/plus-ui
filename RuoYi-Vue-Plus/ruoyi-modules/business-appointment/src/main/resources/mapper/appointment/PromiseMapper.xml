@@ -105,7 +105,8 @@
                 ${ew.customSqlSegment}
     </select>
 
-    <insert id="insert" parameterType="org.dromara.appointment.domain.Promise">
+    <insert id="insert" parameterType="org.dromara.appointment.domain.Promise"
+            useGeneratedKeys="true" keyProperty="id"> <!-- 新增配置 -->
         INSERT INTO promise (
             userid,
             positionid,

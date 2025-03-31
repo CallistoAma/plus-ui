@@ -88,14 +88,14 @@ public class PersonInfoServiceImpl implements IPersonInfoService {
     }
 
     @Override
-    public Boolean insertByBo(PersonInfoBo bo) {
+    public Integer insertByBo(PersonInfoBo bo) {
         PersonInfo add = MapstructUtils.convert(bo, PersonInfo.class);
         validEntityBeforeSave(add);
         boolean flag = baseMapper.insert(add) > 0;
         if (flag) {
             bo.setId(add.getId());
         }
-        return flag;
+        return add.getId();
     }
 
     @Override
@@ -111,7 +111,7 @@ public class PersonInfoServiceImpl implements IPersonInfoService {
      * @param entity 实体类数据
      */
     private void validEntityBeforeSave(PersonInfo entity) {
-        //TODO 做一些数据校验,如唯一约束
+
     }
 
     @Override

@@ -1,6 +1,7 @@
 package org.dromara.achievement.service;
 
 import org.dromara.achievement.domain.bo.CurriculumBo;
+import org.dromara.achievement.domain.vo.AwardVo;
 import org.dromara.achievement.domain.vo.CurriculumVo;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
 import org.dromara.common.mybatis.core.page.PageQuery;

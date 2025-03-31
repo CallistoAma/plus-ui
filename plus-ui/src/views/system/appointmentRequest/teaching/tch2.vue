@@ -22,16 +22,16 @@
               删除
             </el-button>
           </el-col>
-          <el-col :span="1.5">
-            <el-button v-hasPermi="['system:tenant:export']" type="warning" plain icon="Download" @click="handleExport">导出</el-button>
-          </el-col>
+<!--          <el-col :span="1.5">-->
+<!--            <el-button v-hasPermi="['system:tenant:export']" type="warning" plain icon="Download" @click="handleExport">导出</el-button>-->
+<!--          </el-col>-->
           <right-toolbar v-model:showSearch="showSearch" @query-table="getList">
 
           </right-toolbar>
         </el-row>
       </template>
 
-      <el-table v-loading="loading" :data="extracurricularList" @selection-change="handleSelectionChange">
+      <el-table v-loading="loading" :data="extracurricularListids" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
 
         <el-table-column label="工作内容" align="center" prop="jobContent" />
@@ -39,22 +39,15 @@
         <el-table-column label="指导学生专业、姓名及人数" align="center" prop="student" />
         <el-table-column label="周数、级别、项目数、场数" align="center" prop="jobMeasure" />
         <el-table-column label="折算学时" align="center" prop="jobHour" />
-        <el-table-column label="附件" align="center" prop="attachment">
+        <el-table-column label="附件" align="center" prop="attachment" />
       </el-table>
 
-      <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
+<!--      <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />-->
     </el-card>
 
 
-
-    <el-row style="display: flex; justify-content: flex-end;">
-      <el-button type="primary" @click="handleSyncAppointment">保存</el-button>
-    </el-row>
-
-
-
     <!-- 添加或修改岗位对话框 -->
-    <el-dialog v-model="dialog.visible" :title="dialog.title" width="500px" append-to-body>
+    <el-dialog v-model="dialog.visible" :title="dialog.title" width="1000px" append-to-body>
       <el-table v-loading="loading" :data="extracurricularList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
 
@@ -63,7 +56,8 @@
         <el-table-column label="指导学生专业、姓名及人数" align="center" prop="student" />
         <el-table-column label="周数、级别、项目数、场数" align="center" prop="jobMeasure" />
         <el-table-column label="折算学时" align="center" prop="jobHour" />
-        <el-table-column label="附件" align="center" prop="attachment">
+        <el-table-column label="附件" align="center" prop="attachment" />
+      </el-table>
       <template #footer>
         <div class="dialog-footer">
           <el-button :loading="buttonLoading" type="primary" @click="handleConfirmSelect">确 定</el-button>
@@ -78,9 +72,9 @@
 import { AppointmentForm, AppointmentQuery, AppointmentVO } from '@/api/system/appointment/types';
 import router from "@/router";
 import {
-  getCurriculumDatas,
+  // getCurriculumDatas,
   getextracurricularmDatas,
-  listCurriculum,
+  // listCurriculum,
   listExtracurricular
 } from '@/api/achievement/extracurricular';
 import { ExtracurricularVO } from '@/api/achievement/extracurricular/types';
@@ -152,7 +146,7 @@ const data = reactive<PageData<AppointmentForm, AppointmentQuery>>({
   }
 });
 
-const { form, rules } = toRefs(data);
+const { queryParams,form, rules } = toRefs(data);
 
 const handleExtracurricularSelectionChange = (selection: ExtracurricularVO[]) => {
   ids.value = selection.map((item) => item.id);
@@ -168,8 +162,6 @@ const handleConfirmSelect = async (row?: ExtracurricularVO) => {
   dialog.visible = false;
   await getListByids();
 };
-const { queryParams, form, rules } = toRefs(data);
-
 
 /** 查询课堂教学列表 */
 const getList = async () => {
@@ -183,12 +175,19 @@ const getList = async () => {
   loading.value = false;
   console.log(extracurricularList);
 };
-
+const getFileName = (name: string) => {
+  // 如果是url那么取最后的名字 如果不是直接返回
+  if (name.lastIndexOf('/') > -1) {
+    return name.slice(name.lastIndexOf('/') + 1);
+  } else {
+    return name;
+  }
+};
 
 const getListByids = async (row?: ExtracurricularVO) => {
   const _ids = row?.id !== undefined ? [row.id] : Array.isArray(ids.value) ? ids.value : [];
   loading.value = true;
-  const res = await getCurriculumDatas(_ids);
+  const res = await getextracurricularmDatas(_ids);
   extracurricularListids.value = res.data;
   // total2.value = res.data.total;
   loading.value = false;
@@ -231,7 +230,7 @@ const handleSelectionChange = (selection: ExtracurricularVO[]) => {
 const handleAdd = () => {
   reset();
   dialog.visible = true;
-  dialog.title = '添加岗位';
+  dialog.title = '选择';
 };
 
 /** 删除按钮操作 */

@@ -45,7 +45,7 @@ public interface ISelfAppraiseService {
      * @param bo 自我评估新增业务对象
      * @return
      */
-    Boolean insertByBo(SelfAppraiseBo bo);
+    Integer insertByBo(SelfAppraiseBo bo);
 
     /**
      * 根据编辑业务对象修改自我评估

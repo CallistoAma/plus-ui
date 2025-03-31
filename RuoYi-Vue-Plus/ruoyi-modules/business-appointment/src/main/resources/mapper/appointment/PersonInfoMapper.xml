@@ -153,7 +153,8 @@
                 ${ew.customSqlSegment}
     </select>
 
-    <insert id="insert" parameterType="org.dromara.appointment.domain.PersonInfo">
+    <insert id="insert" parameterType="org.dromara.appointment.domain.PersonInfo"
+            useGeneratedKeys="true" keyProperty="id"> <!-- 新增配置 -->
         INSERT INTO person_info (
             name,
             gender,

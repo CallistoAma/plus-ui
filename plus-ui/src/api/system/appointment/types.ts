@@ -1,5 +1,5 @@
 export interface AppointmentVO extends BaseEntity {
-    positionId: number | string | undefined;
+    positionId: number;
     unitName: string;
     jobCategory : string;
     jobName: string;

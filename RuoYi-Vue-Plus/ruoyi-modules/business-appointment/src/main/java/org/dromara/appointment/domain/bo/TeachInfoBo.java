@@ -1,6 +1,7 @@
 package org.dromara.appointment.domain.bo;
 
 import io.github.linpeilie.annotations.AutoMapper;
+import lombok.Getter;
 import org.dromara.appointment.domain.TeachInfo;
 import org.dromara.common.mybatis.core.domain.BaseEntity;
 import lombok.Data;
@@ -27,11 +28,13 @@ public class TeachInfoBo extends BaseEntity {
     /**
      * 用户 ID
      */
-    private Integer userid;
+    @Getter
+    private Long userid;
 
     /**
      * 职位 ID
      */
+    @Getter
     private Integer positionid;
 
     /**
@@ -68,4 +71,12 @@ public class TeachInfoBo extends BaseEntity {
      * 备用字段 2
      */
     private String standby2;
+
+    public void setUserid(Long userid) {
+        this.userid = userid;
+    }
+
+    public void setPositionid(Integer positionid) {
+        this.positionid = positionid;
+    }
 }

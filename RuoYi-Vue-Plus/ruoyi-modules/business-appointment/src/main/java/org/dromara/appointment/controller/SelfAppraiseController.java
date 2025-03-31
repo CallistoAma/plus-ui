@@ -2,11 +2,13 @@ package org.dromara.appointment.controller;
 
 import cn.dev33.satoken.annotation.SaCheckPermission;
 import org.dromara.common.core.domain.R;
+import org.dromara.common.core.domain.model.LoginUser;
 import org.dromara.common.core.utils.MapstructUtils;
 import org.dromara.common.core.utils.ValidatorUtils;
 import org.dromara.common.core.validate.AddGroup;
 import org.dromara.common.core.validate.EditGroup;
 import org.dromara.common.core.validate.QueryGroup;
+import org.dromara.common.satoken.utils.LoginHelper;
 import org.dromara.common.web.core.BaseController;
 import org.dromara.common.idempotent.annotation.RepeatSubmit;
 import org.dromara.common.mybatis.core.page.PageQuery;
@@ -95,9 +97,9 @@ public class SelfAppraiseController extends BaseController {
     @Log(title = "自我评估", businessType = BusinessType.INSERT)
     @RepeatSubmit(interval = 2, timeUnit = TimeUnit.SECONDS, message = "{repeat.submit.message}")
     @PostMapping("/save")
-    public R<Void> add(@RequestBody SelfAppraiseBo bo) {
+    public R<Integer> add(@RequestBody SelfAppraiseBo bo) {
         ValidatorUtils.validate(bo, AddGroup.class);
-        return toAjax(selfAppraiseService.insertByBo(bo));
+        return R.ok(selfAppraiseService.insertByBo(bo));
     }
 
     /**

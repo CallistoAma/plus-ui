@@ -1,63 +1,32 @@
 <template>
   <div class="p-2">
-    <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave">
-
-    </transition>
-    <div class="tab-nav">
-      <button
-          :class="{ active: activeTab === 'personInfo' }"
-          @click="activeTab = 'personInfo'"
-      >
-        基本信息
-      </button>
-      <button
-          :class="{ active: activeTab === 'tab1' }"
-          @click="activeTab = 'tab1'"
-      >
-        个人业绩
-      </button>
-      <button
-          :class="{ active: activeTab === 'tab2' }"
-          @click="activeTab = 'tab2'"
-      >
-        教学工作
-      </button>
-      <button
-          :class="{ active: activeTab === 'tab3' }"
-          @click="activeTab = 'tab3'"
-      >
-        自我评价
-      </button>
-      <button
-          :class="{ active: activeTab === 'promise' }"
-          @click="activeTab = 'promise'"
-      >
-        申请人承诺
-      </button>
+    <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave"> </transition>
+    <div class="container">
+      <div class="tab-nav">
+        <button :class="{ active: activeTab === 'personInfo' }" @click="activeTab = 'personInfo'">基本信息</button>
+        <button :class="{ active: activeTab === 'tab1' }" @click="activeTab = 'tab1'">个人业绩</button>
+        <button :class="{ active: activeTab === 'tab2' }" @click="activeTab = 'tab2'">教学工作</button>
+        <button :class="{ active: activeTab === 'tab3' }" @click="activeTab = 'tab3'">自我评价</button>
+        <button :class="{ active: activeTab === 'promise' }" @click="activeTab = 'promise'">申请人承诺</button>
+      </div>
+      <el-card v-if="true" shadow="hover" class="tab-content">
+        <keep-alive>
+          <component :is="getComponent(activeTab)" :achievementData="form.positionId" @send-data="handleReceivedData" />
+        </keep-alive>
+      </el-card>
+      <el-row style="display: flex; justify-content: flex-end">
+        <el-button type="primary" @click="handleSyncSubmit">提交</el-button>
+      </el-row>
     </div>
-    <el-card shadow="hover" class="tab-content" v-if="true" >
-      <keep-alive>
-        <component :is="getComponent(activeTab)" @sendData="handleReceivedData" />
-      </keep-alive>
-    </el-card>
-    <el-row style="display: flex; justify-content: flex-end;">
-      <el-button type="primary" @click="handleSyncSubmit">提交</el-button>
-    </el-row>
   </div>
 </template>
 
 <script setup lang="ts">
-import {
-  ref,
-  reactive,
-  onMounted,
-  toRefs,
-  getCurrentInstance
-} from 'vue';
+import { ref, reactive, onMounted, toRefs, getCurrentInstance } from 'vue';
 
-import router from "@/router/index.js";
+import router from '@/router/index.js';
 import { useRoute } from 'vue-router';
-import { AppointmentTableForm,  AppointmentTableVO } from '@/api/appointmentRequest/types';
+import { AppointmentTableForm, AppointmentTableVO } from '@/api/appointmentRequest/types';
 import { TenantPkgVO } from '@/api/system/tenantPackage/types';
 import { ElFormInstance } from 'element-plus';
 import Pagination from '@/components/Pagination.vue'; // 假设 Pagination 组件路径
@@ -83,13 +52,13 @@ const dialog = reactive<{ visible: boolean; title: string }>({
 });
 
 const initFormData: AppointmentTableForm = {
-  appointmentId: undefined,   // 主键（创建时不需要传）
-  positionId: undefined,      // 申请的职位id
-  positionName: undefined,    // 职位名称
+  appointmentId: undefined, // 主键（创建时不需要传）
+  positionId: undefined, // 申请的职位id
+  positionName: undefined, // 职位名称
   appointmentType: undefined, // 聘任类型
   positionmentType: undefined,
-  userId: undefined,          // 用户id
-  userName: undefined,        // 用户名
+  userId: undefined, // 用户id
+  userName: undefined, // 用户名
   teachingWorkloadId: undefined,
   achievementId: undefined,
   selfEvaluationId: undefined,
@@ -97,11 +66,10 @@ const initFormData: AppointmentTableForm = {
   hospitalQualificationReviewId: undefined,
   teachingAffairsReviewId: undefined,
   hospitalRecommendationId: undefined,
-  status: undefined,          // 状态
-  standby1: undefined,        // 备用字段1
-  standby2: undefined,        // 备用字段2
-  reservedField: undefined    // 预留字段
-
+  status: undefined, // 状态
+  standby1: undefined, // 备用字段1
+  standby2: undefined, // 备用字段2
+  reservedField: undefined // 预留字段
 };
 const data = reactive<{
   form: AppointmentTableForm;
@@ -114,7 +82,7 @@ import personInfo from './personInfo.vue';
 import Tab1 from './achievement.vue';
 import Tab2 from './teaching.vue';
 import promise from './promise.vue';
-import selfAppraise from "./selfAppraise.vue";
+import selfAppraise from './selfAppraise.vue';
 import { addAppointmentTableData } from '@/api/appointmentRequest';
 
 // 定义当前激活的标签页
@@ -139,8 +107,6 @@ const getComponent = (tab) => {
 };
 const { form, rules } = toRefs(data);
 
-
-
 // 表单重置
 const reset = () => {
   form.value = { ...initFormData };
@@ -150,8 +116,8 @@ const reset = () => {
 onMounted(() => {
   form.value.positionId = route.query.positionId;
   form.value.positionName = route.query.positionId;
-  form.value.appointmentType = route.query.positionId;  // 聘任类型（新聘、续聘）
-  form.value.positionmentType = route.query.positionId; // 职位类型
+  form.value.appointmentType = '新聘';
+  form.value.positionmentType = '教授';
 
   console.log(route.query.param1); // "value1"
   console.log(route.query.param2); // "value2"
@@ -180,22 +146,40 @@ const handleReceivedData = (data) => {
 </script>
 
 <style scoped>
+.container {
+  display: flex; /* 让子元素水平排列 */
+  align-items: flex-start; /* 顶部对齐 */
+  gap: 20px; /* 左右间距 */
+}
+
+.tab-nav {
+  width: 100px; /* 设置左侧导航栏的宽度 */
+  display: flex;
+  flex-direction: column; /* 让按钮垂直排列 */
+  gap: 10px; /* 按钮间距 */
+}
+
 .tab-nav button {
-  margin-right: 10px;
-  padding: 8px 16px;
+  font-size: 1em;
+  display: grid;
+  place-items: center; /* 让文字居中 */
+  height: 70px;
+  width: 100px;
+  padding: 10px;
   border: none;
   background-color: #f0f0f0;
   cursor: pointer;
+  text-align: left;
+  border-radius: 5px;
 }
 
 .tab-nav button.active {
-  background-color: #007bff;
+  background-color: #409eff;
   color: white;
 }
 
 .tab-content {
-  margin-top: 20px;
+  flex-grow: 1; /* 右侧内容区域自动填充剩余空间 */
   padding: 20px;
-  border: 1px solid #ccc;
 }
 </style>

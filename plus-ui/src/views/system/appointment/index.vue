@@ -25,9 +25,9 @@
             <el-form-item label="人才计划" prop="talentProgram">
               <el-input v-model="queryParams.talentProgram" placeholder="请输入人才计划" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-              <el-form-item label="设岗学科" prop="discipline">
-                  <el-input v-model="queryParams.discipline" placeholder="请输入设岗学科" clearable @keyup.enter="handleQuery" />
-              </el-form-item>
+            <el-form-item label="设岗学科" prop="discipline">
+              <el-input v-model="queryParams.discipline" placeholder="请输入设岗学科" clearable @keyup.enter="handleQuery" />
+            </el-form-item>
             <el-form-item>
               <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
               <el-button icon="Refresh" @click="resetQuery">重置</el-button>
@@ -73,23 +73,23 @@
             {{ getPositionLabel(scope.row.positionName) }}
           </template>
         </el-table-column>
-<!--        <el-table-column label="租户状态" align="center" prop="status">-->
-<!--          <template #default="scope">-->
-<!--            <span>{{ parseTime(scope.row.expireTime, '{y}-{m}-{d}') }}</span>-->
-<!--          </template>-->
-<!--        </el-table-column>-->
+        <!--        <el-table-column label="租户状态" align="center" prop="status">-->
+        <!--          <template #default="scope">-->
+        <!--            <span>{{ parseTime(scope.row.expireTime, '{y}-{m}-{d}') }}</span>-->
+        <!--          </template>-->
+        <!--        </el-table-column>-->
         <el-table-column width="150" label="操作" align="center" fixed="right" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip content="修改" placement="top">
-              <el-button v-hasPermi="['system:tenant:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>
-            </el-tooltip>
+            <!--            <el-tooltip content="修改" placement="top">-->
+            <!--              <el-button v-hasPermi="['system:tenant:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>-->
+            <!--            </el-tooltip>-->
             <el-tooltip content="查看投递情况" placement="top">
               <el-button v-hasPermi="['system:tenant:edit']" link type="primary" icon="Refresh" @click="handleSyncAppointment(scope.row)">
               </el-button>
             </el-tooltip>
-            <el-tooltip content="删除" placement="top">
-              <el-button v-hasPermi="['system:tenant:remove']" link type="primary" icon="Delete" @click="handleDelete(scope.row)"></el-button>
-            </el-tooltip>
+            <!--            <el-tooltip content="删除" placement="top">-->
+            <!--              <el-button v-hasPermi="['system:tenant:remove']" link type="primary" icon="Delete" @click="handleDelete(scope.row)"></el-button>-->
+            <!--            </el-tooltip>-->
           </template>
         </el-table-column>
       </el-table>
@@ -108,9 +108,9 @@
         <el-form-item label="职位名称" prop="jobName">
           <el-input v-model="form.jobName" placeholder="请输入职位类别" />
         </el-form-item>
-<!--        <el-form-item label="部门id" prop="jobName">-->
-<!--          <el-input v-model="form.jobCategory" placeholder="请输入职位类别" />-->
-<!--        </el-form-item>-->
+        <!--        <el-form-item label="部门id" prop="jobName">-->
+        <!--          <el-input v-model="form.jobCategory" placeholder="请输入职位类别" />-->
+        <!--        </el-form-item>-->
         <el-form-item label="职位类型" prop="positionName">
           <el-select v-model="queryParams.positionName" filterable clearable placeholder="请选择/输入数据源名称">
             <el-option key="" label="全部" value="" />
@@ -145,16 +145,19 @@
 
 <script setup name="Tenant" lang="ts">
 import {
-    listAppointment,
-    getAppointment,
-    delAppointment,
-    addAppointment,
-    updateAppointment,
-    changeAppointmentStatus,
-    syncAppointmentPackage,
+  listAppointment,
+  getAppointment,
+  delAppointment,
+  addAppointment,
+  updateAppointment,
+  changeAppointmentStatus,
+  syncAppointmentPackage
 } from '@/api/system/appointment';
 import { AppointmentForm, AppointmentQuery, AppointmentVO } from '@/api/system/appointment/types';
-import router from "@/router";
+import router from '@/router';
+import { useRoute } from 'vue-router';
+
+const route = useRoute();
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 
@@ -176,19 +179,19 @@ const dialog = reactive<DialogOption>({
 });
 
 const initFormData: AppointmentForm = {
-    positionId: undefined,
-    unitName : undefined,
-    jobCategory : undefined,
-    jobName: undefined,
-    deptId: undefined,
-    positionName: undefined,
-    talentProgram: undefined,
-    discipline: undefined,
-    contactPerson: undefined,
-    contactInfo: undefined,
-    creationTime: undefined,
-    deadline: undefined,
-    jobRequirements: undefined,
+  positionId: undefined,
+  unitName: undefined,
+  jobCategory: undefined,
+  jobName: undefined,
+  deptId: undefined,
+  positionName: undefined,
+  talentProgram: undefined,
+  discipline: undefined,
+  contactPerson: undefined,
+  contactInfo: undefined,
+  creationTime: undefined,
+  deadline: undefined,
+  jobRequirements: undefined
 };
 // 定义本地数据源映射
 const positionMap = {
@@ -200,29 +203,27 @@ const data = reactive<PageData<AppointmentForm, AppointmentQuery>>({
   queryParams: {
     pageNum: 1,
     pageSize: 10,
-      positionId: undefined,
-      unitName: undefined,
-      jobCategory: undefined,
-      jobName: undefined,
-      discipline: undefined,
+    positionId: undefined,
+    unitName: undefined,
+    jobCategory: undefined,
+    jobName: undefined,
+    discipline: undefined,
     positionName: undefined,
-    talentProgram: undefined,
+    talentProgram: undefined
   },
   rules: {
     appointmentId: [{ required: false, true: '', trigger: 'blur' }],
     unitName: [{ required: true, message: '', trigger: 'blur' }],
     jobCategory: [{ required: true, message: '', trigger: 'blur' }],
     jobName: [{ required: true, message: '', trigger: 'blur' }],
-    discipline:[
+    discipline: [
       { required: true, message: '', trigger: 'blur' },
       { min: 0, max: 20, message: '', trigger: 'blur' }
-    ],
-
+    ]
   }
 });
 
 const { queryParams, form, rules } = toRefs(data);
-
 
 /** 查询租户列表 */
 const getList = async () => {
@@ -326,11 +327,13 @@ const handleDelete = async (row?: AppointmentVO) => {
   proxy?.$modal.msgSuccess('删除成功');
 };
 
-const handleSyncAppointment = async () => {
-  // 构建目标路由路径
-  const targetPath = `/system/appointmentRequest/appointmentRequest/index/1`;
-  // 使用路由实例的 push 方法进行跳转
-  router.push(targetPath);
+const handleSyncAppointment = async (row?: AppointmentVO) => {
+  router.push({
+    path: `/system/appointment/positionApplyInfo/index`,
+    query: {
+      positionId: row.positionId
+    }
+  });
 };
 
 /** 导出按钮操作 */

@@ -21,9 +21,9 @@
               删除
             </el-button>
           </el-col>
-          <el-col :span="1.5">
-            <el-button v-hasPermi="['system:tenant:export']" type="warning" plain icon="Download" @click="handleExport">导出</el-button>
-          </el-col>
+<!--          <el-col :span="1.5">-->
+<!--            <el-button v-hasPermi="['system:tenant:export']" type="warning" plain icon="Download" @click="handleExport">导出</el-button>-->
+<!--          </el-col>-->
           <right-toolbar v-model:showSearch="showSearch" @query-table="getList">
 
           </right-toolbar>
@@ -72,18 +72,9 @@
 </template>
 
 <script setup name="Tenant" lang="ts">
-import {
-  listPaperOriginData,
-  getPaperOriginData,
-  delPaperOriginData,
-  addPaperOriginData,
-  updatePaperOriginData,
-  changePaperOriginDataStatus,
-  syncPaperOriginDataPackage,
-} from '@/api/system/appointment';
-import { PaperOriginDataForm,  PaperOriginDataVO } from '@/api/achievement/paper/type';
+import { PaperOriginDataVO } from '@/api/achievement/paper/type';
 import router from "@/router";
-import {getPaperOriginDataDatas} from "@/api/achievement/paper";
+import { getPaperOriginDataList } from "@/api/achievement/paper";
 import { AwardVO } from '@/api/achievement/award/types';
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
@@ -106,10 +97,7 @@ const dialog = reactive<DialogOption>({
   title: ''
 });
 
-const initFormData: PaperOriginDataForm = {
-
-
-};
+const initFormData: PaperOriginDataVO = { };
 // 定义本地数据源映射
 const positionMap = {
   1: '教授',
@@ -220,7 +208,7 @@ const handleSelectionChange = (selection: PaperOriginDataVO[]) => {
 const handleAdd = () => {
   reset();
   dialog.visible = true;
-  dialog.title = '添加岗位';
+  dialog.title = '选择';
 };
 
 /** 删除按钮操作 */

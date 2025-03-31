@@ -45,11 +45,12 @@ CREATE TABLE appointment_table (
     -- 申请的职位id
                                    position_id INT,
                                    position_name VARCHAR(255),
-    -- 聘任类型
+    -- 聘任类型（新聘等）
                                    appointment_type VARCHAR(255),
+    -- 职位类型（教授，副教授）
                                    positionment_type VARCHAR(255),
     -- 用户id
-                                   user_id INT,
+                                   user_id BIGINT,
                                    user_name VARCHAR(255),
     -- 教学工作量id
                                    teaching_workload_id INT,
@@ -230,18 +231,18 @@ CREATE TABLE achievement_info (
                                   extJson JSON,
                                   standby1 VARCHAR(255),
                                   standby2 VARCHAR(255),
-                                  createBy         bigint(20)      default null               comment '创建者',
-                                  createTime       datetime                                   comment '创建时间',
-                                  updateBy         bigint(20)      default null               comment '更新者',
-                                  updateTime       datetime                                   comment '更新时间',
-                                  delFlag    int(0)       NULL DEFAULT 0 COMMENT '删除标志'
+                                  create_by         bigint(20)      default null               comment '创建者',
+                                  create_time       datetime                                   comment '创建时间',
+                                  update_by         bigint(20)      default null               comment '更新者',
+                                  update_Time       datetime                                   comment '更新时间',
+                                  del_flag    int(0)       NULL DEFAULT 0 COMMENT '删除标志'
 );
 
 -- 教学成果表成果表
 CREATE TABLE teach_info (
     -- id 字段，作为主键，自增整数类型
                                   id INT AUTO_INCREMENT PRIMARY KEY,
-                                  userid INT,
+                                  userid BIGINT,
                                   positionid INT,
     -- 课堂教学，使用 JSON 类型存储相关数据
                                   info1 JSON,
@@ -253,11 +254,11 @@ CREATE TABLE teach_info (
                                   extJson JSON,
                                   standby1 VARCHAR(255),
                                   standby2 VARCHAR(255),
-                                  createBy         bigint(20)      default null               comment '创建者',
-                                  createTime       datetime                                   comment '创建时间',
-                                  updateBy         bigint(20)      default null               comment '更新者',
-                                  updateTime       datetime                                   comment '更新时间',
-                                  delFlag    int(0)       NULL DEFAULT 0 COMMENT '删除标志'
+                                  create_by         bigint(20)      default null               comment '创建者',
+                                  create_time       datetime                                   comment '创建时间',
+                                  update_by         bigint(20)      default null               comment '更新者',
+                                  update_Time       datetime                                   comment '更新时间',
+                                  del_flag    int(0)       NULL DEFAULT 0 COMMENT '删除标志'
 );
 
 /**

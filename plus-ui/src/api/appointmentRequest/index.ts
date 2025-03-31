@@ -4,22 +4,29 @@ import { AppointmentTableForm, AppointmentTableVO } from '@/api/appointmentReque
 
 export function listAppointmentTable(query: AppointmentTableForm): AxiosPromise<any> {
   return request({
-    url: `/appointment/appointmentRequest/list`,
+    url: `/appointment/appointmentTable/list`,
     method: 'get',
-    params: query,
+    params: query
+  });
+}
+
+export function listAppointmentTableByPostionId(id: string | number): AxiosPromise<any> {
+  return request({
+    url: `/appointment/appointmentTable/listByPostionId?postionId=` + id,
+    method: 'get'
   });
 }
 
 export const getAppointmentTableDetail = (id: string | number): AxiosPromise<AppointmentTableVO> =>  {
   return request({
-    url: '/appointment/appointmentRequest/' + id,
+    url: '/appointment/appointmentTable/' + id,
     method: 'get'
   });
 }
 
 export const addAppointmentTableData = (data: AppointmentTableVO) => {
   return request({
-    url: '/appointment/appointmentRequest/save',
+    url: '/appointment/appointmentTable/save',
     method: 'post',
     data: data
   });
@@ -27,7 +34,7 @@ export const addAppointmentTableData = (data: AppointmentTableVO) => {
 
 export const updateAppointmentTableData = (data: AppointmentTableVO) => {
   return request({
-    url: '/appointment/appointmentRequest/update',
+    url: '/appointment/appointmentTable/update',
     method: 'put',
     data: data
   });
@@ -36,7 +43,7 @@ export const updateAppointmentTableData = (data: AppointmentTableVO) => {
 
 export function delAppointmentTableData(ids: any): AxiosPromise<any> {
   return request({
-    url: '/appointment/appointmentRequest/delete',
+    url: '/appointment/appointmentTable/delete',
     data: ids,
     method: 'delete'
   });

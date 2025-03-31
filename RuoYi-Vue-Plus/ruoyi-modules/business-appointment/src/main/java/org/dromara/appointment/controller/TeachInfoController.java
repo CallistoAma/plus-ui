@@ -1,12 +1,15 @@
 package org.dromara.appointment.controller;
 
 import cn.dev33.satoken.annotation.SaCheckPermission;
+import cn.dev33.satoken.stp.StpUtil;
 import org.dromara.common.core.domain.R;
+import org.dromara.common.core.domain.model.LoginUser;
 import org.dromara.common.core.utils.MapstructUtils;
 import org.dromara.common.core.utils.ValidatorUtils;
 import org.dromara.common.core.validate.AddGroup;
 import org.dromara.common.core.validate.EditGroup;
 import org.dromara.common.core.validate.QueryGroup;
+import org.dromara.common.satoken.utils.LoginHelper;
 import org.dromara.common.web.core.BaseController;
 import org.dromara.common.idempotent.annotation.RepeatSubmit;
 import org.dromara.common.mybatis.core.page.PageQuery;
@@ -93,9 +96,15 @@ public class TeachInfoController extends BaseController {
     @Log(title = "教学信息", businessType = BusinessType.INSERT)
     @RepeatSubmit(interval = 2, timeUnit = TimeUnit.SECONDS, message = "{repeat.submit.message}")
     @PostMapping("/save")
-    public R<Void> add(@RequestBody TeachInfoBo bo) {
+    public R<Integer> add(@RequestBody TeachInfoBo bo) {
+        // 获取当前登录用户信息
+        LoginUser loginUser = LoginHelper.getLoginUser();
+        assert loginUser != null;
+        Long userId = loginUser.getUserId();
+        // 设置到业务对象
+        bo.setUserid(userId);
         ValidatorUtils.validate(bo, AddGroup.class);
-        return toAjax(teachInfoService.insertByBo(bo));
+        return R.ok(teachInfoService.insertByBo(bo));
     }
 
     /**

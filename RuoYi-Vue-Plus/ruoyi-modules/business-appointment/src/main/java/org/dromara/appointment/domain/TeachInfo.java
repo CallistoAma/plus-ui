@@ -26,7 +26,7 @@ public class TeachInfo {
     /**
      * 用户 ID
      */
-    private Integer userid;
+    private Long userid;
 
     /**
      * 职位 ID

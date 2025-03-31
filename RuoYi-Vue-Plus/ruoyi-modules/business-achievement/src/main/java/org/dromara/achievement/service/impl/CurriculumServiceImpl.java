@@ -2,7 +2,10 @@ package org.dromara.achievement.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.compress.utils.Lists;
 import org.dromara.achievement.domain.bo.CurriculumBo;
+import org.dromara.achievement.domain.po.AwardPo;
+import org.dromara.achievement.domain.vo.CurriculumVo;
 import org.dromara.common.core.utils.MapstructUtils;
 import org.dromara.common.core.utils.StringUtils;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
@@ -11,12 +14,14 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.dromara.achievement.domain.vo.CurriculumVo;
 import org.dromara.achievement.domain.Curriculum;
 import org.dromara.achievement.mapper.CurriculumMapper;
 import org.dromara.achievement.service.CurriculumService;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Collection;

@@ -24,9 +24,6 @@
               删除
             </el-button>
           </el-col>
-          <el-col :span="1.5">
-            <el-button v-hasPermi="['system:tenant:export']" type="warning" plain icon="Download" @click="handleExport">导出</el-button>
-          </el-col>
           <right-toolbar v-model:showSearch="showSearch" @query-table="getList">
 
           </right-toolbar>
@@ -57,14 +54,9 @@
         </el-table-column>
       </el-table>
 
-      <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
+<!--      <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />-->
     </el-card>
 
-
-
-    <el-row style="display: flex; justify-content: flex-end;">
-      <el-button type="primary" @click="handleSyncAppointment">保存</el-button>
-    </el-row>
 
     <!-- 添加或修改岗位对话框 -->
     <el-dialog v-model="dialog.visible" :title="dialog.title" width="1000px" append-to-body>
@@ -87,15 +79,6 @@
 </template>
 
 <script setup name="Tenant" lang="ts">
-import {
-  listAppointment,
-  getAppointment,
-  delAppointment,
-  addAppointment,
-  updateAppointment,
-  changeAppointmentStatus,
-  syncAppointmentPackage,
-} from '@/api/system/appointment';
 import { AppointmentForm, AppointmentQuery, AppointmentVO } from '@/api/system/appointment/types';
 import router from "@/router";
 
@@ -243,7 +226,7 @@ const handleSelectionChange = (selection: AwardVO[]) => {
 const handleAdd = () => {
   reset();
   dialog.visible = true;
-  dialog.title = '添加岗位';
+  dialog.title = '选择';
 };
 
 /** 删除按钮操作 */
