@@ -2,11 +2,13 @@ package org.dromara.assess.controller;
 
 import java.util.List;
 
+import cn.hutool.core.lang.tree.Tree;
 import lombok.RequiredArgsConstructor;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.constraints.*;
 import cn.dev33.satoken.annotation.SaCheckPermission;
 import org.dromara.assess.domain.vo.AssessUserInfoVo;
+import org.dromara.system.domain.bo.SysDeptBo;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.validation.annotation.Validated;
 import org.dromara.common.idempotent.annotation.RepeatSubmit;
@@ -115,6 +117,14 @@ public class AssessTableController extends BaseController {
         return toAjax(assessTableService.issueAssessByIds(List.of(userIds), assessId,true));
     }
 
+    /**
+     * 获取部门树列表
+     */
+    @SaCheckPermission("assess:user:list")
+    @GetMapping("/assessTree")
+    public R<List<Tree<Long>>> assessTree(AssessTableBo assess) {
+        return R.ok(assessTableService.selectAssessTreeList(assess));
+    }
 
 
 }

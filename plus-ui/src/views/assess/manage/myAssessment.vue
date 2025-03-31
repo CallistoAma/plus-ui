@@ -27,6 +27,14 @@
     <el-card shadow="never">
       <el-table v-loading="loading" :data="assessList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
+        <el-table-column label="考核名称" align="center" prop="assessName" />
+        <el-table-column label="考核描述" min-width="250" align="left" prop="assessDescription">
+          <template #default="{ row }">
+            <div style="white-space: pre-line">
+              {{ row.assessDescription }}
+            </div>
+          </template>
+        </el-table-column>
         <el-table-column label="考核类型" align="center" prop="assessType">
           <template #default="scope">
             <dict-tag :options="assess_type" :value="scope.row.assessType" />

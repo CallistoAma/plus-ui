@@ -57,6 +57,11 @@ export interface ManageForm extends BaseEntity {
   assessType?: number;
 
   /**
+   * 考核状态
+   */
+  assessState?: number;
+
+  /**
    * 开始日期
    */
   startDate?: string;
@@ -72,6 +77,11 @@ export interface ManageQuery extends PageQuery {
    * 考核类型
    */
   assessType?: number;
+
+  /**
+   * 考核状态
+   */
+  assessState?: number;
 
   /**
    * 开始日期

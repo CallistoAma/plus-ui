@@ -1,65 +1,105 @@
 <template>
   <div class="p-2">
-    <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave">
-      <div v-show="showSearch" class="mb-[10px]">
+    <el-row :gutter="20">
+      <el-col :lg="4" :xs="24" style="">
         <el-card shadow="hover">
-          <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item label="受聘职称" prop="assessType">
-              <el-select v-model="queryParams.assessType" placeholder="请选择受聘职称" clearable>
-                <el-option v-for="dict in assess_type" :key="dict.value" :label="dict.label" :value="dict.value" />
-              </el-select>
-            </el-form-item>
-            <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
-            </el-form-item>
-            <el-button style="float: right" @click="goBack()">返回</el-button>
-          </el-form>
+          <el-input v-model="assessName" placeholder="请输入考核名称" prefix-icon="Search" clearable />
+          <el-row :gutter="20" :direction="'vertical'">
+            <el-col v-for="item in assessOptions" :key="item.id" :span="24">
+              <!--                <el-button v-hasPermi="['assess:manage:remove']" link type="primary" icon="Document" @click="handleView(scope.row)"></el-button>-->
+
+              <el-card class="card-as-button" @click="handleView(item.id)">
+                <div :style="{ fontSize: '12px' }">{{ item.assessName }}</div>
+              </el-card>
+            </el-col>
+          </el-row>
+
+          <!--          <el-tree-->
+          <!--            ref="assessTreeRef"-->
+          <!--            class="mt-2"-->
+          <!--            node-key="id"-->
+          <!--            :data="assessOptions"-->
+          <!--            :props="{ label: 'label', children: 'children' }"-->
+          <!--            :expand-on-click-node="false"-->
+          <!--            :filter-node-method="filterNode"-->
+          <!--            highlight-current-->
+          <!--            default-expand-all-->
+          <!--            @node-click="handleNodeClick"-->
+          <!--          />-->
         </el-card>
-      </div>
-    </transition>
+      </el-col>
+      <el-col :lg="20" :xs="24">
+        <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave">
+          <div v-show="showSearch" class="mb-[10px]">
+            <el-card shadow="hover">
+              <el-form ref="queryFormRef" :model="queryParams" :inline="true">
+                <el-form-item label="受聘职称" prop="assessType">
+                  <el-select v-model="queryParams.assessType" placeholder="请选择受聘职称" clearable> </el-select>
+                </el-form-item>
+                <el-form-item>
+                  <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
+                  <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+                </el-form-item>
+              </el-form>
+            </el-card>
+          </div>
+        </transition>
 
-    <el-card shadow="never">
-      <el-table v-loading="loading" :data="assessDetailList" @selection-change="handleSelectionChange">
-        <el-table-column type="selection" width="55" align="center" />
-        <el-table-column v-if="true" label="单位" align="center" prop="organization" />
-        <el-table-column label="教工编号" align="center" prop="staffId" />
-        <el-table-column label="姓名" align="center" prop="name" />
-        <el-table-column label="性别" align="center" prop="gender">
-          <template #default="scope">
-            <dict-tag :options="sys_user_sex" :value="scope.row.gender" />
-          </template>
-        </el-table-column>
-        <el-table-column label="受聘职称" align="center" prop="teachingPosition" />
-        <el-table-column label="考核状态" align="center" prop="assessStatus">
-          <template #default="scope">
-            <dict-tag :options="assess_state" :value="scope.row.assessStatus" />
-          </template>
-          <!--          <template #default="scope">-->
-          <!--            <el-tag :type="'info'">-->
-          <!--              {{ scope.row.assessState }}-->
-          <!--            </el-tag>-->
-          <!--          </template>-->
-        </el-table-column>
-        <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
-          <template #default="scope">
-            <el-tooltip content="查看" placement="top">
-              <el-button v-hasPermi="['assess:manage:remove']" link type="primary" icon="View" @click="handleSyncAssessment(scope.row)"></el-button>
-            </el-tooltip>
-            <el-tooltip content="审核" placement="top">
-              <el-button v-hasPermi="['assess:manage:remove']" link type="primary" icon="Document" @click="handleView(scope.row)"></el-button>
-            </el-tooltip>
-          </template>
-        </el-table-column>
-      </el-table>
+        <el-card shadow="never">
+          <el-table v-loading="loading" :data="assessDetailList" @selection-change="handleSelectionChange">
+            <el-table-column type="selection" width="55" align="center" />
+            <el-table-column v-if="true" label="单位" align="center" prop="organization" />
+            <el-table-column label="教工编号" align="center" prop="staffId" />
+            <el-table-column label="姓名" align="center" prop="name" />
+            <el-table-column label="性别" align="center" prop="gender">
+              <template #default="scope">
+                <dict-tag :options="sys_user_sex" :value="scope.row.gender" />
+              </template>
+            </el-table-column>
+            <el-table-column label="受聘职称" align="center" prop="teachingPosition" />
+            <el-table-column label="考核状态" align="center" prop="assessStatus">
+              <template #default="scope">
+                <dict-tag :options="assess_state" :value="scope.row.assessStatus" />
+              </template>
+              <!--          <template #default="scope">-->
+              <!--            <el-tag :type="'info'">-->
+              <!--              {{ scope.row.assessState }}-->
+              <!--            </el-tag>-->
+              <!--          </template>-->
+            </el-table-column>
+            <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+              <template #default="scope">
+                <el-tooltip content="查看" placement="top">
+                  <el-button
+                    v-hasPermi="['assess:manage:remove']"
+                    link
+                    type="primary"
+                    icon="View"
+                    @click="handleSyncAssessment(scope.row)"
+                  ></el-button>
+                </el-tooltip>
+                <el-tooltip content="审核" placement="top">
+                  <el-button v-hasPermi="['assess:manage:remove']" link type="primary" icon="Document" @click="handleView(scope.row)"></el-button>
+                </el-tooltip>
+              </template>
+            </el-table-column>
+          </el-table>
 
-      <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
-    </el-card>
+          <pagination
+            v-show="total > 0"
+            v-model:page="queryParams.pageNum"
+            v-model:limit="queryParams.pageSize"
+            :total="total"
+            @pagination="getList"
+          />
+        </el-card>
+      </el-col>
+    </el-row>
   </div>
 </template>
 
 <script setup name="Manage" lang="ts">
-import { listManage, getManage, delManage, addManage, updateManage, issueAssessManage } from '@/api/assess/manage';
+import { listManage, getManage, delManage, addManage, updateManage, issueAssessManage, assessTreeSelect } from '@/api/assess/manage';
 import { ManageVO, ManageQuery, ManageForm, assessDetailVO } from '@/api/assess/manage/types';
 import { getAssessUser } from '@/api/assess/detail';
 import { useRoute } from 'vue-router';
@@ -71,7 +111,7 @@ const { assess_state } = toRefs<any>(proxy?.useDict('assess_state'));
 
 const assessDetailList = ref<AssessUserVO[]>([]);
 const buttonLoading = ref(false);
-const loading = ref(true);
+const loading = ref(false);
 const showSearch = ref(true);
 const ids = ref<Array<string | number>>([]);
 const single = ref(true);
@@ -80,6 +120,10 @@ const total = ref(0);
 const router = useRoute();
 const queryFormRef = ref<ElFormInstance>();
 const manageFormRef = ref<ElFormInstance>();
+const assessName = ref('');
+const assessId = ref('');
+const assessOptions = ref<ManageVO[]>([]);
+const assessTreeRef = ref<ElTreeInstance>();
 
 const dialog = reactive<DialogOption>({
   visible: false,
@@ -93,33 +137,6 @@ const issueDialog = reactive<DialogOption>({
   title: ''
 });
 
-const deadData = ref<assessDetailVO[]>([
-  {
-    organization: '厦门大学附属成功医院',
-    staffId: 2124124,
-    name: '疯狂的狮子Li',
-    gender: '男',
-    jobTitle: '教授',
-    assessState: '未填写'
-  },
-  {
-    organization: '厦门大学附属成功医院',
-    staffId: 2122134,
-    name: '本部门及以下 密码666666',
-    gender: '男',
-    jobTitle: '教授',
-    assessState: '未填写'
-  },
-  {
-    organization: '厦门大学附属成功医院',
-    staffId: 2124124,
-    name: '仅本人 密码666666',
-    gender: '女',
-    jobTitle: '教授',
-    assessState: '未填写'
-  }
-]);
-
 const initFormData: ManageForm = {
   id: undefined,
   assessType: undefined,
@@ -129,8 +146,10 @@ const initFormData: ManageForm = {
 const data = reactive<PageData<ManageForm, ManageQuery>>({
   form: { ...initFormData },
   queryParams: {
+    assessId: {},
     pageNum: 1,
     pageSize: 10,
+    assessState: 1,
     assessType: undefined,
     startDate: undefined,
     endDate: undefined,
@@ -149,11 +168,15 @@ const { queryParams, form, rules } = toRefs(data);
 //获取该考核下的所有用户信息
 const getList = async () => {
   loading.value = true;
-  const res = await getAssessUser(router.query.id, queryParams);
-  console.log(res.rows);
+  const res = await getAssessUser(assessId.value, queryParams.value);
   assessDetailList.value = res.rows;
   total.value = res.total;
   loading.value = false;
+};
+
+const getSelectedList = async () => {
+  const res = await listManage(queryParams.value);
+  assessOptions.value = res.rows;
 };
 
 /** 取消按钮 */
@@ -161,6 +184,15 @@ const cancel = () => {
   reset();
   dialog.visible = false;
   issueDialog.visible = false;
+};
+
+/** 查看按钮操作 */
+const handleView = async (id?: number | string) => {
+  loading.value = true;
+  const res = await getAssessUser(id, queryParams.value);
+  assessDetailList.value = res.rows;
+  total.value = res.total;
+  loading.value = false;
 };
 
 /** 表单重置 */
@@ -188,12 +220,6 @@ const handleSelectionChange = (selection: AssessUserVO[]) => {
   multiple.value = !selection.length;
 };
 
-//返回
-const goBack = () => {
-  proxy.$tab.closePage(proxy.$route);
-  proxy.$router.go(-1);
-};
-
 const handleSyncAssessment = async (row: ManageVO) => {
   proxy.$tab.closePage(proxy.$route);
   proxy.$router.push({
@@ -205,7 +231,56 @@ const handleSyncAssessment = async (row: ManageVO) => {
   });
 };
 
+/** 查询部门下拉树结构 */
+// const getTreeSelect = async () => {
+//   const res = await assessTreeSelect();
+//   console.log(res.data);
+//   assessOptions.value = res.data;
+// };
+
+/** 通过条件过滤节点  */
+const filterNode = (value: string, data: any) => {
+  if (!value) return true;
+  return data.label.indexOf(value) !== -1;
+};
+/** 根据名称筛选部门树 */
+watchEffect(
+  () => {
+    assessTreeRef.value?.filter(assessName.value);
+  },
+  {
+    flush: 'post' // watchEffect会在DOM挂载或者更新之前就会触发，此属性控制在DOM元素更新后运行
+  }
+);
+
+/** 节点单击事件 */
+const handleNodeClick = (data: ManageMVO) => {
+  queryParams.value.assessId = data.id;
+  handleQuery();
+};
+
 onMounted(() => {
-  getList();
+  // getTreeSelect();
+  getSelectedList();
+  // getList();
 });
 </script>
+
+<style>
+/* 给el-card添加按钮样式 */
+.card-as-button {
+  cursor: pointer; /* 鼠标悬停时显示为可点击的手形图标 */
+  border: 1px solid #dcdfe6; /* 边框 */
+  border-radius: 5px; /* 圆角 */
+  transition: all 0.3s ease; /* 添加过渡效果 */
+}
+
+.card-as-button:hover {
+  background-color: #f5f7fa; /* 悬浮时改变背景色 */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* 添加阴影效果 */
+}
+
+.card-as-button:active {
+  background-color: #e4e7ed; /* 按下时的背景颜色 */
+}
+</style>

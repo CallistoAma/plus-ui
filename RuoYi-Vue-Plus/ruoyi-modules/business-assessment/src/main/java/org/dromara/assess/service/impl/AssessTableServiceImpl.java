@@ -1,19 +1,27 @@
 package org.dromara.assess.service.impl;
 
+import cn.hutool.core.collection.CollUtil;
+import cn.hutool.core.lang.tree.Tree;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import org.dromara.assess.domain.AssessDetail;
 import org.dromara.assess.domain.vo.AssessUserInfoVo;
+import org.dromara.assess.enums.AssessFormStatus;
 import org.dromara.assess.mapper.AssessDetailMapper;
+import org.dromara.common.core.constant.UserConstants;
 import org.dromara.common.core.exception.ServiceException;
 import org.dromara.common.core.utils.MapstructUtils;
 import org.dromara.common.core.utils.StringUtils;
+import org.dromara.common.core.utils.TreeBuildUtils;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
 import org.dromara.common.mybatis.core.page.PageQuery;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import lombok.RequiredArgsConstructor;
+import org.dromara.system.domain.SysDept;
+import org.dromara.system.domain.bo.SysDeptBo;
+import org.dromara.system.domain.vo.SysDeptVo;
 import org.springframework.stereotype.Service;
 import org.dromara.assess.domain.bo.AssessTableBo;
 import org.dromara.assess.domain.vo.AssessTableVo;
@@ -78,6 +86,7 @@ public class AssessTableServiceImpl implements IAssessTableService {
     private LambdaQueryWrapper<AssessTable> buildQueryWrapper(AssessTableBo bo) {
         Map<String, Object> params = bo.getParams();
         LambdaQueryWrapper<AssessTable> lqw = Wrappers.lambdaQuery();
+        lqw.eq(bo.getAssessState() != null, AssessTable::getAssessState, bo.getAssessState());
         lqw.eq(bo.getAssessType() != null, AssessTable::getAssessType, bo.getAssessType());
         lqw.eq(bo.getStartDate() != null, AssessTable::getStartDate, bo.getStartDate());
         lqw.eq(bo.getEndDate() != null, AssessTable::getEndDate, bo.getEndDate());
@@ -180,5 +189,34 @@ public class AssessTableServiceImpl implements IAssessTableService {
         return detailMapper.insertBatch(adds) ;
     }
 
+    /**
+     * 查询考核树结构信息
+     *
+     * @param bo 考核信息
+     * @return 考核树信息集合
+     */
+    @Override
+    public List<Tree<Long>> selectAssessTreeList(AssessTableBo bo) {
+        // 只查询未禁用部门
+        bo.setAssessState(AssessFormStatus.PUBLISHED.getStatusNum());
+        LambdaQueryWrapper<AssessTable> lqw = buildQueryWrapper(bo);
+        List<AssessTable> assess = baseMapper.selectAssessList(lqw);
+        return buildAssessTreeSelect(assess);
+    }
 
+    /**
+     * 构建前端所需要下拉树结构
+     *
+     * @param assess 考核列表
+     * @return 下拉树结构列表
+     */
+    @Override public List<Tree<Long>> buildAssessTreeSelect(List<AssessTable> assess)
+    {
+        if (CollUtil.isEmpty(assess)) {
+            return CollUtil.newArrayList();
+        }
+        return TreeBuildUtils.build(assess, (oneAssess, tree) ->
+            tree.setId(oneAssess.getId())
+                .setName(oneAssess.getAssessName()));
+    }
 }

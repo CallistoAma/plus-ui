@@ -28,6 +28,16 @@ export const getManage = (id: string | number): AxiosPromise<ManageVO> => {
 };
 
 /**
+ * 查询部门下拉树结构
+ */
+export const assessTreeSelect = (): AxiosPromise<ManageVO[]> => {
+  return request({
+    url: '/assess/manage/assessTree',
+    method: 'get'
+  });
+};
+
+/**
  * 新增考核
  * @param data
  */

@@ -1,10 +1,13 @@
 package org.dromara.assess.service;
 
+import cn.hutool.core.lang.tree.Tree;
+import org.dromara.assess.domain.AssessTable;
 import org.dromara.assess.domain.vo.AssessTableVo;
 import org.dromara.assess.domain.bo.AssessTableBo;
 import org.dromara.assess.domain.vo.AssessUserInfoVo;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
 import org.dromara.common.mybatis.core.page.PageQuery;
+import org.dromara.system.domain.bo.SysDeptBo;
 
 import java.util.Collection;
 import java.util.List;
@@ -77,5 +80,19 @@ public interface IAssessTableService {
      */
     public Boolean issueAssessByIds(Collection<Long> userIds, Long assessId, Boolean isValid);
 
+    /**
+     * 查询考核树结构信息
+     *
+     * @param assess 考核信息
+     * @return 考核树信息集合
+     */
+    List<Tree<Long>> selectAssessTreeList(AssessTableBo assess);
 
+    /**
+     * 构建考核树结构
+     *
+     * @param assess
+     * @return 考核树信息集合
+     */
+    public List<Tree<Long>> buildAssessTreeSelect(List<AssessTable> assess);
 }
