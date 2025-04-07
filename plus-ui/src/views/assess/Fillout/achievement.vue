@@ -1,89 +1,22 @@
 <template>
   <!--  <el-card v-loading="loading" style="margin: 10px 10px; padding: 20px 20px; flex: 1">-->
   <div class="p-2">
-    <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave"> </transition>
-    <!--    <div class="tab-nav">-->
-    <!--      <button :class="{ active: activeTab === 'personInfo' }" @click="activeTab = 'personInfo'">论文成果</button>-->
-    <!--      <button :class="{ active: activeTab === 'tab1' }" @click="activeTab = 'tab1'">项目课题</button>-->
-    <!--      <button :class="{ active: activeTab === 'tab2' }" @click="activeTab = 'tab2'">著作成果</button>-->
-    <!--      <button :class="{ active: activeTab === 'tab3' }" @click="activeTab = 'tab3'">获奖成果</button>-->
-    <!--      <button :class="{ active: activeTab === 'promise' }" @click="activeTab = 'promise'">知识产权</button>-->
-    <!--    </div>-->
-    <h3 style="text-align: center">个人业绩</h3>
-    <!--    <el-card v-if="true" shadow="hover" class="tab-content">-->
-    <div class="container">
-      <div class="component-wrapper">
-        <keep-alive>
-          <component :is="getComponent('personInfo')" />
-        </keep-alive>
+    <div v-if="true" shadow="hover">
+      <div class="tab-nav">
+        <button :class="{ active: activeTab === 'ach1' }" @click="activeTab = 'ach1'">论文成果</button>
+        <button :class="{ active: activeTab === 'ach2' }" @click="activeTab = 'ach2'">项目课题</button>
+        <button :class="{ active: activeTab === 'ach3' }" @click="activeTab = 'ach3'">著作成果</button>
+        <button :class="{ active: activeTab === 'ach4' }" @click="activeTab = 'ach4'">获奖成果</button>
+        <button :class="{ active: activeTab === 'ach5' }" @click="activeTab = 'ach5'">知识产权</button>
       </div>
-      <div class="component-wrapper">
-        <keep-alive>
-          <component :is="getComponent('tab1')" />
-        </keep-alive>
-      </div>
-      <div class="component-wrapper">
-        <keep-alive>
-          <component :is="getComponent('tab2')" />
-        </keep-alive>
-      </div>
-      <div class="component-wrapper">
-        <keep-alive>
-          <component :is="getComponent('tab3')" />
-        </keep-alive>
-      </div>
-      <div class="component-wrapper">
-        <keep-alive>
-          <component :is="getComponent('promise')" />
-        </keep-alive>
+      <div class="container">
+        <div class="component-wrapper">
+          <keep-alive>
+            <component :is="getComponent(activeTab)" :is-all-view="isAllView" />
+          </keep-alive>
+        </div>
       </div>
     </div>
-    <!--    <keep-alive>-->
-    <!--      <component :is="getComponent(activeTab)" />-->
-    <!--    </keep-alive>-->
-    <!--    </el-card>-->
-    <!--    </el-card>-->
-    <!-- 添加或修改岗位对话框 -->
-    <el-dialog v-model="dialog.visible" :title="dialog.title" width="500px" append-to-body>
-      <el-form ref="tenantFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="单位名称" prop="unitName">
-          <el-input v-model="form.unitName" placeholder="请输入单位名称" />
-        </el-form-item>
-        <el-form-item label="职位类别" prop="jobCategory">
-          <el-input v-model="form.jobCategory" placeholder="请输入职位类别" />
-        </el-form-item>
-        <el-form-item label="职位名称" prop="jobName">
-          <el-input v-model="form.jobName" placeholder="请输入职位类别" />
-        </el-form-item>
-        <el-form-item label="职位类型" prop="positionName">
-          <el-select v-model="queryParams.positionName" filterable clearable placeholder="请选择/输入数据源名称">
-            <el-option key="" label="全部" value="" />
-            <el-option v-for="(label, value) in positionMap" :key="value" :label="label" :value="value"></el-option>
-          </el-select>
-        </el-form-item>
-        <el-form-item label="人才计划" prop="talentProgram">
-          <el-input v-model="form.talentProgram" placeholder="请输入人才计划" />
-        </el-form-item>
-        <el-form-item label="设岗学科" prop="discipline">
-          <el-input v-model="form.discipline" placeholder="请输入设岗学科" />
-        </el-form-item>
-        <el-form-item label="岗位要求" prop="jobRequirements">
-          <el-input v-model="form.jobRequirements" placeholder="岗位要求" />
-        </el-form-item>
-        <el-form-item label="联系人" prop="contactPerson">
-          <el-input v-model="form.contactPerson" placeholder="请输入联系人" />
-        </el-form-item>
-        <el-form-item label="联系电话" prop="contactInfo">
-          <el-input v-model="form.contactInfo" placeholder="请输入联系电话" />
-        </el-form-item>
-      </el-form>
-      <template #footer>
-        <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
-          <el-button @click="cancel">取 消</el-button>
-        </div>
-      </template>
-    </el-dialog>
   </div>
 </template>
 
@@ -101,7 +34,6 @@ import {
 import { selectTenantPackage } from '@/api/system/tenantPackage';
 import { AppointmentForm, AppointmentQuery, AppointmentVO } from '@/api/system/appointment/types';
 import { TenantPkgVO } from '@/api/system/tenantPackage/types';
-import { ElFormInstance } from 'element-plus';
 // import Pagination from '@/components/Pagination.vue'; // 假设 Pagination 组件路径
 
 const { proxy } = getCurrentInstance() as any;
@@ -173,11 +105,11 @@ const data = reactive<{
   }
 });
 
-import personInfo from './achievement/ach1.vue';
-import Tab1 from './achievement/ach2.vue';
-import Tab2 from './achievement/ach3.vue';
-import Tab3 from './achievement/ach4.vue';
-import promise from './achievement/ach5.vue';
+import ach1 from './achievement/ach1.vue';
+import ach2 from './achievement/ach2.vue';
+import ach3 from './achievement/ach3.vue';
+import ach4 from './achievement/ach4.vue';
+import ach5 from './achievement/ach5.vue';
 
 // 定义当前激活的标签页
 const activeTab = ref('psersonInfo');
@@ -185,18 +117,18 @@ const activeTab = ref('psersonInfo');
 // 根据激活的标签页返回对应的组件
 const getComponent = (tab) => {
   switch (tab) {
-    case 'personInfo':
-      return personInfo;
-    case 'tab1':
-      return Tab1;
-    case 'tab2':
-      return Tab2;
-    case 'tab3':
-      return Tab3;
-    case 'promise':
-      return promise;
+    case 'ach1':
+      return ach1;
+    case 'ach2':
+      return ach2;
+    case 'ach3':
+      return ach3;
+    case 'ach4':
+      return ach4;
+    case 'ach5':
+      return ach5;
     default:
-      return personInfo;
+      return ach1;
   }
 };
 const { queryParams, form, rules } = toRefs(data);
@@ -282,23 +214,6 @@ const handleUpdate = async (row?: AppointmentVO) => {
   dialog.title = '修改岗位信息';
 };
 
-/** 提交按钮 */
-const submitForm = () => {
-  tenantFormRef.value?.validate(async (valid: boolean) => {
-    if (valid) {
-      buttonLoading.value = true;
-      if (form.value.positionId) {
-        await updateAppointment(form.value).finally(() => (buttonLoading.value = false));
-      } else {
-        await addAppointment(form.value).finally(() => (buttonLoading.value = false));
-      }
-      proxy?.$modal.msgSuccess('操作成功');
-      dialog.visible = false;
-      await getList();
-    }
-  });
-};
-
 /** 删除按钮操作 */
 const handleDelete = async (row?: AppointmentVO) => {
   const _ids = row?.positionId || ids.value;
@@ -343,9 +258,13 @@ onMounted(() => {
 </script>
 
 <style scoped>
+.tab-nav {
+  padding: 10px 8px 0px;
+}
+
 .tab-nav button {
-  margin-right: 10px;
-  padding: 8px 16px;
+  padding: 10px 30px;
+  gap: 8px;
   border: none;
   background-color: #f0f0f0;
   cursor: pointer;
@@ -354,12 +273,6 @@ onMounted(() => {
 .tab-nav button.active {
   background-color: #007bff;
   color: white;
-}
-
-.tab-content {
-  margin-top: 20px;
-  padding: 20px;
-  border: 1px solid #ccc;
 }
 
 .container {

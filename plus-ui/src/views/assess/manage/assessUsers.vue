@@ -4,37 +4,30 @@
       <el-col :lg="4" :xs="24" style="">
         <el-card shadow="hover">
           <el-input v-model="assessName" placeholder="请输入考核名称" prefix-icon="Search" clearable />
-          <el-row :gutter="20" :direction="'vertical'">
-            <el-col v-for="item in assessOptions" :key="item.id" :span="24">
-              <!--                <el-button v-hasPermi="['assess:manage:remove']" link type="primary" icon="Document" @click="handleView(scope.row)"></el-button>-->
 
-              <el-card class="card-as-button" @click="handleView(item.id)">
-                <div :style="{ fontSize: '12px' }">{{ item.assessName }}</div>
-              </el-card>
-            </el-col>
-          </el-row>
-
-          <!--          <el-tree-->
-          <!--            ref="assessTreeRef"-->
-          <!--            class="mt-2"-->
-          <!--            node-key="id"-->
-          <!--            :data="assessOptions"-->
-          <!--            :props="{ label: 'label', children: 'children' }"-->
-          <!--            :expand-on-click-node="false"-->
-          <!--            :filter-node-method="filterNode"-->
-          <!--            highlight-current-->
-          <!--            default-expand-all-->
-          <!--            @node-click="handleNodeClick"-->
-          <!--          />-->
+          <el-tree
+            ref="assessTreeRef"
+            node-key="id"
+            :data="treeData"
+            :props="{ label: 'label', children: 'children' }"
+            :expand-on-click-node="false"
+            :filter-node-method="filterNode"
+            highlight-current
+            default-expand-all
+            @node-click="handleNodeClick"
+          />
         </el-card>
       </el-col>
       <el-col :lg="20" :xs="24">
         <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave">
           <div v-show="showSearch" class="mb-[10px]">
             <el-card shadow="hover">
-              <el-form ref="queryFormRef" :model="queryParams" :inline="true">
+              <el-form ref="queryFormRef" :model="userData.queryParams" :inline="true">
                 <el-form-item label="受聘职称" prop="assessType">
-                  <el-select v-model="queryParams.assessType" placeholder="请选择受聘职称" clearable> </el-select>
+                  <el-select v-model="userData.queryParams.teachingPosition" placeholder="请选择受聘职称" clearable>
+                    <el-option label="教授" value="教授"></el-option>
+                    <el-option label="助教" value="助教"></el-option>
+                  </el-select>
                 </el-form-item>
                 <el-form-item>
                   <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
@@ -47,7 +40,6 @@
 
         <el-card shadow="never">
           <el-table v-loading="loading" :data="assessDetailList" @selection-change="handleSelectionChange">
-            <el-table-column type="selection" width="55" align="center" />
             <el-table-column v-if="true" label="单位" align="center" prop="organization" />
             <el-table-column label="教工编号" align="center" prop="staffId" />
             <el-table-column label="姓名" align="center" prop="name" />
@@ -59,7 +51,7 @@
             <el-table-column label="受聘职称" align="center" prop="teachingPosition" />
             <el-table-column label="考核状态" align="center" prop="assessStatus">
               <template #default="scope">
-                <dict-tag :options="assess_state" :value="scope.row.assessStatus" />
+                <dict-tag :options="assess_detail_status" :value="scope.row.assessStatus" />
               </template>
               <!--          <template #default="scope">-->
               <!--            <el-tag :type="'info'">-->
@@ -87,8 +79,8 @@
 
           <pagination
             v-show="total > 0"
-            v-model:page="queryParams.pageNum"
-            v-model:limit="queryParams.pageSize"
+            v-model:page="userData.queryParams.pageNum"
+            v-model:limit="userData.queryParams.pageSize"
             :total="total"
             @pagination="getList"
           />
@@ -100,14 +92,14 @@
 
 <script setup name="Manage" lang="ts">
 import { listManage, getManage, delManage, addManage, updateManage, issueAssessManage, assessTreeSelect } from '@/api/assess/manage';
-import { ManageVO, ManageQuery, ManageForm, assessDetailVO } from '@/api/assess/manage/types';
+import { ManageVO, ManageQuery, ManageForm, assessDetailVO, TreeAssess } from '@/api/assess/manage/types';
 import { getAssessUser } from '@/api/assess/detail';
 import { useRoute } from 'vue-router';
-import { AssessUserVO } from '@/api/assess/detail/types';
+import { AssessUserPageQuery, AssessUserVO } from '@/api/assess/detail/types';
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 const { sys_user_sex } = toRefs<any>(proxy?.useDict('sys_user_sex'));
-const { assess_state } = toRefs<any>(proxy?.useDict('assess_state'));
+const { assess_detail_status } = toRefs<any>(proxy?.useDict('assess_detail_status'));
 
 const assessDetailList = ref<AssessUserVO[]>([]);
 const buttonLoading = ref(false);
@@ -130,7 +122,7 @@ const dialog = reactive<DialogOption>({
   title: ''
 });
 
-const assessIds = ref<string | number | (string | number)[]>([]);
+const treeData = ref<TreeAssess[]>([]);
 
 const issueDialog = reactive<DialogOption>({
   visible: false,
@@ -143,6 +135,30 @@ const initFormData: ManageForm = {
   startDate: undefined,
   endDate: undefined
 };
+const initUserData: AssessUserVO = {
+  id: undefined,
+  userId: undefined,
+  detailId: undefined,
+  staffId: undefined,
+  gender: undefined,
+  name: undefined,
+  organization: undefined,
+  assessStatus: undefined,
+  teachingPosition: undefined
+};
+const userData = reactive<PageData<AssessUserVO, AssessUserPageQuery>>({
+  form: { ...initUserData },
+  queryParams: {
+    teachingPosition: undefined,
+    pageNum: 1,
+    pageSize: 10,
+    params: {}
+  },
+  rules: {
+    id: [{ required: true, message: '序号不能为空', trigger: 'blur' }]
+  }
+});
+
 const data = reactive<PageData<ManageForm, ManageQuery>>({
   form: { ...initFormData },
   queryParams: {
@@ -168,7 +184,7 @@ const { queryParams, form, rules } = toRefs(data);
 //获取该考核下的所有用户信息
 const getList = async () => {
   loading.value = true;
-  const res = await getAssessUser(assessId.value, queryParams.value);
+  const res = await getAssessUser(assessId.value, userData.queryParams);
   assessDetailList.value = res.rows;
   total.value = res.total;
   loading.value = false;
@@ -177,6 +193,7 @@ const getList = async () => {
 const getSelectedList = async () => {
   const res = await listManage(queryParams.value);
   assessOptions.value = res.rows;
+  treeData.value = groupByStartDate(res.rows);
 };
 
 /** 取消按钮 */
@@ -184,15 +201,6 @@ const cancel = () => {
   reset();
   dialog.visible = false;
   issueDialog.visible = false;
-};
-
-/** 查看按钮操作 */
-const handleView = async (id?: number | string) => {
-  loading.value = true;
-  const res = await getAssessUser(id, queryParams.value);
-  assessDetailList.value = res.rows;
-  total.value = res.total;
-  loading.value = false;
 };
 
 /** 表单重置 */
@@ -203,7 +211,7 @@ const reset = () => {
 
 /** 搜索按钮操作 */
 const handleQuery = () => {
-  queryParams.value.pageNum = 1;
+  userData.queryParams.pageNum = 1;
   getList();
 };
 
@@ -231,10 +239,56 @@ const handleSyncAssessment = async (row: ManageVO) => {
   });
 };
 
+const groupByStartDate = (assess: ManageVO[]) => {
+  // 定义根节点（固定写死）
+  const rootNode: TreeAssess = {
+    id: 0,
+    label: '考核列表', // 根节点名称
+    children: []
+  };
+
+  assess.forEach((oneAssess) => {
+    // 添加叶子节点
+    rootNode.children.push({
+      id: oneAssess.id, // 叶子节点的 id
+      label: oneAssess.assessName, // 叶子节点的名称
+      assessId: oneAssess.id,
+      children: []
+    });
+  });
+
+  return [rootNode];
+
+  // // 用于存储分组后的数据
+  // const result: Record<string, TreeAssess> = {};
+  //
+  // assess.forEach((oneAssess) => {
+  //   const assessName = oneAssess.assessName; // 根据考核名称进行分组
+  //
+  //   // 如果该分组节点不存在，则创建一个新的组节点
+  //   if (!result[assessName]) {
+  //     result[assessName] = {
+  //       id: 1, // 组节点的 id
+  //       label: assessName, // 组节点的名称
+  //       children: [] // 组节点的子节点（叶子节点）
+  //     };
+  //   }
+  //
+  //   // 添加叶子节点
+  //   result[assessName].children.push({
+  //     id: oneAssess.id, // 叶子节点的 id
+  //     label: oneAssess.assessDescription // 叶子节点的名称
+  //   });
+  // });
+  //
+  // // 将所有分组的节点添加到根节点
+  // rootNode.children = Object.values(result);
+  // return rootNode;
+};
+
 /** 查询部门下拉树结构 */
 // const getTreeSelect = async () => {
 //   const res = await assessTreeSelect();
-//   console.log(res.data);
 //   assessOptions.value = res.data;
 // };
 
@@ -254,9 +308,11 @@ watchEffect(
 );
 
 /** 节点单击事件 */
-const handleNodeClick = (data: ManageMVO) => {
-  queryParams.value.assessId = data.id;
-  handleQuery();
+const handleNodeClick = (data) => {
+  if (!data.children || data.children.length === 0) {
+    assessId.value = data.id;
+    getList();
+  }
 };
 
 onMounted(() => {

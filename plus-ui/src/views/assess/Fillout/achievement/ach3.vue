@@ -3,9 +3,8 @@
     <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave"> </transition>
 
     <el-card shadow="hover">
-      <template #header>
+      <template v-if="!isAllView" #header>
         <el-row :gutter="10" class="mb8">
-          <el-col><h4 class="panel-title">著作成果</h4></el-col>
           <el-col :span="1.5">
             <el-button v-hasPermi="['system:tenant:add']" type="primary" plain icon="Plus" @click="handleAdd">选择</el-button>
           </el-col>
@@ -14,11 +13,11 @@
           <!--            >选择</el-button-->
           <!--            >-->
           <!--          </el-col>-->
-          <!--          <el-col :span="1.5">-->
-          <!--            <el-button v-hasPermi="['system:tenant:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">-->
-          <!--              删除-->
-          <!--            </el-button>-->
-          <!--          </el-col>-->
+          <el-col :span="1.5">
+            <el-button v-hasPermi="['system:tenant:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">
+              删除
+            </el-button>
+          </el-col>
           <!--          <el-col :span="1.5">-->
           <!--            <el-button v-hasPermi="['system:tenant:export']" type="warning" plain icon="Download" @click="handleExport">导出</el-button>-->
           <!--          </el-col>-->
@@ -27,61 +26,26 @@
       </template>
 
       <el-table v-loading="loading" :data="appointmentList" @selection-change="handleSelectionChange">
-        <el-table-column type="selection" width="55" align="center" />
-        <el-table-column v-if="true" label="序号" align="center" prop="positionId" />
+        <el-table-column v-if="!isAllView" type="selection" width="55" align="center" />
         <el-table-column label="书名" align="center" prop="unitName" />
         <el-table-column label="出版社" align="center" prop="jobCategory" />
         <el-table-column label="著作类别" align="center" prop="jobCategory" />
         <el-table-column label="个人排名" align="center" prop="jobName" />
         <el-table-column label="全书字数" align="center" prop="talentProgram" />
-
-        <el-table-column width="150" label="操作" align="center" fixed="right" class-name="small-padding fixed-width">
-          <template #default="scope">
-            <el-tooltip content="修改" placement="top">
-              <el-button v-hasPermi="['system:tenant:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>
-            </el-tooltip>
-            <el-tooltip content="查看投递情况" placement="top">
-              <el-button v-hasPermi="['system:tenant:edit']" link type="primary" icon="Refresh" @click="handleSyncAppointment(scope.row)">
-              </el-button>
-            </el-tooltip>
-            <el-tooltip content="删除" placement="top">
-              <el-button v-hasPermi="['system:tenant:remove']" link type="primary" icon="Delete" @click="handleDelete(scope.row)"></el-button>
-            </el-tooltip>
-          </template>
-        </el-table-column>
       </el-table>
 
       <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
     </el-card>
 
-    <el-row style="display: flex; justify-content: flex-end">
-      <el-button type="primary" @click="handleSyncAppointment">保存</el-button>
-    </el-row>
-
     <!-- 添加或修改岗位对话框 -->
     <el-dialog v-model="dialog.visible" :title="dialog.title" width="1000px" append-to-body>
       <el-table v-loading="loading" :data="appointmentList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column v-if="true" label="序号" align="center" prop="positionId" />
         <el-table-column label="论文题目" align="center" prop="unitName" />
         <el-table-column label="发表期刊" align="center" prop="jobCategory" />
         <el-table-column label="论文类别" align="center" prop="jobName" />
         <el-table-column label="个人排名" align="center" prop="talentProgram" />
         <el-table-column label="发表时间" align="center" prop="discipline" />
-        <el-table-column width="150" label="操作" align="center" fixed="right" class-name="small-padding fixed-width">
-          <template #default="scope">
-            <el-tooltip content="修改" placement="top">
-              <el-button v-hasPermi="['system:tenant:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>
-            </el-tooltip>
-            <el-tooltip content="查看投递情况" placement="top">
-              <el-button v-hasPermi="['system:tenant:edit']" link type="primary" icon="Refresh" @click="handleSyncAppointment(scope.row)">
-              </el-button>
-            </el-tooltip>
-            <el-tooltip content="删除" placement="top">
-              <el-button v-hasPermi="['system:tenant:remove']" link type="primary" icon="Delete" @click="handleDelete(scope.row)"></el-button>
-            </el-tooltip>
-          </template>
-        </el-table-column>
       </el-table>
       <template #footer>
         <div class="dialog-footer">
@@ -170,6 +134,10 @@ const data = reactive<PageData<AppointmentForm, AppointmentQuery>>({
   }
 });
 
+defineProps({
+  isAllView: Boolean
+});
+
 const { queryParams, form, rules } = toRefs(data);
 
 /** 查询租户列表 */
@@ -234,7 +202,7 @@ const handleSelectionChange = (selection: AppointmentVO[]) => {
 const handleAdd = () => {
   reset();
   dialog.visible = true;
-  dialog.title = '添加岗位';
+  dialog.title = '添加著作成果';
 };
 
 /** 修改按钮操作 */
@@ -272,14 +240,6 @@ const handleDelete = async (row?: AppointmentVO) => {
   await delAppointment(_ids).finally(() => (loading.value = false));
   await getList();
   proxy?.$modal.msgSuccess('删除成功');
-};
-
-/** 同步租户套餐按钮操作 */
-const handleSyncAppointment = async (row: AppointmentVO) => {
-  // 构建目标路由路径
-  const targetPath = `/system/appointment/positionInfo/index/${row.positionId}`;
-  // 使用路由实例的 push 方法进行跳转
-  router.push(targetPath);
 };
 
 /** 导出按钮操作 */

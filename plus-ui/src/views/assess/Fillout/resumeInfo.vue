@@ -1,138 +1,95 @@
 <template>
   <div class="p-2">
-    <el-card v-loading="loading" style="margin: 10px 10px; padding: 20px 20px; flex: 1">
-      <div style="display: flex; justify-content: flex-end; gap: 10px">
-        <div v-if="!isAllView" class="dialog-footer">
-          <el-button type="primary" style="width: 100px" @click="submitForm">确定修改</el-button>
-          <el-button @click="handleCancel">取消编辑</el-button>
+    <!-- 基本信息 -->
+    <div v-loading="loading" class="no-border-card" style="padding: 20px 20px; flex: 1">
+      <el-form ref="basicInfoFormRef" :model="basicInfo" :rules="rules.basicInfoRules" label-width="auto" style="padding: 20px 50px">
+        <el-row :gutter="100" style="margin-bottom: 20px; width: 1300px">
+          <el-col :span="8">
+            <el-form-item>
+              <template #label><span style="color: red">*</span>姓名</template>
+              <el-input v-model="form.name" placeholder="请输入姓名"></el-input>
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="8">
+            <el-form-item label="性别">
+              <el-input v-model="form.Gender" placeholder="请输入性别"></el-input>
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="8">
+            <el-form-item label="教工号">
+              <el-input v-model="form.staffId" placeholder="请输入教工号"></el-input>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row :gutter="100" style="margin-bottom: 20px; width: 1300px">
+          <el-col :span="8">
+            <el-form-item label="出生日期">
+              <el-input v-model="form.birth" placeholder="请输入出生日期"></el-input>
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="8">
+            <el-form-item label="单位">
+              <el-input v-model="form.organization" placeholder="请输入单位"></el-input>
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="8">
+            <el-form-item label="科室">
+              <el-input v-model="form.department" placeholder="请输入科室"></el-input>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row :gutter="100" style="margin-bottom: 20px; width: 1300px">
+          <el-col :span="8">
+            <el-form-item label="受聘临床教师职务">
+              <el-input v-model="form.teachingPosition" placeholder="请输入受聘临床教师职务"></el-input>
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="8">
+            <el-form-item label="医疗职称">
+              <el-input v-model="form.medicalTitle" placeholder="请输入医疗职称"></el-input>
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="8">
+            <el-form-item label="党政职务">
+              <el-input v-model="form.administrativePosition" placeholder="请输入党政职务"></el-input>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row :gutter="100" style="margin-bottom: 20px; width: 1300px">
+          <el-col :span="8">
+            <el-form-item label="合同期限">
+              <el-input v-model="form.contractTerm" placeholder="请输入合同期限"></el-input>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-form-item label="本聘期内是否受过各级各类处分" label-position="top">
+          <el-input v-model="form.ifDisciplinaryAction" type="textarea"></el-input>
+        </el-form-item>
+        <el-form-item label="出境或外派挂职等（六个月）" label-position="top">
+          <el-input v-model="form.overseasOrExternalSecondment" type="textarea"></el-input>
+        </el-form-item>
+        <el-form-item label="本聘期医院年度考核结果" label-position="top"> </el-form-item>
+        <div class="year-result-table">
+          <table>
+            <tr>
+              <th v-for="item in auditList" :key="item.year">{{ item.year }}年</th>
+            </tr>
+            <tr>
+              <td v-for="item in auditList" :key="item.year">
+                <el-tag :type="getTagType(item.result)">
+                  {{ getResultText(item.result) }}
+                </el-tag>
+              </td>
+            </tr>
+          </table>
         </div>
-        <el-button v-if="isAllView" type="primary" @click="handleEdit()">编辑</el-button>
-        <el-button v-show="isAllView" v-hasPermi="['user:info:auth']" type="primary" @click="handleAuth()">信息认证</el-button>
-      </div>
-      <h3 style="text-align: center">基本信息</h3>
-      <el-collapse v-model="activeNames" @change="handleChange">
-        <!-- 基本信息 -->
-        <el-collapse-item name="1">
-          <template #title>
-            <b style="font-size: 18px">基本信息</b>
-          </template>
-          <el-form
-            ref="basicInfoFormRef"
-            :model="basicInfo"
-            :rules="rules.basicInfoRules"
-            label-width="auto"
-            :disabled="isAllView"
-            style="padding: 30px 50px"
-          >
-            <el-descriptions :column="4" border label-position="left" class="descriptions-table" label-width="150px">
-              <!-- 姓名 -->
-              <el-descriptions-item align="center">
-                <template #label><span style="color: red">*</span>姓名</template>
-                <el-form-item prop="name">
-                  <el-input v-model="basicInfo.name" placeholder="请填写姓名" />
-                </el-form-item>
-              </el-descriptions-item>
-
-              <!-- 性别 -->
-              <el-descriptions-item align="center">
-                <template #label><span style="color: red">*</span>性别</template>
-                <el-form-item prop="gender">
-                  <el-select v-model="basicInfo.gender" placeholder="请选择性别">
-                    <el-option v-for="dict in sys_user_sex" :key="dict.value" :label="dict.label" :value="dict.value" />
-                  </el-select>
-                </el-form-item>
-              </el-descriptions-item>
-
-              <!-- 单位 -->
-              <el-descriptions-item align="center">
-                <template #label><span style="color: red">*</span>单位</template>
-                <el-form-item prop="organization">
-                  <el-input v-model="basicInfo.organization" placeholder="请填写单位" disabled />
-                </el-form-item>
-              </el-descriptions-item>
-
-              <!-- 科室 -->
-              <el-descriptions-item align="center">
-                <template #label><span style="color: red">*</span>科室</template>
-                <el-form-item prop="department">
-                  <el-tree-select
-                    v-model="basicInfo.department"
-                    :data="treeData"
-                    placeholder="请选择科室"
-                    filterable
-                    style="width: 300px"
-                    disabled
-                    @node-click="handleSelect1"
-                  />
-                </el-form-item>
-              </el-descriptions-item>
-
-              <!-- 职务 -->
-              <el-descriptions-item label="职务" align="center">
-                <el-form-item prop="position">
-                  <el-input v-model="basicInfo.position" placeholder="请填写职务" />
-                </el-form-item>
-              </el-descriptions-item>
-
-              <!-- 职称 -->
-              <el-descriptions-item label="职称" align="center">
-                <el-form-item prop="title">
-                  <el-select v-model="basicInfo.title" placeholder="请填写职称" clearable>
-                    <el-option v-for="dict in resume_position_title" :key="dict.value" :label="dict.label" :value="dict.value" />
-                  </el-select>
-                </el-form-item>
-              </el-descriptions-item>
-
-              <!-- 电话 -->
-              <el-descriptions-item label="手机号码" align="center">
-                <el-form-item prop="telephone">
-                  <el-input v-model="basicInfo.telephone" placeholder="请填写手机号码" />
-                </el-form-item>
-              </el-descriptions-item>
-
-              <!-- 邮箱 -->
-              <el-descriptions-item align="center">
-                <template #label> <span style="color: red">*</span>邮箱</template>
-                <el-form-item prop="email">
-                  <el-input v-model="basicInfo.email" placeholder="请填写邮箱" />
-                </el-form-item>
-              </el-descriptions-item>
-
-              <!-- 出生年月 -->
-              <el-descriptions-item label="出生年月" align="center">
-                <el-form-item prop="birth">
-                  <el-date-picker v-model="basicInfo.birth" type="month" format="YYYY年MM月" value-format="YYYY年M月" placeholder="请选择出生年月" />
-                </el-form-item>
-              </el-descriptions-item>
-
-              <!-- 研究方向 -->
-              <el-descriptions-item label="研究方向" align="center">
-                <el-form-item prop="researchDirection">
-                  <el-input v-model="basicInfo.researchDirection" type="textarea" :rows="3" style="width: 200px" placeholder="请填写研究方向" />
-                </el-form-item>
-              </el-descriptions-item>
-
-              <!-- 地址 -->
-              <el-descriptions-item label="地址" align="center" width="">
-                <el-form-item prop="address">
-                  <el-input v-model="basicInfo.address" type="textarea" :rows="3" style="width: 200px" placeholder="请填写地址" />
-                </el-form-item>
-              </el-descriptions-item>
-
-              <!-- 邮编 -->
-              <el-descriptions-item label="邮编" align="center">
-                <el-form-item prop="postcode">
-                  <el-input v-model="basicInfo.postcode" placeholder="请填写邮编" />
-                </el-form-item>
-              </el-descriptions-item>
-            </el-descriptions>
-          </el-form>
-        </el-collapse-item>
-      </el-collapse>
-      <!-- <div class="dialog-footer" style="text-align: center; width: 100%; margin: 20px">
-        <el-button type="primary" @click="submitForm" :disabled="disabled" style="width: 100px">确定修改</el-button>
-       !--        <el-button @click="cancel" :disabled="disabled" style="width: 80px">取 消</el-button>--
-      </div> -->
+      </el-form>
 
       <!-- 添加或修改OSS对象存储对话框 -->
       <el-dialog v-model="dialog.visible" :title="dialog.title" width="500px" append-to-body>
@@ -148,7 +105,7 @@
           </div>
         </template>
       </el-dialog>
-    </el-card>
+    </div>
     <el-dialog v-model="applyDialog.visible" modal-class="custom-full-dialog" :title="applyDialog.title" fullscreen append-to-body>
       <resumeInfoApply ref="userInfoAuthApply" :info="basicInfo" @on-complate="handleInfoApplyComplate" />
     </el-dialog>
@@ -170,7 +127,6 @@ import { listByIds } from '@/api/system/oss';
 import { getUserProfile, updateUser } from '@/api/system/user/index';
 import { addResume, getResumeByUserId, updateResume } from '@/api/resume/resumeList/index';
 import resumeInfoApply from '@/views/resume/resumeList/components/resumeInfoApply.vue';
-import { formatDateFromBackend } from '@/utils/formatTime';
 import { UserForm } from '@/api/system/user/types';
 import vueEsign from '@/views/resume/resumeList/vueEsign.vue';
 import { OssForm, OssQuery, OssVO } from '@/api/system/oss/types';
@@ -190,7 +146,6 @@ const awardForm = ref<ElFormInstance>();
 const gcpForm = ref<ElFormInstance>();
 const clinicalForm = ref<ElFormInstance>();
 const positionForm = ref<ElFormInstance>();
-const isAllView = ref(true);
 const loading = ref(false);
 const buttonLoading = ref(false);
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
@@ -322,6 +277,41 @@ const userForm = reactive<UserForm>({
   postIds: [],
   roleIds: []
 });
+
+const auditList = [
+  { year: 2021, result: 'pass' },
+  { year: 2022, result: 'fail' },
+  { year: 2023, result: 'pass' },
+  { year: 2024, result: 'pass' },
+  { year: 2025, result: 'pass' }
+];
+
+const getResultText = (res) => {
+  switch (res) {
+    case 'pass':
+      return '通过';
+    case 'fail':
+      return '未通过';
+    case 'pending':
+      return '待审核';
+    default:
+      return '未知';
+  }
+};
+
+const getTagType = (res) => {
+  switch (res) {
+    case 'pass':
+      return 'success';
+    case 'fail':
+      return 'danger';
+    case 'pending':
+      return 'warning';
+    default:
+      return '';
+  }
+};
+
 const parseDate = (dateString) => {
   // 使用正则匹配 'YYYY年MM月' 格式
   const parts = dateString.match(/(\d{4})年(\d{1,2})月/);
@@ -513,7 +503,6 @@ watch(
   { deep: true }
 );
 
-const activeNames = ref(['1', '2', '3', '4', '5', '6', '7', '8']);
 const handleChange = (val: string[]) => {
   // 处理折叠面板的状态变化
 };
@@ -851,67 +840,6 @@ watch(isView, (newValue) => {
     getResumeInfoByUserId();
   }
 });
-const handleEdit = () => {
-  isAllView.value = false;
-};
-const handleCancel = () => {
-  isAllView.value = true;
-};
-//提交保存按钮
-const submitForm = async () => {
-  loading.value = true;
-  const validatePromises = [
-    basicInfoFormRef.value?.validate(),
-    workForm.value?.validate(),
-    eduForm.value?.validate(),
-    clinicalForm.value?.validate(),
-    awardForm.value?.validate(),
-    gcpForm.value?.validate(),
-    positionForm.value?.validate()
-  ];
-  try {
-    const results = await Promise.all(validatePromises.map((p) => p.catch(() => false)));
-    const isValid = results.every((result) => result === true);
-    if (!isValid) {
-      proxy?.$modal.msgError('请检查表单信息！');
-      loading.value = false;
-      return; // 直接退出，不再提交表单
-    }
-    const confirmed = await proxy?.$modal.confirm('是否确认提交个人信息？');
-    if (!confirmed) {
-      loading.value = false;
-      return;
-    }
-    // 设置json信息项的ID
-    setInfoId(basicInfo);
-    console.log('basicInfo->', basicInfo);
-    if (basicInfo.id === undefined) {
-      const res = await addResume(basicInfo);
-      if (res.code === 200) {
-        proxy?.$modal.msgSuccess('新增信息成功！');
-        await getResumeInfoByUserId(); // 重新加载表单数据
-      } else {
-        proxy?.$modal.msgError('新增信息失败！请联系管理员解决！');
-      }
-    } else {
-      const res = await updateResume(basicInfo);
-      if (res.code === 200) {
-        proxy?.$modal.msgSuccess('修改信息成功！');
-        await getResumeInfoByUserId(); // 重新加载表单数据
-      } else {
-        proxy?.$modal.msgError('修改信息失败！请联系管理员解决！');
-      }
-    }
-  } catch (error) {
-  } finally {
-    loading.value = false; // 确保加载状态关闭
-  }
-};
-
-/** 修改按钮操作 */
-const changeImage = () => {
-  isView.value = false;
-};
 
 const applyDialog = reactive<DialogOption>({
   visible: false,
@@ -959,17 +887,6 @@ const handleUpload = (form) => {
   closeUploadDialog();
 };
 
-/**
- * handleChangeDate
- */
-const handleChangeDate = (value) => {
-  console.log('handleChangeDate->', value);
-  updGcpExpiration();
-};
-const handleChangeGcpLevel = (level) => {
-  updGcpExpiration();
-};
-
 const checkGcpIsExpiration = (dateStr, expirationDate) => {
   const currentDate = new Date();
   const gcpDate = new Date(dateStr);
@@ -990,10 +907,10 @@ const updGcpExpiration = () => {
 };
 
 onMounted(() => {
-  getResumeInfoByUserId();
+  // getResumeInfoByUserId();
   fetchOptions();
-  initAchCountMap(userId); // 初始化个人成果统计数
-  initUserInfoAuthStatusMap(userId); // 初始化用户信息的认证状态
+  // initAchCountMap(userId); // 初始化个人成果统计数
+  // initUserInfoAuthStatusMap(userId); // 初始化用户信息的认证状态
 });
 // 表单提交和取消
 </script>
@@ -1014,5 +931,51 @@ onMounted(() => {
 
 .gcp-form::v-deep .el-form-item__label-wrap {
   margin-left: 0 !important;
+}
+
+.no-border-card {
+  border: none !important;
+}
+
+.info-form {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+::v-deep(.el-form-item__label) {
+  font-size: 18px;
+  font-weight: bolder;
+  color: #333;
+}
+
+::v-deep(.el-input__inner) {
+  font-size: 14px;
+}
+
+.year-result-table table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+  margin-top: 10px;
+}
+
+.year-result-table th,
+.year-result-table td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  font-size: 16px;
+}
+.year-result-table th {
+  background-color: #f5f5f5;
+  font-weight: bold;
+}
+
+::v-deep(.el-form-item__label) {
+  font-weight: bold;
+  font-size: 16px;
+}
+
+::v-deep(.el-text) {
+  font-size: 15px;
 }
 </style>

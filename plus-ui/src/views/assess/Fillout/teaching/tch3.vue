@@ -3,9 +3,8 @@
     <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave"> </transition>
 
     <el-card shadow="hover">
-      <template #header>
+      <template v-if="!isAllView" #header>
         <el-row :gutter="10" class="mb8">
-          <el-col><h4 class="panel-title">其他教学工作</h4></el-col>
           <el-col :span="1.5">
             <el-button v-hasPermi="['system:tenant:add']" type="primary" plain icon="Plus" @click="handleAdd">选择</el-button>
           </el-col>
@@ -14,11 +13,11 @@
           <!--            >选择</el-button-->
           <!--            >-->
           <!--          </el-col>-->
-          <!--          <el-col :span="1.5">-->
-          <!--            <el-button v-hasPermi="['system:tenant:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">-->
-          <!--              删除-->
-          <!--            </el-button>-->
-          <!--          </el-col>-->
+          <el-col :span="1.5">
+            <el-button v-hasPermi="['system:tenant:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">
+              删除
+            </el-button>
+          </el-col>
           <!--          <el-col :span="1.5">-->
           <!--            <el-button v-hasPermi="['system:tenant:export']" type="warning" plain icon="Download" @click="handleExport">导出</el-button>-->
           <!--          </el-col>-->
@@ -26,61 +25,54 @@
         </el-row>
       </template>
 
-      <el-table v-loading="loading" :data="appointmentList" @selection-change="handleSelectionChange">
-        <el-table-column type="selection" width="55" align="center" />
-        <el-table-column v-if="true" label="序号" align="center" prop="positionId" />
-        <el-table-column label="工作类型" align="center" prop="unitName" />
-        <el-table-column label="工作内容" align="center" prop="jobCategory" />
-        <el-table-column label="指导学生专业" align="center" prop="jobName" />
-        <el-table-column label="指导学生人数" align="center" prop="talentProgram" />
-        <el-table-column label="周期" align="center" prop="discipline" />
-        <el-table-column label="折算学时" align="center" prop="discipline" />
+      <el-table v-loading="loading" :data="otherList" @selection-change="handleSelectionChange">
+        <el-table-column v-if="!isAllView" type="selection" width="55" align="center" />
+        <el-table-column label="工作类型" align="center" prop="jobType" />
+        <el-table-column label="具体内容" align="center" prop="jobContent" />
+        <el-table-column label="起止时间" align="center" prop="jobTime" width="180">
+          <template #default="scope">
+            <span>{{ parseTime(scope.row.jobTime, '{y}-{m}-{d}') }}</span>
+          </template>
+        </el-table-column>
+        <el-table-column label="履职情况" align="center" prop="jobContition" />
+        <el-table-column label="折算学时" align="center" prop="jobHour" />
+        <el-table-column label="附件" align="center" prop="attachment">
+          <template #default="{ row }">
+            <el-tooltip content="下载" placement="top">
+              <el-button link type="primary" @click="handleDownload(row)">
+                {{ row.attachmentName }}
+              </el-button>
+            </el-tooltip>
+          </template>
+        </el-table-column>
       </el-table>
 
       <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
     </el-card>
 
-    <el-row style="display: flex; justify-content: flex-end">
-      <el-button type="primary" @click="handleSyncAppointment">保存</el-button>
-    </el-row>
-
     <!-- 添加或修改岗位对话框 -->
-    <el-dialog v-model="dialog.visible" :title="dialog.title" width="500px" append-to-body>
-      <el-form ref="tenantFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="单位名称" prop="unitName">
-          <el-input v-model="form.unitName" placeholder="请输入单位名称" />
-        </el-form-item>
-        <el-form-item label="职位类别" prop="jobCategory">
-          <el-input v-model="form.jobCategory" placeholder="请输入职位类别" />
-        </el-form-item>
-        <el-form-item label="职位名称" prop="jobName">
-          <el-input v-model="form.jobName" placeholder="请输入职位类别" />
-        </el-form-item>
-        <!--        <el-form-item label="部门id" prop="jobName">-->
-        <!--          <el-input v-model="form.jobCategory" placeholder="请输入职位类别" />-->
-        <!--        </el-form-item>-->
-        <el-form-item label="职位类型" prop="positionName">
-          <el-select v-model="queryParams.positionName" filterable clearable placeholder="请选择/输入数据源名称">
-            <el-option key="" label="全部" value="" />
-            <el-option v-for="(label, value) in positionMap" :key="value" :label="label" :value="value"></el-option>
-          </el-select>
-        </el-form-item>
-        <el-form-item label="人才计划" prop="talentProgram">
-          <el-input v-model="form.talentProgram" placeholder="请输入人才计划" />
-        </el-form-item>
-        <el-form-item label="设岗学科" prop="discipline">
-          <el-input v-model="form.discipline" placeholder="请输入设岗学科" />
-        </el-form-item>
-        <el-form-item label="岗位要求" prop="jobRequirements">
-          <el-input v-model="form.jobRequirements" placeholder="岗位要求" />
-        </el-form-item>
-        <el-form-item label="联系人" prop="contactPerson">
-          <el-input v-model="form.contactPerson" placeholder="请输入联系人" />
-        </el-form-item>
-        <el-form-item label="联系电话" prop="contactInfo">
-          <el-input v-model="form.contactInfo" placeholder="请输入联系电话" />
-        </el-form-item>
-      </el-form>
+    <el-dialog v-model="dialog.visible" :title="dialog.title" width="1000px" append-to-body>
+      <el-table v-loading="allLoading" :data="otherAllList" @selection-change="handleSelectionChange">
+        <el-table-column type="selection" width="55" align="center" />
+        <el-table-column label="工作类型" align="center" prop="jobType" />
+        <el-table-column label="具体内容" align="center" prop="jobContent" />
+        <el-table-column label="起止时间" align="center" prop="jobTime" width="180">
+          <template #default="scope">
+            <span>{{ parseTime(scope.row.jobTime, '{y}-{m}-{d}') }}</span>
+          </template>
+        </el-table-column>
+        <el-table-column label="履职情况" align="center" prop="jobContition" />
+        <el-table-column label="折算学时" align="center" prop="jobHour" />
+        <el-table-column label="附件" align="center" prop="attachment">
+          <template #default="{ row }">
+            <el-tooltip content="下载" placement="top">
+              <el-button link type="primary" @click="handleDownload(row)">
+                {{ row.attachmentName }}
+              </el-button>
+            </el-tooltip>
+          </template>
+        </el-table-column>
+      </el-table>
       <template #footer>
         <div class="dialog-footer">
           <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
@@ -104,17 +96,23 @@ import {
 import { AppointmentForm, AppointmentQuery, AppointmentVO } from '@/api/system/appointment/types';
 import router from '@/router';
 import { listOther } from '@/api/achievement/other';
+import { OtherVO } from '@/api/achievement/other/types';
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 
 const appointmentList = ref<AppointmentVO[]>([]);
 const buttonLoading = ref(false);
-const loading = ref(true);
+const loading = ref(false);
+const allLoading = ref(true);
+
 const showSearch = ref(true);
 const ids = ref<Array<string | number>>([]);
 const single = ref(true);
 const multiple = ref(true);
 const total = ref(0);
+const otherList = ref<OtherVO[]>([]);
+const otherAllList = ref<OtherVO[]>([]);
+const otherSelectedList = ref<OtherVO[]>([]);
 
 const queryFormRef = ref<ElFormInstance>();
 const tenantFormRef = ref<ElFormInstance>();
@@ -169,15 +167,19 @@ const data = reactive<PageData<AppointmentForm, AppointmentQuery>>({
   }
 });
 
+defineProps({
+  isAllView: Boolean
+});
+
 const { queryParams, form, rules } = toRefs(data);
 
 /** 查询租户列表 */
 const getList = async () => {
-  loading.value = true;
+  allLoading.value = true;
   const res = await listOther(queryParams.value);
-  appointmentList.value = null;
+  otherAllList.value = res.rows;
   total.value = res.total;
-  loading.value = false;
+  allLoading.value = false;
 };
 const getPlaceholder = () => {
   const selectedValue = queryParams.value.positionName;
@@ -224,6 +226,7 @@ const resetQuery = () => {
 
 // 多选框选中数据
 const handleSelectionChange = (selection: AppointmentVO[]) => {
+  otherSelectedList.value = selection;
   ids.value = selection.map((item) => item.positionId);
   single.value = selection.length != 1;
   multiple.value = !selection.length;
@@ -233,7 +236,12 @@ const handleSelectionChange = (selection: AppointmentVO[]) => {
 const handleAdd = () => {
   reset();
   dialog.visible = true;
-  dialog.title = '添加岗位';
+  dialog.title = '添加其他教学工作';
+};
+
+/** 下载按钮操作 */
+const handleDownload = (row: OtherVO) => {
+  proxy?.$download.oss(row.attachment);
 };
 
 /** 修改按钮操作 */
@@ -248,19 +256,10 @@ const handleUpdate = async (row?: AppointmentVO) => {
 
 /** 提交按钮 */
 const submitForm = () => {
-  tenantFormRef.value?.validate(async (valid: boolean) => {
-    if (valid) {
-      buttonLoading.value = true;
-      if (form.value.positionId) {
-        await updateAppointment(form.value).finally(() => (buttonLoading.value = false));
-      } else {
-        await addAppointment(form.value).finally(() => (buttonLoading.value = false));
-      }
-      proxy?.$modal.msgSuccess('操作成功');
-      dialog.visible = false;
-      await getList();
-    }
-  });
+  dialog.visible = false;
+  loading.value = true;
+  otherList.value = otherSelectedList.value;
+  loading.value = false;
 };
 
 /** 删除按钮操作 */
@@ -271,14 +270,6 @@ const handleDelete = async (row?: AppointmentVO) => {
   await delAppointment(_ids).finally(() => (loading.value = false));
   await getList();
   proxy?.$modal.msgSuccess('删除成功');
-};
-
-/** 同步租户套餐按钮操作 */
-const handleSyncAppointment = async (row: AppointmentVO) => {
-  // 构建目标路由路径
-  const targetPath = `/system/appointment/positionInfo/index/${row.positionId}`;
-  // 使用路由实例的 push 方法进行跳转
-  router.push(targetPath);
 };
 
 /** 导出按钮操作 */

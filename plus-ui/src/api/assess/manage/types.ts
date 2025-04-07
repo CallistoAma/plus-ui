@@ -1,3 +1,5 @@
+import { TreeVO } from '@/api/demo/tree/types';
+
 export interface ManageVO {
   /**
    * 序号
@@ -106,4 +108,11 @@ export interface assessDetailVO {
   gender: string | number;
   jobTitle: string;
   assessState: string | number;
+}
+export interface TreeAssess {
+  id: string | number;
+  label: string | number;
+  parentId: string | number;
+  assessId: string | number;
+  children: TreeAssess[];
 }

@@ -47,6 +47,10 @@ export interface AssessUserVO {
 
 export interface AssessUserPageQuery extends PageQuery {
   /**
+   *  受聘临床教师职务
+   */
+  teachingPosition: string;
+  /**
    * 日期范围参数
    */
   params?: any;

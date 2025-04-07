@@ -9,12 +9,6 @@
                 <el-option v-for="dict in assess_type" :key="dict.value" :label="dict.label" :value="dict.value" />
               </el-select>
             </el-form-item>
-            <el-form-item label="开始日期" prop="startDate">
-              <el-date-picker v-model="queryParams.startDate" clearable type="date" value-format="YYYY-MM-DD" placeholder="请选择开始日期" />
-            </el-form-item>
-            <el-form-item label="截止日期" prop="endDate">
-              <el-date-picker v-model="queryParams.endDate" clearable type="date" value-format="YYYY-MM-DD" placeholder="请选择截止日期" />
-            </el-form-item>
             <el-form-item>
               <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
               <el-button icon="Refresh" @click="resetQuery">重置</el-button>
@@ -25,7 +19,7 @@
     </transition>
 
     <el-card shadow="never">
-      <el-table v-loading="loading" :data="assessList" @selection-change="handleSelectionChange">
+      <el-table v-loading="loading" :data="publishedAssess" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
         <el-table-column label="考核名称" align="center" prop="assessName" />
         <el-table-column label="考核描述" min-width="250" align="left" prop="assessDescription">
@@ -191,6 +185,10 @@ const handleSyncAssessment = async (row: ManageVO) => {
     }
   });
 };
+
+const publishedAssess = computed(() => {
+  return assessList.value.filter((row) => row.assessState === 1);
+});
 
 // /** 查看按钮操作 */
 // const handleView = (row?: ManageVO) => {

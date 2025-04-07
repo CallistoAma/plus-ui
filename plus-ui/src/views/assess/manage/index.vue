@@ -79,7 +79,7 @@
         </el-table-column>
         <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip content="发布" placement="top">
+            <el-tooltip v-if="scope.row.assessState == 0" content="发布" placement="top">
               <el-button v-hasPermi="['assess:manage:issue']" link type="primary" icon="Upload" @click="handleIssue(scope.row)"></el-button>
             </el-tooltip>
             <el-tooltip content="修改" placement="top">
@@ -88,9 +88,9 @@
             <el-tooltip content="删除" placement="top">
               <el-button v-hasPermi="['assess:manage:remove']" link type="primary" icon="Delete" @click="handleDelete(scope.row)"></el-button>
             </el-tooltip>
-            <el-tooltip content="查看" placement="top">
-              <el-button v-hasPermi="['assess:manage:remove']" link type="primary" icon="View" @click="handleView(scope.row)"></el-button>
-            </el-tooltip>
+            <!--            <el-tooltip content="查看" placement="top">-->
+            <!--              <el-button v-hasPermi="['assess:manage:remove']" link type="primary" icon="View" @click="handleView(scope.row)"></el-button>-->
+            <!--            </el-tooltip>-->
           </template>
         </el-table-column>
       </el-table>
@@ -111,13 +111,8 @@
             <el-option v-for="dict in assess_type" :key="dict.value" :label="dict.label" :value="parseInt(dict.value)"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="开始日期" prop="startDate">
-          <el-date-picker v-model="form.startDate" clearable type="datetime" value-format="YYYY-MM-DD HH:mm:ss" placeholder="请选择开始日期">
-          </el-date-picker>
-        </el-form-item>
-        <el-form-item label="截止日期" prop="endDate">
-          <el-date-picker v-model="form.endDate" clearable type="datetime" value-format="YYYY-MM-DD HH:mm:ss" placeholder="请选择截止日期">
-          </el-date-picker>
+        <el-form-item label="考核日期">
+          <el-date-picker v-model="assessTime" type="daterange" range-separator="To" start-placeholder="开始时间" end-placeholder="结束时间" />
         </el-form-item>
       </el-form>
       <template #footer>
@@ -187,6 +182,8 @@ const selectedOptions = ref<UserVO[]>([]);
 const selectedUserIds = computed(() => selectedOptions.value.map((user) => user.userId));
 const userOptions = ref<UserVO[]>([]);
 
+const assessTime = ref<Array<string>>([]);
+
 const assessIds = ref<string | number | (string | number)[]>([]);
 
 const issueDialog = reactive<DialogOption>({
@@ -199,6 +196,7 @@ const initFormData: ManageForm = {
   assessName: undefined,
   assessDescription: undefined,
   assessType: undefined,
+  assessTime: undefined,
   startDate: undefined,
   endDate: undefined
 };
@@ -217,8 +215,7 @@ const data = reactive<PageData<ManageForm, ManageQuery>>({
     assessName: [{ required: true, message: '考核名称不能为空', trigger: 'blur' }],
     assessDescription: [{ required: true, message: '考核描述不能为空', trigger: 'blur' }],
     assessType: [{ required: true, message: '考核类型不能为空', trigger: 'change' }],
-    startDate: [{ required: true, message: '开始日期不能为空', trigger: 'blur' }],
-    endDate: [{ required: true, message: '截止日期不能为空', trigger: 'blur' }]
+    assessTime: [{ required: true, message: '考核日期不能为空', trigger: 'blur' }]
   }
 });
 
@@ -316,6 +313,8 @@ const submitForm = () => {
   manageFormRef.value?.validate(async (valid: boolean) => {
     if (valid) {
       buttonLoading.value = true;
+      form.value.startDate = new Date(assessTime.value[0]).getTime();
+      form.value.endDate = new Date(assessTime.value[1]).getTime();
       if (form.value.id) {
         await updateManage(form.value).finally(() => (buttonLoading.value = false));
       } else {
@@ -328,17 +327,17 @@ const submitForm = () => {
   });
 };
 
-/** 查看按钮操作 */
-const handleView = (row?: ManageVO) => {
-  proxy.$tab.closePage(proxy.$route);
-  proxy.$router.push({
-    path: `/assess/users/index`,
-    query: {
-      id: row.id,
-      type: 'view'
-    }
-  });
-};
+// /** 查看按钮操作 */
+// const handleView = (row?: ManageVO) => {
+//   proxy.$tab.closePage(proxy.$route);
+//   proxy.$router.push({
+//     path: `/assess/users/index`,
+//     query: {
+//       id: row.id,
+//       type: 'view'
+//     }
+//   });
+// };
 
 /** 删除按钮操作 */
 const handleDelete = async (row?: ManageVO) => {
