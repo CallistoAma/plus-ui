@@ -11,11 +11,11 @@
       </div>
       <el-card v-if="true" shadow="hover" class="tab-content">
         <keep-alive>
-          <component :is="getComponent(activeTab)" :formData="appointmentTableVo.value" @send-data="handleReceivedData" />
+          <component :is="getComponent(activeTab)" :formData="appointmentTableVo.value"  :applyData="applyData" @send-data="handleReceivedData" />
         </keep-alive>
       </el-card>
       <el-row style="display: flex; justify-content: flex-end">
-        <el-button type="primary" @click="handleSyncSubmit">提交</el-button>
+<!--        <el-button type="primary" @click="handleSyncSubmit">提交</el-button>-->
       </el-row>
     </div>
   </div>
@@ -23,7 +23,6 @@
 
 <script setup lang="ts">
 import { ref, reactive, onMounted, toRefs, getCurrentInstance } from 'vue';
-
 import router from '@/router/index.js';
 import { useRoute } from 'vue-router';
 import { AppointmentTableForm, AppointmentTableVO } from '@/api/appointmentRequest/types';
@@ -43,7 +42,7 @@ const ids = ref<Array<string | number>>([]);
 const single = ref(true);
 const multiple = ref(true);
 const total = ref(0);
-
+const applyData = ref({});
 const queryFormRef = ref<ElFormInstance>();
 const tenantFormRef = ref<ElFormInstance>();
 
@@ -84,7 +83,7 @@ import Tab1 from './achievement.vue';
 import Tab2 from './teaching.vue';
 import promise from './promise.vue';
 import selfAppraise from './selfAppraise.vue';
-import { addAppointmentTableData, getAppointmentTableDetail } from "@/api/appointmentRequest";
+import {addAppointmentTableData, applyInfo, getAppointmentTableDetail} from "@/api/appointmentRequest";
 import { listAppointment } from "@/api/system/appointment";
 
 // 定义当前激活的标签页
@@ -121,11 +120,21 @@ const getInfo = async () => {
   console.log('111' + appointmentTableVo.value);
   loading.value = false;
 };
+
+const getApplyInfo = async () => {
+  const id = route.query.appointmentId;
+  console.log('id:' + id);
+  const res = await applyInfo(Number(id));
+  applyData.value = res.data;
+  console.info(applyData.value);
+};
+
 onMounted(() => {
   console.log('appointmentRequest' + form.value.appointmentId);
   form.value.appointmentId = Number(route.query.appointmentId as string);
   console.log('appointmentRequest' + route.query.appointmentId);
   getInfo();
+  getApplyInfo();
 });
 
 const handleSyncSubmit = async () => {

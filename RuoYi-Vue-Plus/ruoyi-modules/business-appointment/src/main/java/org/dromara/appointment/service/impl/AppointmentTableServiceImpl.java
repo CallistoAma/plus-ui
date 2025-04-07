@@ -1,22 +1,29 @@
 package org.dromara.appointment.service.impl;
 
+import cn.hutool.json.JSONArray;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import lombok.RequiredArgsConstructor;
+import org.dromara.achievement.domain.Curriculum;
+import org.dromara.achievement.domain.po.AwardPo;
+import org.dromara.achievement.mapper.AwardMapper;
+import org.dromara.achievement.mapper.CurriculumMapper;
+import org.dromara.appointment.domain.*;
+import org.dromara.appointment.mapper.*;
+import org.dromara.common.core.domain.R;
 import org.dromara.common.core.exception.ServiceException;
 import org.dromara.common.core.utils.MapstructUtils;
 import org.dromara.common.core.utils.StringUtils;
 import org.dromara.common.mybatis.core.page.PageQuery;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
-import org.dromara.appointment.domain.AppointmentTable;
 import org.dromara.appointment.domain.bo.AppointmentTableBo;
 import org.dromara.appointment.domain.vo.AppointmentTableVo;
-import org.dromara.appointment.mapper.AppointmentTableMapper;
 import org.dromara.appointment.service.IAppointmentTableService;
 import org.springframework.stereotype.Service;
 
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -30,6 +37,19 @@ import java.util.Map;
 @Service
 public class AppointmentTableServiceImpl implements IAppointmentTableService {
     private final AppointmentTableMapper baseMapper;
+
+    private final PersonInfoMapper personInfoMapper ;
+
+    private final AchievementInfoMapper achievementInfoMapper;
+
+    private final AwardMapper awardMapper;
+
+    private final TeachInfoMapper teachInfoMapper;
+
+    private final CurriculumMapper curriculumMapper;
+
+    private final SelfAppraiseMapper selfAppraiseMapper;
+
 
     @Override
     public AppointmentTableVo queryById(Integer appointmentId) {
@@ -142,5 +162,54 @@ public class AppointmentTableServiceImpl implements IAppointmentTableService {
     @Override
     public Boolean saveBatch(List<AppointmentTable> list) {
         return baseMapper.insertBatch(list);
+    }
+
+    @Override
+    public R applyInfo(String appointmentId) {
+
+        Map<String,Object> map = new HashMap<>(16);
+        AppointmentTable appointmentTable = baseMapper.selectById(appointmentId);
+        Integer standby1 = appointmentTable.getStandby1();
+        Integer achievementId = appointmentTable.getAchievementId();
+        Integer teachingWorkloadId = appointmentTable.getTeachingWorkloadId();
+        Integer selfEvaluationId = appointmentTable.getSelfEvaluationId();
+
+        if (standby1!=null) {
+            PersonInfo personInfo = personInfoMapper.selectById(standby1);
+            map.put("personInfo",personInfo);
+        }
+        System.out.println("achievementId:"+achievementId);
+        if (achievementId!=null) {
+
+            AchievementInfo achievementInfo = achievementInfoMapper.selectById(achievementId);
+            System.out.println("achievementInfo:"+achievementInfo.toString());
+            if (achievementInfo!=null) {
+                String awardAchievements = achievementInfo.getAwardAchievements();
+                System.out.println("awardAchievements:"+awardAchievements);
+                if (StringUtils.isNotBlank(awardAchievements)) {
+                    JSONArray jsonArray = new JSONArray(awardAchievements);
+                    List<AwardPo> awardPoList = awardMapper.selectByIds(jsonArray.toList(String.class));
+                    System.out.println("awardPoList:"+awardPoList.toString());
+                    map.put("awardPoList",awardPoList);
+                }
+            }
+        }
+
+        if (teachingWorkloadId!=null) {
+            TeachInfo teachInfo = teachInfoMapper.selectById(teachingWorkloadId);
+            if (teachInfo!=null) {
+                String info1 = teachInfo.getInfo1();
+                if (StringUtils.isNotBlank(info1)) {
+                    JSONArray jsonArray = new JSONArray(info1);
+                    List<Curriculum> curricula = curriculumMapper.selectByIds(jsonArray.toList(String.class));
+                    map.put("curricula",curricula);
+                }
+            }
+        }
+        if (selfEvaluationId!=null) {
+            SelfAppraise selfAppraise = selfAppraiseMapper.selectById(selfEvaluationId);
+            map.put("selfAppraise",selfAppraise);
+        }
+        return R.ok("查询成功",map);
     }
 }

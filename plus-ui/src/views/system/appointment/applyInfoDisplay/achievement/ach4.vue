@@ -29,7 +29,7 @@
       <el-table v-loading="loading" :data="awardListids" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
         <el-table-column type="selection" width="55" align="center" fixed />
-        <el-table-column label="颁奖日期111" align="center" prop="awardDate" />
+        <el-table-column label="颁奖日期" align="center" prop="awardDate" />
         <el-table-column label="奖项等级" align="center" prop="level" />
         <el-table-column label="奖项类型" align="center" prop="type" />
         <el-table-column label="项目编号" align="center" prop="projectCode" />
@@ -96,6 +96,13 @@ const queryFormRef = ref<ElFormInstance>();
 const tenantFormRef = ref<ElFormInstance>();
 const awardList = ref<AwardVO[]>([]);
 const awardListids = ref<AwardVO[]>([]);
+
+const props = defineProps({
+  applyData: {
+    type: Object,
+    required: false
+  }
+});
 
 const dialog = reactive<DialogOption>({
   visible: false,
@@ -244,7 +251,15 @@ const handleDelete = async (row?: AwardVO) => {
 };
 
 onMounted(() => {
-  getList();
+  console.log('tab4' + props.applyData.awardPoList);
+  if (props.applyData && props.applyData.awardPoList) {
+    awardListids.value = props.applyData.awardPoList
+    total.value = props.applyData.awardPoList.length
+    console.info(awardList.value)
+    loading.value = false;
+  } else {
+    getList();
+  }
 });
 
 const emits = defineEmits(['sendData']);

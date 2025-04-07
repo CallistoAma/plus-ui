@@ -9,7 +9,7 @@
       <button :class="{ active: activeTab === 'promise' }" @click="activeTab = 'promise'">知识产权</button>
     </div>
     <keep-alive>
-      <component :is="getComponent(activeTab)" @send-data="handleReceivedData" />
+      <component :is="getComponent(activeTab)" :applyData="applyData" @send-data="handleReceivedData" />
     </keep-alive>
     <!-- 添加或修改岗位对话框 -->
     <el-dialog v-model="dialog.visible" :title="dialog.title" width="500px" append-to-body>
@@ -54,7 +54,7 @@
     </el-dialog>
   </div>
   <el-row style="display: flex; justify-content: flex-end">
-    <el-button type="primary" @click="handleSyncAchievementInfo">保存</el-button>
+<!--    <el-button type="primary" @click="handleSyncAchievementInfo">保存</el-button>-->
   </el-row>
 </template>
 
@@ -90,6 +90,7 @@ import { addAchievementInfoData, listAchievementInfo } from '@/api/appointmentRe
 import { AchievementInfoVO, AchievementInfoQuery, AchievementInfoForm } from '@/api/appointmentRequest/achievementInfo/types';
 import router from '@/router';
 import { listTenant } from '@/api/system/tenant';
+import {AppointmentTableVO} from "@/api/appointmentRequest/types";
 const personalInfoFormRef = ref(null);
 
 const rulestetst = ref({
@@ -111,6 +112,13 @@ const total = ref(0);
 
 const queryFormRef = ref<ElFormInstance>();
 const tenantFormRef = ref<ElFormInstance>();
+
+const props = defineProps({
+  applyData: {
+    type: Object,
+    required: false
+  }
+});
 
 const dialog = reactive<DialogOption>({
   visible: false,
@@ -302,7 +310,8 @@ const getPositionLabel = (positionValue) => {
   return positionMap[positionValue] || '未知职位';
 };
 onMounted(() => {
-  getList();
+  // getList();
+  console.log('tab1' + props.applyData.awardPoList);
 });
 
 const handleReceivedData = (data) => {

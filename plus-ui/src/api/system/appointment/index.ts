@@ -22,7 +22,7 @@ export function getAppointment(id: string | number): AxiosPromise<AppointmentVO>
 // 新增
 export function addAppointment(data: AppointmentForm) {
   return request({
-    url: '/appointment/positions',
+    url: '/appointment/positions/save',
     method: 'post',
     headers: {
       isEncrypt: true,

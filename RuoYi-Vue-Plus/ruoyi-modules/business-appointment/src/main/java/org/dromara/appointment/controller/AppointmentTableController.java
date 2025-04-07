@@ -58,6 +58,14 @@ public class AppointmentTableController extends BaseController {
         return appointmentTableService.queryPageList(bo, pageQuery);
     }
 
+    /**
+     * 查询申请信息
+     */
+    @GetMapping("/apply-info")
+    public R applyInfo(String appointmentId) {
+        return appointmentTableService.applyInfo(appointmentId);
+    }
+
     @GetMapping("/listByPostionId")
     public TableDataInfo<AppointmentTableVo> listByPostionId(
             @RequestParam(required = false) Integer positionId,

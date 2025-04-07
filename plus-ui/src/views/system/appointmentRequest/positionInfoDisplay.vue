@@ -63,7 +63,7 @@
 </template>
 
 <script setup name="Tenant" lang="ts">
-import { ref } from 'vue';
+import { reactive, onMounted } from 'vue';
 import { AppointmentForm, AppointmentQuery, AppointmentVO } from '@/api/system/appointment/types';
 
 import router from '@/router/index.js';
@@ -72,8 +72,8 @@ import { getAppointment, listAppointment } from '@/api/system/appointment';
 
 const route = useRoute();
 
-// 定义初始表单数据
-let initFormData: AppointmentVO = {
+// 使用 reactive 创建响应式对象
+const initFormData = reactive<AppointmentVO>({
   positionId: undefined,
   unitName: undefined,
   jobCategory: undefined,
@@ -85,7 +85,7 @@ let initFormData: AppointmentVO = {
   creationTime: undefined,
   deadline: undefined,
   jobRequirements: undefined
-};
+});
 
 const handleSyncAppointment = async () => {
   router.push({
@@ -102,11 +102,10 @@ const init = async () => {
   const id = Number(route.params.positionId as string);
   initFormData.positionId = id;
   const res = await getAppointment(id);
-  initFormData = res.data;
+  Object.assign(initFormData, res.data);
 };
 onMounted(() => {
   init();
-  // getList();
 });
 </script>
 

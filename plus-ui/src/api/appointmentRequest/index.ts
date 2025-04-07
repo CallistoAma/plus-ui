@@ -10,6 +10,13 @@ export function listAppointmentTable(query: AppointmentTableForm): AxiosPromise<
   });
 }
 
+export function applyInfo(appointmentId: string | number): AxiosPromise<any> {
+  return request({
+    url: `/appointment/appointmentTable/apply-info?appointmentId=` + appointmentId,
+    method: 'get'
+  });
+}
+
 export function listAppointmentTableByPostionId(id: string | number): AxiosPromise<any> {
   return request({
     url: `/appointment/appointmentTable/listByPostionId?postionId=` + id,

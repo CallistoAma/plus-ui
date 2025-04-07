@@ -1,6 +1,7 @@
 package org.dromara.appointment.domain;
 
 import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
@@ -36,7 +37,14 @@ public class AchievementInfo {
     /**
      * 获奖成果，使用 JSON 类型存储相关数据
      */
+    @TableField("award_achievements")
     private String award_achievements;
+
+    /**
+     * 上面定义的查不到值，必须为驼峰才能查到
+     */
+    @TableField("award_achievements")
+    private String awardAchievements;
 
     /**
      * 项目课题，使用 JSON 类型存储相关数据
@@ -106,6 +114,7 @@ public class AchievementInfo {
     /**
      * 扩展 JSON 数据
      */
+    @TableField("extJson")
     private String extJson;
 
     /**

@@ -30,7 +30,7 @@
     </el-form-item>
   </el-form>
   <el-row style="display: flex; justify-content: flex-end;">
-    <el-button type="primary" @click="handleSyncPromise">保存</el-button>
+<!--    <el-button type="primary" @click="handleSyncPromise">保存</el-button>-->
   </el-row>
 </template>
 

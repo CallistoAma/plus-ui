@@ -1,5 +1,6 @@
 package org.dromara.appointment.service;
 
+import org.dromara.common.core.domain.R;
 import org.dromara.common.mybatis.core.page.PageQuery;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
 import org.dromara.appointment.domain.AppointmentTable;
@@ -83,4 +84,6 @@ public interface IAppointmentTableService {
      * @return 是否保存成功
      */
     Boolean saveBatch(List<AppointmentTable> list);
+
+    R applyInfo(String appointmentId);
 }

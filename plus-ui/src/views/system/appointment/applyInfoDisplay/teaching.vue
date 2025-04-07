@@ -10,11 +10,11 @@
     </div>
     <el-card shadow="hover" class="tab-content2" v-if="true" >
       <keep-alive>
-        <component :is="getComponent(activeTab)" @sendData="handleReceivedData" />
+        <component :is="getComponent(activeTab)" :applyData="applyData" @sendData="handleReceivedData" />
       </keep-alive>
     </el-card>
     <el-row style="display: flex; justify-content: flex-end;">
-      <el-button type="primary" @click="handleSyncTeachInfo">保存</el-button>
+<!--      <el-button type="primary" @click="handleSyncTeachInfo">保存</el-button>-->
     </el-row>
   </div>
 </template>
@@ -129,7 +129,7 @@ const reset = () => {
 /** 搜索按钮操作 */
 const handleQuery = () => {
   queryParams.value.pageNum = 1;
-  getList();
+  // getList();
 };
 
 /** 重置按钮操作 */
@@ -149,6 +149,10 @@ const props = defineProps({
   achievementData: {
     type: Number,
     required: true
+  },
+  applyData: {
+    type: Object,
+    required: false
   }
 });
 onMounted(() => {

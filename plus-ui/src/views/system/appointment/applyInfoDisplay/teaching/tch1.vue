@@ -94,6 +94,13 @@ const tenantFormRef = ref<ElFormInstance>();
 const curriculumList = ref<CurriculumVO[]>([]);
 const curriculumListids = ref<CurriculumVO[]>([]);
 
+const props = defineProps({
+  applyData: {
+    type: Object,
+    required: false
+  }
+});
+
 const dialog = reactive<DialogOption>({
   visible: false,
   title: ''
@@ -256,7 +263,14 @@ const handleSyncAward = async (row: AwardVO) => {
 };
 
 onMounted(() => {
-  getList();
+  if (props.applyData && props.applyData.curricula) {
+    curriculumListids.value = props.applyData.curricula
+    console.info("1111",curriculumListids.value)
+    total.value = props.applyData.curricula.length
+    loading.value = false;
+  } else {
+    getList();
+  }
 });
 
 const emits = defineEmits(['sendData']);

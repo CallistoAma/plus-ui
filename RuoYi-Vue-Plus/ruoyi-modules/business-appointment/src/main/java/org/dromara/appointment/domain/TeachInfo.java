@@ -1,6 +1,7 @@
 package org.dromara.appointment.domain;
 
 import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
@@ -81,6 +82,7 @@ public class TeachInfo {
     /**
      * 扩展 JSON 数据
      */
+    @TableField("extJson")
     private String extJson;
 
     /**

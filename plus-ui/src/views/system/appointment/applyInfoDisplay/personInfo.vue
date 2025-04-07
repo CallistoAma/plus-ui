@@ -98,7 +98,7 @@
     </el-form-item>
   </el-form>
   <el-row style="display: flex; justify-content: flex-end">
-    <el-button type="primary" @click="handleSyncPersonInfo">保存</el-button>
+<!--    <el-button type="primary" @click="handleSyncPersonInfo">保存</el-button>-->
   </el-row>
 </template>
 
@@ -275,14 +275,18 @@ const getPositionLabel = (positionValue) => {
 const props = defineProps({
   formData: {
     type: Object as () => AppointmentTableVO,
-    required: true
+    required: false
+  },
+  applyData: {
+    type: Object,
+    required: false
   }
 });
 
 onMounted(() => {
-  console.log('rttt' + props.formData);
-  console.log(props.formData.standby1);
-  getList();
+  console.log('rttt' + props.applyData.personInfo);
+  form.value = props.applyData.personInfo
+  // getList();
 });
 const emits = defineEmits(['sendData']);
 

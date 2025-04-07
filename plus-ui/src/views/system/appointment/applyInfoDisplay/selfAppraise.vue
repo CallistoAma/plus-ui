@@ -35,7 +35,7 @@
     </el-form-item>
   </el-form>
   <el-row style="display: flex; justify-content: flex-end;">
-    <el-button type="primary" @click="handleSyncSelfAppraise">保存</el-button>
+<!--    <el-button type="primary" @click="handleSyncSelfAppraise">保存</el-button>-->
   </el-row>
 </template>
 
@@ -59,6 +59,13 @@ import {addSelfAppraiseData, listSelfAppraise} from '@/api/appointmentRequest/se
 
   const queryFormRef = ref<ElFormInstance>();
   const tenantFormRef = ref<ElFormInstance>();
+
+const props = defineProps({
+  applyData: {
+    type: Object,
+    required: false
+  }
+});
 
     const dialog = reactive<DialogOption>({
       visible: false,
@@ -126,7 +133,10 @@ import {addSelfAppraiseData, listSelfAppraise} from '@/api/appointmentRequest/se
         console.log('发送子组件的数据:', data);
         emits('sendData', data);
       };
-
+onMounted(() => {
+  form.value = props.applyData.selfAppraise
+  // getList();
+});
 </script>
 
 <style scoped>
