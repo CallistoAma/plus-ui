@@ -13,7 +13,10 @@
 
           <el-col :span="8">
             <el-form-item label="性别">
-              <el-input v-model="form.Gender" placeholder="请输入性别"></el-input>
+              <el-select v-model="form.gender" filterable clearable placeholder="请选择性别">
+                <el-option label="男" value="男" />
+                <el-option label="女" value="女" />
+              </el-select>
             </el-form-item>
           </el-col>
 
@@ -26,7 +29,7 @@
         <el-row :gutter="100" style="margin-bottom: 20px; width: 1300px">
           <el-col :span="8">
             <el-form-item label="出生日期">
-              <el-input v-model="form.birth" placeholder="请输入出生日期"></el-input>
+              <el-date-picker v-model="form.birth" type="date" placeholder="请选择出生日期" />
             </el-form-item>
           </el-col>
 
@@ -90,31 +93,7 @@
           </table>
         </div>
       </el-form>
-
-      <!-- 添加或修改OSS对象存储对话框 -->
-      <el-dialog v-model="dialog.visible" :title="dialog.title" width="500px" append-to-body>
-        <el-form ref="ossFormRef" :model="form" :rules="ossRules" label-width="80px">
-          <el-form-item label="文件名">
-            <imageUpload v-model="form.file" accept=".jpg,.jpeg,.png" @update:data="handleUpdateData" />
-          </el-form-item>
-        </el-form>
-        <template #footer>
-          <div class="dialog-footer">
-            <el-button :loading="buttonLoading" type="primary" @click="ossSubmitForm">确 定</el-button>
-            <el-button @click="ossCancel">取 消</el-button>
-          </div>
-        </template>
-      </el-dialog>
     </div>
-    <el-dialog v-model="applyDialog.visible" modal-class="custom-full-dialog" :title="applyDialog.title" fullscreen append-to-body>
-      <resumeInfoApply ref="userInfoAuthApply" :info="basicInfo" @on-complate="handleInfoApplyComplate" />
-    </el-dialog>
-    <!-- 上传证明材料 -->
-    <UploadEvidence ref="uploadEvidenceRef" :dialog="uploadDialog" :form="infoItemForm" @on-submit="handleUpload" @on-close="closeUploadDialog" />
-    <!-- 文件预览 -->
-    <el-dialog v-model="filePreviewDialog.visible" modal-class="file-preview custom-full-dialog" :title="filePreviewDialog.title" fullscreen>
-      <iframe :src="iframeSrc" frameborder="0" class="preview-iframe"></iframe>
-    </el-dialog>
   </div>
 </template>
 
@@ -562,213 +541,6 @@ const dialog = reactive<DialogOption>({
   title: ''
 });
 const changeImageId = ref(undefined);
-/** 图片按钮操作 */
-const handleImageN = () => {
-  reset();
-  dialog.visible = true;
-  dialog.title = '上传GCP证书';
-  changeImageId.value = 3;
-  console.log('我再上传证书');
-};
-const handleSimageN = () => {
-  reset();
-  dialog.visible = true;
-  dialog.title = '上传签名';
-  changeImageId.value = 4;
-};
-const handleImage = () => {
-  reset();
-  dialog.visible = true;
-  dialog.title = '更换GCP证书';
-  changeImageId.value = 2;
-};
-const handleSimage = () => {
-  reset();
-  console.log('handleSimage->', form.value.file);
-  dialog.visible = true;
-  dialog.title = '更换签名';
-  changeImageId.value = 1;
-};
-/** 表单重置 */
-function reset() {
-  form.value = { ...initFormData };
-  ossFormRef.value?.resetFields();
-}
-/** 文件取消按钮 */
-function ossCancel() {
-  dialog.visible = false;
-  reset();
-}
-/** 文件提交按钮 */
-const ossSubmitForm = () => {
-  dialog.visible = false;
-  if (data) {
-    let updatedBasicInfo;
-    if (changeImageId.value === 1) {
-      updatedBasicInfo = { ...basicInfo, signatureOssId: basicInfo.signatureOssId, Url: imageUrl.value };
-      updateResume(updatedBasicInfo).then((res) => {
-        if (res.code === 200) {
-          proxy?.$modal.msgSuccess('修改信息成功！');
-        } else {
-          proxy?.$modal.msgError('修改信息失败！请联系管理员解决！');
-        }
-      });
-    } else if (changeImageId.value === 2) {
-      updatedBasicInfo = { ...basicInfo, gcpOssId: basicInfo.gcpOssId, Url: GCPimageUrl.value };
-      updateResume(updatedBasicInfo).then((res) => {
-        if (res.code === 200) {
-          proxy?.$modal.msgSuccess('修改信息成功！');
-          getResumeInfoByUserId();
-        } else {
-          proxy?.$modal.msgError('修改信息失败！请联系管理员解决！');
-        }
-      });
-    } else if (changeImageId.value === 3) {
-      updatedBasicInfo = { ...basicInfo, gcpOssId: basicInfo.gcpOssId, Url: GCPimageUrl.value };
-    } else if (changeImageId.value === 4) {
-      updatedBasicInfo = { ...basicInfo, signatureOssId: basicInfo.signatureOssId, Url: imageUrl.value };
-    }
-    // updateResume(updatedBasicInfo).then((res) => {
-    // if (res.code === 200) {
-    //     proxy?.$modal.msgSuccess('修改信息成功！');
-    //   } else {
-    //     proxy?.$modal.msgError('修改信息失败！请联系管理员解决！');
-    //   }
-    // });
-  }
-};
-const handleUpdateData = (data) => {
-  if (data) {
-    if (changeImageId.value === 1) {
-      basicInfo.signatureOssId = data.ossId; //更换签名
-      imageUrl.value = data.url;
-    } else if (changeImageId.value === 2) {
-      basicInfo.gcpOssId = data.ossId; //更换GCP证书图片
-      GCPimageUrl.value = data.url;
-    } else if (changeImageId.value === 3) {
-      basicInfo.gcpOssId = data.ossId; //上传GCP证书图片
-      GCPimageUrl.value = data.url;
-    } else {
-      basicInfo.signatureOssId = data.ossId; //上传GCP证书图片
-      imageUrl.value = data.url;
-    }
-  } else {
-    // 当 data 为 undefined 时清空对应的值
-    if (changeImageId.value === 1 || changeImageId.value === 4) {
-      basicInfo.signatureOssId = oldsignatureOssId.value;
-      imageUrl.value = oldImageUrl.value;
-    } else if (changeImageId.value === 2 || changeImageId.value === 3) {
-      // basicInfo.gcpOssId = oldGcpOssId.value;
-      //  GCPimageUrl.value = oldGCPimageUrl.value;
-    }
-  }
-};
-const addEduExperienceAtIndex = (index: number) => {
-  basicInfo.eduExperienceList.splice(
-    index + 1,
-    0,
-    reactive<EduExperienceVo>({
-      beginDate: '',
-      endDate: '',
-      school: '',
-      degree: '',
-      mentor: '',
-      uid: '',
-      state: '',
-      ossId: ''
-    })
-  );
-};
-
-const removeEduExperience = async (index: number) => {
-  if (basicInfo.eduExperienceList.length > 1) {
-    await proxy?.$modal.confirm(`是否确认删除该教育经历？`);
-    basicInfo.eduExperienceList.splice(index, 1);
-  }
-};
-
-const addWorkExperienceAtIndex = (index: number) => {
-  basicInfo.workExperienceList.splice(
-    index + 1,
-    0,
-    reactive<WorkExperienceVo>({
-      beginDate: '',
-      endDate: '',
-      organization: '',
-      department: '',
-      position: '',
-      uid: '',
-      state: '',
-      ossId: ''
-    })
-  );
-};
-
-const removeWorkExperience = async (index: number) => {
-  if (basicInfo.workExperienceList.length > 1) {
-    await proxy?.$modal.confirm(`是否确认删除该工作经历？`);
-    basicInfo.workExperienceList.splice(index, 1);
-  }
-};
-
-const addClinicalAtIndex = (index: number) => {
-  basicInfo.clinicalExperienceList.splice(
-    index + 1,
-    0,
-    reactive<ClinicalExperienceVo>({
-      beginDate: '',
-      endDate: '',
-      organization: '',
-      projectName: '',
-      uid: '',
-      state: '',
-      ossId: ''
-    })
-  );
-};
-const removeClinical = async (index: number) => {
-  if (basicInfo.clinicalExperienceList.length > 1) {
-    await proxy?.$modal.confirm(`是否确认删除该临床研究经历？`);
-    basicInfo.clinicalExperienceList.splice(index, 1);
-  }
-};
-
-const addGcpAtIndex = (index: number) => {
-  basicInfo.gcpList.splice(
-    index + 1,
-    0,
-    reactive<GcpVo>({
-      beginDate: '',
-      level: '',
-      expirationDate: '',
-      isExpiration: '',
-      uid: '',
-      state: '',
-      ossId: ''
-    })
-  );
-};
-
-const removeGcp = async (index: number) => {
-  if (basicInfo.gcpList.length > 1) {
-    await proxy?.$modal.confirm(`是否确认删除该Gcp证书？`);
-    basicInfo.gcpList.splice(index, 1);
-  }
-};
-
-const addAwardAtIndex = (index: number) => {
-  basicInfo.awardList.splice(
-    index + 1,
-    0,
-    reactive<AwardVo>({
-      beginDate: '',
-      name: '',
-      uid: '',
-      state: '',
-      ossId: ''
-    })
-  );
-};
 
 // 个人信息数据回显 保存
 const getResumeInfoByUserId = async () => {
@@ -856,12 +628,6 @@ const handleAuth = async () => {
   userInfoAuthApply.value.getInfo();
 };
 
-const handleInfoApplyComplate = async () => {
-  applyDialog.visible = false;
-  // await getResumeInfoByUserId(); // 重新加载表单数据
-  await initUserInfoAuthStatusMap(userId); // 初始化用户信息的认证状态
-};
-
 watch(
   () => applyDialog.visible,
   (newValue) => {
@@ -894,16 +660,6 @@ const checkGcpIsExpiration = (dateStr, expirationDate) => {
   const expiryDate = new Date(gcpDate.getFullYear() + expirationDate, gcpDate.getMonth(), gcpDate.getDate());
   // 如果过期返回true ,否则false
   return currentDate > expiryDate;
-};
-const updGcpExpiration = () => {
-  basicInfo.gcpList?.forEach((item) => {
-    if (item.level) {
-      item.expirationDate = gcpMap[item.level];
-    }
-    if (item.beginDate && item.expirationDate && item.state != 1 && item.state != 2) {
-      item.isExpiration = String(checkGcpIsExpiration(item.beginDate, item.expirationDate) ? 1 : 0);
-    }
-  });
 };
 
 onMounted(() => {
@@ -943,8 +699,8 @@ onMounted(() => {
 }
 
 ::v-deep(.el-form-item__label) {
-  font-size: 18px;
-  font-weight: bolder;
+  font-size: 16px;
+  font-weight: bold;
   color: #333;
 }
 
@@ -968,11 +724,6 @@ onMounted(() => {
 .year-result-table th {
   background-color: #f5f5f5;
   font-weight: bold;
-}
-
-::v-deep(.el-form-item__label) {
-  font-weight: bold;
-  font-size: 16px;
 }
 
 ::v-deep(.el-text) {
