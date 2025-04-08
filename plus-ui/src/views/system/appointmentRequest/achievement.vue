@@ -1,43 +1,22 @@
 <template>
   <div class="p-2">
-    <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave">
-
-    </transition>
-    <div class="tab-nav">
-      <button
-        :class="{ active: activeTab === 'personInfo' }"
-        @click="activeTab = 'personInfo'"
-      >
-      论文成果
-      </button>
-      <button
-        :class="{ active: activeTab === 'tab1' }"
-        @click="activeTab = 'tab1'"
-      >
-      项目课题
-      </button>
-      <button
-        :class="{ active: activeTab === 'tab2' }"
-        @click="activeTab = 'tab2'"
-      >
-        著作成果
-      </button>
-      <button
-        :class="{ active: activeTab === 'tab3' }"
-        @click="activeTab = 'tab3'"
-      >
-        获奖成果
-      </button>
-      <button
-        :class="{ active: activeTab === 'promise' }"
-        @click="activeTab = 'promise'"
-      >
-        知识产权
-      </button>
+    <div v-if="true" shadow="hover">
+      <div class="tab-nav">
+        <button :class="{ active: activeTab === 'ach1' }" @click="activeTab = 'ach1'">论文成果</button>
+        <button :class="{ active: activeTab === 'ach2' }" @click="activeTab = 'ach2'">项目课题</button>
+        <button :class="{ active: activeTab === 'ach3' }" @click="activeTab = 'ach3'">著作成果</button>
+        <button :class="{ active: activeTab === 'ach4' }" @click="activeTab = 'ach4'">获奖成果</button>
+        <button :class="{ active: activeTab === 'ach5' }" @click="activeTab = 'ach5'">知识产权</button>
+      </div>
+      <div class="container">
+        <div class="component-wrapper">
+          <keep-alive>
+            <component :is="getComponent(activeTab)" @send-data="handleReceivedData" />
+          </keep-alive>
+        </div>
+      </div>
     </div>
-    <keep-alive>
-      <component :is="getComponent(activeTab)" @sendData="handleReceivedData" />
-    </keep-alive>
+
     <!-- 添加或修改岗位对话框 -->
     <el-dialog v-model="dialog.visible" :title="dialog.title" width="500px" append-to-body>
       <el-form ref="tenantFormRef" :model="form" :rules="rules" label-width="80px">
@@ -80,18 +59,17 @@
       </template>
     </el-dialog>
   </div>
-  <el-row style="display: flex; justify-content: flex-end;">
+  <el-row style="display: flex; justify-content: flex-end; padding: 10px 10px">
     <el-button type="primary" @click="handleSyncAchievementInfo">保存</el-button>
   </el-row>
 </template>
 
-
 <script setup name="AppointRequest" lang="ts">
-import personInfo from './achievement/ach1.vue';
-import Tab1 from './achievement/ach2.vue';
-import Tab2 from './achievement/ach3.vue';
-import Tab3 from './achievement/ach4.vue';
-import promise from './achievement/ach5.vue';
+import ach1 from './achievement/ach1.vue';
+import ach2 from './achievement/ach2.vue';
+import ach3 from './achievement/ach3.vue';
+import ach4 from './achievement/ach4.vue';
+import ach5 from './achievement/ach5.vue';
 
 // 定义当前激活的标签页
 const activeTab = ref('psersonInfo');
@@ -99,36 +77,31 @@ const activeTab = ref('psersonInfo');
 // 根据激活的标签页返回对应的组件
 const getComponent = (tab) => {
   switch (tab) {
-    case 'personInfo':
-      return personInfo;
-    case 'tab1':
-      return Tab1;
-    case 'tab2':
-      return Tab2;
-    case 'tab3':
-      return Tab3;
-    case 'promise':
-      return promise;
+    case 'ach1':
+      return ach1;
+    case 'ach2':
+      return ach2;
+    case 'ach3':
+      return ach3;
+    case 'ach4':
+      return ach4;
+    case 'ach5':
+      return ach5;
     default:
-      return personInfo;
+      return ach1;
   }
 };
 import { ref } from 'vue';
-import {addAchievementInfoData, listAchievementInfo} from '@/api/appointmentRequest/achievementInfo';
-import { AchievementInfoVO,AchievementInfoQuery,AchievementInfoForm } from '@/api/appointmentRequest/achievementInfo/types';
-import router from "@/router";
-import {listTenant} from "@/api/system/tenant";
+import { addAchievementInfoData, listAchievementInfo } from '@/api/appointmentRequest/achievementInfo';
+import { AchievementInfoVO, AchievementInfoQuery, AchievementInfoForm } from '@/api/appointmentRequest/achievementInfo/types';
+import router from '@/router';
+import { listTenant } from '@/api/system/tenant';
 const personalInfoFormRef = ref(null);
 
-
 const rulestetst = ref({
-  name: [
-    { required: true, message: '请输入姓名', trigger: 'blur' }
-  ]
+  name: [{ required: true, message: '请输入姓名', trigger: 'blur' }]
   // 可以根据需要添加更多验证规则
 });
-
-
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 
@@ -172,11 +145,11 @@ const positionMap = {
   1: '教授',
   2: '副教授'
 };
-const data = reactive<PageData<AchievementInfoForm,AchievementInfoQuery>>({
+const data = reactive<PageData<AchievementInfoForm, AchievementInfoQuery>>({
   form: { ...initFormData },
   queryParams: {
     pageNum: 1,
-    pageSize: 10,
+    pageSize: 10
     // positionId: undefined,
     // unitName: undefined,
     // jobCategory: undefined,
@@ -194,7 +167,6 @@ const data = reactive<PageData<AchievementInfoForm,AchievementInfoQuery>>({
     //   { required: true, message: '用户名不能为空', trigger: 'blur' },
     //   { min: 2, max: 20, message: '用户名称长度必须介于 2 和 20 之间', trigger: 'blur' }
     // ],
-
   }
 });
 
@@ -323,7 +295,6 @@ const handleSyncTenantPackage = async (row: AchievementInfoVO) => {
   }
 };
 
-
 const handleSyncAchievementInfo = async (row: AchievementInfoVO) => {
   const res = await addAchievementInfoData(form.value).finally(() => (buttonLoading.value = false));
   const id = res.data;
@@ -367,12 +338,15 @@ const sendDataToParent = (id: number) => {
   console.log('发送子组件的数据:', data);
   emits('sendData', data);
 };
-
 </script>
 <style scoped>
+.tab-nav {
+  padding: 10px 8px 0px;
+}
+
 .tab-nav button {
-  margin-right: 10px;
-  padding: 8px 16px;
+  padding: 10px 30px;
+  gap: 8px;
   border: none;
   background-color: #f0f0f0;
   cursor: pointer;
@@ -383,9 +357,14 @@ const sendDataToParent = (id: number) => {
   color: white;
 }
 
-.tab-content {
-  margin-top: 20px;
-  padding: 20px;
-  border: 1px solid #ccc;
+.container {
+  display: flex;
+  flex-direction: column; /* 竖直排列 */
+  gap: 20px; /* 组件之间的间距 */
+  align-items: center; /* 居中对齐 */
+}
+
+.component-wrapper {
+  width: 100%;
 }
 </style>

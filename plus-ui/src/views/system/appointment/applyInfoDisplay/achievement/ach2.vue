@@ -1,34 +1,24 @@
 <template>
   <div class="p-2">
-    <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave">
-
-    </transition>
-
-
-
+    <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave"> </transition>
 
     <el-card shadow="hover">
-      <template #header>
-        <el-row :gutter="10" class="mb8">
-          <el-col><h4 class="panel-title">项目课题</h4></el-col>
-          <el-col :span="1.5">
-            <el-button v-hasPermi="['system:tenant:add']" type="primary" plain icon="Plus" @click="handleAdd">选择</el-button>
-          </el-col>
-          <!--          <el-col :span="1.5" >-->
-          <!--            <el-button v-hasPermi="['system:tenant:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()"-->
-          <!--            >选择</el-button-->
-          <!--            >-->
-          <!--          </el-col>-->
-          <el-col :span="1.5">
-            <el-button v-hasPermi="['system:tenant:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">
-              删除
-            </el-button>
-          </el-col>
-          <right-toolbar v-model:showSearch="showSearch" @query-table="getList">
-
-          </right-toolbar>
-        </el-row>
-      </template>
+      <el-row :gutter="10" class="mb8">
+        <el-col :span="1.5">
+          <el-button v-hasPermi="['system:tenant:add']" type="primary" plain icon="Plus" @click="handleAdd">选择</el-button>
+        </el-col>
+        <!--          <el-col :span="1.5" >-->
+        <!--            <el-button v-hasPermi="['system:tenant:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()"-->
+        <!--            >选择</el-button-->
+        <!--            >-->
+        <!--          </el-col>-->
+        <el-col :span="1.5">
+          <el-button v-hasPermi="['system:tenant:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">
+            删除
+          </el-button>
+        </el-col>
+        <right-toolbar v-model:showSearch="showSearch" @query-table="getList"> </right-toolbar>
+      </el-row>
 
       <el-table v-loading="loading" :data="appointmentList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
@@ -54,9 +44,8 @@
         </el-table-column>
       </el-table>
 
-<!--      <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />-->
-    </el-card>
-
+      <!--      <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />--> </el-card
+    >>
 
     <!-- 添加或修改岗位对话框 -->
     <el-dialog v-model="dialog.visible" :title="dialog.title" width="1000px" append-to-body>
@@ -80,7 +69,7 @@
 
 <script setup name="Tenant" lang="ts">
 import { AppointmentForm, AppointmentQuery, AppointmentVO } from '@/api/system/appointment/types';
-import router from "@/router";
+import router from '@/router';
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 
@@ -103,8 +92,8 @@ const dialog = reactive<DialogOption>({
 
 const initFormData: AppointmentForm = {
   positionId: undefined,
-  unitName : undefined,
-  jobCategory : undefined,
+  unitName: undefined,
+  jobCategory: undefined,
   jobName: undefined,
   deptId: undefined,
   positionName: undefined,
@@ -114,7 +103,7 @@ const initFormData: AppointmentForm = {
   contactInfo: undefined,
   creationTime: undefined,
   deadline: undefined,
-  jobRequirements: undefined,
+  jobRequirements: undefined
 };
 // 定义本地数据源映射
 const positionMap = {
@@ -132,18 +121,17 @@ const data = reactive<PageData<AppointmentForm, AppointmentQuery>>({
     jobName: undefined,
     discipline: undefined,
     positionName: undefined,
-    talentProgram: undefined,
+    talentProgram: undefined
   },
   rules: {
     appointmentId: [{ required: false, true: '', trigger: 'blur' }],
     unitName: [{ required: true, message: '', trigger: 'blur' }],
     jobCategory: [{ required: true, message: '', trigger: 'blur' }],
     jobName: [{ required: true, message: '', trigger: 'blur' }],
-    discipline:[
+    discipline: [
       { required: true, message: '', trigger: 'blur' },
       { min: 0, max: 20, message: '', trigger: 'blur' }
-    ],
-
+    ]
   }
 });
 

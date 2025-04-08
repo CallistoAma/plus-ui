@@ -1597,9 +1597,9 @@ const updGcpExpiration = () => {
 
 onMounted(() => {
   getResumeInfoByUserId();
-  fetchOptions();
-  initAchCountMap(userId); // 初始化个人成果统计数
-  initUserInfoAuthStatusMap(userId); // 初始化用户信息的认证状态
+  // fetchOptions();
+  // initAchCountMap(userId); // 初始化个人成果统计数
+  // initUserInfoAuthStatusMap(userId); // 初始化用户信息的认证状态
 });
 // 表单提交和取消
 </script>

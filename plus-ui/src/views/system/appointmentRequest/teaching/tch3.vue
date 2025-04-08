@@ -1,16 +1,10 @@
 <template>
   <div class="p-2">
-    <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave">
-
-    </transition>
-
-
-
+    <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave"> </transition>
 
     <el-card shadow="hover">
       <template #header>
         <el-row :gutter="10" class="mb8">
-          <el-col><h4 class="panel-title">其他教学工作</h4></el-col>
           <el-col :span="1.5">
             <el-button v-hasPermi="['system:tenant:add']" type="primary" plain icon="Plus" @click="handleAdd">选择</el-button>
           </el-col>
@@ -24,12 +18,10 @@
               删除
             </el-button>
           </el-col>
-<!--          <el-col :span="1.5">-->
-<!--            <el-button v-hasPermi="['system:tenant:export']" type="warning" plain icon="Download" @click="handleExport">导出</el-button>-->
-<!--          </el-col>-->
-          <right-toolbar v-model:showSearch="showSearch" @query-table="getList">
-
-          </right-toolbar>
+          <!--          <el-col :span="1.5">-->
+          <!--            <el-button v-hasPermi="['system:tenant:export']" type="warning" plain icon="Download" @click="handleExport">导出</el-button>-->
+          <!--          </el-col>-->
+          <right-toolbar v-model:showSearch="showSearch" @query-table="getList"> </right-toolbar>
         </el-row>
       </template>
 
@@ -49,14 +41,10 @@
 
       <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
 
-<!--      <el-row style="display: flex; justify-content: flex-end;">-->
-<!--        <el-button type="primary" @click="handleSyncAppointment">保存</el-button>-->
-<!--      </el-row>-->
+      <!--      <el-row style="display: flex; justify-content: flex-end;">-->
+      <!--        <el-button type="primary" @click="handleSyncAppointment">保存</el-button>-->
+      <!--      </el-row>-->
     </el-card>
-
-
-
-
 
     <!-- 添加或修改岗位对话框 -->
     <el-dialog v-model="dialog.visible" :title="dialog.title" width="1000px" append-to-body>
@@ -91,10 +79,10 @@ import {
   addAppointment,
   updateAppointment,
   changeAppointmentStatus,
-  syncAppointmentPackage,
+  syncAppointmentPackage
 } from '@/api/system/appointment';
 import { AppointmentForm, AppointmentQuery, AppointmentVO } from '@/api/system/appointment/types';
-import router from "@/router";
+import router from '@/router';
 import { OtherVO } from '@/api/achievement/other/types';
 import { getOtherDatas, listOther } from '@/api/achievement/other';
 
@@ -121,8 +109,8 @@ const dialog = reactive<DialogOption>({
 
 const initFormData: AppointmentForm = {
   positionId: undefined,
-  unitName : undefined,
-  jobCategory : undefined,
+  unitName: undefined,
+  jobCategory: undefined,
   jobName: undefined,
   deptId: undefined,
   positionName: undefined,
@@ -132,7 +120,7 @@ const initFormData: AppointmentForm = {
   contactInfo: undefined,
   creationTime: undefined,
   deadline: undefined,
-  jobRequirements: undefined,
+  jobRequirements: undefined
 };
 // 定义本地数据源映射
 const positionMap = {
@@ -150,18 +138,17 @@ const data = reactive<PageData<AppointmentForm, AppointmentQuery>>({
     jobName: undefined,
     discipline: undefined,
     positionName: undefined,
-    talentProgram: undefined,
+    talentProgram: undefined
   },
   rules: {
     appointmentId: [{ required: false, true: '', trigger: 'blur' }],
     unitName: [{ required: true, message: '', trigger: 'blur' }],
     jobCategory: [{ required: true, message: '', trigger: 'blur' }],
     jobName: [{ required: true, message: '', trigger: 'blur' }],
-    discipline:[
+    discipline: [
       { required: true, message: '', trigger: 'blur' },
       { min: 0, max: 20, message: '', trigger: 'blur' }
-    ],
-
+    ]
   }
 });
 

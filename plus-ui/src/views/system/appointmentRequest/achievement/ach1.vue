@@ -1,32 +1,27 @@
 <template>
   <div class="p-2">
-    <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave">
-
-    </transition>
+    <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave"> </transition>
 
     <el-card shadow="hover">
       <template #header>
         <el-row :gutter="10" class="mb8">
-          <el-col><h4 class="panel-title">论文成果</h4></el-col>
           <el-col :span="1.5">
             <el-button v-hasPermi="['system:tenant:add']" type="primary" plain icon="Plus" @click="handleAdd">选择</el-button>
           </el-col>
-<!--          <el-col :span="1.5" >-->
-<!--            <el-button v-hasPermi="['system:tenant:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()"-->
-<!--            >选择</el-button-->
-<!--            >-->
-<!--          </el-col>-->
+          <!--          <el-col :span="1.5" >-->
+          <!--            <el-button v-hasPermi="['system:tenant:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()"-->
+          <!--            >选择</el-button-->
+          <!--            >-->
+          <!--          </el-col>-->
           <el-col :span="1.5">
             <el-button v-hasPermi="['system:tenant:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">
               删除
             </el-button>
           </el-col>
-<!--          <el-col :span="1.5">-->
-<!--            <el-button v-hasPermi="['system:tenant:export']" type="warning" plain icon="Download" @click="handleExport">导出</el-button>-->
-<!--          </el-col>-->
-          <right-toolbar v-model:showSearch="showSearch" @query-table="getList">
-
-          </right-toolbar>
+          <!--          <el-col :span="1.5">-->
+          <!--            <el-button v-hasPermi="['system:tenant:export']" type="warning" plain icon="Download" @click="handleExport">导出</el-button>-->
+          <!--          </el-col>-->
+          <right-toolbar v-model:showSearch="showSearch" @query-table="getList"> </right-toolbar>
         </el-row>
       </template>
 
@@ -36,19 +31,12 @@
         <el-table-column label="论文题目" align="center" prop="paperTitle" />
         <el-table-column label="发表期刊" align="center" prop="sourceTitle" />
         <el-table-column label="论文类别" align="center" prop="publicationType" />
-<!--        <el-table-column label="个人排名" align="center" prop="talentProgram" />-->
+        <!--        <el-table-column label="个人排名" align="center" prop="talentProgram" />-->
         <el-table-column label="发表时间" align="center" prop="publicationYear" />
       </el-table>
 
-<!--      <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />-->
+      <!--      <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />-->
     </el-card>
-
-
-
-
-    <el-row style="display: flex; justify-content: flex-end;">
-      <el-button type="primary" @click="handleSyncPaperOriginData">保存</el-button>
-    </el-row>
 
     <!-- 添加或修改岗位对话框 -->
     <el-dialog v-model="dialog.visible" :title="dialog.title" width="1000px" append-to-body>
@@ -73,8 +61,8 @@
 
 <script setup name="Tenant" lang="ts">
 import { PaperOriginDataVO } from '@/api/achievement/paper/type';
-import router from "@/router";
-import { getPaperOriginDataList } from "@/api/achievement/paper";
+import router from '@/router';
+import { getPaperOriginDataList } from '@/api/achievement/paper';
 import { AwardVO } from '@/api/achievement/award/types';
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
@@ -97,7 +85,7 @@ const dialog = reactive<DialogOption>({
   title: ''
 });
 
-const initFormData: PaperOriginDataVO = { };
+const initFormData: PaperOriginDataVO = {};
 // 定义本地数据源映射
 const positionMap = {
   1: '教授',
@@ -114,18 +102,17 @@ const data = reactive<PageData<PaperOriginDataForm, PaperOriginDataQuery>>({
     jobName: undefined,
     discipline: undefined,
     positionName: undefined,
-    talentProgram: undefined,
+    talentProgram: undefined
   },
   rules: {
     appointmentId: [{ required: false, true: '', trigger: 'blur' }],
     unitName: [{ required: true, message: '', trigger: 'blur' }],
     jobCategory: [{ required: true, message: '', trigger: 'blur' }],
     jobName: [{ required: true, message: '', trigger: 'blur' }],
-    discipline:[
+    discipline: [
       { required: true, message: '', trigger: 'blur' },
       { min: 0, max: 20, message: '', trigger: 'blur' }
-    ],
-
+    ]
   }
 });
 

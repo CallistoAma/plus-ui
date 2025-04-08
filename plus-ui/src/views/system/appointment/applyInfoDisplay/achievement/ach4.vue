@@ -3,28 +3,25 @@
     <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave"> </transition>
 
     <el-card shadow="hover">
-      <template #header>
-        <el-row :gutter="10" class="mb8">
-          <el-col><h4 class="panel-title">获奖成果</h4></el-col>
-          <el-col :span="1.5">
-            <el-button v-hasPermi="['system:tenant:add']" type="primary" plain icon="Plus" @click="handleAdd">选择</el-button>
-          </el-col>
-          <!--          <el-col :span="1.5" >-->
-          <!--            <el-button v-hasPermi="['system:tenant:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()"-->
-          <!--            >选择</el-button-->
-          <!--            >-->
-          <!--          </el-col>-->
-          <el-col :span="1.5">
-            <el-button v-hasPermi="['system:tenant:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">
-              删除
-            </el-button>
-          </el-col>
-<!--          <el-col :span="1.5">-->
-<!--            <el-button v-hasPermi="['system:tenant:export']" type="warning" plain icon="Download" @click="handleExport">导出</el-button>-->
-<!--          </el-col>-->
-<!--          <right-toolbar v-model:showSearch="showSearch" @query-table="getList"></right-toolbar>-->
-        </el-row>
-      </template>
+      <el-row :gutter="10" class="mb8">
+        <el-col :span="1.5">
+          <el-button v-hasPermi="['system:tenant:add']" type="primary" plain icon="Plus" @click="handleAdd">选择</el-button>
+        </el-col>
+        <!--          <el-col :span="1.5" >-->
+        <!--            <el-button v-hasPermi="['system:tenant:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()"-->
+        <!--            >选择</el-button-->
+        <!--            >-->
+        <!--          </el-col>-->
+        <el-col :span="1.5">
+          <el-button v-hasPermi="['system:tenant:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">
+            删除
+          </el-button>
+        </el-col>
+        <!--          <el-col :span="1.5">-->
+        <!--            <el-button v-hasPermi="['system:tenant:export']" type="warning" plain icon="Download" @click="handleExport">导出</el-button>-->
+        <!--          </el-col>-->
+        <!--          <right-toolbar v-model:showSearch="showSearch" @query-table="getList"></right-toolbar>-->
+      </el-row>
 
       <el-table v-loading="loading" :data="awardListids" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
@@ -36,19 +33,19 @@
         <el-table-column label="项目名称" align="center" width="300" prop="projectName" />
         <el-table-column label="所有完成人" align="center" width="400" prop="primaryContributors" />
 
-<!--        <el-table-column width="150" label="操作" align="center" fixed="right" class-name="small-padding fixed-width">-->
-<!--          <template #default="scope">-->
-<!--            <el-tooltip content="修改" placement="top">-->
-<!--              <el-button v-hasPermi="['system:tenant:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>-->
-<!--            </el-tooltip>-->
-<!--            <el-tooltip content="查看投递情况" placement="top">-->
-<!--              <el-button v-hasPermi="['system:tenant:edit']" link type="primary" icon="Refresh" @click="handleSyncAward(scope.row)"> </el-button>-->
-<!--            </el-tooltip>-->
-<!--            <el-tooltip content="删除" placement="top">-->
-<!--              <el-button v-hasPermi="['system:tenant:remove']" link type="primary" icon="Delete" @click="handleDelete(scope.row)"></el-button>-->
-<!--            </el-tooltip>-->
-<!--          </template>-->
-<!--        </el-table-column>-->
+        <!--        <el-table-column width="150" label="操作" align="center" fixed="right" class-name="small-padding fixed-width">-->
+        <!--          <template #default="scope">-->
+        <!--            <el-tooltip content="修改" placement="top">-->
+        <!--              <el-button v-hasPermi="['system:tenant:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>-->
+        <!--            </el-tooltip>-->
+        <!--            <el-tooltip content="查看投递情况" placement="top">-->
+        <!--              <el-button v-hasPermi="['system:tenant:edit']" link type="primary" icon="Refresh" @click="handleSyncAward(scope.row)"> </el-button>-->
+        <!--            </el-tooltip>-->
+        <!--            <el-tooltip content="删除" placement="top">-->
+        <!--              <el-button v-hasPermi="['system:tenant:remove']" link type="primary" icon="Delete" @click="handleDelete(scope.row)"></el-button>-->
+        <!--            </el-tooltip>-->
+        <!--          </template>-->
+        <!--        </el-table-column>-->
       </el-table>
       <!--      <pagination v-show="total2 > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total2" />-->
     </el-card>
@@ -253,9 +250,9 @@ const handleDelete = async (row?: AwardVO) => {
 onMounted(() => {
   console.log('tab4' + props.applyData.awardPoList);
   if (props.applyData && props.applyData.awardPoList) {
-    awardListids.value = props.applyData.awardPoList
-    total.value = props.applyData.awardPoList.length
-    console.info(awardList.value)
+    awardListids.value = props.applyData.awardPoList;
+    total.value = props.applyData.awardPoList.length;
+    console.info(awardList.value);
     loading.value = false;
   } else {
     getList();

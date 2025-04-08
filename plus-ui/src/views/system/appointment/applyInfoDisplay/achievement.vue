@@ -1,16 +1,21 @@
 <template>
   <div class="p-2">
-    <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave"> </transition>
-    <div class="tab-nav">
-      <button :class="{ active: activeTab === 'personInfo' }" @click="activeTab = 'personInfo'">论文成果</button>
-      <button :class="{ active: activeTab === 'tab1' }" @click="activeTab = 'tab1'">项目课题</button>
-      <button :class="{ active: activeTab === 'tab2' }" @click="activeTab = 'tab2'">著作成果</button>
-      <button :class="{ active: activeTab === 'tab3' }" @click="activeTab = 'tab3'">获奖成果</button>
-      <button :class="{ active: activeTab === 'promise' }" @click="activeTab = 'promise'">知识产权</button>
+    <div v-if="true" shadow="hover">
+      <div class="tab-nav">
+        <button :class="{ active: activeTab === 'personInfo' }" @click="activeTab = 'personInfo'">论文成果</button>
+        <button :class="{ active: activeTab === 'tab1' }" @click="activeTab = 'tab1'">项目课题</button>
+        <button :class="{ active: activeTab === 'tab2' }" @click="activeTab = 'tab2'">著作成果</button>
+        <button :class="{ active: activeTab === 'tab3' }" @click="activeTab = 'tab3'">获奖成果</button>
+        <button :class="{ active: activeTab === 'promise' }" @click="activeTab = 'promise'">知识产权</button>
+      </div>
+      <div class="container">
+        <div class="component-wrapper">
+          <keep-alive>
+            <component :is="getComponent(activeTab)" :apply-data="applyData" @send-data="handleReceivedData" />
+          </keep-alive>
+        </div>
+      </div>
     </div>
-    <keep-alive>
-      <component :is="getComponent(activeTab)" :applyData="applyData" @send-data="handleReceivedData" />
-    </keep-alive>
     <!-- 添加或修改岗位对话框 -->
     <el-dialog v-model="dialog.visible" :title="dialog.title" width="500px" append-to-body>
       <el-form ref="tenantFormRef" :model="form" :rules="rules" label-width="80px">
@@ -54,7 +59,7 @@
     </el-dialog>
   </div>
   <el-row style="display: flex; justify-content: flex-end">
-<!--    <el-button type="primary" @click="handleSyncAchievementInfo">保存</el-button>-->
+    <!--    <el-button type="primary" @click="handleSyncAchievementInfo">保存</el-button>-->
   </el-row>
 </template>
 
@@ -90,7 +95,7 @@ import { addAchievementInfoData, listAchievementInfo } from '@/api/appointmentRe
 import { AchievementInfoVO, AchievementInfoQuery, AchievementInfoForm } from '@/api/appointmentRequest/achievementInfo/types';
 import router from '@/router';
 import { listTenant } from '@/api/system/tenant';
-import {AppointmentTableVO} from "@/api/appointmentRequest/types";
+import { AppointmentTableVO } from '@/api/appointmentRequest/types';
 const personalInfoFormRef = ref(null);
 
 const rulestetst = ref({
@@ -343,9 +348,13 @@ const sendDataToParent = (id: number) => {
 };
 </script>
 <style scoped>
+.tab-nav {
+  padding: 10px 8px 0px;
+}
+
 .tab-nav button {
-  margin-right: 10px;
-  padding: 8px 16px;
+  padding: 10px 30px;
+  gap: 8px;
   border: none;
   background-color: #f0f0f0;
   cursor: pointer;
@@ -356,9 +365,14 @@ const sendDataToParent = (id: number) => {
   color: white;
 }
 
-.tab-content {
-  margin-top: 20px;
-  padding: 20px;
-  border: 1px solid #ccc;
+.container {
+  display: flex;
+  flex-direction: column; /* 竖直排列 */
+  gap: 20px; /* 组件之间的间距 */
+  align-items: center; /* 居中对齐 */
+}
+
+.component-wrapper {
+  width: 100%;
 }
 </style>

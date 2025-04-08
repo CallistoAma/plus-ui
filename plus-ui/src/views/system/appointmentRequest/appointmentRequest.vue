@@ -1,22 +1,41 @@
 <template>
   <div class="p-2">
-    <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave"> </transition>
     <div class="container">
       <div class="tab-nav">
-        <button :class="{ active: activeTab === 'personInfo' }" @click="activeTab = 'personInfo'">基本信息</button>
-        <button :class="{ active: activeTab === 'tab1' }" @click="activeTab = 'tab1'">个人业绩</button>
-        <button :class="{ active: activeTab === 'tab2' }" @click="activeTab = 'tab2'">教学工作</button>
-        <button :class="{ active: activeTab === 'tab3' }" @click="activeTab = 'tab3'">自我评价</button>
-        <button :class="{ active: activeTab === 'promise' }" @click="activeTab = 'promise'">申请人承诺</button>
+        <button :class="{ active: activeTab === 'personInfo' }" @click="activeTab = 'personInfo'">
+          <el-icon><UserFilled /></el-icon>
+          基本信息
+        </button>
+        <button :class="{ active: activeTab === 'tab1' }" @click="activeTab = 'tab1'">
+          <el-icon><DataBoard /></el-icon>
+          个人业绩
+        </button>
+        <button :class="{ active: activeTab === 'tab2' }" @click="activeTab = 'tab2'">
+          <el-icon><Reading /></el-icon>
+          教学工作
+        </button>
+        <button :class="{ active: activeTab === 'tab3' }" @click="activeTab = 'tab3'">
+          <el-icon><Comment /></el-icon>
+          自我评价
+        </button>
+        <button :class="{ active: activeTab === 'promise' }" @click="activeTab = 'promise'">
+          <el-icon><Check /></el-icon>
+          申请人承诺
+        </button>
       </div>
-      <el-card v-if="true" shadow="hover" class="tab-content">
-        <keep-alive>
-          <component :is="getComponent(activeTab)" :achievementData="form.positionId" @send-data="handleReceivedData" />
-        </keep-alive>
-      </el-card>
-      <el-row style="display: flex; justify-content: flex-end">
-        <el-button type="primary" @click="handleSyncSubmit">提交</el-button>
-      </el-row>
+    </div>
+    <el-divider style="margin-top: 0px; margin-bottom: 0px"></el-divider>
+    <div v-if="true" class="tab-content">
+      <keep-alive>
+        <component :is="getComponent(activeTab)" :achievement-data="form.positionId" @send-data="handleReceivedData" />
+      </keep-alive>
+      <div style="display: flex; justify-content: flex-end; gap: 10px">
+        <div class="submit">
+          <el-button v-if="activeTab !== 'personInfo'" style="width: 100px" @click="goToPreviousStep">上一步</el-button>
+          <el-button v-if="activeTab !== 'promise'" type="primary" style="width: 100px" @click="goToNextStep">下一步</el-button>
+          <el-button v-if="activeTab === 'promise'" type="primary" style="width: 100px" @click="handleSyncSubmit">提交</el-button>
+        </div>
+      </div>
     </div>
   </div>
 </template>
@@ -84,9 +103,10 @@ import Tab2 from './teaching.vue';
 import promise from './promise.vue';
 import selfAppraise from './selfAppraise.vue';
 import { addAppointmentTableData } from '@/api/appointmentRequest';
+import { Reading } from '@element-plus/icons-vue';
 
 // 定义当前激活的标签页
-const activeTab = ref('psersonInfo');
+const activeTab = ref('personInfo');
 
 // 根据激活的标签页返回对应的组件
 const getComponent = (tab) => {
@@ -107,10 +127,42 @@ const getComponent = (tab) => {
 };
 const { form, rules } = toRefs(data);
 
-// 表单重置
-const reset = () => {
-  form.value = { ...initFormData };
-  tenantFormRef.value?.resetFields();
+const goToPreviousStep = () => {
+  switch (activeTab.value) {
+    case 'tab1':
+      activeTab.value = 'personInfo';
+      break;
+    case 'tab2':
+      activeTab.value = 'tab1';
+      break;
+    case 'tab3':
+      activeTab.value = 'tab2';
+      break;
+    case 'promise':
+      activeTab.value = 'tab3';
+      break;
+    default:
+      return personInfo;
+  }
+};
+
+const goToNextStep = () => {
+  switch (activeTab.value) {
+    case 'personInfo':
+      activeTab.value = 'tab1';
+      break;
+    case 'tab1':
+      activeTab.value = 'tab2';
+      break;
+    case 'tab2':
+      activeTab.value = 'tab3';
+      break;
+    case 'tab3':
+      activeTab.value = 'promise';
+      break;
+    default:
+      return personInfo;
+  }
 };
 
 onMounted(() => {
@@ -149,37 +201,41 @@ const handleReceivedData = (data) => {
 .container {
   display: flex; /* 让子元素水平排列 */
   align-items: flex-start; /* 顶部对齐 */
-  gap: 20px; /* 左右间距 */
+  flex-direction: column; /* 让按钮垂直排列 */
 }
 
 .tab-nav {
-  width: 100px; /* 设置左侧导航栏的宽度 */
   display: flex;
-  flex-direction: column; /* 让按钮垂直排列 */
-  gap: 10px; /* 按钮间距 */
+  align-items: center; /* 让按钮居中 */
+  justify-content: center; /* 让按钮整体居中 */
+  column-gap: 20px;
+  padding: 10px 60px 0px;
+  margin-bottom: 0;
 }
 
 .tab-nav button {
-  font-size: 1em;
-  display: grid;
-  place-items: center; /* 让文字居中 */
+  font-size: 1.1em;
+  font-weight: 530;
+  display: flex;
+  place-items: flex-end; /* 让文字居中 */
+  align-items: center;
+  gap: 8px;
   height: 70px;
-  width: 100px;
-  padding: 10px;
+  flex-grow: 1.5;
+  padding: 8px 12px;
   border: none;
-  background-color: #f0f0f0;
+  background-color: inherit;
   cursor: pointer;
   text-align: left;
-  border-radius: 5px;
 }
 
 .tab-nav button.active {
-  background-color: #409eff;
-  color: white;
+  color: rgb(20 100 240 / 70%);
+  padding-bottom: 20px;
+  border-bottom: 2px solid rgb(20 100 240 / 70%);
 }
 
 .tab-content {
-  flex-grow: 1; /* 右侧内容区域自动填充剩余空间 */
-  padding: 20px;
+  padding: 0px 60px 0px;
 }
 </style>

@@ -1,117 +1,192 @@
 <template>
-  <el-form ref="personalInfoFormRef" :model="form" :rules="rules" label-width="210px" disabled>
-    <el-form-item label="姓名" prop="name">
-      <el-input v-model="form.name" placeholder="请输入姓名" />
-    </el-form-item>
-    <el-form-item label="性别" prop="gender">
-      <el-select v-model="form.gender" filterable clearable placeholder="请选择性别">
-        <el-option label="男" value="男" />
-        <el-option label="女" value="女" />
-      </el-select>
-    </el-form-item>
-    <el-form-item label="国籍/地区" prop="nationality">
-      <el-input v-model="form.nationality" placeholder="请输入国籍/地区" />
-    </el-form-item>
-    <el-form-item label="出生日期" prop="birthDate">
-      <el-date-picker v-model="form.birthDate" type="date" placeholder="请选择出生日期" />
-    </el-form-item>
-    <el-form-item label="籍贯" prop="nativePlace">
-      <el-input v-model="form.nativePlace" placeholder="请输入籍贯" />
-    </el-form-item>
-    <el-form-item label="身份证号/护照号" prop="idNumber">
-      <el-input v-model="form.idNumber" placeholder="请输入身份证号/护照号" />
-    </el-form-item>
-    <el-form-item label="民族" prop="ethnicity">
-      <el-input v-model="form.ethnicity" placeholder="请输入民族" />
-    </el-form-item>
-    <el-form-item label="政治面貌" prop="politicalStatus">
-      <el-input v-model="form.politicalStatus" placeholder="请输入政治面貌" />
-    </el-form-item>
-    <el-form-item label="毕业院校" prop="graduatedSchool">
-      <el-input v-model="form.graduatedSchool" placeholder="请输入毕业院校" />
-    </el-form-item>
-    <el-form-item label="最高学历" prop="highestEducation">
-      <el-select v-model="form.highestEducation" filterable clearable placeholder="请选择最高学历">
-        <el-option label="高中" value="高中" />
-        <el-option label="专科" value="专科" />
-        <el-option label="本科" value="本科" />
-        <el-option label="硕士" value="硕士" />
-        <el-option label="博士" value="博士" />
-      </el-select>
-    </el-form-item>
-    <el-form-item label="最高学位" prop="highestDegree">
-      <el-select v-model="form.highestDegree" filterable clearable placeholder="请选择最高学位">
-        <el-option label="学士" value="学士" />
-        <el-option label="硕士" value="硕士" />
-        <el-option label="博士" value="博士" />
-      </el-select>
-    </el-form-item>
-    <el-form-item label="最高学位所学专业" prop="major">
-      <el-input v-model="form.major" placeholder="请输入最高学位所学专业" />
-    </el-form-item>
-    <el-form-item label="联系电话" prop="contactPhone">
-      <el-input v-model="form.contactPhone" placeholder="请输入联系电话" />
-    </el-form-item>
-    <el-form-item label="常用邮箱" prop="email">
-      <el-input v-model="form.email" placeholder="请输入常用邮箱" />
-    </el-form-item>
-    <el-form-item label="所在科室" prop="department">
-      <el-input v-model="form.department" placeholder="请输入所在科室" />
-    </el-form-item>
-    <el-form-item label="通讯地址" prop="address">
-      <el-input v-model="form.address" placeholder="请输入通讯地址" />
-    </el-form-item>
-    <el-form-item label="行政职务" prop="administrativePosition">
-      <el-input v-model="form.administrativePosition" placeholder="请输入行政职务" />
-    </el-form-item>
-    <el-form-item label="现专业技术职务" prop="professionalPosition">
-      <el-input v-model="form.professionalPosition" placeholder="请输入现专业技术职务" />
-    </el-form-item>
-    <el-form-item label="现级别专业技术级别起聘时间" prop="startDate">
-      <el-date-picker v-model="form.startDate" type="date" placeholder="请选择现级别专业技术级别起聘时间" />
-    </el-form-item>
-    <el-form-item label="是否已有教学职称" prop="hasTeachingTitle">
-      <el-radio-group v-model="form.hasTeachingTitle">
-        <el-radio :label="true">是</el-radio>
-        <el-radio :label="false">否</el-radio>
-      </el-radio-group>
-    </el-form-item>
-    <template v-if="form.hasTeachingTitle">
-      <el-form-item label="现教学职称" prop="teachingTitle">
-        <el-input v-model="form.teachingTitle" placeholder="请输入现教学职称" />
-      </el-form-item>
-      <el-form-item label="现教学职称取得时间及学校" prop="titleObtainedInfo">
-        <el-input v-model="form.titleObtainedInfo" placeholder="请输入现教学职称取得时间及学校" />
-      </el-form-item>
-    </template>
-    <el-form-item label="是否已取得高校教师资格证" prop="hasTeacherCertificate">
-      <el-radio-group v-model="form.hasTeacherCertificate">
-        <el-radio :label="true">是</el-radio>
-        <el-radio :label="false">否</el-radio>
-      </el-radio-group>
-    </el-form-item>
-    <el-form-item label="是否参加过福建省高等学校青年教师岗前培训并取得合格证书" prop="hasTrainingCertificate">
-      <el-radio-group v-model="form.hasTrainingCertificate">
-        <el-radio :label="true">是</el-radio>
-        <el-radio :label="false">否</el-radio>
-      </el-radio-group>
-    </el-form-item>
-  </el-form>
+  <div class="p-2">
+    <div v-loading="loading" class="no-border-card" style="padding: 20px 20px; flex: 1">
+      <el-form ref="personalInfoFormRef" :model="form" :rules="rules" label-width="130" style="padding: 20px 50px">
+        <el-row :gutter="100" style="margin-bottom: 20px; width: 1300px">
+          <el-col :span="8">
+            <el-form-item prop="name">
+              <template #label><span style="color: red">*</span>姓名</template>
+              <el-input v-model="form.name" placeholder="请输入姓名"></el-input>
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="8">
+            <el-form-item label="性别" prop="gender">
+              <el-select v-model="form.gender" filterable clearable placeholder="请选择性别">
+                <el-option label="男" value="男" />
+                <el-option label="女" value="女" />
+              </el-select>
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="8">
+            <el-form-item label="教工号" prop="nationality">
+              <el-input v-model="form.nationality" placeholder="请输入国籍/地区"></el-input>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row :gutter="100" style="margin-bottom: 20px; width: 1300px">
+          <el-col :span="8">
+            <el-form-item label="出生日期" prop="birthDate">
+              <el-date-picker v-model="form.birthDate" type="date" placeholder="请选择出生日期" />
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="8">
+            <el-form-item label="籍贯" prop="nativePlace">
+              <el-input v-model="form.nativePlace" placeholder="请输入籍贯" />
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="8">
+            <el-form-item label="身份证号/护照号" prop="idNumber">
+              <el-input v-model="form.idNumber" placeholder="请输入身份证号/护照号" />
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row :gutter="100" style="margin-bottom: 20px; width: 1300px">
+          <el-col :span="8">
+            <el-form-item label="民族" prop="ethnicity">
+              <el-input v-model="form.ethnicity" placeholder="请输入民族" />
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="8">
+            <el-form-item label="政治面貌" prop="politicalStatus">
+              <el-input v-model="form.politicalStatus" placeholder="请输入政治面貌" />
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="8">
+            <el-form-item label="毕业院校" prop="graduatedSchool">
+              <el-input v-model="form.graduatedSchool" placeholder="请输入毕业院校" />
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row :gutter="100" style="margin-bottom: 20px; width: 1300px">
+          <el-col :span="8">
+            <el-form-item label="最高学历" prop="highestEducation">
+              <el-select v-model="form.highestEducation" filterable clearable placeholder="请选择最高学历">
+                <el-option label="高中" value="高中" />
+                <el-option label="专科" value="专科" />
+                <el-option label="本科" value="本科" />
+                <el-option label="硕士" value="硕士" />
+                <el-option label="博士" value="博士" />
+              </el-select>
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="8">
+            <el-form-item label="最高学位" prop="highestDegree">
+              <el-select v-model="form.highestDegree" filterable clearable placeholder="请选择最高学位">
+                <el-option label="学士" value="学士" />
+                <el-option label="硕士" value="硕士" />
+                <el-option label="博士" value="博士" />
+              </el-select>
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="8">
+            <el-form-item label="最高学位所学专业" prop="major">
+              <el-input v-model="form.major" placeholder="请输入最高学位所学专业" />
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row :gutter="100" style="margin-bottom: 20px; width: 1300px">
+          <el-col :span="8">
+            <el-form-item label="联系电话" prop="contactPhone">
+              <el-input v-model="form.contactPhone" placeholder="请输入联系电话" />
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="8">
+            <el-form-item label="常用邮箱" prop="email">
+              <el-input v-model="form.email" placeholder="请输入常用邮箱" />
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="8">
+            <el-form-item label="所在科室" prop="department">
+              <el-input v-model="form.department" placeholder="请输入所在科室" />
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row :gutter="100" style="margin-bottom: 20px; width: 1300px">
+          <el-col :span="8">
+            <el-form-item label="通讯地址" prop="address">
+              <el-input v-model="form.address" placeholder="请输入通讯地址" />
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="8">
+            <el-form-item label="行政职务" prop="administrativePosition">
+              <el-input v-model="form.administrativePosition" placeholder="请输入行政职务" />
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="8">
+            <el-form-item label="现专业技术职务" prop="professionalPosition">
+              <el-input v-model="form.professionalPosition" placeholder="请输入现专业技术职务" />
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-form-item label="现级别专业技术级别起聘时间" prop="startDate" label-position="top" style="padding: 0px 50px 10px">
+          <el-date-picker v-model="form.startDate" type="date" placeholder="请选择现级别专业技术级别起聘时间" style="width: 400px" />
+        </el-form-item>
+        <el-form-item label="是否已取得高校教师资格证" prop="hasTeacherCertificate" label-position="top" style="padding: 0px 50px 10px">
+          <el-radio-group v-model="form.hasTeacherCertificate">
+            <el-radio :label="true">是</el-radio>
+            <el-radio :label="false">否</el-radio>
+          </el-radio-group>
+        </el-form-item>
+        <el-form-item
+          label="是否参加过福建省高等学校青年教师岗前培训并取得合格证书"
+          label-width="250"
+          prop="hasTrainingCertificate"
+          label-position="top"
+          style="padding: 0px 50px 10px"
+        >
+          <el-radio-group v-model="form.hasTrainingCertificate">
+            <el-radio :label="true">是</el-radio>
+            <el-radio :label="false">否</el-radio>
+          </el-radio-group>
+        </el-form-item>
+
+        <el-form-item label="是否已有教学职称" prop="hasTeachingTitle" label-position="top" style="padding: 0px 50px 10px">
+          <el-radio-group v-model="form.hasTeachingTitle">
+            <el-radio :label="true">是</el-radio>
+            <el-radio :label="false">否</el-radio>
+          </el-radio-group>
+        </el-form-item>
+        <template v-if="form.hasTeachingTitle">
+          <el-form-item label="现教学职称" prop="teachingTitle" label-position="top" style="padding: 0px 50px 10px">
+            <el-input v-model="form.teachingTitle" placeholder="请输入现教学职称" />
+          </el-form-item>
+          <el-form-item label="现教学职称取得时间及学校" prop="titleObtainedInfo" label-position="top" style="padding: 0px 50px 10px">
+            <el-input v-model="form.titleObtainedInfo" placeholder="请输入现教学职称取得时间及学校" />
+          </el-form-item>
+        </template>
+      </el-form>
+      <el-row style="display: flex; justify-content: flex-end">
+        <el-button type="primary" @click="handleSyncPersonInfo">保存</el-button>
+      </el-row>
+    </div>
+  </div>
   <el-row style="display: flex; justify-content: flex-end">
-<!--    <el-button type="primary" @click="handleSyncPersonInfo">保存</el-button>-->
+    <!--    <el-button type="primary" @click="handleSyncPersonInfo">保存</el-button>-->
   </el-row>
 </template>
 
 <script setup name="AppointRequest" lang="ts">
 import { ref } from 'vue';
-import { addPersonInfoData, getPersonInfoDetail, listPersonInfo } from "@/api/appointmentRequest/personInfo";
+import { addPersonInfoData, getPersonInfoDetail, listPersonInfo } from '@/api/appointmentRequest/personInfo';
 import { PersonInfoVO, PersonInfoQuery, PersonInfoForm } from '@/api/appointmentRequest/personInfo/types';
 import router from '@/router';
 import { listTenant } from '@/api/system/tenant';
 const personalInfoFormRef = ref(null);
 
 import { useRoute } from 'vue-router';
-import { AppointmentTableForm, AppointmentTableVO } from "@/api/appointmentRequest/types";
+import { AppointmentTableForm, AppointmentTableVO } from '@/api/appointmentRequest/types';
 const route = useRoute();
 
 const rulestetst = ref({
@@ -285,7 +360,7 @@ const props = defineProps({
 
 onMounted(() => {
   console.log('rttt' + props.applyData.personInfo);
-  form.value = props.applyData.personInfo
+  form.value = props.applyData.personInfo;
   // getList();
 });
 const emits = defineEmits(['sendData']);

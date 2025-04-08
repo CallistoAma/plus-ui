@@ -13,7 +13,7 @@
         </el-form-item>
 
         <el-form-item label="申请人承诺" label-position="top" class="labelTab">
-          <p style="text-align: left; font-size: 20px">
+          <p style="text-align: left; font-size: 16px">
             本人热爱教育事业，遵守中华人民共和国宪法和各项法律法规，恪守职业道德，严守社会公德，无不良品行和违法违纪记录。保证以上附表一至附表四填写的所有信息和提交的材料真实、准确、有效、完整；承诺遵守学术规范，不存在抄袭剽窃、篡改侵吞他人学术成果等违反道德和学术规范情形；不以任何方式影响评审的客观性、公正性，认同学校评审程序，尊重学校评审结果。如与以上承诺不符，愿意承担相应的一切后果。同时，本人承诺在聘期内认真履行岗位职责，完成聘期目标及工作任务。
           </p>
         </el-form-item>
@@ -71,6 +71,11 @@ const rules = ref({
   border-left: 8px solid rgb(20 100 240 / 70%);
   padding-left: 8px;
 }
+
+.labelTab {
+  margin-bottom: 40px;
+}
+
 .el-form-item__content p {
   margin: 0;
 }
@@ -80,13 +85,13 @@ const rules = ref({
   width: 100%;
 }
 .tab ::v-deep(.el-form-item__label) {
-  font-size: 20px;
+  font-size: 16px;
   font-weight: bolder;
   color: #333;
 }
 
 .tab ::v-deep(.el-input) {
-  font-size: 20px;
+  font-size: 16px;
   font-weight: bolder;
   color: #333;
 }

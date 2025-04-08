@@ -5,7 +5,6 @@
     <el-card shadow="hover">
       <template #header>
         <el-row :gutter="10" class="mb8">
-          <el-col><h4 class="panel-title">获奖成果</h4></el-col>
           <el-col :span="1.5">
             <el-button v-hasPermi="['system:tenant:add']" type="primary" plain icon="Plus" @click="handleAdd">选择</el-button>
           </el-col>
@@ -19,36 +18,35 @@
               删除
             </el-button>
           </el-col>
-<!--          <el-col :span="1.5">-->
-<!--            <el-button v-hasPermi="['system:tenant:export']" type="warning" plain icon="Download" @click="handleExport">导出</el-button>-->
-<!--          </el-col>-->
-<!--          <right-toolbar v-model:showSearch="showSearch" @query-table="getList"></right-toolbar>-->
+          <!--          <el-col :span="1.5">-->
+          <!--            <el-button v-hasPermi="['system:tenant:export']" type="warning" plain icon="Download" @click="handleExport">导出</el-button>-->
+          <!--          </el-col>-->
+          <!--          <right-toolbar v-model:showSearch="showSearch" @query-table="getList"></right-toolbar>-->
         </el-row>
       </template>
 
       <el-table v-loading="loading" :data="awardListids" @selection-change="handleSelectionChange">
-        <el-table-column type="selection" width="55" align="center" />
         <el-table-column type="selection" width="55" align="center" fixed />
-        <el-table-column label="颁奖日期111" align="center" prop="awardDate" />
+        <el-table-column label="颁奖日期" align="center" prop="awardDate" />
         <el-table-column label="奖项等级" align="center" prop="level" />
         <el-table-column label="奖项类型" align="center" prop="type" />
         <el-table-column label="项目编号" align="center" prop="projectCode" />
         <el-table-column label="项目名称" align="center" width="300" prop="projectName" />
         <el-table-column label="所有完成人" align="center" width="400" prop="primaryContributors" />
 
-<!--        <el-table-column width="150" label="操作" align="center" fixed="right" class-name="small-padding fixed-width">-->
-<!--          <template #default="scope">-->
-<!--            <el-tooltip content="修改" placement="top">-->
-<!--              <el-button v-hasPermi="['system:tenant:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>-->
-<!--            </el-tooltip>-->
-<!--            <el-tooltip content="查看投递情况" placement="top">-->
-<!--              <el-button v-hasPermi="['system:tenant:edit']" link type="primary" icon="Refresh" @click="handleSyncAward(scope.row)"> </el-button>-->
-<!--            </el-tooltip>-->
-<!--            <el-tooltip content="删除" placement="top">-->
-<!--              <el-button v-hasPermi="['system:tenant:remove']" link type="primary" icon="Delete" @click="handleDelete(scope.row)"></el-button>-->
-<!--            </el-tooltip>-->
-<!--          </template>-->
-<!--        </el-table-column>-->
+        <!--        <el-table-column width="150" label="操作" align="center" fixed="right" class-name="small-padding fixed-width">-->
+        <!--          <template #default="scope">-->
+        <!--            <el-tooltip content="修改" placement="top">-->
+        <!--              <el-button v-hasPermi="['system:tenant:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>-->
+        <!--            </el-tooltip>-->
+        <!--            <el-tooltip content="查看投递情况" placement="top">-->
+        <!--              <el-button v-hasPermi="['system:tenant:edit']" link type="primary" icon="Refresh" @click="handleSyncAward(scope.row)"> </el-button>-->
+        <!--            </el-tooltip>-->
+        <!--            <el-tooltip content="删除" placement="top">-->
+        <!--              <el-button v-hasPermi="['system:tenant:remove']" link type="primary" icon="Delete" @click="handleDelete(scope.row)"></el-button>-->
+        <!--            </el-tooltip>-->
+        <!--          </template>-->
+        <!--        </el-table-column>-->
       </el-table>
       <!--      <pagination v-show="total2 > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total2" />-->
     </el-card>
@@ -62,7 +60,7 @@
         <el-table-column label="奖项类型" align="center" prop="type" />
         <el-table-column label="项目编号" align="center" prop="projectCode" />
         <el-table-column label="项目名称" align="center" width="300" prop="projectName" />
-        <!--        <el-table-column label="所有完成人" align="center" width="400" prop="primaryContributors" />-->
+        <el-table-column label="所有完成人" align="center" width="400" prop="primaryContributors" />
         <!--        <el-table-column label="推荐单位" align="center" width="250" prop="recommendOrganization" />-->
       </el-table>
       <template #footer>

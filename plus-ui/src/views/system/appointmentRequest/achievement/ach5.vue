@@ -5,7 +5,6 @@
     <el-card shadow="hover">
       <template #header>
         <el-row :gutter="10" class="mb8">
-          <el-col><h4 class="panel-title">知识产权</h4></el-col>
           <el-col :span="1.5">
             <el-button v-hasPermi="['system:tenant:add']" type="primary" plain icon="Plus" @click="handleAdd">选择</el-button>
           </el-col>
@@ -57,7 +56,7 @@
       <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
     </el-card>
     <el-row style="display: flex; justify-content: flex-end">
-      <el-button type="primary" @click="handleSyncAppointment">保存</el-button>
+      <!--      <el-button type="primary" @click="handleSyncAppointment">保存</el-button>-->
     </el-row>
 
     <!-- 添加或修改岗位对话框 -->
@@ -151,7 +150,7 @@ const data = reactive<PageData<AppointmentForm, AppointmentQuery>>({
   }
 });
 
-const { form, rules } = toRefs(data);
+const { form, rules, queryParams } = toRefs(data);
 
 const handleAwardSelectionChange = (selection: AwardVO[]) => {
   ids.value = selection.map((item) => item.id);

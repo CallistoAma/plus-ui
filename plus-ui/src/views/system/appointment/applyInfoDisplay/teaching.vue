@@ -1,42 +1,39 @@
 <template>
   <div class="p-2">
-    <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave">
+    <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave"> </transition>
 
-    </transition>
-    <div class="tab-nav2">
-      <button :class="{ active: activeTab === 'personInfo' }" @click="activeTab = 'personInfo'">课堂教学</button>
-      <button :class="{ active: activeTab === 'tab1' }" @click="activeTab = 'tab1'">课堂外教学</button>
-      <button :class="{ active: activeTab === 'tab2' }" @click="activeTab = 'tab2'">其他教学工作</button>
+    <div v-if="true" shadow="hover" class="tab-content2">
+      <div class="tab-nav2">
+        <button :class="{ active: activeTab === 'personInfo' }" @click="activeTab = 'personInfo'">课堂教学</button>
+        <button :class="{ active: activeTab === 'tab1' }" @click="activeTab = 'tab1'">课堂外教学</button>
+        <button :class="{ active: activeTab === 'tab2' }" @click="activeTab = 'tab2'">其他教学工作</button>
+      </div>
+      <div class="container">
+        <div class="component-wrapper">
+          <keep-alive>
+            <component :is="getComponent(activeTab)" :apply-data="applyData" @send-data="handleReceivedData" />
+          </keep-alive>
+        </div>
+      </div>
+      <el-row style="display: flex; justify-content: flex-end">
+        <!--      <el-button type="primary" @click="handleSyncTeachInfo">保存</el-button>-->
+      </el-row>
     </div>
-    <el-card shadow="hover" class="tab-content2" v-if="true" >
-      <keep-alive>
-        <component :is="getComponent(activeTab)" :applyData="applyData" @sendData="handleReceivedData" />
-      </keep-alive>
-    </el-card>
-    <el-row style="display: flex; justify-content: flex-end;">
-<!--      <el-button type="primary" @click="handleSyncTeachInfo">保存</el-button>-->
-    </el-row>
   </div>
 </template>
 
-
 <script setup name="AppointRequest" lang="ts">
 import { ref } from 'vue';
-import {addTeachInfoData, listTeachInfo} from '@/api/appointmentRequest/teachInfo';
-import { TeachInfoVO,TeachInfoQuery,TeachInfoForm } from '@/api/appointmentRequest/teachInfo/types';
-import router from "@/router";
-import {listTenant} from "@/api/system/tenant";
+import { addTeachInfoData, listTeachInfo } from '@/api/appointmentRequest/teachInfo';
+import { TeachInfoVO, TeachInfoQuery, TeachInfoForm } from '@/api/appointmentRequest/teachInfo/types';
+import router from '@/router';
+import { listTenant } from '@/api/system/tenant';
 const personalInfoFormRef = ref(null);
 
-
 const rulestetst = ref({
-  name: [
-    { required: true, message: '请输入姓名', trigger: 'blur' }
-  ]
+  name: [{ required: true, message: '请输入姓名', trigger: 'blur' }]
   // 可以根据需要添加更多验证规则
 });
-
-
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 
@@ -71,11 +68,11 @@ const initFormData: TeachInfoForm = {
   standby2: undefined
 };
 
-const data = reactive<PageData<TeachInfoForm,TeachInfoQuery>>({
+const data = reactive<PageData<TeachInfoForm, TeachInfoQuery>>({
   form: { ...initFormData },
   queryParams: {
     pageNum: 1,
-    pageSize: 10,
+    pageSize: 10
     // positionId: undefined,
     // unitName: undefined,
     // jobCategory: undefined,
@@ -93,7 +90,6 @@ const data = reactive<PageData<TeachInfoForm,TeachInfoQuery>>({
     //   { required: true, message: '用户名不能为空', trigger: 'blur' },
     //   { min: 2, max: 20, message: '用户名称长度必须介于 2 和 20 之间', trigger: 'blur' }
     // ],
-
   }
 });
 
@@ -206,9 +202,12 @@ const sendDataToParent = (id: number) => {
 </script>
 
 <style scoped>
+.tab-nav2 {
+  padding: 10px 8px 0px;
+}
 .tab-nav2 button {
-  margin-right: 10px;
-  padding: 8px 16px;
+  padding: 10px 30px;
+  gap: 8px;
   border: none;
   background-color: #f0f0f0;
   cursor: pointer;
@@ -220,8 +219,16 @@ const sendDataToParent = (id: number) => {
 }
 
 .tab-content2 {
-  margin-top: 20px;
-  padding: 20px;
-  border: 1px solid #ccc;
+}
+
+.container {
+  display: flex;
+  flex-direction: column; /* 竖直排列 */
+  gap: 20px; /* 组件之间的间距 */
+  align-items: center; /* 居中对齐 */
+}
+
+.component-wrapper {
+  width: 100%;
 }
 </style>

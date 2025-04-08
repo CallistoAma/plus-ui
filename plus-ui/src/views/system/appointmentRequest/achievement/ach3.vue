@@ -1,16 +1,10 @@
 <template>
   <div class="p-2">
-    <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave">
-
-    </transition>
-
-
-
+    <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave"> </transition>
 
     <el-card shadow="hover">
       <template #header>
         <el-row :gutter="10" class="mb8">
-          <el-col><h4 class="panel-title">著作成果</h4></el-col>
           <el-col :span="1.5">
             <el-button v-hasPermi="['system:tenant:add']" type="primary" plain icon="Plus" @click="handleAdd">选择</el-button>
           </el-col>
@@ -24,9 +18,7 @@
               删除
             </el-button>
           </el-col>
-          <right-toolbar v-model:showSearch="showSearch" @query-table="getList">
-
-          </right-toolbar>
+          <right-toolbar v-model:showSearch="showSearch" @query-table="getList"> </right-toolbar>
         </el-row>
       </template>
 
@@ -58,9 +50,8 @@
       <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
     </el-card>
 
-
-    <el-row style="display: flex; justify-content: flex-end;">
-      <el-button type="primary" @click="handleSyncAppointment">保存</el-button>
+    <el-row style="display: flex; justify-content: flex-end">
+      <!--      <el-button type="primary" @click="handleSyncAppointment">保存</el-button>-->
     </el-row>
 
     <!-- 添加或修改岗位对话框 -->
@@ -92,10 +83,10 @@ import {
   addAppointment,
   updateAppointment,
   changeAppointmentStatus,
-  syncAppointmentPackage,
+  syncAppointmentPackage
 } from '@/api/system/appointment';
 import { AppointmentForm, AppointmentQuery, AppointmentVO } from '@/api/system/appointment/types';
-import router from "@/router";
+import router from '@/router';
 import { BookVO } from '@/api/achievement/book/type';
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
@@ -120,8 +111,8 @@ const dialog = reactive<DialogOption>({
 
 const initFormData: AppointmentForm = {
   positionId: undefined,
-  unitName : undefined,
-  jobCategory : undefined,
+  unitName: undefined,
+  jobCategory: undefined,
   jobName: undefined,
   deptId: undefined,
   positionName: undefined,
@@ -131,7 +122,7 @@ const initFormData: AppointmentForm = {
   contactInfo: undefined,
   creationTime: undefined,
   deadline: undefined,
-  jobRequirements: undefined,
+  jobRequirements: undefined
 };
 // 定义本地数据源映射
 const positionMap = {
@@ -149,22 +140,21 @@ const data = reactive<PageData<AppointmentForm, AppointmentQuery>>({
     jobName: undefined,
     discipline: undefined,
     positionName: undefined,
-    talentProgram: undefined,
+    talentProgram: undefined
   },
   rules: {
     appointmentId: [{ required: false, true: '', trigger: 'blur' }],
     unitName: [{ required: true, message: '', trigger: 'blur' }],
     jobCategory: [{ required: true, message: '', trigger: 'blur' }],
     jobName: [{ required: true, message: '', trigger: 'blur' }],
-    discipline:[
+    discipline: [
       { required: true, message: '', trigger: 'blur' },
       { min: 0, max: 20, message: '', trigger: 'blur' }
-    ],
-
+    ]
   }
 });
 
-const { form, rules } = toRefs(data);
+const { form, rules, queryParams } = toRefs(data);
 
 const handleAwardSelectionChange = (selection: AwardVO[]) => {
   ids.value = selection.map((item) => item.id);
