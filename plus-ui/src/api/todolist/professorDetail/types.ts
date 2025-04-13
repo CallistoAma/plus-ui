@@ -65,6 +65,16 @@ export interface ProfessorDetailVO {
   insider: string | number;
 
   /**
+   * 聘任类型
+   */
+  recruitType: string;
+
+  /**
+   * 聘任部门
+   */
+  recruitDept: string;
+
+  /**
    * 应聘学科
    */
   subject: string;
@@ -100,7 +110,8 @@ export interface ProfessorDetailVO {
   researchPerformance2: string;
 
   /**
-   * 校内担任社会工作及服务工作情况
+   * 校内担任社会工作及服务工作情况
+
    */
   socialPerformance1: string;
 
@@ -135,7 +146,7 @@ export interface ProfessorDetailVO {
   selfIntroduction3: string;
 
   /**
-   * 教学科研（专任教师）/技术支撑（实验技术人员）等工作计划 
+   * 教学科研（专任教师）/技术支撑（实验技术人员）等工作计划
    */
   selfIntroduction4: string;
 
@@ -150,7 +161,8 @@ export interface ProfessorDetailVO {
   educationBackgroundWorkExperience1: string;
 
   /**
-   * 工作简历 
+   *
+工作简历
    */
   educationBackgroundWorkExperience2: string;
 
@@ -195,7 +207,8 @@ export interface ProfessorDetailVO {
   researchSituation5: string;
 
   /**
-   * 咨询报告及采纳类成果
+   *
+咨询报告及采纳类成果
    */
   researchSituation6: string;
 
@@ -288,6 +301,16 @@ export interface ProfessorDetailForm extends BaseEntity {
   insider?: string | number;
 
   /**
+   * 聘任类型
+   */
+  recruitType?: string;
+
+  /**
+   * 聘任部门
+   */
+  recruitDept?: string;
+
+  /**
    * 应聘学科
    */
   subject?: string;
@@ -323,7 +346,8 @@ export interface ProfessorDetailForm extends BaseEntity {
   researchPerformance2?: string;
 
   /**
-   * 校内担任社会工作及服务工作情况
+   * 校内担任社会工作及服务工作情况
+
    */
   socialPerformance1?: string;
 
@@ -358,7 +382,7 @@ export interface ProfessorDetailForm extends BaseEntity {
   selfIntroduction3?: string;
 
   /**
-   * 教学科研（专任教师）/技术支撑（实验技术人员）等工作计划 
+   * 教学科研（专任教师）/技术支撑（实验技术人员）等工作计划
    */
   selfIntroduction4?: string;
 
@@ -373,7 +397,8 @@ export interface ProfessorDetailForm extends BaseEntity {
   educationBackgroundWorkExperience1?: string;
 
   /**
-   * 工作简历 
+   *
+工作简历
    */
   educationBackgroundWorkExperience2?: string;
 
@@ -418,7 +443,8 @@ export interface ProfessorDetailForm extends BaseEntity {
   researchSituation5?: string;
 
   /**
-   * 咨询报告及采纳类成果
+   *
+咨询报告及采纳类成果
    */
   researchSituation6?: string;
 
@@ -507,6 +533,16 @@ export interface ProfessorDetailQuery extends PageQuery {
   insider?: string | number;
 
   /**
+   * 聘任类型
+   */
+  recruitType?: string;
+
+  /**
+   * 聘任部门
+   */
+  recruitDept?: string;
+
+  /**
    * 应聘学科
    */
   subject?: string;
@@ -542,7 +578,8 @@ export interface ProfessorDetailQuery extends PageQuery {
   researchPerformance2?: string;
 
   /**
-   * 校内担任社会工作及服务工作情况
+   * 校内担任社会工作及服务工作情况
+
    */
   socialPerformance1?: string;
 
@@ -577,7 +614,7 @@ export interface ProfessorDetailQuery extends PageQuery {
   selfIntroduction3?: string;
 
   /**
-   * 教学科研（专任教师）/技术支撑（实验技术人员）等工作计划 
+   * 教学科研（专任教师）/技术支撑（实验技术人员）等工作计划
    */
   selfIntroduction4?: string;
 
@@ -592,7 +629,8 @@ export interface ProfessorDetailQuery extends PageQuery {
   educationBackgroundWorkExperience1?: string;
 
   /**
-   * 工作简历 
+   *
+工作简历
    */
   educationBackgroundWorkExperience2?: string;
 
@@ -637,7 +675,8 @@ export interface ProfessorDetailQuery extends PageQuery {
   researchSituation5?: string;
 
   /**
-   * 咨询报告及采纳类成果
+   *
+咨询报告及采纳类成果
    */
   researchSituation6?: string;
 

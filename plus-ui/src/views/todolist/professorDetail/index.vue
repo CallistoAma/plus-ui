@@ -117,6 +117,22 @@
                     <div class="info_board">
                       <el-row :gutter="20" class="collapse-item">
                         <el-col :span="8">
+                          <el-form-item label="聘任类型">
+                            <el-select v-model="professorDetail.recruitType" :disabled="!isEditMode">
+                              <el-option label="新聘" value="新聘"/>
+                              <el-option label="高聘" value="高聘"/>
+                            </el-select>
+                          </el-form-item>
+                        </el-col>
+                        <el-col :span="8">
+                          <el-form-item label="聘任部门">
+                            <el-select v-model="professorDetail.recruitDept" :disabled="!isEditMode">
+                              <el-option label="皮肤科" value="皮肤科"/>
+                              <el-option label="耳鼻咽喉科" value="耳鼻咽喉科"/>
+                            </el-select>
+                          </el-form-item>
+                        </el-col>
+                        <el-col :span="8">
                           <el-form-item label="应聘学科">
                             <el-select v-model="professorDetail.subject" :disabled="!isEditMode">
                               <el-option label="临床医学" value="临床医学"/>

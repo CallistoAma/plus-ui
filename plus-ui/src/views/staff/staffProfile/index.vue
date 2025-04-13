@@ -43,7 +43,7 @@
               </el-col>
               <el-col :span="8">
                 <el-form-item label="民族" label-width="80px">
-                  <el-input v-model="staffProfile.nationality" readonly/>
+                  <el-input v-model="staffProfile.nationality" readonly />
                 </el-form-item>
               </el-col>
               <el-col :span="8">
@@ -87,60 +87,45 @@
           </el-col>
         </el-row>
       </div>
-      <div style="display: flex; justify-content: center; margin-top: 20px;">
-        <el-tooltip
-          v-if="staffProfile"
-          content ="流程进行中"
-          placement="top"
-          effect="dark"
-          :disabled="isEditButtonEnabled"
-        >
-          <div> <!-- 外层 div，用于触发 tooltip -->
-            <el-button
-              type="primary"
-              @click="changeInfo"
-              :disabled="!isEditButtonEnabled"
-            >
-              申请修改
-            </el-button>
+      <div style="display: flex; justify-content: center; margin-top: 20px">
+        <el-tooltip v-if="staffProfile" content="流程进行中" placement="top" effect="dark" :disabled="isEditButtonEnabled">
+          <div>
+            <!-- 外层 div，用于触发 tooltip -->
+            <el-button type="primary" :disabled="!isEditButtonEnabled" @click="changeInfo"> 申请修改 </el-button>
           </div>
         </el-tooltip>
-        <el-button style="margin-left: 20px"
-                   v-if="staffProfile"
-                   v-show="!isEditButtonEnabled"
-                   type="danger"
-                   @click="cancelChange"
-        >撤回修改</el-button>
-
+        <el-button v-if="staffProfile" v-show="!isEditButtonEnabled" style="margin-left: 20px" type="danger" @click="cancelChange"
+          >撤回修改</el-button
+        >
       </div>
     </el-card>
 
-    <div style="margin-top: 20px;">
+    <div style="margin-top: 20px">
       <el-card shadow="hover">
         <div class="title-container">
           <span class="font-bold">流程信息</span>
         </div>
-        <el-steps v-if="staffProfile" :active="Number(staffProfile.status)" align-center >
-          <el-step title="提交申请" :status="getStepStatus(0)"/>
-          <el-step title="待审核" :status="getStepStatus(1)"/>
-          <el-step title="审核中" :status="getStepStatus(2)"/>
-          <el-step title="审核通过" :status="getStepStatus(3)"/>
-          <el-step title="制卡中" :status="getStepStatus(4)"/>
-          <el-step title="已完成" :status="getStepStatus(5)"/>
+        <el-steps v-if="staffProfile" :active="Number(staffProfile.status)" align-center>
+          <el-step title="提交申请" :status="getStepStatus(0)" />
+          <el-step title="待审核" :status="getStepStatus(1)" />
+          <el-step title="审核中" :status="getStepStatus(2)" />
+          <el-step title="审核通过" :status="getStepStatus(3)" />
+          <el-step title="制卡中" :status="getStepStatus(4)" />
+          <el-step title="已完成" :status="getStepStatus(5)" />
         </el-steps>
       </el-card>
     </div>
   </div>
 
   <!-- 修改信息的 Dialog -->
-  <el-dialog :title="dialog.title" v-model="dialog.visible" width="1000px" append-to-body>
+  <el-dialog v-model="dialog.visible" :title="dialog.title" width="1200px" append-to-body>
     <el-form ref="staffProfileFormRef" :model="form" :rules="rules" label-width="80px">
       <el-row :gutter="20">
         <!-- 左侧：上传照片 -->
         <el-col :span="6">
           <el-form ref="staffProfileFormRef" :model="form" :rules="rules" label-width="80px">
             <el-form-item label="照片" prop="picture">
-              <image-upload v-model="form.picture"/>
+              <image-upload v-model="form.picture" />
             </el-form-item>
           </el-form>
         </el-col>
@@ -163,42 +148,38 @@
               </el-form-item>
             </el-col>
             <el-col :span="8">
-              <el-form-item label="国籍/地区" prop="nationality">
-                <el-input v-model="form.region" placeholder="请输入国籍/地区" />
+              <el-form-item label="国籍/地区" prop="region">
+                <RegionPicker v-model="form.region" required placeholder="请选择省/市/区" size="default" style="width: 100%" />
               </el-form-item>
             </el-col>
+            <!--            <el-col :span="8">-->
+            <!--              <el-form-item label="国籍/地区" prop="nationality">-->
+            <!--                <el-input v-model="form.region" placeholder="请输入国籍/地区" />-->
+            <!--              </el-form-item>-->
+            <!--            </el-col>-->
             <!-- 第二行 -->
             <el-col :span="8">
               <el-form-item label="出生日期" prop="birthDay">
-                <el-date-picker
-                  v-model="form.birthDay"
-                  type="date"
-                  placeholder="请选择出生日期"
-                  format="YYYY-MM-DD"
-                  value-format="YYYY-MM-DD"
-                />
+                <el-date-picker v-model="form.birthDay" type="date" placeholder="请选择出生日期" format="YYYY-MM-DD" value-format="YYYY-MM-DD" />
               </el-form-item>
             </el-col>
             <el-col :span="8">
               <el-form-item label="民族" prop="nationality">
-                <el-select
-                  v-model="form.nationality"
-                  placeholder="请选择民族"
-                >
-                  <el-option
-                    v-for="option in nationalityOptions"
-                    :key="option"
-                    :label="option"
-                    :value="option"
-                  />
+                <el-select v-model="form.nationality" placeholder="请选择民族">
+                  <el-option v-for="option in nationalityOptions" :key="option" :label="option" :value="option" />
                 </el-select>
               </el-form-item>
             </el-col>
             <el-col :span="8">
               <el-form-item label="籍贯" prop="nativePlace">
-                <el-input v-model="form.nativePlace" placeholder="请输入籍贯" />
+                <RegionPicker v-model="form.nativePlace" required placeholder="请输入籍贯" size="default" style="width: 100%" />
               </el-form-item>
             </el-col>
+<!--            <el-col :span="8">-->
+<!--              <el-form-item label="籍贯" prop="nativePlace">-->
+<!--                <el-input v-model="form.nativePlace" placeholder="请输入籍贯" />-->
+<!--              </el-form-item>-->
+<!--            </el-col>-->
             <!-- 第三行 -->
             <el-col :span="8">
               <el-form-item label="联系电话" prop="phone">
@@ -212,9 +193,9 @@
             </el-col>
             <el-col :span="8">
               <el-form-item label="科室" prop="department">
-                <el-select v-model="form.department" placeholder="请输入科室" >
-                  <el-option label="耳鼻咽喉科" value="耳鼻咽喉科"/>
-                  <el-option label="皮肤科" value="皮肤科"/>
+                <el-select v-model="form.department" placeholder="请输入科室">
+                  <el-option label="耳鼻咽喉科" value="耳鼻咽喉科" />
+                  <el-option label="皮肤科" value="皮肤科" />
                 </el-select>
               </el-form-item>
             </el-col>
@@ -246,14 +227,14 @@
       </el-row>
     </el-form>
     <template #footer>
-      <div class="dialog-footer" style="display: flex; justify-content: center;">
+      <div class="dialog-footer" style="display: flex; justify-content: center">
         <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
         <el-button @click="cancel">取 消</el-button>
       </div>
     </template>
   </el-dialog>
-  <el-dialog :title="cancelDialog.title" v-model="cancelDialog.visible" width="400px" append-to-body>
-    <div class="dialog-footer" style="display: flex; justify-content: center;">
+  <el-dialog v-model="cancelDialog.visible" :title="cancelDialog.title" width="400px" append-to-body>
+    <div class="dialog-footer" style="display: flex; justify-content: center">
       <el-button :loading="buttonLoading" type="primary" @click="cancelChangeConfirm">确 定</el-button>
       <el-button @click="cancelChangeCancel">取 消</el-button>
     </div>
@@ -267,18 +248,20 @@ import {
   delStaffProfile,
   addStaffProfile,
   updateStaffProfile,
-  updateStaffProfileStatus, getPhotoLink
+  updateStaffProfileStatus,
+  getPhotoLink
 } from '@/api/staff/staffProfile';
+import RegionPicker from '@/components/RegionPicker/RegionPicker.vue';
 import { StaffProfileVO, StaffProfileQuery, StaffProfileForm } from '@/api/staff/staffProfile/types';
-import {computed} from 'vue'
-import { getUserProfile } from "@/api/system/user";
-import {addRecruitType, updateRecruitType} from "@/api/todolist/recruitType";
+import { computed } from 'vue';
+import { getUserProfile } from '@/api/system/user';
+import { addRecruitType, updateRecruitType } from '@/api/todolist/recruitType';
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 
 const staffProfile = ref<StaffProfileVO | null>(null);
 const buttonLoading = ref(false);
-const imageUrl = ref("");
+const imageUrl = ref('');
 const loading = ref(true);
 const showSearch = ref(true);
 const ids = ref<Array<string | number>>([]);
@@ -294,12 +277,62 @@ const dialog = reactive<DialogOption>({
   title: ''
 });
 const nationalityOptions = [
-  "汉族", "蒙古族", "回族", "藏族", "维吾尔族", "苗族", "彝族", "壮族", "布依族", "朝鲜族",
-  "满族", "侗族", "瑶族", "白族", "土家族", "哈尼族", "哈萨克族", "傣族", "黎族", "傈僳族",
-  "佤族", "畲族", "高山族", "拉祜族", "水族", "东乡族", "纳西族", "景颇族", "柯尔克孜族", "土族",
-  "达斡尔族", "仫佬族", "羌族", "布朗族", "撒拉族", "毛南族", "仡佬族", "锡伯族", "阿昌族", "普米族",
-  "塔吉克族", "怒族", "乌孜别克族", "俄罗斯族", "鄂温克族", "德昂族", "保安族", "裕固族", "京族", "塔塔尔族",
-  "独龙族", "鄂伦春族", "赫哲族", "门巴族", "珞巴族", "基诺族"
+  '汉族',
+  '蒙古族',
+  '回族',
+  '藏族',
+  '维吾尔族',
+  '苗族',
+  '彝族',
+  '壮族',
+  '布依族',
+  '朝鲜族',
+  '满族',
+  '侗族',
+  '瑶族',
+  '白族',
+  '土家族',
+  '哈尼族',
+  '哈萨克族',
+  '傣族',
+  '黎族',
+  '傈僳族',
+  '佤族',
+  '畲族',
+  '高山族',
+  '拉祜族',
+  '水族',
+  '东乡族',
+  '纳西族',
+  '景颇族',
+  '柯尔克孜族',
+  '土族',
+  '达斡尔族',
+  '仫佬族',
+  '羌族',
+  '布朗族',
+  '撒拉族',
+  '毛南族',
+  '仡佬族',
+  '锡伯族',
+  '阿昌族',
+  '普米族',
+  '塔吉克族',
+  '怒族',
+  '乌孜别克族',
+  '俄罗斯族',
+  '鄂温克族',
+  '德昂族',
+  '保安族',
+  '裕固族',
+  '京族',
+  '塔塔尔族',
+  '独龙族',
+  '鄂伦春族',
+  '赫哲族',
+  '门巴族',
+  '珞巴族',
+  '基诺族'
 ];
 const cancelDialog = reactive<DialogOption>({
   visible: false,
@@ -321,7 +354,7 @@ const initFormData: StaffProfileForm = {
   contactAddress: undefined,
   insider: undefined,
   picture: undefined
-}
+};
 const data = reactive<PageData<StaffProfileForm, StaffProfileQuery>>({
   form: { ...initFormData },
   queryParams: {
@@ -330,24 +363,12 @@ const data = reactive<PageData<StaffProfileForm, StaffProfileQuery>>({
     params: {}
   },
   rules: {
-    userId: [
-      { required: true, message: "用户id不能为空", trigger: "blur" }
-    ],
-    name: [
-      { required: true, message: "申请人名称不能为空", trigger: "blur" }
-    ],
-    sex: [
-      { required: true, message: "性别不能为空", trigger: "blur" }
-    ],
-    region: [
-      { required: true, message: "国籍/地区不能为空", trigger: "blur" }
-    ],
-    birthDay: [
-      { required: true, message: "出生日期不能为空", trigger: "blur" }
-    ],
-    picture: [
-      { required: true, message: "照片不能为空", trigger: "blur" }
-    ]
+    userId: [{ required: true, message: '用户id不能为空', trigger: 'blur' }],
+    name: [{ required: true, message: '申请人名称不能为空', trigger: 'blur' }],
+    sex: [{ required: true, message: '性别不能为空', trigger: 'blur' }],
+    region: [{ required: true, message: '国籍/地区不能为空', trigger: 'blur' }],
+    birthDay: [{ required: true, message: '出生日期不能为空', trigger: 'blur' }],
+    picture: [{ required: true, message: '照片不能为空', trigger: 'blur' }]
   }
 });
 
@@ -357,13 +378,13 @@ const { queryParams, form, rules } = toRefs(data);
 const cancel = () => {
   reset();
   dialog.visible = false;
-}
+};
 
 /** 表单重置 */
 const reset = () => {
   form.value = { ...initFormData };
   staffProfileFormRef.value?.resetFields();
-}
+};
 
 /** 查询教工卡信息 */
 const getProfile = async () => {
@@ -373,25 +394,23 @@ const getProfile = async () => {
   // form.value.userId = user.userId;
   const res = await getStaffProfile(user.userId);
   staffProfile.value = res.data;
-  const res2= await getPhotoLink(staffProfile.value.picture);
-  imageUrl.value=res2.data[0].url;
+  const res2 = await getPhotoLink(staffProfile.value.picture);
+  imageUrl.value = res2.data[0].url;
   if (staffProfile.value.birthDay) {
-    staffProfile.value.birthDay = staffProfile.value.birthDay.slice(0,10);
+    staffProfile.value.birthDay = staffProfile.value.birthDay.slice(0, 10);
   }
-
-}
+};
 
 const changeInfo = () => {
   reset();
   dialog.visible = true;
-  dialog.title = "修改教工信息";
+  dialog.title = '修改教工信息';
   form.value.userId = staffProfile.value?.userId;
-}
+};
 
 const isEditButtonEnabled = computed(() => {
   return Number(staffProfile.value.status) === 6 || Number(staffProfile.value.status) === 0;
-})
-
+});
 
 const submitForm = () => {
   staffProfileFormRef.value?.validate(async (valid: boolean) => {
@@ -399,36 +418,36 @@ const submitForm = () => {
       buttonLoading.value = true;
       form.value.status = '1';
       if (form.value.userId) {
-        await updateStaffProfile(form.value).finally(() =>  buttonLoading.value = false);
+        await updateStaffProfile(form.value).finally(() => (buttonLoading.value = false));
       } else {
-        await addStaffProfile(form.value).finally(() =>  buttonLoading.value = false);
+        await addStaffProfile(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess("操作成功");
+      proxy?.$modal.msgSuccess('操作成功');
       dialog.visible = false;
       await getProfile(); // 重新加载数据
     }
   });
-}
+};
 
 const cancelChange = async () => {
   cancelDialog.visible = true;
-  cancelDialog.title = "是否撤回修改申请？";
+  cancelDialog.title = '是否撤回修改申请？';
 };
 
 const cancelChangeConfirm = async () => {
   cancelDialog.visible = false;
   staffProfile.value.status = '0';
-  await updateStaffProfileStatus(staffProfile.value.userId,staffProfile.value.status).finally(() =>  buttonLoading.value = false);
-  proxy?.$modal.msgSuccess("操作成功");
+  await updateStaffProfileStatus(staffProfile.value.userId, staffProfile.value.status).finally(() => (buttonLoading.value = false));
+  proxy?.$modal.msgSuccess('操作成功');
   await getProfile(); // 重新加载数据
-}
+};
 
-const cancelChangeCancel = ()=>{
+const cancelChangeCancel = () => {
   cancelDialog.visible = false;
-}
+};
 
 // 根据步骤索引和当前状态返回步骤状态
-const getStepStatus = (stepIndex:number) => {
+const getStepStatus = (stepIndex: number) => {
   if (stepIndex < Number(staffProfile.value.status)) {
     return 'success'; // 已完成步骤
   } else if (stepIndex === Number(staffProfile.value.status)) {
@@ -444,6 +463,11 @@ onMounted(() => {
 </script>
 
 <style scoped>
+:deep(.el-form-item__label) {
+  width: 100px !important; /* 调整为你需要的宽度 */
+  text-align: right; /* 保持和 Element Plus 默认对齐方式一致 */
+}
+
 .title-container {
   margin-bottom: 80px; /* 控制标题和内容之间的间距 */
   display: flex;
