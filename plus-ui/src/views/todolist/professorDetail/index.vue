@@ -47,8 +47,15 @@
                           </el-form-item>
                         </el-col>
                         <el-col :span="8">
-                          <el-form-item label="国籍/地区">
-                            <el-input v-model="professorDetail.region" :disabled="!isEditMode"/>
+                          <el-form-item label="国籍/地区" prop="region">
+                            <RegionPicker
+                              v-model="professorDetail.region"
+                              required
+                              placeholder="请选择省/市/区"
+                              size="default"
+                              style="width: 100%"
+                              :disabled="!isEditMode"
+                            />
                           </el-form-item>
                         </el-col>
                         <el-col :span="8">
@@ -62,8 +69,15 @@
                           </el-form-item>
                         </el-col>
                         <el-col :span="8">
-                          <el-form-item label="籍贯">
-                            <el-input v-model="professorDetail.nativePlace" :disabled="!isEditMode"/>
+                          <el-form-item label="籍贯" prop="nativePlace">
+                            <RegionPicker
+                              v-model="professorDetail.nativePlace"
+                              required
+                              placeholder="请选择省/市/区"
+                              size="default"
+                              style="width: 100%"
+                              :disabled="!isEditMode"
+                            />
                           </el-form-item>
                         </el-col>
                         <el-col :span="8">
@@ -356,6 +370,7 @@ import { getProfessorDetail, updateProfessorDetail } from '@/api/todolist/profes
 import { ProfessorDetailVO } from '@/api/todolist/professorDetail/types';
 import { ElMessage } from 'element-plus';
 import { useRoute } from 'vue-router';
+import RegionPicker from "@/components/RegionPicker/RegionPicker.vue";
 
 const buttonLoading = ref(false);
 const professorDetail = ref<ProfessorDetailVO | null>(null);
@@ -435,6 +450,7 @@ onMounted(() => {
 </script>
 
 <style scoped>
+
 .el-form-item {
   margin-bottom: 18px;
 }

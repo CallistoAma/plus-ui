@@ -175,11 +175,11 @@
                 <RegionPicker v-model="form.nativePlace" required placeholder="请输入籍贯" size="default" style="width: 100%" />
               </el-form-item>
             </el-col>
-<!--            <el-col :span="8">-->
-<!--              <el-form-item label="籍贯" prop="nativePlace">-->
-<!--                <el-input v-model="form.nativePlace" placeholder="请输入籍贯" />-->
-<!--              </el-form-item>-->
-<!--            </el-col>-->
+            <!--            <el-col :span="8">-->
+            <!--              <el-form-item label="籍贯" prop="nativePlace">-->
+            <!--                <el-input v-model="form.nativePlace" placeholder="请输入籍贯" />-->
+            <!--              </el-form-item>-->
+            <!--            </el-col>-->
             <!-- 第三行 -->
             <el-col :span="8">
               <el-form-item label="联系电话" prop="phone">
@@ -393,19 +393,20 @@ const getProfile = async () => {
   const { user } = userRes.data;
   // form.value.userId = user.userId;
   const res = await getStaffProfile(user.userId);
+  res.data.birthDay = res.data.birthDay.slice(0, 10);
   staffProfile.value = res.data;
   const res2 = await getPhotoLink(staffProfile.value.picture);
   imageUrl.value = res2.data[0].url;
-  if (staffProfile.value.birthDay) {
-    staffProfile.value.birthDay = staffProfile.value.birthDay.slice(0, 10);
-  }
 };
 
 const changeInfo = () => {
   reset();
   dialog.visible = true;
   dialog.title = '修改教工信息';
-  form.value.userId = staffProfile.value?.userId;
+  // form.value.userId = staffProfile.value?.userId;
+  // form.value = staffProfile.value;
+  //浅拷贝
+  form.value = Object.assign({}, staffProfile.value);
 };
 
 const isEditButtonEnabled = computed(() => {
