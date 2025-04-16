@@ -1,15 +1,15 @@
 import request from '@/utils/request';
 import { AxiosPromise } from 'axios';
-import { TaskQuery, FlowTaskVO, TaskOperationBo } from '@/api/workflow/task/types';
+import { TaskQuery, TaskVO } from '@/api/workflow/task/types';
 
 /**
  * 查询待办列表
  * @param query
  * @returns {*}
  */
-export const pageByTaskWait = (query: TaskQuery): AxiosPromise<FlowTaskVO[]> => {
+export const getPageByTaskWait = (query: TaskQuery): AxiosPromise<TaskVO[]> => {
   return request({
-    url: '/workflow/task/pageByTaskWait',
+    url: '/workflow/task/getPageByTaskWait',
     method: 'get',
     params: query
   });
@@ -20,9 +20,9 @@ export const pageByTaskWait = (query: TaskQuery): AxiosPromise<FlowTaskVO[]> => 
  * @param query
  * @returns {*}
  */
-export const pageByTaskFinish = (query: TaskQuery): AxiosPromise<FlowTaskVO[]> => {
+export const getPageByTaskFinish = (query: TaskQuery): AxiosPromise<TaskVO[]> => {
   return request({
-    url: '/workflow/task/pageByTaskFinish',
+    url: '/workflow/task/getPageByTaskFinish',
     method: 'get',
     params: query
   });
@@ -33,9 +33,9 @@ export const pageByTaskFinish = (query: TaskQuery): AxiosPromise<FlowTaskVO[]> =
  * @param query
  * @returns {*}
  */
-export const pageByTaskCopy = (query: TaskQuery): AxiosPromise<FlowTaskVO[]> => {
+export const getPageByTaskCopy = (query: TaskQuery): AxiosPromise<TaskVO[]> => {
   return request({
-    url: '/workflow/task/pageByTaskCopy',
+    url: '/workflow/task/getPageByTaskCopy',
     method: 'get',
     params: query
   });
@@ -46,9 +46,9 @@ export const pageByTaskCopy = (query: TaskQuery): AxiosPromise<FlowTaskVO[]> => 
  * @param query
  * @returns {*}
  */
-export const pageByAllTaskWait = (query: TaskQuery): AxiosPromise<FlowTaskVO[]> => {
+export const getPageByAllTaskWait = (query: TaskQuery): AxiosPromise<TaskVO[]> => {
   return request({
-    url: '/workflow/task/pageByAllTaskWait',
+    url: '/workflow/task/getPageByAllTaskWait',
     method: 'get',
     params: query
   });
@@ -59,9 +59,9 @@ export const pageByAllTaskWait = (query: TaskQuery): AxiosPromise<FlowTaskVO[]> 
  * @param query
  * @returns {*}
  */
-export const pageByAllTaskFinish = (query: TaskQuery): AxiosPromise<FlowTaskVO[]> => {
+export const getPageByAllTaskFinish = (query: TaskQuery): AxiosPromise<TaskVO[]> => {
   return request({
-    url: '/workflow/task/pageByAllTaskFinish',
+    url: '/workflow/task/getPageByAllTaskFinish',
     method: 'get',
     params: query
   });
@@ -94,6 +94,30 @@ export const completeTask = (data: object) => {
 };
 
 /**
+ * 认领任务
+ * @param taskId
+ * @returns {*}
+ */
+export const claim = (taskId: string): any => {
+  return request({
+    url: '/workflow/task/claim/' + taskId,
+    method: 'post'
+  });
+};
+
+/**
+ * 归还任务
+ * @param taskId
+ * @returns {*}
+ */
+export const returnTask = (taskId: string): any => {
+  return request({
+    url: '/workflow/task/returnTask/' + taskId,
+    method: 'post'
+  });
+};
+
+/**
  * 任务驳回
  * @param data
  * @returns {*}
@@ -111,24 +135,61 @@ export const backProcess = (data: any): any => {
  * @param taskId
  * @returns
  */
-export const getTask = (taskId: string) => {
+export const getTaskById = (taskId: string) => {
   return request({
-    url: '/workflow/task/getTask/' + taskId,
+    url: '/workflow/task/getTaskById/' + taskId,
     method: 'get'
   });
 };
 
 /**
+ * 加签
+ * @param data
+ * @returns
+ */
+export const addMultiInstanceExecution = (data: any) => {
+  return request({
+    url: '/workflow/task/addMultiInstanceExecution',
+    method: 'post',
+    data: data
+  });
+};
+
+/**
+ * 减签
+ * @param data
+ * @returns
+ */
+export const deleteMultiInstanceExecution = (data: any) => {
+  return request({
+    url: '/workflow/task/deleteMultiInstanceExecution',
+    method: 'post',
+    data: data
+  });
+};
+
+/**
  * 修改任务办理人
- * @param taskIdList
+ * @param taskIds
  * @param userId
  * @returns
  */
-export const updateAssignee = (taskIdList: Array<string>, userId: string) => {
+export const updateAssignee = (taskIds: Array<string>, userId: string) => {
   return request({
-    url: `/workflow/task/updateAssignee/${userId}`,
-    method: 'put',
-    data: taskIdList
+    url: `/workflow/task/updateAssignee/${taskIds}/${userId}`,
+    method: 'put'
+  });
+};
+
+/**
+ * 转办任务
+ * @returns
+ */
+export const transferTask = (data: any) => {
+  return request({
+    url: `/workflow/task/transferTask`,
+    method: 'post',
+    data: data
   });
 };
 
@@ -145,49 +206,59 @@ export const terminationTask = (data: any) => {
 };
 
 /**
+ * 查询流程变量
+ * @returns
+ */
+export const getInstanceVariable = (taskId: string) => {
+  return request({
+    url: `/workflow/task/getInstanceVariable/${taskId}`,
+    method: 'get'
+  });
+};
+
+/**
  * 获取可驳回得任务节点
  * @returns
  */
-export const getBackTaskNode = (definitionId: string, nodeCode: string) => {
+export const getTaskNodeList = (processInstanceId: string) => {
   return request({
-    url: `/workflow/task/getBackTaskNode/${definitionId}/${nodeCode}`,
+    url: `/workflow/task/getTaskNodeList/${processInstanceId}`,
     method: 'get'
   });
 };
 
 /**
- * 任务操作 操作类型，委派 delegateTask、转办 transferTask、加签 addSignature、减签 reductionSignature
+ * 委托任务
  * @returns
  */
-export const taskOperation = (data: TaskOperationBo, operation: string) => {
+export const delegateTask = (data: any) => {
   return request({
-    url: `/workflow/task/taskOperation/${operation}`,
+    url: `/workflow/task/delegateTask`,
     method: 'post',
     data: data
   });
 };
 
 /**
- * 获取当前任务办理人
- * @param taskId 任务id
- * @returns
+ * 查询工作流任务用户选择加签人员
+ * @param taskId
+ * @returns {*}
  */
-export const currentTaskAllUser = (taskId: string | number) => {
+export const getTaskUserIdsByAddMultiInstance = (taskId: string) => {
   return request({
-    url: `/workflow/task/currentTaskAllUser/${taskId}`,
+    url: '/workflow/task/getTaskUserIdsByAddMultiInstance/' + taskId,
     method: 'get'
   });
 };
 
 /**
- * 获取下一节点写
- * @param data参数
- * @returns
+ * 查询工作流选择减签人员
+ * @param taskId
+ * @returns {*}
  */
-export const getNextNodeList = (data: any): any => {
+export const getListByDeleteMultiInstance = (taskId: string) => {
   return request({
-    url: '/workflow/task/getNextNodeList',
-    method: 'post',
-    data: data
+    url: '/workflow/task/getListByDeleteMultiInstance/' + taskId,
+    method: 'get'
   });
 };
