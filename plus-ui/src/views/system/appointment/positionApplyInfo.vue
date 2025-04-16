@@ -146,7 +146,7 @@ import { AppointmentTableForm, AppointmentTableVO } from '@/api/appointmentReque
 import { useRoute } from 'vue-router';
 import { listAppointmentTable, listAppointmentTableByPostionId } from '@/api/appointmentRequest';
 import { AppointmentForm, AppointmentQuery, AppointmentVO } from '@/api/system/appointment/types';
-import router from "@/router";
+import router from '@/router';
 const { proxy } = getCurrentInstance() as any;
 const route = useRoute();
 
