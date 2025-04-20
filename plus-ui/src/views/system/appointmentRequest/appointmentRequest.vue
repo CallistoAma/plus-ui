@@ -34,6 +34,7 @@
           <el-button v-if="activeTab !== 'personInfo'" style="width: 100px" @click="goToPreviousStep">上一步</el-button>
           <el-button v-if="activeTab !== 'promise'" type="primary" style="width: 100px" @click="goToNextStep">下一步</el-button>
           <el-button v-if="activeTab === 'promise'" type="primary" style="width: 100px" @click="handleSyncSubmit">提交</el-button>
+          <submitVerify ref="submitVerifyRef" :task-variables="taskVariables" @submit-callback="submitCallback" />
         </div>
       </div>
     </div>
@@ -104,6 +105,13 @@ import promise from './promise.vue';
 import selfAppraise from './selfAppraise.vue';
 import { addAppointmentTableData } from '@/api/appointmentRequest';
 import { Reading } from '@element-plus/icons-vue';
+import { AxiosResponse } from 'axios/index';
+import { AppointmentFlowForm, AppointmentFlowQuery, AppointmentFlowVO } from '@/api/workflow/appointmentFlow/types';
+import { addAppointmentFlow, getAppointmentFlow, updateAppointmentFlow } from '@/api/workflow/appointmentFlow';
+import { startWorkFlow } from '@/api/workflow/task';
+import { StartProcessBo } from '@/api/workflow/workflowCommon/types';
+import SubmitVerify from '@/components/Process/submitVerify.vue';
+import ApprovalRecord from '@/components/Process/approvalRecord.vue';
 
 // 定义当前激活的标签页
 const activeTab = ref('personInfo');
@@ -177,9 +185,89 @@ onMounted(() => {
 
 const handleSyncSubmit = async () => {
   const res = await addAppointmentTableData(form.value);
+  submitFlowForm('submit', 12);
   proxy?.$modal.msgSuccess('操作成功');
   dialog.visible = false;
   // 是否要跳转到列表页
+};
+
+const appointmentFlowTime = ref<Array<string>>([]);
+const appointmentFlowFormRef = ref<ElFormInstance>();
+const flowCode = ref<string>('');
+const flowCodeOptions = [
+  {
+    value: 'appointment',
+    label: '聘任'
+  }
+];
+const routeParams = ref<Record<string, any>>({});
+const dialogVisible = reactive<DialogOption>({
+  visible: false,
+  title: '流程定义'
+});
+let flowFormData: AppointmentFlowForm = {
+  id: undefined,
+  appointmentFlowType: undefined,
+  startDate: undefined,
+  endDate: undefined,
+  appointmentFlowDays: undefined,
+  remark: undefined,
+  status: undefined
+};
+// 'submit'
+const submitFlowForm = async (status: string, appointmentId: number) => {
+  try {
+    flowFormData.startDate = '2021-01-02';
+    flowFormData.endDate = '2021-01-03';
+    flowFormData.appointmentFlowDays = appointmentId;
+    flowFormData.appointmentFlowType = '1';
+    buttonLoading.value = true;
+    let res: AxiosResponse<AppointmentFlowVO>;
+    if (flowFormData.id) {
+      res = await updateAppointmentFlow(flowFormData);
+    } else {
+      res = await addAppointmentFlow(flowFormData);
+    }
+    flowFormData = res.data;
+    if (status === 'draft') {
+      buttonLoading.value = false;
+      proxy?.$modal.msgSuccess('暂存成功');
+      proxy.$tab.closePage(proxy.$route);
+      proxy.$router.go(-1);
+    } else {
+      flowCode.value = flowCodeOptions[0].value;
+      dialogVisible.visible = true;
+      await handleStartWorkFlow(res.data);
+    }
+  } finally {
+    buttonLoading.value = false;
+  }
+};
+const submitFormData = ref<StartProcessBo>({
+  businessId: '',
+  flowCode: '',
+  variables: {}
+});
+const taskVariables = ref<Record<string, any>>({});
+//提交组件
+const submitVerifyRef = ref<InstanceType<typeof SubmitVerify>>();
+//审批记录组件
+const approvalRecordRef = ref<InstanceType<typeof ApprovalRecord>>();
+const handleStartWorkFlow = async (data: AppointmentFlowForm) => {
+  try {
+    submitFormData.value.flowCode = flowCode.value;
+    submitFormData.value.businessId = data.id;
+    //流程变量
+    taskVariables.value = {
+      appointmentFlowDays: data.appointmentFlowDays
+    };
+    submitFormData.value.variables = taskVariables.value;
+    const resp = await startWorkFlow(submitFormData.value);
+    buttonLoading.value = false;
+    submitVerifyRef.value.openDialog(resp.data.taskId);
+  } finally {
+    buttonLoading.value = false;
+  }
 };
 const handleReceivedData = (data) => {
   console.log('接收到子组件的数据:', data);

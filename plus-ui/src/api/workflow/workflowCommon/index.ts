@@ -4,7 +4,7 @@ export default {
   routerJump(routerJumpVo: RouterJumpVo, proxy) {
     proxy.$tab.closePage(proxy.$route);
     proxy.$router.push({
-      path: '/workflow/leaveEdit/index',
+      path: '/workflow/appointmentFlowEdit/index',
       query: {
         id: routerJumpVo.businessId,
         type: routerJumpVo.type,

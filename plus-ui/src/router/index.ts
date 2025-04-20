@@ -293,6 +293,20 @@ export const dynamicRoutes: RouteRecordRaw[] = [
     ]
   },
   {
+    path: '/workflow/appointmentFlowEdit',
+    component: Layout,
+    hidden: true,
+    permissions: ['workflow:appointmentFlow:edit'],
+    children: [
+      {
+        path: 'index',
+        component: () => import('@/views/workflow/appointmentFlow/appointmentFlowEdit.vue'),
+        name: 'appointmentFlowEdit',
+        meta: { title: '请假申请', activeMenu: '/workflow/appointmentFlow', noCache: true }
+      }
+    ]
+  },
+  {
     path: '/workflow/design',
     component: Layout,
     hidden: true,
