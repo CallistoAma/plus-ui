@@ -323,7 +323,7 @@ export const dynamicRoutes: RouteRecordRaw[] = [
   {
     name: 'professorDetail', // 路由名称
     path: '/todolist/professorDetail',
-    component: () => import('@/views/todolist/professorDetail/index.vue'),
+    component: () => import('@/views/todolist/professorDetail/index2.vue'),
     meta: { title: '教授详细信息', activeMenu: '/todolist/professorDetail', noCache: true },
     hidden: true
   },

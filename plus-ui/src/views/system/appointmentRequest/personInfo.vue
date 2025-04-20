@@ -20,8 +20,8 @@
           </el-col>
 
           <el-col :span="8">
-            <el-form-item label="教工号" prop="nationality">
-              <el-input v-model="form.nationality" placeholder="请输入国籍/地区"></el-input>
+            <el-form-item label="国籍/地区" prop="region">
+              <RegionPicker v-model="form.nationality" required placeholder="请选择省/市/区" size="default" style="width: 100%" />
             </el-form-item>
           </el-col>
         </el-row>
@@ -32,9 +32,20 @@
             </el-form-item>
           </el-col>
 
+          <!--          <el-col :span="8">-->
+          <!--            <el-form-item label="籍贯" prop="nativePlace">-->
+          <!--              <el-input v-model="form.nativePlace" placeholder="请输入籍贯" />-->
+          <!--            </el-form-item>-->
+          <!--          </el-col>-->
           <el-col :span="8">
             <el-form-item label="籍贯" prop="nativePlace">
-              <el-input v-model="form.nativePlace" placeholder="请输入籍贯" />
+              <RegionPicker
+                v-model="form.nativePlace"
+                required
+                placeholder="请选择省/市/区"
+                size="default"
+                style="width: 100%"
+              />
             </el-form-item>
           </el-col>
 
@@ -47,13 +58,19 @@
         <el-row :gutter="100" style="margin-bottom: 20px; width: 1300px">
           <el-col :span="8">
             <el-form-item label="民族" prop="ethnicity">
-              <el-input v-model="form.ethnicity" placeholder="请输入民族" />
+              <el-select v-model="form.ethnicity" placeholder="请输入民族">
+                <el-option v-for="option in nationalityOptions" :key="option" :label="option" :value="option" />
+              </el-select>
             </el-form-item>
           </el-col>
 
           <el-col :span="8">
             <el-form-item label="政治面貌" prop="politicalStatus">
-              <el-input v-model="form.politicalStatus" placeholder="请输入政治面貌" />
+              <el-select v-model="form.politicalStatus" placeholder="请输入政治面貌">
+                <el-option label="党员" value="党员"/>
+                <el-option label="共青团员" value="共青团员"/>
+                <el-option label="群众" value="群众"/>
+              </el-select>
             </el-form-item>
           </el-col>
 
@@ -180,6 +197,7 @@ import { addPersonInfoData, listPersonInfo } from '@/api/appointmentRequest/pers
 import { PersonInfoVO, PersonInfoQuery, PersonInfoForm } from '@/api/appointmentRequest/personInfo/types';
 import router from '@/router';
 import { listTenant } from '@/api/system/tenant';
+import RegionPicker from "@/components/RegionPicker/RegionPicker.vue";
 const personalInfoFormRef = ref(null);
 
 const rulestetst = ref({
@@ -201,7 +219,14 @@ const total = ref(0);
 
 const queryFormRef = ref<ElFormInstance>();
 const tenantFormRef = ref<ElFormInstance>();
-
+const nationalityOptions = [
+  "汉族", "蒙古族", "回族", "藏族", "维吾尔族", "苗族", "彝族", "壮族", "布依族", "朝鲜族",
+  "满族", "侗族", "瑶族", "白族", "土家族", "哈尼族", "哈萨克族", "傣族", "黎族", "傈僳族",
+  "佤族", "畲族", "高山族", "拉祜族", "水族", "东乡族", "纳西族", "景颇族", "柯尔克孜族", "土族",
+  "达斡尔族", "仫佬族", "羌族", "布朗族", "撒拉族", "毛南族", "仡佬族", "锡伯族", "阿昌族", "普米族",
+  "塔吉克族", "怒族", "乌孜别克族", "俄罗斯族", "鄂温克族", "德昂族", "保安族", "裕固族", "京族", "塔塔尔族",
+  "独龙族", "鄂伦春族", "赫哲族", "门巴族", "珞巴族", "基诺族"
+];
 const dialog = reactive<DialogOption>({
   visible: false,
   title: ''
