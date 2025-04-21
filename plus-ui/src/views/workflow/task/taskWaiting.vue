@@ -79,17 +79,17 @@
 </template>
 
 <script setup lang="ts">
-import { getTask, pageByTaskWait } from "@/api/workflow/task";
+import { getTask, pageByTaskWait } from '@/api/workflow/task';
 import { TaskQuery, FlowTaskVO } from '@/api/workflow/task/types';
 import workflowCommon from '@/api/workflow/workflowCommon';
-import { RouterJumpVo, RouterJumpVo2 } from "@/api/workflow/workflowCommon/types";
+import { RouterJumpVo, RouterJumpVo2 } from '@/api/workflow/workflowCommon/types';
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 const { wf_business_status } = toRefs<any>(proxy?.useDict('wf_business_status'));
 import UserSelect from '@/components/UserSelect';
 import { ref } from 'vue';
 import { UserVO } from '@/api/system/user/types';
-import { getAppointmentFlow } from "@/api/workflow/appointmentFlow";
+import { getAppointmentFlow } from '@/api/workflow/appointmentFlow';
 
 const userSelectRef = ref<InstanceType<typeof UserSelect>>();
 //提交组件
@@ -157,18 +157,28 @@ const getWaitingList = () => {
 //办理
 const handleOpen = async (row: FlowTaskVO) => {
   // 这里处理聘任的
-  // if row.flowcode === appointment
-  const res = await getTask(String(row.id));
-  const res2 = await getAppointmentFlow(res.data.businessId);
-  const routerJumpVo = reactive<RouterJumpVo2>({
-    businessId: row.businessId,
-    taskId: row.id,
-    type: 'approval',
-    formCustom: row.formCustom,
-    formPath: row.formPath,
-    appointmentId: res2.data.appointmentFlowType
-  });
-  workflowCommon.routerJump2(routerJumpVo, proxy);
+  if (row.flowCode === 'appointment') {
+    const res = await getTask(String(row.id));
+    const res2 = await getAppointmentFlow(res.data.businessId);
+    const routerJumpVo = reactive<RouterJumpVo2>({
+      businessId: row.businessId,
+      taskId: row.id,
+      type: 'approval',
+      formCustom: row.formCustom,
+      formPath: row.formPath,
+      appointmentId: res2.data.appointmentFlowType
+    });
+    workflowCommon.routerJump2(routerJumpVo, proxy);
+  } else {
+    const routerJumpVo = reactive<RouterJumpVo2>({
+      businessId: row.businessId,
+      taskId: row.id,
+      type: 'approval',
+      formCustom: row.formCustom,
+      formPath: row.formPath,
+    });
+    workflowCommon.routerJump(routerJumpVo, proxy);
+  }
 };
 //打开申请人选择
 const openUserSelect = () => {
