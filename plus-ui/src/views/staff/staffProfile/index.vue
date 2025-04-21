@@ -230,6 +230,7 @@
       <div class="dialog-footer" style="display: flex; justify-content: center">
         <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
         <el-button @click="cancel">取 消</el-button>
+        <submitVerify ref="submitVerifyRef" :task-variables="taskVariables" @submit-callback="submitCallback" />
       </div>
     </template>
   </el-dialog>
@@ -253,9 +254,17 @@ import {
 } from '@/api/staff/staffProfile';
 import RegionPicker from '@/components/RegionPicker/RegionPicker.vue';
 import { StaffProfileVO, StaffProfileQuery, StaffProfileForm } from '@/api/staff/staffProfile/types';
-import { computed } from 'vue';
+import { computed, reactive, ref } from "vue";
 import { getUserProfile } from '@/api/system/user';
 import { addRecruitType, updateRecruitType } from '@/api/todolist/recruitType';
+import SubmitVerify from '@/components/Process/submitVerify.vue';
+import { AxiosResponse } from 'axios';
+import { AppointmentFlowForm, AppointmentFlowVO } from '@/api/workflow/appointmentFlow/types';
+import { addAppointmentFlow, updateAppointmentFlow } from '@/api/workflow/appointmentFlow';
+import { StaffProfileFlowForm, StaffProfileFlowVO } from "@/api/workflow/staffProfileFlow/types";
+import { addStaffProfileFlow, listStaffProfileFlow, updateStaffProfileFlow } from "@/api/workflow/staffProfileFlow";
+import { StartProcessBo } from "@/api/workflow/workflowCommon/types";
+import { startWorkFlow } from "@/api/workflow/task/index";
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 
@@ -371,7 +380,34 @@ const data = reactive<PageData<StaffProfileForm, StaffProfileQuery>>({
     picture: [{ required: true, message: '照片不能为空', trigger: 'blur' }]
   }
 });
-
+let flowFormData: StaffProfileFlowForm = {
+  id: undefined,
+  staffProfileFlowType: undefined,
+  startDate: undefined,
+  endDate: undefined,
+  staffProfileFlowDays: undefined,
+  remark: undefined,
+  status: undefined
+};
+const taskVariables = ref<Record<string, any>>({});
+const submitVerifyRef = ref<InstanceType<typeof SubmitVerify>>();
+//审批记录组件
+const dialogVisible = reactive<DialogOption>({
+  visible: false,
+  title: '流程定义'
+});
+const submitFormData = ref<StartProcessBo>({
+  businessId: '',
+  flowCode: '',
+  variables: {}
+});
+const flowCode = ref<string>('');
+const flowCodeOptions = [
+  {
+    value: 'staffProfile',
+    label: '教工管理'
+  }
+];
 const { queryParams, form, rules } = toRefs(data);
 
 /** 取消按钮 */
@@ -414,6 +450,7 @@ const isEditButtonEnabled = computed(() => {
 });
 
 const submitForm = () => {
+  //提交表单信息
   staffProfileFormRef.value?.validate(async (valid: boolean) => {
     if (valid) {
       buttonLoading.value = true;
@@ -428,6 +465,58 @@ const submitForm = () => {
       await getProfile(); // 重新加载数据
     }
   });
+  //提交流程表单
+  submitFlowForm('submit', form.value.userId);
+};
+
+const submitFlowForm = async (status: string, userId: number) => {
+  try {
+    flowFormData.startDate = new Date().toISOString();
+    console.log(flowFormData.startDate);
+    flowFormData.endDate = '2021-01-03';
+    // flowFormData.staffProfileFlowDays =;
+    flowFormData.staffProfileFlowType = '1';
+    buttonLoading.value = true;
+    let res: AxiosResponse<StaffProfileFlowVO>;
+    if (flowFormData.id) {
+      res = await updateStaffProfileFlow(flowFormData);
+    } else {
+      res = await addStaffProfileFlow(flowFormData);
+    }
+    flowFormData = res.data;
+    if (status === 'draft') {
+      buttonLoading.value = false;
+      proxy?.$modal.msgSuccess('暂存成功');
+      proxy.$tab.closePage(proxy.$route);
+      proxy.$router.go(-1);
+    } else {
+      flowCode.value = flowCodeOptions[0].value;
+      dialogVisible.visible = true;
+      await handleStartWorkFlow(res.data);
+    }
+  } finally {
+    buttonLoading.value = false;
+  }
+};
+
+//提交申请
+const handleStartWorkFlow = async (data: StaffProfileFlowForm) => {
+  try {
+    submitFormData.value.flowCode = flowCode.value;
+    submitFormData.value.businessId = data.id;
+    //流程变量
+    taskVariables.value = {
+      staffProfileFlowDays: data.staffProfileFlowDays
+    };
+    submitFormData.value.variables = taskVariables.value;
+    const resp = await startWorkFlow(submitFormData.value);
+    if (submitVerifyRef.value) {
+      buttonLoading.value = false;
+      submitVerifyRef.value.openDialog(resp.data.taskId);
+    }
+  } finally {
+    buttonLoading.value = false;
+  }
 };
 
 const cancelChange = async () => {
