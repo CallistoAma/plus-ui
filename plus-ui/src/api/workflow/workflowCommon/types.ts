@@ -15,6 +15,14 @@ export interface RouterJumpVo2 {
   appointmentId: string;
 }
 
+export interface RouterJumpVo3 {
+  businessId: string;
+  taskId: string | number;
+  type: string;
+  formCustom: string;
+  formPath: string;
+}
+
 export interface StartProcessBo {
   businessId: string | number;
   flowCode: string;

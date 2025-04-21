@@ -328,6 +328,16 @@ export const dynamicRoutes: RouteRecordRaw[] = [
     hidden: true
   },
   {
+    path: '/staff/review/index',
+    //不加权限报错404
+    permissions: ['system:tenant:list'],
+    component: Layout,
+    component: () => import('@/views/staff/review/index2.vue'),
+    name: 'staffReview',
+    meta: { title: '教工卡申请详情', activeMenu: '', icon: '' },
+    hidden: true
+  },
+  {
     path: '/assess/users',
     component: Layout,
     hidden: true,

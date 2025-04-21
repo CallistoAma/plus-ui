@@ -90,6 +90,7 @@ import UserSelect from '@/components/UserSelect';
 import { ref } from 'vue';
 import { UserVO } from '@/api/system/user/types';
 import { getAppointmentFlow } from '@/api/workflow/appointmentFlow';
+import { getStaffProfileFlow } from "@/api/workflow/staffProfileFlow";
 
 const userSelectRef = ref<InstanceType<typeof UserSelect>>();
 //提交组件
@@ -169,15 +170,17 @@ const handleOpen = async (row: FlowTaskVO) => {
       appointmentId: res2.data.appointmentFlowType
     });
     workflowCommon.routerJump2(routerJumpVo, proxy);
-  } else {
-    const routerJumpVo = reactive<RouterJumpVo2>({
+  } else if (row.flowCode === 'staffProfile') {
+    const res = await getTask(String(row.id));
+    const res2 = await getStaffProfileFlow(res.data.businessId);
+    const routerJumpVo = reactive<RouterJumpVo3>({
       businessId: row.businessId,
       taskId: row.id,
       type: 'approval',
       formCustom: row.formCustom,
-      formPath: row.formPath,
+      formPath: row.formPath
     });
-    workflowCommon.routerJump(routerJumpVo, proxy);
+    workflowCommon.routerJump3(routerJumpVo, proxy);
   }
 };
 //打开申请人选择

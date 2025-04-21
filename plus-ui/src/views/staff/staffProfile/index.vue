@@ -254,17 +254,17 @@ import {
 } from '@/api/staff/staffProfile';
 import RegionPicker from '@/components/RegionPicker/RegionPicker.vue';
 import { StaffProfileVO, StaffProfileQuery, StaffProfileForm } from '@/api/staff/staffProfile/types';
-import { computed, reactive, ref } from "vue";
+import { computed, reactive, ref } from 'vue';
 import { getUserProfile } from '@/api/system/user';
 import { addRecruitType, updateRecruitType } from '@/api/todolist/recruitType';
 import SubmitVerify from '@/components/Process/submitVerify.vue';
 import { AxiosResponse } from 'axios';
 import { AppointmentFlowForm, AppointmentFlowVO } from '@/api/workflow/appointmentFlow/types';
 import { addAppointmentFlow, updateAppointmentFlow } from '@/api/workflow/appointmentFlow';
-import { StaffProfileFlowForm, StaffProfileFlowVO } from "@/api/workflow/staffProfileFlow/types";
-import { addStaffProfileFlow, listStaffProfileFlow, updateStaffProfileFlow } from "@/api/workflow/staffProfileFlow";
-import { StartProcessBo } from "@/api/workflow/workflowCommon/types";
-import { startWorkFlow } from "@/api/workflow/task/index";
+import { StaffProfileFlowForm, StaffProfileFlowVO } from '@/api/workflow/staffProfileFlow/types';
+import { addStaffProfileFlow, listStaffProfileFlow, updateStaffProfileFlow } from '@/api/workflow/staffProfileFlow';
+import { StartProcessBo } from '@/api/workflow/workflowCommon/types';
+import { startWorkFlow } from '@/api/workflow/task/index';
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 
@@ -380,6 +380,7 @@ const data = reactive<PageData<StaffProfileForm, StaffProfileQuery>>({
     picture: [{ required: true, message: '照片不能为空', trigger: 'blur' }]
   }
 });
+
 let flowFormData: StaffProfileFlowForm = {
   id: undefined,
   staffProfileFlowType: undefined,
@@ -449,7 +450,7 @@ const isEditButtonEnabled = computed(() => {
   return Number(staffProfile.value.status) === 6 || Number(staffProfile.value.status) === 0;
 });
 
-const submitForm = () => {
+const submitForm = async () => {
   //提交表单信息
   staffProfileFormRef.value?.validate(async (valid: boolean) => {
     if (valid) {
@@ -460,27 +461,29 @@ const submitForm = () => {
       } else {
         await addStaffProfile(form.value).finally(() => (buttonLoading.value = false));
       }
+      await submitFlowForm('submit', form.value.userId);
       proxy?.$modal.msgSuccess('操作成功');
-      dialog.visible = false;
-      await getProfile(); // 重新加载数据
+      await getProfile();
     }
   });
-  //提交流程表单
-  submitFlowForm('submit', form.value.userId);
 };
 
-const submitFlowForm = async (status: string, userId: number) => {
+const submitFlowForm = async (status: string, userId: number | string) => {
+  flowFormData = {
+    ...flowFormData,
+    startDate: new Date().toISOString(),
+    endDate: '2021-01-03',
+    staffProfileFlowType: '1',
+    userId: userId // 使用传入的最新userId
+  };
   try {
-    flowFormData.startDate = new Date().toISOString();
-    console.log(flowFormData.startDate);
-    flowFormData.endDate = '2021-01-03';
-    // flowFormData.staffProfileFlowDays =;
-    flowFormData.staffProfileFlowType = '1';
     buttonLoading.value = true;
     let res: AxiosResponse<StaffProfileFlowVO>;
     if (flowFormData.id) {
+      console.log('update');
       res = await updateStaffProfileFlow(flowFormData);
     } else {
+      console.log('add');
       res = await addStaffProfileFlow(flowFormData);
     }
     flowFormData = res.data;
@@ -517,6 +520,10 @@ const handleStartWorkFlow = async (data: StaffProfileFlowForm) => {
   } finally {
     buttonLoading.value = false;
   }
+};
+
+const submitCallback = () => {
+  dialog.visible = false;
 };
 
 const cancelChange = async () => {

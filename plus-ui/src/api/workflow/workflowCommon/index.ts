@@ -4,7 +4,7 @@ export default {
   routerJump(routerJumpVo: RouterJumpVo, proxy) {
     proxy.$tab.closePage(proxy.$route);
     proxy.$router.push({
-      path: '/workflow/appointmentFlowEdit/index',
+      path: '/workflow/appointmentFlow/appointmentFlowEdit',
       query: {
         id: routerJumpVo.businessId,
         type: routerJumpVo.type,
@@ -21,6 +21,18 @@ export default {
         type: routerJumpVo.type,
         taskId: routerJumpVo.taskId,
         appointmentId: routerJumpVo.appointmentId
+      }
+    });
+  },
+  //教工卡申请流程跳转
+  routerJump3(routerJumpVo: RouterJumpVo3, proxy) {
+    proxy.$tab.closePage(proxy.$route);
+    proxy.$router.push({
+      path: '/staff/review/index',
+      query: {
+        id: routerJumpVo.businessId,
+        type: routerJumpVo.type,
+        taskId: routerJumpVo.taskId
       }
     });
   }
