@@ -296,7 +296,7 @@ export const dynamicRoutes: RouteRecordRaw[] = [
     path: '/workflow/appointmentFlowEdit',
     component: Layout,
     hidden: true,
-    permissions: ['workflow:appointmentFlow:edit'],
+    permissions: ['system:tenant:list'],
     children: [
       {
         path: 'index',
