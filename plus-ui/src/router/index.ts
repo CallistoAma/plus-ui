@@ -328,14 +328,19 @@ export const dynamicRoutes: RouteRecordRaw[] = [
     hidden: true
   },
   {
-    path: '/staff/review/index',
+    path: '/staff/review',
     //不加权限报错404
     permissions: ['system:tenant:list'],
+    //渲染时的布局组件,左边菜单、右边内容区域,Layout 里面会有 <router-view>，用于展示子路由。
     component: Layout,
-    component: () => import('@/views/staff/review/index2.vue'),
-    name: 'staffReview',
-    meta: { title: '教工卡申请详情', activeMenu: '', icon: '' },
-    hidden: true
+    children: [
+      {
+        path: 'index',
+        component: () => import('@/views/staff/review/index.vue'),
+        name: 'staffReview',
+        meta: { title: '教工卡申请详情', activeMenu: '/task/taskWaiting', noCache: true }
+      }
+    ]
   },
   {
     path: '/assess/users',

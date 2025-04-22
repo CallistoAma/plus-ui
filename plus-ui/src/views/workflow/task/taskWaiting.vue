@@ -82,7 +82,7 @@
 import { getTask, pageByTaskWait } from '@/api/workflow/task';
 import { TaskQuery, FlowTaskVO } from '@/api/workflow/task/types';
 import workflowCommon from '@/api/workflow/workflowCommon';
-import { RouterJumpVo, RouterJumpVo2 } from '@/api/workflow/workflowCommon/types';
+import { RouterJumpVo, RouterJumpVo2, RouterJumpVo3 } from '@/api/workflow/workflowCommon/types';
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 const { wf_business_status } = toRefs<any>(proxy?.useDict('wf_business_status'));
@@ -90,7 +90,7 @@ import UserSelect from '@/components/UserSelect';
 import { ref } from 'vue';
 import { UserVO } from '@/api/system/user/types';
 import { getAppointmentFlow } from '@/api/workflow/appointmentFlow';
-import { getStaffProfileFlow } from "@/api/workflow/staffProfileFlow";
+import { getStaffProfileFlow } from '@/api/workflow/staffProfileFlow';
 
 const userSelectRef = ref<InstanceType<typeof UserSelect>>();
 //提交组件
@@ -157,8 +157,18 @@ const getWaitingList = () => {
 };
 //办理
 const handleOpen = async (row: FlowTaskVO) => {
+  if (row.flowCode === 'leave1') {
+    const routerJumpVo = reactive<RouterJumpVo>({
+      businessId: row.businessId,
+      taskId: row.id,
+      type: 'approval',
+      formCustom: row.formCustom,
+      formPath: row.formPath
+    });
+    workflowCommon.routerJump(routerJumpVo, proxy);
+  }
   // 这里处理聘任的
-  if (row.flowCode === 'appointment') {
+  else if (row.flowCode === 'appointment') {
     const res = await getTask(String(row.id));
     const res2 = await getAppointmentFlow(res.data.businessId);
     const routerJumpVo = reactive<RouterJumpVo2>({
@@ -171,8 +181,8 @@ const handleOpen = async (row: FlowTaskVO) => {
     });
     workflowCommon.routerJump2(routerJumpVo, proxy);
   } else if (row.flowCode === 'staffProfile') {
-    const res = await getTask(String(row.id));
-    const res2 = await getStaffProfileFlow(res.data.businessId);
+    // const res = await getTask(String(row.id));
+    // const res2 = await getStaffProfileFlow(res.data.businessId);
     const routerJumpVo = reactive<RouterJumpVo3>({
       businessId: row.businessId,
       taskId: row.id,

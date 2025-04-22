@@ -181,7 +181,7 @@ import { categoryTree } from '@/api/workflow/category';
 import { CategoryTreeVO } from '@/api/workflow/category/types';
 import { FlowInstanceQuery, FlowInstanceVO } from '@/api/workflow/instance/types';
 import workflowCommon from '@/api/workflow/workflowCommon';
-import { RouterJumpVo } from '@/api/workflow/workflowCommon/types';
+import { RouterJumpVo, RouterJumpVo3 } from '@/api/workflow/workflowCommon/types';
 import VueJsonPretty from 'vue-json-pretty';
 import 'vue-json-pretty/lib/styles.css';
 import UserSelect from '@/components/UserSelect/index.vue';
@@ -366,14 +366,28 @@ const cancelPopover = async (index: any) => {
 };
 /** 查看按钮操作 */
 const handleView = (row) => {
-  const routerJumpVo = reactive<RouterJumpVo>({
-    businessId: row.businessId,
-    taskId: row.id,
-    type: 'view',
-    formCustom: row.formCustom,
-    formPath: row.formPath
-  });
-  workflowCommon.routerJump(routerJumpVo, proxy);
+  if (row.flowCode === 'leave1') {
+    const routerJumpVo = reactive<RouterJumpVo>({
+      businessId: row.businessId,
+      taskId: row.id,
+      type: 'view',
+      formCustom: row.formCustom,
+      formPath: row.formPath
+    });
+    workflowCommon.routerJump(routerJumpVo, proxy);
+  }
+  // else if (row.flowCode === 'staffProfile') {
+  //   // const res = await getTask(String(row.id));
+  //   // const res2 = await getStaffProfileFlow(res.data.businessId);
+  //   const routerJumpVo = reactive<RouterJumpVo3>({
+  //     businessId: row.businessId,
+  //     taskId: row.id,
+  //     type: 'view',
+  //     formCustom: row.formCustom,
+  //     formPath: row.formPath
+  //   });
+  //   workflowCommon.routerJump3(routerJumpVo, proxy);
+  // }
 };
 
 //查询流程变量

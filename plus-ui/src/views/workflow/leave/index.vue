@@ -165,6 +165,7 @@ const handleSelectionChange = (selection: LeaveVO[]) => {
 
 /** 新增按钮操作 */
 const handleAdd = () => {
+  console.log("handleAdd")
   proxy.$tab.closePage(proxy.$route);
   proxy.$router.push({
     path: `/workflow/leaveEdit/index`,

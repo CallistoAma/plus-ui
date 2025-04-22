@@ -188,6 +188,7 @@ const getInfo = () => {
   loading.value = true;
   buttonLoading.value = false;
   nextTick(async () => {
+    console.log("id:"+routeParams.value.id)
     const res = await getLeave(routeParams.value.id);
     Object.assign(form.value, res.data);
     leaveTime.value = [];

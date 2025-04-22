@@ -383,12 +383,22 @@ const data = reactive<PageData<StaffProfileForm, StaffProfileQuery>>({
 
 let flowFormData: StaffProfileFlowForm = {
   id: undefined,
-  staffProfileFlowType: undefined,
-  startDate: undefined,
-  endDate: undefined,
-  staffProfileFlowDays: undefined,
-  remark: undefined,
-  status: undefined
+  status: undefined,
+  staffNumber: undefined,
+  userId: undefined,
+  name: undefined,
+  sex: undefined,
+  region: undefined,
+  birthDay: undefined,
+  nationality: undefined,
+  nativePlace: undefined,
+  phone: undefined,
+  email: undefined,
+  department: undefined,
+  maritalStatus: undefined,
+  contactAddress: undefined,
+  insider: undefined,
+  picture: undefined
 };
 const taskVariables = ref<Record<string, any>>({});
 const submitVerifyRef = ref<InstanceType<typeof SubmitVerify>>();
@@ -454,28 +464,22 @@ const submitForm = async () => {
   //提交表单信息
   staffProfileFormRef.value?.validate(async (valid: boolean) => {
     if (valid) {
-      buttonLoading.value = true;
-      form.value.status = '1';
-      if (form.value.userId) {
-        await updateStaffProfile(form.value).finally(() => (buttonLoading.value = false));
-      } else {
-        await addStaffProfile(form.value).finally(() => (buttonLoading.value = false));
-      }
-      await submitFlowForm('submit', form.value.userId);
+      // buttonLoading.value = true;
+      // form.value.status = '1';
+      // if (form.value.userId) {
+      //   await updateStaffProfile(form.value).finally(() => (buttonLoading.value = false));
+      // } else {
+      //   await addStaffProfile(form.value).finally(() => (buttonLoading.value = false));
+      // }
+      await submitFlowForm('submit');
       proxy?.$modal.msgSuccess('操作成功');
       await getProfile();
     }
   });
 };
 
-const submitFlowForm = async (status: string, userId: number | string) => {
-  flowFormData = {
-    ...flowFormData,
-    startDate: new Date().toISOString(),
-    endDate: '2021-01-03',
-    staffProfileFlowType: '1',
-    userId: userId // 使用传入的最新userId
-  };
+const submitFlowForm = async (status: string) => {
+  flowFormData = form.value;
   try {
     buttonLoading.value = true;
     let res: AxiosResponse<StaffProfileFlowVO>;

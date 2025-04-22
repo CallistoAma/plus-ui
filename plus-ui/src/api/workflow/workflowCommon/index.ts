@@ -1,10 +1,10 @@
-import { RouterJumpVo, RouterJumpVo2 } from '@/api/workflow/workflowCommon/types';
+import { RouterJumpVo, RouterJumpVo2,RouterJumpVo3 } from '@/api/workflow/workflowCommon/types';
 
 export default {
   routerJump(routerJumpVo: RouterJumpVo, proxy) {
     proxy.$tab.closePage(proxy.$route);
     proxy.$router.push({
-      path: '/workflow/appointmentFlow/appointmentFlowEdit',
+      path: '/workflow/leaveEdit/index',
       query: {
         id: routerJumpVo.businessId,
         type: routerJumpVo.type,
