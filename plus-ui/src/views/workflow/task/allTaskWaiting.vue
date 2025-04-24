@@ -110,7 +110,7 @@ import { pageByAllTaskWait, pageByAllTaskFinish, updateAssignee } from '@/api/wo
 import UserSelect from '@/components/UserSelect';
 import { TaskQuery } from '@/api/workflow/task/types';
 import workflowCommon from '@/api/workflow/workflowCommon';
-import { RouterJumpVo } from '@/api/workflow/workflowCommon/types';
+import { RouterJumpVo, RouterJumpVo3 } from "@/api/workflow/workflowCommon/types";
 import processMeddle from '@/components/Process/processMeddle';
 import { UserVO } from '@/api/system/user/types';
 import { TabsPaneContext } from 'element-plus';
@@ -222,14 +222,29 @@ const submitCallback = async (data) => {
 };
 /** 查看按钮操作 */
 const handleView = (row) => {
-  const routerJumpVo = reactive<RouterJumpVo>({
-    businessId: row.businessId,
-    taskId: row.id,
-    type: 'view',
-    formCustom: row.formCustom,
-    formPath: row.formPath
-  });
-  workflowCommon.routerJump(routerJumpVo, proxy);
+  if(row.flowCode==='leave1'){
+    const routerJumpVo = reactive<RouterJumpVo>({
+      businessId: row.businessId,
+      taskId: row.id,
+      type: 'view',
+      formCustom: row.formCustom,
+      formPath: row.formPath
+    });
+    workflowCommon.routerJump(routerJumpVo, proxy);
+  }
+  else if (row.flowCode === 'staffProfile') {
+    // const res = await getTask(String(row.id));
+    // const res2 = await getStaffProfileFlow(res.data.businessId);
+    const routerJumpVo = reactive<RouterJumpVo3>({
+      businessId: row.businessId,
+      taskId: row.id,
+      type: 'view',
+      formCustom: row.formCustom,
+      formPath: row.formPath
+    });
+    workflowCommon.routerJump3(routerJumpVo, proxy);
+  }
+
 };
 const handleMeddle = (row) => {
   processMeddleRef.value.open(row.id);

@@ -153,14 +153,25 @@ const getFinishList = () => {
 };
 /** 查看按钮操作 */
 const handleView = (row: FlowTaskVO) => {
-  const routerJumpVo = reactive<RouterJumpVo>({
-    businessId: row.businessId,
-    taskId: row.id,
-    type: 'view',
-    formCustom: row.formCustom,
-    formPath: row.formPath
-  });
-  workflowCommon.routerJump(routerJumpVo, proxy);
+  if (row.flowCode === 'leave1') {
+    const routerJumpVo = reactive<RouterJumpVo>({
+      businessId: row.businessId,
+      taskId: row.id,
+      type: 'view',
+      formCustom: row.formCustom,
+      formPath: row.formPath
+    });
+    workflowCommon.routerJump(routerJumpVo, proxy);
+  } else if (row.flowCode === 'staffProfile') {
+    const routerJumpVo3 = reactive<RouterJumpVo3>({
+      businessId: row.businessId,
+      taskId: row.id,
+      type: 'view',
+      formCustom: row.formCustom,
+      formPath: row.formPath
+    });
+    workflowCommon.routerJump3(routerJumpVo3, proxy);
+  }
 };
 //打开申请人选择
 const openUserSelect = () => {

@@ -230,7 +230,7 @@
       <div class="dialog-footer" style="display: flex; justify-content: center">
         <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
         <el-button @click="cancel">取 消</el-button>
-        <submitVerify ref="submitVerifyRef" :task-variables="taskVariables" @submit-callback="submitCallback" />
+        <submitVerify ref="submitVerifyRef" :task-variables="taskVariables" @submit-callback="submitCallback" @cancel-callback="cancelCallback" />
       </div>
     </template>
   </el-dialog>
@@ -262,7 +262,14 @@ import { AxiosResponse } from 'axios';
 import { AppointmentFlowForm, AppointmentFlowVO } from '@/api/workflow/appointmentFlow/types';
 import { addAppointmentFlow, updateAppointmentFlow } from '@/api/workflow/appointmentFlow';
 import { StaffProfileFlowForm, StaffProfileFlowVO } from '@/api/workflow/staffProfileFlow/types';
-import { addStaffProfileFlow, listStaffProfileFlow, updateStaffProfileFlow } from '@/api/workflow/staffProfileFlow';
+import {
+  addStaffProfileFlow,
+  delStaffProfileFlow,
+  exitStaffProfileFlow,
+  getStaffProfileFlowByUserId,
+  listStaffProfileFlow,
+  updateStaffProfileFlow
+} from '@/api/workflow/staffProfileFlow';
 import { StartProcessBo } from '@/api/workflow/workflowCommon/types';
 import { startWorkFlow } from '@/api/workflow/task/index';
 
@@ -373,11 +380,32 @@ const data = reactive<PageData<StaffProfileForm, StaffProfileQuery>>({
   },
   rules: {
     userId: [{ required: true, message: '用户id不能为空', trigger: 'blur' }],
-    name: [{ required: true, message: '申请人名称不能为空', trigger: 'blur' }],
+    name: [
+      { required: true, message: '申请人名称不能为空', trigger: 'blur' },
+      {
+        pattern: /^[\u4e00-\u9fa5a-zA-Z]+$/,
+        message: '姓名只能包含中英文字符',
+        trigger: 'blur'
+      }
+    ],
     sex: [{ required: true, message: '性别不能为空', trigger: 'blur' }],
     region: [{ required: true, message: '国籍/地区不能为空', trigger: 'blur' }],
     birthDay: [{ required: true, message: '出生日期不能为空', trigger: 'blur' }],
-    picture: [{ required: true, message: '照片不能为空', trigger: 'blur' }]
+    picture: [{ required: true, message: '照片不能为空', trigger: 'blur' }],
+    phone: [
+      {
+        pattern: /^((1[3-9]\d{9})|((\d{3,4}-)?\d{7,8}))$/,
+        message: '请输入正确的手机号或座机号',
+        trigger: 'blur'
+      }
+    ],
+    email: [
+      {
+        pattern: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+        message: '邮箱格式有误，请重新输入',
+        trigger: 'blur'
+      }
+    ]
   }
 });
 
@@ -464,16 +492,7 @@ const submitForm = async () => {
   //提交表单信息
   staffProfileFormRef.value?.validate(async (valid: boolean) => {
     if (valid) {
-      // buttonLoading.value = true;
-      // form.value.status = '1';
-      // if (form.value.userId) {
-      //   await updateStaffProfile(form.value).finally(() => (buttonLoading.value = false));
-      // } else {
-      //   await addStaffProfile(form.value).finally(() => (buttonLoading.value = false));
-      // }
       await submitFlowForm('submit');
-      proxy?.$modal.msgSuccess('操作成功');
-      await getProfile();
     }
   });
 };
@@ -483,14 +502,18 @@ const submitFlowForm = async (status: string) => {
   try {
     buttonLoading.value = true;
     let res: AxiosResponse<StaffProfileFlowVO>;
-    if (flowFormData.id) {
-      console.log('update');
-      res = await updateStaffProfileFlow(flowFormData);
-    } else {
-      console.log('add');
+    res = await getStaffProfileFlowByUserId(form.value.userId);
+    // if (res2.data != null) {
+    //   flowFormData.id = res2.data.id;
+    //   console.log('updateFlow');
+    //   res = await updateStaffProfileFlow(flowFormData);
+    // } else
+    if (res.data == null) {
+      console.log('addFlow');
       res = await addStaffProfileFlow(flowFormData);
     }
-    flowFormData = res.data;
+    // flowFormData = res.data;
+    console.log('hello');
     if (status === 'draft') {
       buttonLoading.value = false;
       proxy?.$modal.msgSuccess('暂存成功');
@@ -528,6 +551,9 @@ const handleStartWorkFlow = async (data: StaffProfileFlowForm) => {
 
 const submitCallback = () => {
   dialog.visible = false;
+};
+const cancelCallback = () => {
+  delStaffProfileFlow(flowFormData.id);
 };
 
 const cancelChange = async () => {

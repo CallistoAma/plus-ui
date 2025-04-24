@@ -376,18 +376,16 @@ const handleView = (row) => {
     });
     workflowCommon.routerJump(routerJumpVo, proxy);
   }
-  // else if (row.flowCode === 'staffProfile') {
-  //   // const res = await getTask(String(row.id));
-  //   // const res2 = await getStaffProfileFlow(res.data.businessId);
-  //   const routerJumpVo = reactive<RouterJumpVo3>({
-  //     businessId: row.businessId,
-  //     taskId: row.id,
-  //     type: 'view',
-  //     formCustom: row.formCustom,
-  //     formPath: row.formPath
-  //   });
-  //   workflowCommon.routerJump3(routerJumpVo, proxy);
-  // }
+  else if (row.flowCode === 'staffProfile') {
+    const routerJumpVo3 = reactive<RouterJumpVo3>({
+      businessId: row.businessId,
+      taskId: row.id,
+      type: 'view',
+      formCustom: row.formCustom,
+      formPath: row.formPath
+    });
+    workflowCommon.routerJump3(routerJumpVo3, proxy);
+  }
 };
 
 //查询流程变量

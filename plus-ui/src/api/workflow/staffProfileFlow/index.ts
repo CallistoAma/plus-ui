@@ -29,6 +29,17 @@ export const getStaffProfileFlow = (id: string | number): AxiosPromise<StaffProf
 };
 
 /**
+ * 查询是否存在教工卡申请流程信息
+ * @param id
+ */
+export const getStaffProfileFlowByUserId = (userId: string | number): AxiosPromise<boolean> => {
+  return request({
+    url: '/workflow/staffProfile/check/' + userId,
+    method: 'get'
+  });
+};
+
+/**
  * 新增教工卡申请流程
  * @param data
  */

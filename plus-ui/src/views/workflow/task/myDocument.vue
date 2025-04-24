@@ -67,10 +67,10 @@
             <el-table-column label="操作" align="center" width="162">
               <template #default="scope">
                 <el-row :gutter="10" class="mb8">
-                  <el-col :span="1.5" v-if="scope.row.flowStatus === 'draft' || scope.row.flowStatus === 'cancel' || scope.row.flowStatus === 'back'">
+                  <el-col v-if="scope.row.flowStatus === 'draft' || scope.row.flowStatus === 'cancel' || scope.row.flowStatus === 'back'" :span="1.5">
                     <el-button type="primary" size="small" icon="Edit" @click="handleOpen(scope.row, 'update')">编辑</el-button>
                   </el-col>
-                  <el-col :span="1.5" v-if="scope.row.flowStatus === 'draft' || scope.row.flowStatus === 'cancel' || scope.row.flowStatus === 'back'">
+                  <el-col v-if="scope.row.flowStatus === 'draft' || scope.row.flowStatus === 'cancel' || scope.row.flowStatus === 'back'" :span="1.5">
                     <el-button type="primary" size="small" icon="Delete" @click="handleDelete(scope.row)">删除</el-button>
                   </el-col>
                 </el-row>
@@ -78,7 +78,7 @@
                   <el-col :span="1.5">
                     <el-button type="primary" size="small" icon="View" @click="handleOpen(scope.row, 'view')">查看</el-button>
                   </el-col>
-                  <el-col :span="1.5" v-if="scope.row.flowStatus === 'waiting'">
+                  <el-col v-if="scope.row.flowStatus === 'waiting'" :span="1.5">
                     <el-button type="primary" size="small" icon="Notification" @click="handleCancelProcessApply(scope.row.businessId)"
                       >撤销</el-button
                     >
@@ -234,13 +234,24 @@ const handleCancelProcessApply = async (businessId: string) => {
 
 //办理
 const handleOpen = async (row, type) => {
-  const routerJumpVo = reactive<RouterJumpVo>({
-    businessId: row.businessId,
-    taskId: row.id,
-    type: type,
-    formCustom: row.formCustom,
-    formPath: row.formPath
-  });
-  workflowCommon.routerJump(routerJumpVo, proxy);
+  if (row.flowCode === 'leave1') {
+    const routerJumpVo = reactive<RouterJumpVo>({
+      businessId: row.businessId,
+      taskId: row.id,
+      type: type,
+      formCustom: row.formCustom,
+      formPath: row.formPath
+    });
+    workflowCommon.routerJump(routerJumpVo, proxy);
+  } else if (row.flowCode === 'staffProfile') {
+    const routerJumpVo3 = reactive<RouterJumpVo3>({
+      businessId: row.businessId,
+      taskId: row.id,
+      type: type,
+      formCustom: row.formCustom,
+      formPath: row.formPath
+    });
+    workflowCommon.routerJump3(routerJumpVo3, proxy);
+  }
 };
 </script>

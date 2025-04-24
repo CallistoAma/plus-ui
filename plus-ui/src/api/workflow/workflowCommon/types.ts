@@ -14,7 +14,7 @@ export interface RouterJumpVo2 {
   formPath: string;
   appointmentId: string;
 }
-
+//教工卡申请流程
 export interface RouterJumpVo3 {
   businessId: string;
   taskId: string | number;

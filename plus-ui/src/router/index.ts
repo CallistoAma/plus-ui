@@ -338,7 +338,7 @@ export const dynamicRoutes: RouteRecordRaw[] = [
         path: 'index',
         component: () => import('@/views/staff/review/index.vue'),
         name: 'staffReview',
-        meta: { title: '教工卡申请详情', activeMenu: '/task/taskWaiting', noCache: true }
+        meta: { title: '教工卡申请详情', activeMenu: '', noCache: true }
       }
     ]
   },

@@ -11,19 +11,19 @@
       <el-form-item v-if="task.flowStatus === 'waiting'" label="附件">
         <fileUpload v-model="form.fileId" :file-type="['png', 'jpg', 'jpeg', 'doc', 'docx', 'xlsx', 'xls', 'ppt', 'txt', 'pdf']" :file-size="20" />
       </el-form-item>
-      <el-form-item label="抄送" v-if="task.flowStatus === 'waiting' && buttonObj.copy">
+      <el-form-item v-if="task.flowStatus === 'waiting' && buttonObj.copy" label="抄送">
         <el-button type="primary" icon="Plus" circle @click="openUserSelectCopy" />
         <el-tag v-for="user in selectCopyUserList" :key="user.userId" closable style="margin: 2px" @close="handleCopyCloseTag(user)">
           {{ user.nickName }}
         </el-tag>
       </el-form-item>
-      <el-form-item v-if="buttonObj.pop && nestNodeList && nestNodeList.length > 0" label="下一步审批人" prop="assigneeMap">
-        <div v-for="(item, index) in nestNodeList" :key="index" style="margin-bottom: 5px; width: 500px">
+      <el-form-item v-if="buttonObj.pop && nextNodeList && nextNodeList.length > 0" label="下一步审批人" prop="assigneeMap">
+        <div v-for="(item, index) in nextNodeList" :key="index" style="margin-bottom: 5px; width: 500px">
           <span>【{{ item.nodeName }}】：</span>
           <el-input v-if="false" v-model="form.assigneeMap[item.nodeCode]" />
-          <el-input placeholder="请选择审批人" readonly v-model="nickName[item.nodeCode]">
-            <template v-slot:append>
-              <el-button @click="choosePeople(item)" icon="search">选择</el-button>
+          <el-input v-model="nickName[item.nodeCode]" placeholder="请选择审批人" readonly>
+            <template #append>
+              <el-button icon="search" @click="choosePeople(item)">选择</el-button>
             </template>
           </el-input>
         </div>
@@ -80,7 +80,7 @@
     <!-- 加签组件 -->
     <UserSelect ref="multiInstanceUserRef" :multiple="true" @confirm-call-back="addMultiInstanceUser"></UserSelect>
     <!-- 弹窗选人 -->
-    <UserSelect ref="porUserRef" :multiple="true" :userIds="popUserIds" @confirm-call-back="handlePopUser"></UserSelect>
+    <UserSelect ref="porUserRef" :multiple="true" :user-ids="popUserIds" @confirm-call-back="handlePopUser"></UserSelect>
 
     <!-- 驳回开始 -->
     <el-dialog v-model="backVisible" draggable title="驳回" width="40%" :close-on-click-modal="false">
@@ -197,7 +197,7 @@ const buttonObj = ref<any>({
   back: false
 });
 //下一节点列表
-const nestNodeList = ref([]);
+const nextNodeList = ref([]);
 //任务
 const task = ref<FlowTaskVO>({
   id: undefined,
@@ -263,20 +263,20 @@ const openDialog = async (id?: string) => {
     variables: props.taskVariables
   };
   const nextData = await getNextNodeList(data);
-  nestNodeList.value = nextData.data;
+  nextNodeList.value = nextData.data;
   loading.value = false;
 };
 
 onMounted(() => {});
-const emits = defineEmits(['submitCallback', 'cancelCallback']);
+const emits = defineEmits(['submitCallback', 'cancelCallback', 'lastNode']);
 
 /** 办理流程 */
 const handleCompleteTask = async () => {
   form.value.taskId = taskId.value;
   form.value.taskVariables = props.taskVariables;
   let verify = false;
-  if (buttonObj.value.pop && nestNodeList.value && nestNodeList.value.length > 0) {
-    nestNodeList.value.forEach((e) => {
+  if (buttonObj.value.pop && nextNodeList.value && nextNodeList.value.length > 0) {
+    nextNodeList.value.forEach((e) => {
       if (
         Object.keys(form.value.assigneeMap).length === 0 ||
         form.value.assigneeMap[e.nodeCode] === '' ||
@@ -312,6 +312,12 @@ const handleCompleteTask = async () => {
     dialog.visible = false;
     emits('submitCallback');
     proxy?.$modal.msgSuccess('操作成功');
+    //如果当前是最后一个审批节点，则发送回调
+    console.log('下一个审批节点：', nextNodeList.value[0]);
+    if (nextNodeList.value[0].nodeName === '结束') {
+      console.log("当前是最后一个审批节点！")
+      emits('lastNode');
+    }
   } finally {
     loading.value = false;
     buttonDisabled.value = false;

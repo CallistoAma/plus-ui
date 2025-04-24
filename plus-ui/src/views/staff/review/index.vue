@@ -95,13 +95,22 @@
           <span class="font-bold">审批意见</span>
         </div>
         <!-- 上 右 下 左-->
-        <div style="margin: 20px 300px 20px 300px">
-          <el-input v-model="form.name" placeholder="请输入审批意见" type="textarea" :rows="2" />
-        </div>
+<!--        <div style="margin: 20px 300px 20px 300px">-->
+<!--          <el-input v-model="form.name" placeholder="请输入审批意见" type="textarea" :rows="2" />-->
+<!--        </div>-->
         <div class="dialog-footer" style="display: flex; justify-content: center">
           <el-button :loading="buttonLoading" type="primary" @click="approvalVerifyOpen">审 批</el-button>
+<!--          <el-button v-if="staffProfile && staffProfile.id && staffProfile.status !== 'draft'" type="primary" @click="handleApprovalRecord">流程进度</el-button>-->
+          <el-button type="primary" @click="handleApprovalRecord">流程进度</el-button>
         </div>
-        <submitVerify ref="submitVerifyRef" :task-variables="taskVariables" @submit-callback="submitCallback" />
+        <submitVerify
+          ref="submitVerifyRef"
+          :task-variables="taskVariables"
+          @submit-callback="submitCallback"
+          @cancel-callback="cancelCallback"
+          @last-node="lastNodeCallback"
+        />
+        <approvalRecord ref="approvalRecordRef" />
       </el-card>
     </div>
   </div>
@@ -173,7 +182,7 @@
             <el-col :span="8">
               <el-form-item label="联系电话" prop="phone">
                 <el-input v-model="form.phone" placeholder="请输入联系电话" />
-              </el-form-item>
+              </el-form-item>c
             </el-col>
             <el-col :span="8">
               <el-form-item label="电子邮箱" prop="email">
@@ -219,7 +228,6 @@
       <div class="dialog-footer" style="display: flex; justify-content: center">
         <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
         <el-button @click="cancel">取 消</el-button>
-        <submitVerify ref="submitVerifyRef" :task-variables="taskVariables" @submit-callback="submitCallback" />
       </div>
     </template>
   </el-dialog>
@@ -253,16 +261,18 @@ import { addAppointmentFlow, updateAppointmentFlow } from '@/api/workflow/appoin
 import { StaffProfileFlowForm, StaffProfileFlowVO } from '@/api/workflow/staffProfileFlow/types';
 import {
   addStaffProfileFlow,
+  delStaffProfileFlow,
   getStaffProfileFlow,
   listStaffProfileFlow,
   updateStaffProfileFlow
-} from "@/api/workflow/staffProfileFlow";
+} from '@/api/workflow/staffProfileFlow';
 import { StartProcessBo } from '@/api/workflow/workflowCommon/types';
 import { startWorkFlow } from '@/api/workflow/task/index';
+import ApprovalRecord from "@/components/Process/approvalRecord.vue";
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 
-const staffProfile = ref<StaffProfileVO | null>(null);
+const staffProfile = ref<StaffProfileFlowVO | null>(null);
 const buttonLoading = ref(false);
 const imageUrl = ref('');
 const loading = ref(true);
@@ -366,7 +376,7 @@ const data = reactive<PageData<StaffProfileForm, StaffProfileQuery>>({
   },
   rules: {
     userId: [{ required: true, message: '用户id不能为空', trigger: 'blur' }],
-    name: [{ required: true, message: '申请人名称不能为空', trigger: 'blur' }],
+    name: [{ required: true, message: '申请人名称不能为空', trigger: 'blur' },],
     sex: [{ required: true, message: '性别不能为空', trigger: 'blur' }],
     region: [{ required: true, message: '国籍/地区不能为空', trigger: 'blur' }],
     birthDay: [{ required: true, message: '出生日期不能为空', trigger: 'blur' }],
@@ -385,6 +395,8 @@ let flowFormData: StaffProfileFlowForm = {
 };
 const taskVariables = ref<Record<string, any>>({});
 const submitVerifyRef = ref<InstanceType<typeof SubmitVerify>>();
+const approvalRecordRef = ref<InstanceType<typeof ApprovalRecord>>();
+
 //审批记录组件
 const dialogVisible = reactive<DialogOption>({
   visible: false,
@@ -417,11 +429,12 @@ const reset = () => {
 };
 
 /** 查询教工卡信息 */
-const getProfile = async () => {
+const getProfileFlow = async () => {
   loading.value = true;
   const res = await getStaffProfileFlow(routeParams.value.id);
   if (res.data.birthDay != null) res.data.birthDay = res.data.birthDay.slice(0, 10);
   staffProfile.value = res.data;
+  console.log(staffProfile.value);
   if (staffProfile.value.picture != '') {
     const res2 = await getPhotoLink(staffProfile.value.picture);
     imageUrl.value = res2.data[0].url;
@@ -443,8 +456,10 @@ const isEditButtonEnabled = computed(() => {
 });
 
 const approvalVerifyOpen = () => {
-  console.log('remark');
   submitVerifyRef.value.openDialog(routeParams.value.taskId);
+};
+const handleApprovalRecord = () => {
+  approvalRecordRef.value.init(staffProfile.value.id);
 };
 const submitForm = async () => {
   //提交表单信息
@@ -458,7 +473,6 @@ const submitForm = async () => {
         await addStaffProfile(form.value).finally(() => (buttonLoading.value = false));
       }
       await submitFlowForm('submit', form.value.userId);
-      proxy?.$modal.msgSuccess('操作成功');
       await getProfile();
     }
   });
@@ -504,9 +518,9 @@ const handleStartWorkFlow = async (data: StaffProfileFlowForm) => {
     submitFormData.value.flowCode = flowCode.value;
     submitFormData.value.businessId = data.id;
     //流程变量
-    taskVariables.value = {
-      staffProfileFlowDays: data.staffProfileFlowDays
-    };
+    // taskVariables.value = {
+    //   staffProfileFlowDays: data.staffProfileFlowDays
+    // };
     submitFormData.value.variables = taskVariables.value;
     const resp = await startWorkFlow(submitFormData.value);
     if (submitVerifyRef.value) {
@@ -520,6 +534,20 @@ const handleStartWorkFlow = async (data: StaffProfileFlowForm) => {
 
 const submitCallback = () => {
   dialog.visible = false;
+};
+const cancelCallback = () => {
+  console.log('删除流程');
+  delStaffProfileFlow(flowFormData.id);
+};
+
+const lastNodeCallback = () => {
+  console.log('lastNodeCallback');
+  console.log(staffProfile.value);
+  //status为1标志流程结束
+  staffProfile.value.status='1';
+  updateStaffProfileFlow(staffProfile.value);
+  staffProfile.value.status='0';
+  updateStaffProfile(staffProfile.value);
 };
 
 const cancelChange = async () => {
@@ -556,7 +584,7 @@ const getInfo = () => {
   nextTick(async () => {
     // id:business id
     const res = await getStaffProfileFlow(routeParams.value.id);
-    console.log(res)
+    console.log(res);
     Object.assign(form.value, res.data);
     loading.value = false;
     buttonLoading.value = false;
@@ -569,7 +597,7 @@ onMounted(() => {
     reset();
     loading.value = false;
     if (routeParams.value.type === 'update' || routeParams.value.type === 'view' || routeParams.value.type === 'approval') {
-      getProfile();
+      getProfileFlow();
     }
   });
   // console.log('mounted');
