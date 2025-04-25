@@ -1,14 +1,15 @@
 <template>
   <div class="p-2">
-    <el-card shadow="hover">
+    <el-card shadow="hover" style="padding: 20px; min-height: 620px;">
       <!-- 展示应聘人员信息 -->
       <!--      <div v-if="staffProfile && staffProfile.name">-->
       <div v-if="staffProfile || isNewCreated">
         <!-- 标题部分 -->
-        <div class="title-container">
+        <div class="title-container" style="margin-bottom: 70px">
           <span class="font-bold">教工卡信息</span>
           <span color-coolGray font-200>No.{{ staffProfile ? staffProfile.staffNumber : '' }}</span>
         </div>
+
         <!-- 内容部分 -->
         <el-row :gutter="20" class="content-row">
           <!-- 左侧照片 -->
@@ -92,7 +93,7 @@
         <el-tooltip v-if="staffProfile || isNewCreated" content="流程进行中" placement="top" effect="dark" :disabled="isEditButtonEnabled">
           <div>
             <!-- 外层 div，用于触发 tooltip -->
-            <el-button type="primary" :disabled="!isEditButtonEnabled" @click="changeInfo">
+            <el-button type="primary" :disabled="!isEditButtonEnabled" @click="changeInfo" style="margin-top: 50px">
               {{ isNewCreated ? '新建申请' : '申请修改' }}
             </el-button>
           </div>
@@ -103,21 +104,23 @@
       </div>
     </el-card>
 
-    <div style="margin-top: 20px">
-      <el-card shadow="hover">
-        <div class="title-container">
-          <span class="font-bold">流程信息</span>
-        </div>
-        <el-steps v-if="staffProfile" :active="Number(staffProfile.status)" align-center>
-          <el-step title="提交申请" :status="getStepStatus(0)" />
-          <el-step title="待审核" :status="getStepStatus(1)" />
-          <el-step title="审核中" :status="getStepStatus(2)" />
-          <el-step title="审核通过" :status="getStepStatus(3)" />
-          <el-step title="制卡中" :status="getStepStatus(4)" />
-          <el-step title="已完成" :status="getStepStatus(5)" />
-        </el-steps>
-      </el-card>
-    </div>
+<!--    <div style="margin-top: 20px">-->
+<!--      <el-card shadow="hover">-->
+<!--        <div class="title-container">-->
+<!--          <span class="font-bold">流程信息</span>-->
+<!--        </div>-->
+<!--        <el-steps v-if="staffProfile" :active="Number(staffProfile.status)" align-center>-->
+<!--          <el-step title="提交申请" :status="getStepStatus(0)" />-->
+<!--          <el-step title="待审核" :status="getStepStatus(1)" />-->
+<!--          <el-step title="审核中" :status="getStepStatus(2)" />-->
+<!--          <el-step title="审核通过" :status="getStepStatus(3)" />-->
+<!--          <el-step title="制卡中" :status="getStepStatus(4)" />-->
+<!--          <el-step title="已完成" :status="getStepStatus(5)" />-->
+<!--        </el-steps>-->
+<!--      </el-card>-->
+<!--    </div>-->
+
+
   </div>
 
   <!-- 修改信息的 Dialog -->
@@ -528,7 +531,7 @@ const getProfile = async () => {
 const changeInfo = () => {
   reset();
   dialog.visible = true;
-  dialog.title = '修改教工信息';
+  dialog.title = '修改教工卡信息';
   // form.value.userId = staffProfile.value?.userId;
   // form.value = staffProfile.value;
   //浅拷贝
@@ -572,16 +575,23 @@ const submitFlowForm = async (status: string) => {
     if (res.data == null) {
       console.log('addFlow');
       res = await addStaffProfileFlow(flowFormData);
-      flowFormData.id=res.data.id;
     }
+    else{
+      console.log('update')
+      flowFormData.id=res.data.id;
+      res = await updateStaffProfileFlow(flowFormData);
+    }
+    flowFormData.id=res.data.id;
     // flowFormData = res.data;
     console.log('hello');
     if (status === 'draft') {
+      console.log("draft")
       buttonLoading.value = false;
       proxy?.$modal.msgSuccess('暂存成功');
       proxy.$tab.closePage(proxy.$route);
       proxy.$router.go(-1);
     } else {
+      console.log("!draft")
       flowCode.value = flowCodeOptions[0].value;
       dialogVisible.visible = true;
       await handleStartWorkFlow(res.data);
@@ -601,7 +611,9 @@ const handleStartWorkFlow = async (data: StaffProfileFlowForm) => {
       staffProfileFlowDays: data.staffProfileFlowDays
     };
     submitFormData.value.variables = taskVariables.value;
+    console.log("handleStartWorkFlow1")
     const resp = await startWorkFlow(submitFormData.value);
+    console.log("handleStartWorkFlow2")
     if (submitVerifyRef.value) {
       buttonLoading.value = false;
       submitVerifyRef.value.openDialog(resp.data.taskId);
@@ -752,5 +764,19 @@ onMounted(() => {
   margin-top: 8px;
   font-size: 14px;
   color: #8c939d;
+}
+.fade-in {
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 </style>

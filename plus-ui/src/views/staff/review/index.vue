@@ -1,10 +1,10 @@
 <template>
   <div class="p-2">
-    <el-card shadow="hover">
+    <el-card shadow="hover" style="padding: 20px; min-height: 620px;">
       <!-- 展示应聘人员信息 -->
       <div v-if="staffProfile && staffProfile.name">
         <!-- 标题部分 -->
-        <div class="title-container">
+        <div class="title-container" style="margin-bottom: 70px">
           <span class="font-bold">教工卡信息</span>
           <span color-coolGray font-200>No.{{ staffProfile.staffNumber }}</span>
         </div>
@@ -87,32 +87,44 @@
           </el-col>
         </el-row>
       </div>
-    </el-card>
-
-    <div style="margin-top: 20px">
-      <el-card shadow="hover" style="display: flex; flex-direction: column; justify-content: center; min-height: 200px">
-        <div class="title-container" style="margin-bottom: 0px">
-          <span class="font-bold">审批意见</span>
-        </div>
-        <!-- 上 右 下 左-->
-        <!--        <div style="margin: 20px 300px 20px 300px">-->
-        <!--          <el-input v-model="form.name" placeholder="请输入审批意见" type="textarea" :rows="2" />-->
-        <!--        </div>-->
+      <div style="display: flex; justify-content: center; margin-top: 70px">
         <div v-if="routeParams" class="dialog-footer" style="display: flex; justify-content: center">
           <el-button :loading="buttonLoading" v-show="reviewButtonShow" type="primary" @click="approvalVerifyOpen">审 批</el-button>
-          <!--          <el-button v-if="staffProfile && staffProfile.id && staffProfile.status !== 'draft'" type="primary" @click="handleApprovalRecord">流程进度</el-button>-->
           <el-button type="primary" @click="handleApprovalRecord">流程进度</el-button>
         </div>
-        <submitVerify
-          ref="submitVerifyRef"
-          :task-variables="taskVariables"
-          @submit-callback="submitCallback"
-          @cancel-callback="cancelCallback"
-          @last-node="lastNodeCallback"
-        />
-        <approvalRecord ref="approvalRecordRef" />
-      </el-card>
-    </div>
+        <div>
+          <submitVerify
+            ref="submitVerifyRef"
+            :task-variables="taskVariables"
+            @submit-callback="submitCallback"
+            @cancel-callback="cancelCallback"
+            @last-node="lastNodeCallback"
+          />
+          <approvalRecord ref="approvalRecordRef" />
+        </div>
+      </div>
+    </el-card>
+
+<!--    <div style="margin-top: 20px">-->
+<!--      <el-card shadow="hover" style="display: flex; flex-direction: column; justify-content: center; min-height: 200px">-->
+<!--        <div class="title-container" style="margin-bottom: 0px">-->
+<!--          <span class="font-bold">审批意见</span>-->
+<!--        </div>-->
+<!--        <div v-if="routeParams" class="dialog-footer" style="display: flex; justify-content: center">-->
+<!--          <el-button :loading="buttonLoading" v-show="reviewButtonShow" type="primary" @click="approvalVerifyOpen">审 批</el-button>-->
+<!--          &lt;!&ndash;          <el-button v-if="staffProfile && staffProfile.id && staffProfile.status !== 'draft'" type="primary" @click="handleApprovalRecord">流程进度</el-button>&ndash;&gt;-->
+<!--          <el-button type="primary" @click="handleApprovalRecord">流程进度</el-button>-->
+<!--        </div>-->
+<!--        <submitVerify-->
+<!--          ref="submitVerifyRef"-->
+<!--          :task-variables="taskVariables"-->
+<!--          @submit-callback="submitCallback"-->
+<!--          @cancel-callback="cancelCallback"-->
+<!--          @last-node="lastNodeCallback"-->
+<!--        />-->
+<!--        <approvalRecord ref="approvalRecordRef" />-->
+<!--      </el-card>-->
+<!--    </div>-->
   </div>
 
   <!-- 修改信息的 Dialog -->

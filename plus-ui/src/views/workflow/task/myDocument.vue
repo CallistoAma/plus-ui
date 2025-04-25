@@ -251,7 +251,10 @@ const handleOpen = async (row, type) => {
       formCustom: row.formCustom,
       formPath: row.formPath
     });
-    workflowCommon.routerJump3(routerJumpVo3, proxy);
+    if(type==='view')
+      workflowCommon.routerJump3(routerJumpVo3, proxy);
+    else if(type==='update')
+      workflowCommon.routerJump4(routerJumpVo3, proxy);
   }
 };
 </script>

@@ -58,7 +58,7 @@
           减签
         </el-button>
         <el-button
-          v-if="task.flowStatus === 'waiting' && buttonObj.termination"
+          v-if="task.flowStatus === 'waiting' && buttonObj.termination && !task.flowCode === 'staffProfile'"
           :disabled="buttonDisabled"
           type="danger"
           @click="handleTerminationTask"
