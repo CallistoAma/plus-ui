@@ -95,12 +95,12 @@
           <span class="font-bold">审批意见</span>
         </div>
         <!-- 上 右 下 左-->
-<!--        <div style="margin: 20px 300px 20px 300px">-->
-<!--          <el-input v-model="form.name" placeholder="请输入审批意见" type="textarea" :rows="2" />-->
-<!--        </div>-->
-        <div class="dialog-footer" style="display: flex; justify-content: center">
-          <el-button :loading="buttonLoading" type="primary" @click="approvalVerifyOpen">审 批</el-button>
-<!--          <el-button v-if="staffProfile && staffProfile.id && staffProfile.status !== 'draft'" type="primary" @click="handleApprovalRecord">流程进度</el-button>-->
+        <!--        <div style="margin: 20px 300px 20px 300px">-->
+        <!--          <el-input v-model="form.name" placeholder="请输入审批意见" type="textarea" :rows="2" />-->
+        <!--        </div>-->
+        <div v-if="routeParams" class="dialog-footer" style="display: flex; justify-content: center">
+          <el-button :loading="buttonLoading" v-show="reviewButtonShow" type="primary" @click="approvalVerifyOpen">审 批</el-button>
+          <!--          <el-button v-if="staffProfile && staffProfile.id && staffProfile.status !== 'draft'" type="primary" @click="handleApprovalRecord">流程进度</el-button>-->
           <el-button type="primary" @click="handleApprovalRecord">流程进度</el-button>
         </div>
         <submitVerify
@@ -180,9 +180,7 @@
             <!--            </el-col>-->
             <!-- 第三行 -->
             <el-col :span="8">
-              <el-form-item label="联系电话" prop="phone">
-                <el-input v-model="form.phone" placeholder="请输入联系电话" />
-              </el-form-item>c
+              <el-form-item label="联系电话" prop="phone"> <el-input v-model="form.phone" placeholder="请输入联系电话" /> </el-form-item>c
             </el-col>
             <el-col :span="8">
               <el-form-item label="电子邮箱" prop="email">
@@ -268,7 +266,7 @@ import {
 } from '@/api/workflow/staffProfileFlow';
 import { StartProcessBo } from '@/api/workflow/workflowCommon/types';
 import { startWorkFlow } from '@/api/workflow/task/index';
-import ApprovalRecord from "@/components/Process/approvalRecord.vue";
+import ApprovalRecord from '@/components/Process/approvalRecord.vue';
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 
@@ -376,7 +374,7 @@ const data = reactive<PageData<StaffProfileForm, StaffProfileQuery>>({
   },
   rules: {
     userId: [{ required: true, message: '用户id不能为空', trigger: 'blur' }],
-    name: [{ required: true, message: '申请人名称不能为空', trigger: 'blur' },],
+    name: [{ required: true, message: '申请人名称不能为空', trigger: 'blur' }],
     sex: [{ required: true, message: '性别不能为空', trigger: 'blur' }],
     region: [{ required: true, message: '国籍/地区不能为空', trigger: 'blur' }],
     birthDay: [{ required: true, message: '出生日期不能为空', trigger: 'blur' }],
@@ -396,6 +394,8 @@ let flowFormData: StaffProfileFlowForm = {
 const taskVariables = ref<Record<string, any>>({});
 const submitVerifyRef = ref<InstanceType<typeof SubmitVerify>>();
 const approvalRecordRef = ref<InstanceType<typeof ApprovalRecord>>();
+let isNewAdded = ref(false);
+let reviewButtonShow = ref(true);
 
 //审批记录组件
 const dialogVisible = reactive<DialogOption>({
@@ -432,6 +432,12 @@ const reset = () => {
 const getProfileFlow = async () => {
   loading.value = true;
   const res = await getStaffProfileFlow(routeParams.value.id);
+  const res2 = await getStaffProfile(res.data.userId);
+  console.log("res2",res2);
+  if (res2.data == null) {
+    console.log("res2.data==null")
+    isNewAdded.value = true;
+  }
   if (res.data.birthDay != null) res.data.birthDay = res.data.birthDay.slice(0, 10);
   staffProfile.value = res.data;
   console.log(staffProfile.value);
@@ -544,10 +550,18 @@ const lastNodeCallback = () => {
   console.log('lastNodeCallback');
   console.log(staffProfile.value);
   //status为1标志流程结束
-  staffProfile.value.status='1';
+  staffProfile.value.status = '1';
   updateStaffProfileFlow(staffProfile.value);
-  staffProfile.value.status='0';
-  updateStaffProfile(staffProfile.value);
+  staffProfile.value.status = '0';
+  console.log(isNewAdded.value)
+  if (isNewAdded.value) {
+    console.log("1")
+    addStaffProfile(staffProfile.value);
+  }
+  else {
+    console.log("2")
+    updateStaffProfile(staffProfile.value);
+  }
 };
 
 const cancelChange = async () => {
@@ -598,6 +612,7 @@ onMounted(() => {
     loading.value = false;
     if (routeParams.value.type === 'update' || routeParams.value.type === 'view' || routeParams.value.type === 'approval') {
       getProfileFlow();
+      if (routeParams.value.type !== 'approval') reviewButtonShow.value = false;
     }
   });
   // console.log('mounted');

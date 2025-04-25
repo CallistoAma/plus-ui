@@ -2,11 +2,12 @@
   <div class="p-2">
     <el-card shadow="hover">
       <!-- 展示应聘人员信息 -->
-      <div v-if="staffProfile && staffProfile.name">
+      <!--      <div v-if="staffProfile && staffProfile.name">-->
+      <div v-if="staffProfile || isNewCreated">
         <!-- 标题部分 -->
         <div class="title-container">
           <span class="font-bold">教工卡信息</span>
-          <span color-coolGray font-200>No.{{ staffProfile.staffNumber }}</span>
+          <span color-coolGray font-200>No.{{ staffProfile ? staffProfile.staffNumber : '' }}</span>
         </div>
         <!-- 内容部分 -->
         <el-row :gutter="20" class="content-row">
@@ -22,65 +23,65 @@
               <!-- 第一行 -->
               <el-col :span="8">
                 <el-form-item label="姓名" label-width="80px">
-                  <el-input v-model="staffProfile.name" readonly />
+                  <el-input :value="staffProfile?.name || ''" readonly />
                 </el-form-item>
               </el-col>
               <el-col :span="8">
                 <el-form-item label="性别" label-width="80px">
-                  <el-input v-model="staffProfile.sex" readonly />
+                  <el-input :value="staffProfile?.sex || ''" readonly />
                 </el-form-item>
               </el-col>
               <el-col :span="8">
                 <el-form-item label="国籍/地区" label-width="80px">
-                  <el-input v-model="staffProfile.region" readonly />
+                  <el-input :value="staffProfile?.region || ''" readonly />
                 </el-form-item>
               </el-col>
               <!-- 第二行 -->
               <el-col :span="8">
                 <el-form-item label="出生日期" label-width="80px">
-                  <el-input v-model="staffProfile.birthDay" readonly />
+                  <el-input :value="staffProfile?.birthDay || ''" readonly />
                 </el-form-item>
               </el-col>
               <el-col :span="8">
                 <el-form-item label="民族" label-width="80px">
-                  <el-input v-model="staffProfile.nationality" readonly />
+                  <el-input :value="staffProfile?.nationality || ''" readonly />
                 </el-form-item>
               </el-col>
               <el-col :span="8">
                 <el-form-item label="籍贯" label-width="80px">
-                  <el-input v-model="staffProfile.nativePlace" readonly />
+                  <el-input :value="staffProfile?.nativePlace || ''" readonly />
                 </el-form-item>
               </el-col>
               <!-- 第三行 -->
               <el-col :span="8">
                 <el-form-item label="联系电话" label-width="80px">
-                  <el-input v-model="staffProfile.phone" readonly />
+                  <el-input :value="staffProfile?.phone || ''" readonly />
                 </el-form-item>
               </el-col>
               <el-col :span="8">
                 <el-form-item label="电子邮箱" label-width="80px">
-                  <el-input v-model="staffProfile.email" readonly />
+                  <el-input :value="staffProfile?.email || ''" readonly />
                 </el-form-item>
               </el-col>
               <el-col :span="8">
                 <el-form-item label="科室" label-width="80px">
-                  <el-input v-model="staffProfile.department" readonly />
+                  <el-input :value="staffProfile?.department || ''" readonly />
                 </el-form-item>
               </el-col>
               <!-- 第四行 -->
               <el-col :span="8">
                 <el-form-item label="婚姻状况" label-width="80px">
-                  <el-input v-model="staffProfile.maritalStatus" readonly />
+                  <el-input :value="staffProfile?.maritalStatus || ''" readonly />
                 </el-form-item>
               </el-col>
               <el-col :span="8">
                 <el-form-item label="通讯地址" label-width="80px">
-                  <el-input v-model="staffProfile.contactAddress" readonly />
+                  <el-input :value="staffProfile?.contactAddress || ''" readonly />
                 </el-form-item>
               </el-col>
               <el-col :span="8">
                 <el-form-item label="内部人员" label-width="80px">
-                  <el-input v-model="staffProfile.insider" readonly />
+                  <el-input :value="staffProfile?.insider || ''" readonly />
                 </el-form-item>
               </el-col>
             </el-row>
@@ -88,10 +89,12 @@
         </el-row>
       </div>
       <div style="display: flex; justify-content: center; margin-top: 20px">
-        <el-tooltip v-if="staffProfile" content="流程进行中" placement="top" effect="dark" :disabled="isEditButtonEnabled">
+        <el-tooltip v-if="staffProfile || isNewCreated" content="流程进行中" placement="top" effect="dark" :disabled="isEditButtonEnabled">
           <div>
             <!-- 外层 div，用于触发 tooltip -->
-            <el-button type="primary" :disabled="!isEditButtonEnabled" @click="changeInfo"> 申请修改 </el-button>
+            <el-button type="primary" :disabled="!isEditButtonEnabled" @click="changeInfo">
+              {{ isNewCreated ? '新建申请' : '申请修改' }}
+            </el-button>
           </div>
         </el-tooltip>
         <el-button v-if="staffProfile" v-show="!isEditButtonEnabled" style="margin-left: 20px" type="danger" @click="cancelChange"
@@ -136,12 +139,12 @@
             <!-- 第一行 -->
             <el-col :span="8">
               <el-form-item label="姓名" prop="name">
-                <el-input v-model="form.name" placeholder="请输入用户姓名" />
+                <el-input v-model="form.name" :disabled="!isNewCreated" placeholder="请输入用户姓名" />
               </el-form-item>
             </el-col>
             <el-col :span="8">
               <el-form-item label="性别" prop="sex">
-                <el-select v-model="form.sex" placeholder="请选择性别">
+                <el-select v-model="form.sex" :disabled="!isNewCreated" placeholder="请选择性别">
                   <el-option label="男" value="男" />
                   <el-option label="女" value="女" />
                 </el-select>
@@ -149,7 +152,14 @@
             </el-col>
             <el-col :span="8">
               <el-form-item label="国籍/地区" prop="region">
-                <RegionPicker v-model="form.region" required placeholder="请选择省/市/区" size="default" style="width: 100%" />
+                <RegionPicker
+                  v-model="form.region"
+                  required
+                  :disabled="!isNewCreated"
+                  placeholder="请选择省/市/区"
+                  size="default"
+                  style="width: 100%"
+                />
               </el-form-item>
             </el-col>
             <!--            <el-col :span="8">-->
@@ -160,19 +170,33 @@
             <!-- 第二行 -->
             <el-col :span="8">
               <el-form-item label="出生日期" prop="birthDay">
-                <el-date-picker v-model="form.birthDay" type="date" placeholder="请选择出生日期" format="YYYY-MM-DD" value-format="YYYY-MM-DD" />
+                <el-date-picker
+                  v-model="form.birthDay"
+                  type="date"
+                  :disabled="!isNewCreated"
+                  placeholder="请选择出生日期"
+                  format="YYYY-MM-DD"
+                  value-format="YYYY-MM-DD"
+                />
               </el-form-item>
             </el-col>
             <el-col :span="8">
               <el-form-item label="民族" prop="nationality">
-                <el-select v-model="form.nationality" placeholder="请选择民族">
-                  <el-option v-for="option in nationalityOptions" :key="option" :label="option" :value="option" />
+                <el-select v-model="form.nationality" :disabled="!isNewCreated" placeholder="请选择民族">
+                  <el-option v-for="option in nationalityOptions" :key="option"  :label="option" :value="option" />
                 </el-select>
               </el-form-item>
             </el-col>
             <el-col :span="8">
               <el-form-item label="籍贯" prop="nativePlace">
-                <RegionPicker v-model="form.nativePlace" required placeholder="请输入籍贯" size="default" style="width: 100%" />
+                <RegionPicker
+                  v-model="form.nativePlace"
+                  :disabled="!isNewCreated"
+                  required
+                  placeholder="请输入籍贯"
+                  size="default"
+                  style="width: 100%"
+                />
               </el-form-item>
             </el-col>
             <!--            <el-col :span="8">-->
@@ -276,6 +300,22 @@ import { startWorkFlow } from '@/api/workflow/task/index';
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 
 const staffProfile = ref<StaffProfileVO | null>(null);
+// const staffProfile = ref<StaffProfileVO>({
+//   name: '',
+//   sex: '',
+//   region: '',
+//   birthDay: '',
+//   nationality: '',
+//   nativePlace: '',
+//   phone: '',
+//   email: '',
+//   department: '',
+//   maritalStatus: '',
+//   contactAddress: '',
+//   insider: '',
+//   staffNumber: '',
+//   status: ''
+// });
 const buttonLoading = ref(false);
 const imageUrl = ref('');
 const loading = ref(true);
@@ -391,6 +431,8 @@ const data = reactive<PageData<StaffProfileForm, StaffProfileQuery>>({
     sex: [{ required: true, message: '性别不能为空', trigger: 'blur' }],
     region: [{ required: true, message: '国籍/地区不能为空', trigger: 'blur' }],
     birthDay: [{ required: true, message: '出生日期不能为空', trigger: 'blur' }],
+    nationality: [{ required: true, message: '民族不能为空', trigger: 'blur' }],
+    nativePlace: [{ required: true, message: '籍贯不能为空', trigger: 'blur' }],
     picture: [{ required: true, message: '照片不能为空', trigger: 'blur' }],
     phone: [
       {
@@ -406,6 +448,7 @@ const data = reactive<PageData<StaffProfileForm, StaffProfileQuery>>({
         trigger: 'blur'
       }
     ]
+
   }
 });
 
@@ -447,6 +490,8 @@ const flowCodeOptions = [
     label: '教工管理'
   }
 ];
+let isNewCreated = ref(false);
+let userRes = ref(null);
 const { queryParams, form, rules } = toRefs(data);
 
 /** 取消按钮 */
@@ -464,14 +509,20 @@ const reset = () => {
 /** 查询教工卡信息 */
 const getProfile = async () => {
   loading.value = true;
-  const userRes = await getUserProfile();
-  const { user } = userRes.data;
-  // form.value.userId = user.userId;
+  userRes.value = await getUserProfile();
+  console.log('getUserProfile:', userRes);
+  const { user } = userRes.value.data;
+  form.value.userId = user.userId;
+  console.log(form.value);
   const res = await getStaffProfile(user.userId);
-  res.data.birthDay = res.data.birthDay.slice(0, 10);
-  staffProfile.value = res.data;
-  const res2 = await getPhotoLink(staffProfile.value.picture);
-  imageUrl.value = res2.data[0].url;
+  if (res.data == null) {
+    isNewCreated.value = true;
+  } else {
+    res.data.birthDay = res.data.birthDay.slice(0, 10);
+    staffProfile.value = res.data;
+    const res2 = await getPhotoLink(staffProfile.value.picture);
+    imageUrl.value = res2.data[0].url;
+  }
 };
 
 const changeInfo = () => {
@@ -482,27 +533,37 @@ const changeInfo = () => {
   // form.value = staffProfile.value;
   //浅拷贝
   form.value = Object.assign({}, staffProfile.value);
+  console.log("userRes.value.data.user.userId:",userRes.value.data.user.userId)
+  form.value.userId = userRes.value.data.user.userId;
 };
 
 const isEditButtonEnabled = computed(() => {
-  return Number(staffProfile.value.status) === 6 || Number(staffProfile.value.status) === 0;
+  return isNewCreated || Number(staffProfile.value.status) === 6 || Number(staffProfile.value.status) === 0;
 });
 
 const submitForm = async () => {
   //提交表单信息
   staffProfileFormRef.value?.validate(async (valid: boolean) => {
+    console.log('submitForm1');
     if (valid) {
+      console.log('submitForm2');
       await submitFlowForm('submit');
     }
   });
 };
 
 const submitFlowForm = async (status: string) => {
+  console.log('submitFlowForm1');
   flowFormData = form.value;
   try {
     buttonLoading.value = true;
     let res: AxiosResponse<StaffProfileFlowVO>;
+    console.log('submitFlowForm2');
+    console.log(form.value);
+    console.log("userId:"+form.value.userId);
     res = await getStaffProfileFlowByUserId(form.value.userId);
+    console.log("res:",res);
+    console.log('submitFlowForm3');
     // if (res2.data != null) {
     //   flowFormData.id = res2.data.id;
     //   console.log('updateFlow');
@@ -511,6 +572,7 @@ const submitFlowForm = async (status: string) => {
     if (res.data == null) {
       console.log('addFlow');
       res = await addStaffProfileFlow(flowFormData);
+      flowFormData.id=res.data.id;
     }
     // flowFormData = res.data;
     console.log('hello');
