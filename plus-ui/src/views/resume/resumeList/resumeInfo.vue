@@ -24,105 +24,145 @@
             :disabled="isAllView"
             style="padding: 20px 50px"
           >
-            <el-descriptions :column="4" border label-position="left" class="descriptions-table" label-width="120px">
+            <el-descriptions :column="4" border label-position="left" class="descriptions-table" label-width="50px" >
               <!-- 姓名 -->
               <el-descriptions-item align="center">
                 <template #label><span style="color: red">*</span>姓名</template>
                 <el-form-item prop="name">
-                  <el-input v-model="basicInfo.name" placeholder="请填写姓名" />
+                  <el-input v-model="basicInfo.name" placeholder="请输入姓名"></el-input>
                 </el-form-item>
               </el-descriptions-item>
 
               <!-- 性别 -->
               <el-descriptions-item align="center">
-                <template #label><span style="color: red">*</span>性别</template>
+                <template #label>性别</template>
                 <el-form-item prop="gender">
-                  <el-select v-model="basicInfo.gender" placeholder="请选择性别">
-                    <el-option v-for="dict in sys_user_sex" :key="dict.value" :label="dict.label" :value="dict.value" />
+                  <el-select v-model="basicInfo.gender" filterable clearable placeholder="请选择性别">
+                    <el-option label="男" value="男" />
+                    <el-option label="女" value="女" />
                   </el-select>
                 </el-form-item>
               </el-descriptions-item>
 
-              <!-- 单位 -->
+              <!-- 国籍/地区 -->
               <el-descriptions-item align="center">
-                <template #label><span style="color: red">*</span>单位</template>
-                <el-form-item prop="organization">
-                  <el-input v-model="basicInfo.organization" placeholder="请填写单位" disabled />
+                <template #label>教工号</template>
+                <el-form-item prop="nationality">
+                  <el-input v-model="basicInfo.nationality" placeholder="请输入国籍/地区"></el-input>
                 </el-form-item>
               </el-descriptions-item>
 
-              <!-- 科室 -->
+              <!-- 出生日期 -->
               <el-descriptions-item align="center">
-                <template #label><span style="color: red">*</span>科室</template>
-                <el-form-item prop="department">
-                  <el-tree-select
-                    v-model="basicInfo.department"
-                    :data="treeData"
-                    placeholder="请选择科室"
-                    filterable
-                    style="width: 300px"
-                    disabled
-                    @node-click="handleSelect1"
-                  />
+                <template #label>出生日期</template>
+                <el-form-item prop="birthDate">
+                  <el-date-picker v-model="basicInfo.birthDate" type="date" placeholder="请选择出生日期" />
                 </el-form-item>
               </el-descriptions-item>
 
-              <!-- 职务 -->
-              <el-descriptions-item label="职务" align="center">
-                <el-form-item prop="position">
-                  <el-input v-model="basicInfo.position" placeholder="请填写职务" />
+              <!-- 籍贯 -->
+              <el-descriptions-item align="center">
+                <template #label>籍贯</template>
+                <el-form-item prop="nativePlace">
+                  <el-input v-model="basicInfo.nativePlace" placeholder="请输入籍贯" />
                 </el-form-item>
               </el-descriptions-item>
 
-              <!-- 职称 -->
-              <el-descriptions-item label="职称" align="center">
-                <el-form-item prop="title">
-                  <el-select v-model="basicInfo.title" placeholder="请填写职称" clearable>
-                    <el-option v-for="dict in resume_position_title" :key="dict.value" :label="dict.label" :value="dict.value" />
+              <!-- 身份证号/护照号 -->
+              <el-descriptions-item align="center">
+                <template #label>身份证/护照号</template>
+                <el-form-item prop="idNumber">
+                  <el-input v-model="basicInfo.idNumber" placeholder="请输入身份证号/护照号" />
+                </el-form-item>
+              </el-descriptions-item>
+
+              <!-- 民族 -->
+              <el-descriptions-item align="center">
+                <template #label>民族</template>
+                <el-form-item prop="ethnicity">
+                  <el-input v-model="basicInfo.ethnicity" placeholder="请输入民族" />
+                </el-form-item>
+              </el-descriptions-item>
+
+              <!-- 政治面貌 -->
+              <el-descriptions-item align="center">
+                <template #label>政治面貌</template>
+                <el-form-item prop="politicalStatus">
+                  <el-input v-model="basicInfo.politicalStatus" placeholder="请输入政治面貌" />
+                </el-form-item>
+              </el-descriptions-item>
+
+              <!-- 毕业院校 -->
+              <el-descriptions-item align="center">
+                <template #label>毕业院校</template>
+                <el-form-item prop="graduatedSchool">
+                  <el-input v-model="basicInfo.graduatedSchool" placeholder="请输入毕业院校" />
+                </el-form-item>
+              </el-descriptions-item>
+
+              <!-- 最高学历 -->
+              <el-descriptions-item align="center">
+                <template #label>最高学历</template>
+                <el-form-item prop="highestEducation">
+                  <el-select v-model="basicInfo.highestEducation" filterable clearable placeholder="请选择最高学历">
+                    <el-option label="高中" value="高中" />
+                    <el-option label="专科" value="专科" />
+                    <el-option label="本科" value="本科" />
+                    <el-option label="硕士" value="硕士" />
+                    <el-option label="博士" value="博士" />
                   </el-select>
                 </el-form-item>
               </el-descriptions-item>
 
-              <!-- 电话 -->
-              <el-descriptions-item label="手机号码" align="center">
-                <el-form-item prop="telephone">
-                  <el-input v-model="basicInfo.telephone" placeholder="请填写手机号码" />
+              <!-- 最高学位 -->
+              <el-descriptions-item align="center">
+                <template #label>最高学位</template>
+                <el-form-item prop="highestDegree">
+                  <el-select v-model="basicInfo.highestDegree" filterable clearable placeholder="请选择最高学位">
+                    <el-option label="学士" value="学士" />
+                    <el-option label="硕士" value="硕士" />
+                    <el-option label="博士" value="博士" />
+                  </el-select>
                 </el-form-item>
               </el-descriptions-item>
 
-              <!-- 邮箱 -->
-              <el-descriptions-item align="center" width="60">
-                <template #label> <span style="color: red">*</span>邮箱</template>
+              <!-- 最高学位所学专业 -->
+              <el-descriptions-item align="center">
+                <template #label>最高学位所学专业</template>
+                <el-form-item prop="major">
+                  <el-input v-model="basicInfo.major" placeholder="请输入最高学位所学专业" />
+                </el-form-item>
+              </el-descriptions-item>
+
+              <!-- 联系电话 -->
+              <el-descriptions-item align="center">
+                <template #label>联系电话</template>
+                <el-form-item prop="contactPhone">
+                  <el-input v-model="basicInfo.contactPhone" placeholder="请输入联系电话" />
+                </el-form-item>
+              </el-descriptions-item>
+
+              <!-- 常用邮箱 -->
+              <el-descriptions-item align="center">
+                <template #label>常用邮箱</template>
                 <el-form-item prop="email">
-                  <el-input v-model="basicInfo.email" placeholder="请填写邮箱" />
+                  <el-input v-model="basicInfo.email" placeholder="请输入常用邮箱" />
                 </el-form-item>
               </el-descriptions-item>
 
-              <!-- 出生年月 -->
-              <el-descriptions-item label="出生年月" align="center">
-                <el-form-item prop="birth">
-                  <el-date-picker v-model="basicInfo.birth" type="month" format="YYYY年MM月" value-format="YYYY年M月" placeholder="请选择出生年月" />
+              <!-- 所在科室 -->
+              <el-descriptions-item align="center">
+                <template #label>所在科室</template>
+                <el-form-item prop="department">
+                  <el-input v-model="basicInfo.department" placeholder="请输入所在科室" />
                 </el-form-item>
               </el-descriptions-item>
 
-              <!-- 研究方向 -->
-              <el-descriptions-item label="研究方向" width="80" align="center">
-                <el-form-item prop="researchDirection">
-                  <el-input v-model="basicInfo.researchDirection" type="textarea" :rows="3" style="width: 200px" placeholder="请填写研究方向" />
-                </el-form-item>
-              </el-descriptions-item>
-
-              <!-- 地址 -->
-              <el-descriptions-item label="地址" align="center" width="">
+              <!-- 通讯地址 -->
+              <el-descriptions-item align="center">
+                <template #label>通讯地址</template>
                 <el-form-item prop="address">
-                  <el-input v-model="basicInfo.address" type="textarea" :rows="3" style="width: 200px" placeholder="请填写地址" />
-                </el-form-item>
-              </el-descriptions-item>
-
-              <!-- 邮编 -->
-              <el-descriptions-item label="邮编" align="center">
-                <el-form-item prop="postcode">
-                  <el-input v-model="basicInfo.postcode" placeholder="请填写邮编" />
+                  <el-input v-model="basicInfo.address" placeholder="请输入通讯地址" />
                 </el-form-item>
               </el-descriptions-item>
 
@@ -170,24 +210,24 @@
               <el-descriptions-item> </el-descriptions-item>
               <el-descriptions-item> </el-descriptions-item>
 
-              <!-- 电子签名 -->
-              <el-descriptions-item align="center">
-                <template #label><span style="color: red">*</span>电子签名</template>
-                <el-form-item prop="signatureOssId">
-                  <el-image v-if="hasImage" :src="imageUrl" :fit="fit" :style="{ width: '200px', height: '100px' }" />
-                  <vueEsign v-if="!hasImage" :basic-info="basicInfo" @update-basic-info="handleUpdateBasicInfo" />
-                  <el-button v-if="hasImage" style="margin-left: 10px" @click="changeImage">修改</el-button>
-                  <vueEsign
-                    v-if="!isView"
-                    :basic-info="basicInfo"
-                    :is-view="isView"
-                    @update-basic-info="handleUpdateBasicInfo"
-                    @update-is-view="handleUpdateIsView"
-                  />
-                  <el-button v-if="!hasImage" type="primary" plain icon="Upload" @click="handleSimageN">上传签名</el-button>
-                  <el-button v-if="hasImage" type="primary" plain icon="Upload" @click="handleSimage">更换签名</el-button>
-                </el-form-item>
-              </el-descriptions-item>
+<!--              &lt;!&ndash; 电子签名 &ndash;&gt;-->
+<!--              <el-descriptions-item align="center">-->
+<!--                <template #label><span style="color: red">*</span>电子签名</template>-->
+<!--                <el-form-item prop="signatureOssId">-->
+<!--                  <el-image v-if="hasImage" :src="imageUrl" :fit="fit" :style="{ width: '200px', height: '100px' }" />-->
+<!--                  <vueEsign v-if="!hasImage" :basic-info="basicInfo" @update-basic-info="handleUpdateBasicInfo" />-->
+<!--                  <el-button v-if="hasImage" style="margin-left: 10px" @click="changeImage">修改</el-button>-->
+<!--                  <vueEsign-->
+<!--                    v-if="!isView"-->
+<!--                    :basic-info="basicInfo"-->
+<!--                    :is-view="isView"-->
+<!--                    @update-basic-info="handleUpdateBasicInfo"-->
+<!--                    @update-is-view="handleUpdateIsView"-->
+<!--                  />-->
+<!--                  <el-button v-if="!hasImage" type="primary" plain icon="Upload" @click="handleSimageN">上传签名</el-button>-->
+<!--                  <el-button v-if="hasImage" type="primary" plain icon="Upload" @click="handleSimage">更换签名</el-button>-->
+<!--                </el-form-item>-->
+<!--              </el-descriptions-item>-->
             </el-descriptions>
           </el-form>
         </el-collapse-item>
@@ -738,7 +778,7 @@ import { listByIds } from '@/api/system/oss';
 import { getUserProfile, updateUser } from '@/api/system/user/index';
 import { addResume, getResumeByUserId, updateResume } from '@/api/resume/resumeList/index';
 import resumeInfoApply from '@/views/resume/resumeList/components/resumeInfoApply.vue';
-import { formatDateFromBackend } from '@/utils/formatTime';
+// import { formatDateFromBackend } from '@/utils/formatTime';
 import { UserForm } from '@/api/system/user/types';
 import vueEsign from '@/views/resume/resumeList/vueEsign.vue';
 import { OssForm, OssQuery, OssVO } from '@/api/system/oss/types';
@@ -791,8 +831,9 @@ const { uploadDialog, handleOpenUpload, infoItemForm, resetDialog, handleFilePre
 
 // 使用 ResumeVO 作为表单的基础数据结构
 const basicInfo = reactive<ResumeVO>({
+  address: "", administrativePosition: "", birthDate: "", contactPhone: "", createBy: 0, createTime: "", createUser: "", delFlag: 0, ethnicity: "", extJson: undefined, graduatedSchool: "", hasTeacherCertificate: false, hasTeachingTitle: false, hasTrainingCertificate: false, highestDegree: "", highestEducation: "", id: 0, idNumber: "", major: "", modifyTime: "", modifyUser: "", nationality: "", nativePlace: "", politicalStatus: "", positionid: 0, postcode: "", professionalPosition: "", standby1: "", startDate: "", status: 0, teachingTitle: "", title: "", titleObtainedInfo: "", updateBy: 0, updateTime: "",
   userId: -1,
-  signatureOssId: '',
+  signatureOssId: 0,
   // gcpOssId: '',
   name: '',
   gender: '',
@@ -871,12 +912,12 @@ const basicInfo = reactive<ResumeVO>({
       state: '',
       ossId: ''
     }
-  ],
-  gcpOssId: 0
+  ]
+  // gcpOssId: 0
 });
 const userForm = reactive<UserForm>({
-  signatureOssId: undefined,
-  gcpOssId: undefined,
+  // signatureOssId: undefined,
+  // gcpOssId: undefined,
   userId: undefined,
   deptId: undefined,
   userName: '',
@@ -944,7 +985,7 @@ const rules = computed(() => {
       department: [{ required: true, message: '科室必填', trigger: 'blur' }],
       signatureOssId: [{ required: true, message: '电子签名必填', trigger: ['blur', 'change'] }],
       isGcp: [{ required: true, message: '是否有Gcp证书必填', trigger: ['blur', 'change'] }],
-      isGcpTrain: [{ required: true, message: '是否参加GCP知识培训必填', trigger: ['blur', 'change'] }],
+      // isGcpTrain: [{ required: true, message: '是否参加GCP知识培训必填', trigger: ['blur', 'change'] }],
       gcpTrainType: [{ required: true, message: 'GCP知识培训情况必填', trigger: ['blur', 'change'] }],
       email: [
         { required: true, message: '邮箱必填', trigger: 'blur' },
@@ -1396,8 +1437,8 @@ const getResumeInfoByUserId = async () => {
       gender: user.sex,
       email: user.email,
       telephone: user.phonenumber,
-      department: user.deptName,
-      organization: user.tenantName
+      department: user.deptName
+      // organization: user.tenantName
     });
 
     // 获取简历信息
@@ -1620,5 +1661,8 @@ onMounted(() => {
 
 .gcp-form::v-deep .el-form-item__label-wrap {
   margin-left: 0 !important;
+}
+.descriptions-table .el-descriptions__cell {
+  width: 23%; /* 因为 column 为 4，所以每列宽度为 25% */
 }
 </style>

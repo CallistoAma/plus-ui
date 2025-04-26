@@ -3,17 +3,17 @@
     <div class="tab" style="padding: 20px 20px; flex: 1">
       <el-form ref="selfEvaluationFormRef" :model="form" :rules="rules" label-width="200px">
         <el-form-item label="个人思想政治表现、立德树人情况" label-position="top" class="labelTab">
-          <el-input v-model="form.politicalAndEducation" type="textarea" placeholder="请输入个人思想政治表现、立德树人情况" :rows="4" />
+          <el-input v-model="form.politicalAndEducation" type="textarea" placeholder="请输入个人思想政治表现、立德树人情况" :rows="4" :disabled="isDisabled" />
         </el-form-item>
         <!--    自我评价-->
         <el-form-item label="学术专长及能力评价" label-position="top" class="labelTab">
-          <el-input v-model="form.academicExpertise" type="textarea" placeholder="请输入学术专长及能力评价" :rows="4" />
+          <el-input v-model="form.academicExpertise" type="textarea" placeholder="请输入学术专长及能力评价" :rows="4" :disabled="isDisabled" />
         </el-form-item>
         <el-form-item label="教学科研工作计划" label-position="top" class="labelTab">
-          <el-input v-model="form.researchPlan" type="textarea" placeholder="请输入教学科研工作计划" :rows="4" />
+          <el-input v-model="form.researchPlan" type="textarea" placeholder="请输入教学科研工作计划" :rows="4" :disabled="isDisabled" />
         </el-form-item>
         <el-form-item label="预期目标" label-position="top" class="labelTab">
-          <el-input v-model="form.expectedGoals" type="textarea" placeholder="请输入预期目标" :rows="4" />
+          <el-input v-model="form.expectedGoals" type="textarea" placeholder="请输入预期目标" :rows="4" :disabled="isDisabled" />
         </el-form-item>
       </el-form>
       <el-row style="display: flex; justify-content: flex-end">
@@ -39,6 +39,7 @@ const ids = ref<Array<string | number>>([]);
 const single = ref(true);
 const multiple = ref(true);
 const total = ref(0);
+const isDisabled = ref(true); // 设置为 true 表示表单不可更改
 
 const queryFormRef = ref<ElFormInstance>();
 const tenantFormRef = ref<ElFormInstance>();

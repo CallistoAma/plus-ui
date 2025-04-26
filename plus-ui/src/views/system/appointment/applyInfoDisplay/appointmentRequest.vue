@@ -35,9 +35,25 @@
       </el-row>
     </div>
     <div class="w-1/4">
-      <el-card> test </el-card>
       <el-card>
-        <el-input v-model="form.positionName" type="textarea" placeholder="请输入评审意见" :rows="4" />
+        <el-timeline style="max-width: 600px">
+          <el-timeline-item v-for="(item, index) in reversedHistoryList" :key="index" :timestamp="item.createTime" placement="top">
+            <el-card>
+              节 点 ： <el-tag type="success">{{ item.nodeName }}</el-tag>
+              <p>
+                办理人：
+                <template v-if="item.approveName">
+                  <el-tag v-for="(name, tagIndex) in item.approveName.split(',')" :key="tagIndex" type="success">{{ name }}</el-tag>
+                </template>
+                <template v-else> <el-tag type="success">无</el-tag></template>
+              </p>
+              <p>状 态 ：<el-tag :type="getStatusTagType(item.flowStatus)">{{ getStatusText(item.flowStatus) }}</el-tag></p>
+            </el-card>
+          </el-timeline-item>
+        </el-timeline>
+      </el-card>
+      <el-card>
+<!--        <el-input v-model="form.positionName" type="textarea" placeholder="请输入评审意见" :rows="4" />-->
         <el-button v-if="approvalButtonShow" :loading="buttonLoading" type="primary" @click="approvalVerifyOpen">审批</el-button>
         <submitVerify ref="submitVerifyRef" :task-variables="taskVariables" @submit-callback="submitCallback" />
         <approvalRecord ref="approvalRecordRef" />
@@ -68,6 +84,7 @@ const applyData = ref({});
 const queryFormRef = ref<ElFormInstance>();
 const tenantFormRef = ref<ElFormInstance>();
 const taskVariables = ref<Record<string, any>>({});
+const { wf_task_status } = toRefs<any>(proxy?.useDict('wf_task_status'));
 
 const dialog = reactive<{ visible: boolean; title: string }>({
   visible: false,
@@ -112,6 +129,9 @@ import { Reading } from '@element-plus/icons-vue';
 import { UserInfoAuthVo, UserInfoAuthQuery, UserInfoAuditForm } from '@/api/resume/apply/types';
 import ApprovalRecord from '@/components/Process/approvalRecord.vue';
 import SubmitVerify from '@/components/Process/submitVerify.vue';
+import { getUserApply } from "@/api/resume/apply";
+import { flowImage } from "@/api/workflow/instance";
+import { listByIds } from "@/api/system/oss";
 const submitCallback = async () => {
   await proxy.$tab.closePage(proxy.$route);
   proxy.$router.go(-1);
@@ -142,7 +162,7 @@ const data2 = reactive<PageData<UserInfoAuthVo, UserInfoAuthQuery>>({
 const { formData } = toRefs(data2);
 
 // 定义当前激活的标签页
-const activeTab = ref('promise');
+const activeTab = ref('tab1');
 
 // 根据激活的标签页返回对应的组件
 const getComponent = (tab) => {
@@ -190,8 +210,41 @@ onMounted(() => {
   console.log('appointmentRequest' + route.query.appointmentId);
   getInfo();
   getApplyInfo();
+  nextTick(async () => {
+    routeParams.value = proxy.$route.query;
+    reset();
+    loading.value = false;
+    init(routeParams.value.id);
+    if (routeParams.value.type === 'update' || routeParams.value.type === 'view' || routeParams.value.type === 'approval') {
+      getAuditInfo();
+    }
+  });
 });
+const getStatusTagType = (status) => {
+  switch (status) {
+    case 'pass':
+      return 'primary';
+    case 'waiting':
+      return 'warning';
+    case 'refuse':
+      return 'danger';
+    default:
+      return 'info';
+  }
+};
 
+const getStatusText = (status) => {
+  switch (status) {
+    case 'pass':
+      return '通过';
+    case 'waiting':
+      return '审核中';
+    case 'refuse':
+      return '未通过';
+    default:
+      return status;
+  }
+};
 const handleReceivedData = (data) => {
   console.log('接收到子组件的数据:', data);
   if (data.index === 1) {
@@ -206,7 +259,38 @@ const handleReceivedData = (data) => {
     form.value.applicantCommitmentId = data.id;
   }
 };
-
+const historyList = ref<Array<any>>([]);
+const tabActiveName = ref('image');
+const imgUrl = ref('');
+const getIds = async (ids: string | number) => {
+  const res = await listByIds(ids);
+  return res;
+};
+const reversedHistoryList = computed(() => [...historyList.value].reverse());
+//初始化查询审批记录
+const init = async (businessId: string | number) => {
+  loading.value = true;
+  tabActiveName.value = 'image';
+  historyList.value = [];
+  flowImage(businessId).then((resp) => {
+    if (resp.data) {
+      historyList.value = resp.data.list;
+      imgUrl.value = 'data:image/gif;base64,' + resp.data.image;
+      if (historyList.value.length > 0) {
+        historyList.value.forEach((item) => {
+          if (item.ext) {
+            getIds(item.ext).then((res) => {
+              item.attachmentList = res.data;
+            });
+          } else {
+            item.attachmentList = [];
+          }
+        });
+      }
+      loading.value = false;
+    }
+  });
+};
 const routeParams = ref<Record<string, any>>({});
 const submitVerifyRef = ref<InstanceType<typeof SubmitVerify>>();
 const checkInfoItemState = (list) => {
@@ -261,7 +345,7 @@ const approvalVerifyOpen = async () => {
     proxy?.$modal.msgError('请完成信息的认证操作');
     return;
   }
-  let taskId = '1913864929940549637';
+  let taskId = routeParams.value.taskId;
   if (!checkInfoItemStateIsExist()) {
     console.log('调用驳回！！！！！');
     submitVerifyRef.value.openBackDialog(taskId);
@@ -269,22 +353,26 @@ const approvalVerifyOpen = async () => {
   }
   submitVerifyRef.value.openDialog(taskId);
 };
+const getAuditInfo = () => {
+  loading.value = true;
+  buttonLoading.value = false;
+  nextTick(async () => {
+    const res = await getUserApply(routeParams.value.id);
+    // const res = await getUserApply('1913984384687345666');
+    console.log('getUserApply->', res);
+    Object.assign(formData.value, res.data);
+    loading.value = false;
+    buttonLoading.value = false;
+  });
+};
 
 //校验审批按钮是否显示
 const approvalButtonShow = computed(() => {
-  return true;
-  return routeParams.value.type === 'approval' && formData.value.status && formData.value.status === 'waiting';
+  // return true;
+  // return routeParams.value.type === 'approval' && formData.value.status && formData.value.status === 'waiting';
+  return routeParams.value.type === 'approval';
 });
-onMounted(() => {
-  // nextTick(async () => {
-  //   routeParams.value = proxy.$route.query;
-  //   reset();
-  //   loading.value = false;
-  //   if (routeParams.value.type === 'update' || routeParams.value.type === 'view' || routeParams.value.type === 'approval') {
-  //     getInfo();
-  //   }
-  // });
-});
+
 </script>
 
 <style scoped>

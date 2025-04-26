@@ -103,7 +103,11 @@ import Tab1 from './achievement.vue';
 import Tab2 from './teaching.vue';
 import promise from './promise.vue';
 import selfAppraise from './selfAppraise.vue';
-import { addAppointmentTableData } from '@/api/appointmentRequest';
+import {
+  addAppointmentTableData,
+  getAppointmentTableDetail,
+  updateAppointmentTableData
+} from "@/api/appointmentRequest";
 import { Reading } from '@element-plus/icons-vue';
 import { AxiosResponse } from 'axios/index';
 import { AppointmentFlowForm, AppointmentFlowQuery, AppointmentFlowVO } from '@/api/workflow/appointmentFlow/types';
@@ -185,8 +189,9 @@ onMounted(() => {
 
 const handleSyncSubmit = async () => {
   const res = await addAppointmentTableData(form.value);
-  submitFlowForm('submit', 12);
-  proxy?.$modal.msgSuccess('操作成功');
+  const res2 = await getAppointmentTableDetail(res.data);
+  form.value = res2.data;
+  submitFlowForm('submit', res.data);
   dialog.visible = false;
   // 是否要跳转到列表页
 };
@@ -220,7 +225,7 @@ const submitFlowForm = async (status: string, appointmentId: number) => {
     flowFormData.startDate = '2021-01-02';
     flowFormData.endDate = '2021-01-03';
     flowFormData.appointmentFlowDays = appointmentId;
-    flowFormData.appointmentFlowType = '1';
+    flowFormData.appointmentFlowType = String(appointmentId);
     buttonLoading.value = true;
     let res: AxiosResponse<AppointmentFlowVO>;
     if (flowFormData.id) {
@@ -242,6 +247,7 @@ const submitFlowForm = async (status: string, appointmentId: number) => {
   } finally {
     buttonLoading.value = false;
   }
+  proxy?.$modal.msgSuccess('操作成功');
 };
 const submitFormData = ref<StartProcessBo>({
   businessId: '',
@@ -263,6 +269,9 @@ const handleStartWorkFlow = async (data: AppointmentFlowForm) => {
     };
     submitFormData.value.variables = taskVariables.value;
     const resp = await startWorkFlow(submitFormData.value);
+    form.value.standby2 = String(data.id);
+    // 更新standby2
+    const result = updateAppointmentTableData(form.value);
     buttonLoading.value = false;
     submitVerifyRef.value.openDialog(resp.data.taskId);
   } finally {

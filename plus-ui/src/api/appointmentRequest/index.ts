@@ -24,12 +24,12 @@ export function listAppointmentTableByPostionId(id: string | number): AxiosPromi
   });
 }
 
-export const getAppointmentTableDetail = (id: string | number): AxiosPromise<AppointmentTableVO> =>  {
+export const getAppointmentTableDetail = (id: string | number): AxiosPromise<AppointmentTableVO> => {
   return request({
     url: '/appointment/appointmentTable/' + id,
     method: 'get'
   });
-}
+};
 
 export const addAppointmentTableData = (data: AppointmentTableVO) => {
   return request({
@@ -37,7 +37,7 @@ export const addAppointmentTableData = (data: AppointmentTableVO) => {
     method: 'post',
     data: data
   });
-}
+};
 
 export const updateAppointmentTableData = (data: AppointmentTableVO) => {
   return request({
@@ -45,8 +45,7 @@ export const updateAppointmentTableData = (data: AppointmentTableVO) => {
     method: 'put',
     data: data
   });
-}
-
+};
 
 export function delAppointmentTableData(ids: any): AxiosPromise<any> {
   return request({

@@ -1,12 +1,12 @@
 import request from '@/utils/request';
 import { AxiosPromise } from 'axios';
-import {PersonInfoQuery, PersonInfoVO} from '@/api/appointmentRequest/personInfo/types';
+import { PersonInfoQuery, PersonInfoVO} from '@/api/appointmentRequest/personInfo/types';
 
 export function listPersonInfo(query: PersonInfoQuery): AxiosPromise<any> {
   return request({
     url: `/appointment/personinfo/list`,
     method: 'get',
-    params: query,
+    params: query
   });
 }
 

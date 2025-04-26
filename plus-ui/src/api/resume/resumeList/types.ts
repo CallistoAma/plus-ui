@@ -1,20 +1,53 @@
 export interface ResumeVO {
-  id?: number;
-  userId: number; // ID，必须
-  signatureOssId: number | string; //电子签名文件id
-  gcpOssId: number; //GCP文件id
-  name: string; // 姓名，必须
-  gender: string; //性别，必须
-  organization: string; // 单位，必须
-  department: string; // 科室，必须
-  position?: string; // 职务，非必须
-  telephone?: string; // 电话，非必须
-  email: string; // 邮箱，必须
-  birth?: string; // 出生年月，非必须
-  researchDirection?: string; // 研究方向，非必须
+  id: number;
+  userId: number;
+  positionid: number;
+  name: string;
+  gender: string;
+  nationality: string;
+  birthDate: string | null;
+  birth: string | null;
+  nativePlace: string;
+  idNumber: string;
+  ethnicity: string;
+  politicalStatus: string;
+  graduatedSchool: string;
+  highestEducation: string;
+  highestDegree: string;
+  major: string;
+  contactPhone: string;
+  telephone: string;
+  email: string;
+  department: string;
+  organization: string;
+  position: string;
+  address: string;
+  postcode: string;
+  administrativePosition: string;
+  professionalPosition: string;
+  startDate: string | null;
+  hasTeachingTitle: boolean;
+  teachingTitle: string;
+  title: string;
+  titleObtainedInfo: string;
+  hasTeacherCertificate: boolean;
+  hasTrainingCertificate: boolean;
+  status: number;
+  extJson: any;
+  standby1: string;
+  createBy: number;
+  createUser: string;
+  createTime: string;
+  updateBy: number;
+  modifyUser: string;
+  updateTime: string;
+  modifyTime: string;
+  delFlag: number;
+  signatureOssId: number;
   isGcp: number | string; //是否有GCP证书，必须
   isGcpTrain?: string; //参加GCP知识培训
   gcpTrainType?: string; //GCP培训情况
+  researchDirection?: string;
   eduExperienceList: EduExperienceVo[]; // 教育经历列表，必须
   workExperienceList: WorkExperienceVo[]; // 工作经历列表，必须
   clinicalExperienceList?: ClinicalExperienceVo[]; //临床研究经历，非必须

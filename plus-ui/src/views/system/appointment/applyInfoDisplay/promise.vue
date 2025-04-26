@@ -3,16 +3,16 @@
     <div class="tab" style="padding: 20px 20px; flex: 1">
       <el-form ref="commitmentFormRef" :model="form" :rules="rules" label-width="220px">
         <el-form-item label="申请人" prop="applicant" label-position="top" class="labelTab">
-          <el-input v-model="form.applicant" placeholder="请输入申请人姓名" />
+          <el-input v-model="form.applicant" placeholder="请输入申请人姓名" :disabled="isDisabled" />
         </el-form-item>
         <el-form-item label="应聘职称" prop="appliedTitle" label-position="top" class="labelTab">
-          <el-input v-model="form.appliedTitle" placeholder="请输入应聘职称" />
+          <el-input v-model="form.appliedTitle" placeholder="请输入应聘职称" :disabled="isDisabled" />
         </el-form-item>
         <el-form-item label="应聘学科" prop="appliedSubject" label-position="top" class="labelTab">
-          <el-input v-model="form.appliedSubject" placeholder="请输入应聘学科" />
+          <el-input v-model="form.appliedSubject" placeholder="请输入应聘学科" :disabled="isDisabled" />
         </el-form-item>
         <el-form-item label="如无法符合应聘职称的要求，能否接受职称低聘" prop="canAcceptLowerTitle" label-position="top" class="labelTab">
-          <el-radio-group v-model="form.canAcceptLowerTitle">
+          <el-radio-group v-model="form.canAcceptLowerTitle" :disabled="isDisabled">
             <el-radio :label="true">能</el-radio>
             <el-radio :label="false">不能</el-radio>
           </el-radio-group>
@@ -23,10 +23,10 @@
           </p>
         </el-form-item>
         <el-form-item label="申请人签字" prop="applicantSignature" label-position="top" class="labelTab">
-          <el-input v-model="form.applicantSignature" placeholder="请输入申请人签字" />
+          <el-input v-model="form.applicantSignature" placeholder="请输入申请人签字" :disabled="isDisabled" />
         </el-form-item>
         <el-form-item label="申请时间" prop="applicationDate" label-position="top" class="labelTab">
-          <el-date-picker v-model="form.applicationDate" type="date" placeholder="请选择申请时间" />
+          <el-date-picker v-model="form.applicationDate" type="date" placeholder="请选择申请时间" :disabled="isDisabled" />
         </el-form-item>
       </el-form>
     </div>
@@ -41,7 +41,9 @@ import { ref } from 'vue';
 import { addPromiseData, listPromise } from '@/api/appointmentRequest/promise';
 import moment from 'moment';
 import { PromiseVO, PromiseQuery, PromiseForm } from '@/api/appointmentRequest/promise/types';
+import { AppointmentTableVO } from "@/api/appointmentRequest/types";
 const personalInfoFormRef = ref(null);
+const isDisabled = ref(true); // 设置为 true 表示表单不可更改
 
 const rulestetst = ref({
   name: [{ required: true, message: '请输入姓名', trigger: 'blur' }]
@@ -116,7 +118,19 @@ const handleSyncPromise = async (row: PromiseVO) => {
   await getList();
   sendDataToParent(id);
 };
+const props = defineProps({
+  formData: {
+    type: Object as () => AppointmentTableVO,
+    required: false
+  },
+  applyData: {
+    type: Object,
+    required: false
+  }
+});
 onMounted(() => {
+  console.log('rttt', props.applyData.promise);
+  form.value = props.applyData.promise;
   // getList();
 });
 const emits = defineEmits(['sendData']);

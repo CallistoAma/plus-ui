@@ -147,6 +147,10 @@ import { useRoute } from 'vue-router';
 import { listAppointmentTable, listAppointmentTableByPostionId } from '@/api/appointmentRequest';
 import { AppointmentForm, AppointmentQuery, AppointmentVO } from '@/api/system/appointment/types';
 import router from '@/router';
+import { getTask } from "@/api/workflow/task";
+import { getAppointmentFlow } from "@/api/workflow/appointmentFlow";
+import { RouterJumpVo2 } from "@/api/workflow/workflowCommon/types";
+import workflowCommon from "@/api/workflow/workflowCommon";
 const { proxy } = getCurrentInstance() as any;
 const route = useRoute();
 
@@ -200,12 +204,15 @@ const data = reactive<PageData<appointmentTableForm, appointmentTableQuery>>({
 const { queryParams, form, rules } = toRefs(data);
 
 const handleSyncAppointment = async (row?: AppointmentTableVO) => {
-  router.push({
-    path: `/system/appointment/applyInfoDisplay/appointmentRequest/index`,
-    query: {
-      appointmentId: row.appointmentId
-    }
+  const routerJumpVo = reactive<RouterJumpVo2>({
+    businessId: row.standby2,
+    taskId: '',
+    type: 'view',
+    formCustom: '',
+    formPath: '',
+    appointmentId: String(row.appointmentId)
   });
+  workflowCommon.routerJump2(routerJumpVo, proxy);
 };
 const getList = async () => {
   loading.value = true;

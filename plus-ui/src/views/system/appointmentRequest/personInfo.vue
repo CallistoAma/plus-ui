@@ -39,13 +39,7 @@
           <!--          </el-col>-->
           <el-col :span="8">
             <el-form-item label="籍贯" prop="nativePlace">
-              <RegionPicker
-                v-model="form.nativePlace"
-                required
-                placeholder="请选择省/市/区"
-                size="default"
-                style="width: 100%"
-              />
+              <RegionPicker v-model="form.nativePlace" required placeholder="请选择省/市/区" size="default" style="width: 100%" />
             </el-form-item>
           </el-col>
 
@@ -67,9 +61,9 @@
           <el-col :span="8">
             <el-form-item label="政治面貌" prop="politicalStatus">
               <el-select v-model="form.politicalStatus" placeholder="请输入政治面貌">
-                <el-option label="党员" value="党员"/>
-                <el-option label="共青团员" value="共青团员"/>
-                <el-option label="群众" value="群众"/>
+                <el-option label="党员" value="党员" />
+                <el-option label="共青团员" value="共青团员" />
+                <el-option label="群众" value="群众" />
               </el-select>
             </el-form-item>
           </el-col>
@@ -183,6 +177,265 @@
             <el-input v-model="form.titleObtainedInfo" placeholder="请输入现教学职称取得时间及学校" />
           </el-form-item>
         </template>
+        <el-collapse v-model="activeNames" @change="handleChange">
+          <el-collapse-item name="2">
+            <template #title>
+              <b style="font-size: 18px">教育经历</b>
+            </template>
+            <el-form ref="eduForm" :model="basicInfo.eduExperienceList" :disabled="isAllView" :rules="rules" label-width="auto" style="margin: 10px">
+              <el-row v-for="(edu, index) in basicInfo.eduExperienceList" :key="index" align="middle" class="mb-2">
+                <el-col :span="4">
+                  <el-form-item label="开始时间" :prop="`[${index}].beginDate`">
+                    <el-date-picker
+                      v-model="edu.beginDate"
+                      type="month"
+                      placeholder="选择月份"
+                      format="YYYY年MM月"
+                      value-format="YYYY年M月"
+                      :disabled="userInfoAuthStatusMap[edu.uid]?.disable"
+                      @change="(value) => handleStartDateChange(value, 'eduExperienceList', index)"
+                    />
+                  </el-form-item>
+                </el-col>
+                <el-col :span="4">
+                  <el-form-item label="结束时间" :prop="`[${index}].endDate`">
+                    <el-date-picker
+                      v-model="edu.endDate"
+                      type="month"
+                      format="YYYY年MM月"
+                      value-format="YYYY年M月"
+                      :disabled-date="(time) => disabledDate(time, 'eduExperienceList', index)"
+                      placeholder="选择月份"
+                      :disabled="userInfoAuthStatusMap[edu.uid]?.disable"
+                    />
+                  </el-form-item>
+                </el-col>
+                <el-col :span="4">
+                  <el-form-item label="学校" :prop="`[${index}].school`">
+                    <el-input v-model="edu.school" placeholder="请填写学校" :disabled="userInfoAuthStatusMap[edu.uid]?.disable" />
+                  </el-form-item>
+                </el-col>
+                <el-col :span="4">
+                  <el-form-item label="学位" :prop="`[${index}].degree`">
+                    <el-select v-model="edu.degree" placeholder="请选择学位" clearable :disabled="userInfoAuthStatusMap[edu.uid]?.disable">
+                      <el-option v-for="dict in resume_degee" :key="dict.value" :label="dict.label" :value="dict.value" />
+                    </el-select>
+                  </el-form-item>
+                </el-col>
+                <el-col :span="4">
+                  <el-form-item label="导师" :prop="`[${index}].mentor`">
+                    <el-input v-model="edu.mentor" placeholder="请填写导师" :disabled="userInfoAuthStatusMap[edu.uid]?.disable" />
+                  </el-form-item>
+                </el-col>
+                <el-col :span="2">
+                  <el-form-item style="margin-bottom: 0">
+                    <fileItem
+                      :show-upload="!userInfoAuthStatusMap[edu.uid]?.disable"
+                      :oss-id="edu.ossId"
+                      :list="basicInfo.eduExperienceList"
+                      :list-name="'eduExperienceList'"
+                      :index="index"
+                      @on-open="handleOpenUpload"
+                      @on-view="handleFilePreview"
+                    />
+                  </el-form-item>
+                </el-col>
+                <el-col :span="1">
+                  <el-form-item>
+                    <el-button type="primary" icon="el-icon-plus" @click="addEduExperienceAtIndex(index)"></el-button>
+                  </el-form-item>
+                </el-col>
+                <el-col :span="1">
+                  <el-form-item>
+                    <el-button
+                      v-if="!userInfoAuthStatusMap[edu.uid]?.disable"
+                      type="danger"
+                      icon="el-icon-delete"
+                      :disabled="userInfoAuthStatusMap[edu.uid]?.disable"
+                      @click="removeEduExperience(index)"
+                    ></el-button>
+                  </el-form-item>
+                </el-col>
+                <resumeInfoAuthStatus v-if="userInfoAuthStatusMap[edu.uid]" :is-auth="isAuth" :data="userInfoAuthStatusMap[edu.uid]" />
+              </el-row>
+            </el-form>
+          </el-collapse-item>
+
+          <!-- 工作经历 -->
+          <el-collapse-item name="3">
+            <template #title>
+              <b style="font-size: 18px">工作经历</b>
+            </template>
+            <el-form
+              ref="workForm"
+              :model="basicInfo.workExperienceList"
+              :disabled="isAllView"
+              :rules="rules"
+              label-width="auto"
+              style="margin: 10px"
+            >
+              <el-row v-for="(work, index) in basicInfo.workExperienceList" :key="index" align="middle" class="mb-2">
+                <el-col :span="4">
+                  <el-form-item label="开始时间" :prop="`[${index}].beginDate`">
+                    <el-date-picker
+                      v-model="work.beginDate"
+                      type="month"
+                      format="YYYY年MM月"
+                      value-format="YYYY年M月"
+                      placeholder="选择月份"
+                      :disabled="userInfoAuthStatusMap[work.uid]?.disable"
+                      @change="(value) => handleStartDateChange(value, 'workExperienceList', index)"
+                    />
+                  </el-form-item>
+                </el-col>
+                <el-col :span="4">
+                  <el-form-item label="结束时间" :prop="`[${index}].endDate`">
+                    <el-date-picker
+                      v-model="work.endDate"
+                      type="month"
+                      format="YYYY年MM月"
+                      value-format="YYYY年M月"
+                      :disabled-date="(time) => disabledDate(time, 'workExperienceList', index)"
+                      placeholder="选择月份"
+                      :disabled="userInfoAuthStatusMap[work.uid]?.disable"
+                    />
+                  </el-form-item>
+                </el-col>
+                <el-col :span="4">
+                  <el-form-item label="单位" :prop="`[${index}].organization`">
+                    <el-input v-model="work.organization" placeholder="请填写单位" :disabled="userInfoAuthStatusMap[work.uid]?.disable" />
+                  </el-form-item>
+                </el-col>
+                <el-col :span="4">
+                  <el-form-item label="科室" :prop="`[${index}].department`">
+                    <el-input v-model="work.department" placeholder="请填写科室" :disabled="userInfoAuthStatusMap[work.uid]?.disable" />
+                  </el-form-item>
+                </el-col>
+                <el-col :span="4">
+                  <el-form-item label="职务" :prop="`[${index}].position`">
+                    <el-input v-model="work.position" placeholder="请填写职务" :disabled="userInfoAuthStatusMap[work.uid]?.disable" />
+                  </el-form-item>
+                </el-col>
+                <el-col :span="2">
+                  <el-form-item style="margin-bottom: 0">
+                    <fileItem
+                      :show-upload="!userInfoAuthStatusMap[work.uid]?.disable"
+                      :oss-id="work.ossId"
+                      :list="basicInfo.workExperienceList"
+                      :list-name="'workExperienceList'"
+                      :index="index"
+                      @on-open="handleOpenUpload"
+                      @on-view="handleFilePreview"
+                    />
+                  </el-form-item>
+                </el-col>
+                <el-col :span="1">
+                  <el-form-item>
+                    <el-button type="primary" icon="el-icon-plus" @click="addWorkExperienceAtIndex(index)"></el-button>
+                  </el-form-item>
+                </el-col>
+                <el-col :span="1">
+                  <el-form-item>
+                    <el-button
+                      v-if="!userInfoAuthStatusMap[work.uid]?.disable"
+                      type="danger"
+                      icon="el-icon-delete"
+                      :disabled="userInfoAuthStatusMap[work.uid]?.disable"
+                      @click="removeWorkExperience(index)"
+                    ></el-button>
+                  </el-form-item>
+                </el-col>
+                <!-- 显示认证信息 -->
+                <resumeInfoAuthStatus v-if="userInfoAuthStatusMap[work.uid]" :is-auth="isAuth" :data="userInfoAuthStatusMap[work.uid]" />
+              </el-row>
+            </el-form>
+          </el-collapse-item>
+
+          <!-- 临床研究经历 -->
+          <el-collapse-item name="4">
+            <template #title>
+              <b style="font-size: 18px">临床研究经历</b>
+            </template>
+            <el-form
+              ref="clinicalForm"
+              :model="basicInfo.clinicalExperienceList"
+              label-width="auto"
+              :rules="clinicalRules"
+              :disabled="isAllView"
+              style="margin: 10px"
+            >
+              <el-row v-for="(clinical, index) in basicInfo.clinicalExperienceList" :key="index" align="middle" class="mb-2">
+                <el-col :span="4">
+                  <el-form-item label="开始时间" :prop="`[${index}].beginDate`">
+                    <el-date-picker
+                      v-model="clinical.beginDate"
+                      type="month"
+                      format="YYYY年MM月"
+                      value-format="YYYY年M月"
+                      placeholder="选择月份"
+                      :disabled="userInfoAuthStatusMap[clinical.uid]?.disable"
+                      @change="(value) => handleStartDateChange(value, 'clinicalExperienceList', index)"
+                    />
+                  </el-form-item>
+                </el-col>
+                <el-col :span="4">
+                  <el-form-item label="结束时间" :prop="`[${index}].endDate`">
+                    <el-date-picker
+                      v-model="clinical.endDate"
+                      type="month"
+                      format="YYYY年MM月"
+                      value-format="YYYY年M月"
+                      :disabled-date="(time) => disabledDate(time, 'clinicalExperienceList', index)"
+                      placeholder="选择月份"
+                      :disabled="userInfoAuthStatusMap[clinical.uid]?.disable"
+                    />
+                  </el-form-item>
+                </el-col>
+                <el-col :span="4">
+                  <el-form-item label="单位" :prop="`[${index}].organization`">
+                    <el-input v-model="clinical.organization" placeholder="请填写单位" :disabled="userInfoAuthStatusMap[clinical.uid]?.disable" />
+                  </el-form-item>
+                </el-col>
+                <el-col :span="8">
+                  <el-form-item label="项目名称" :prop="`[${index}].projectName`">
+                    <el-input v-model="clinical.projectName" placeholder="请填写项目名称" :disabled="userInfoAuthStatusMap[clinical.uid]?.disable" />
+                  </el-form-item>
+                </el-col>
+                <el-col :span="2">
+                  <el-form-item style="margin-bottom: 0">
+                    <fileItem
+                      :show-upload="!userInfoAuthStatusMap[clinical.uid]?.disable"
+                      :oss-id="clinical.ossId"
+                      :list="basicInfo.clinicalExperienceList"
+                      :list-name="'clinicalExperienceList'"
+                      :index="index"
+                      @on-open="handleOpenUpload"
+                      @on-view="handleFilePreview"
+                    />
+                  </el-form-item>
+                </el-col>
+                <el-col :span="1">
+                  <el-form-item>
+                    <el-button type="primary" icon="el-icon-plus" @click="addClinicalAtIndex(index)"></el-button>
+                  </el-form-item>
+                </el-col>
+                <el-col :span="1">
+                  <el-form-item>
+                    <el-button
+                      v-if="!userInfoAuthStatusMap[clinical.uid]?.disable"
+                      type="danger"
+                      icon="el-icon-delete"
+                      :disabled="userInfoAuthStatusMap[clinical.uid]?.disable"
+                      @click="removeClinical(index)"
+                    ></el-button>
+                  </el-form-item>
+                </el-col>
+                <!-- 显示认证信息 -->
+                <resumeInfoAuthStatus v-if="userInfoAuthStatusMap[clinical.uid]" :is-auth="isAuth" :data="userInfoAuthStatusMap[clinical.uid]" />
+              </el-row>
+            </el-form>
+          </el-collapse-item>
+        </el-collapse>
       </el-form>
       <el-row style="display: flex; justify-content: flex-end">
         <el-button type="primary" @click="handleSyncPersonInfo">保存</el-button>
@@ -192,12 +445,12 @@
 </template>
 
 <script setup name="AppointRequest" lang="ts">
-import { ref } from 'vue';
+import { reactive, ref } from 'vue';
 import { addPersonInfoData, listPersonInfo } from '@/api/appointmentRequest/personInfo';
 import { PersonInfoVO, PersonInfoQuery, PersonInfoForm } from '@/api/appointmentRequest/personInfo/types';
 import router from '@/router';
 import { listTenant } from '@/api/system/tenant';
-import RegionPicker from "@/components/RegionPicker/RegionPicker.vue";
+import RegionPicker from '@/components/RegionPicker/RegionPicker.vue';
 const personalInfoFormRef = ref(null);
 
 const rulestetst = ref({
@@ -220,12 +473,62 @@ const total = ref(0);
 const queryFormRef = ref<ElFormInstance>();
 const tenantFormRef = ref<ElFormInstance>();
 const nationalityOptions = [
-  "汉族", "蒙古族", "回族", "藏族", "维吾尔族", "苗族", "彝族", "壮族", "布依族", "朝鲜族",
-  "满族", "侗族", "瑶族", "白族", "土家族", "哈尼族", "哈萨克族", "傣族", "黎族", "傈僳族",
-  "佤族", "畲族", "高山族", "拉祜族", "水族", "东乡族", "纳西族", "景颇族", "柯尔克孜族", "土族",
-  "达斡尔族", "仫佬族", "羌族", "布朗族", "撒拉族", "毛南族", "仡佬族", "锡伯族", "阿昌族", "普米族",
-  "塔吉克族", "怒族", "乌孜别克族", "俄罗斯族", "鄂温克族", "德昂族", "保安族", "裕固族", "京族", "塔塔尔族",
-  "独龙族", "鄂伦春族", "赫哲族", "门巴族", "珞巴族", "基诺族"
+  '汉族',
+  '蒙古族',
+  '回族',
+  '藏族',
+  '维吾尔族',
+  '苗族',
+  '彝族',
+  '壮族',
+  '布依族',
+  '朝鲜族',
+  '满族',
+  '侗族',
+  '瑶族',
+  '白族',
+  '土家族',
+  '哈尼族',
+  '哈萨克族',
+  '傣族',
+  '黎族',
+  '傈僳族',
+  '佤族',
+  '畲族',
+  '高山族',
+  '拉祜族',
+  '水族',
+  '东乡族',
+  '纳西族',
+  '景颇族',
+  '柯尔克孜族',
+  '土族',
+  '达斡尔族',
+  '仫佬族',
+  '羌族',
+  '布朗族',
+  '撒拉族',
+  '毛南族',
+  '仡佬族',
+  '锡伯族',
+  '阿昌族',
+  '普米族',
+  '塔吉克族',
+  '怒族',
+  '乌孜别克族',
+  '俄罗斯族',
+  '鄂温克族',
+  '德昂族',
+  '保安族',
+  '裕固族',
+  '京族',
+  '塔塔尔族',
+  '独龙族',
+  '鄂伦春族',
+  '赫哲族',
+  '门巴族',
+  '珞巴族',
+  '基诺族'
 ];
 const dialog = reactive<DialogOption>({
   visible: false,
@@ -233,8 +536,25 @@ const dialog = reactive<DialogOption>({
 });
 
 const initFormData: PersonInfoForm = {
+  birth: '',
+  createBy: 0,
+  createTime: '',
+  createUser: '',
+  delFlag: 0,
+  gcpOssId: 0,
+  isGcp: undefined,
+  modifyTime: '',
+  modifyUser: '',
+  organization: '',
+  position: '',
+  postcode: '',
+  signatureOssId: 0,
+  telephone: '',
+  title: '',
+  updateBy: 0,
+  updateTime: '',
   id: undefined,
-  userid: undefined,
+  userId: undefined,
   positionid: undefined,
   name: undefined,
   gender: undefined,
@@ -262,7 +582,73 @@ const initFormData: PersonInfoForm = {
   hasTrainingCertificate: undefined,
   status: undefined,
   extJson: undefined,
-  standby1: undefined
+  standby1: undefined,
+  eduExperienceList: [
+    {
+      beginDate: '',
+      endDate: '',
+      school: '',
+      degree: '',
+      mentor: '',
+      uid: '',
+      state: '',
+      ossId: ''
+    }
+  ],
+  workExperienceList: [
+    {
+      beginDate: '',
+      endDate: '',
+      organization: '',
+      department: '',
+      position: '',
+      uid: '',
+      state: '',
+      ossId: ''
+    }
+  ],
+  clinicalExperienceList: [
+    {
+      beginDate: '',
+      endDate: '',
+      organization: '',
+      projectName: '',
+      uid: '',
+      state: '',
+      ossId: ''
+    }
+  ],
+  awardList: [
+    {
+      beginDate: '',
+      name: '',
+      uid: '',
+      state: '',
+      ossId: ''
+    }
+  ],
+  gcpList: [
+    {
+      beginDate: '',
+      level: '',
+      expirationDate: '',
+      isExpiration: '',
+      uid: '',
+      state: '',
+      ossId: ''
+    }
+  ],
+  academicPositionList: [
+    {
+      beginDate: '',
+      endDate: '',
+      organization: '',
+      position: '',
+      uid: '',
+      state: '',
+      ossId: ''
+    }
+  ]
 };
 // 定义本地数据源映射
 const positionMap = {
@@ -395,30 +781,6 @@ const submitForm = () => {
 };
 
 /** 删除按钮操作 */
-const handleDelete = async (row?: PersonInfoVO) => {
-  const _ids = row?.positionId || ids.value;
-  await proxy?.$modal.confirm('是否确认删除岗位id为"' + _ids + '"的数据项？');
-  loading.value = true;
-  await delPersonInfo(_ids).finally(() => (loading.value = false));
-  await getList();
-  proxy?.$modal.msgSuccess('删除成功');
-};
-
-/** 同步租户套餐按钮操作 */
-const handleSyncTenantPackage = async (row: PersonInfoVO) => {
-  try {
-    await proxy?.$modal.confirm('是否确认同步租户套餐租户编号为"' + row.positionId + '"的数据项？');
-    loading.value = true;
-    // await syncTenantPackage(row.positionIdId, row.packageId);
-    await getList();
-    proxy?.$modal.msgSuccess('同步成功');
-  } catch {
-    return;
-  } finally {
-    loading.value = false;
-  }
-};
-
 /** 导出按钮操作 */
 const handleExport = () => {
   proxy?.download(
@@ -430,6 +792,8 @@ const handleExport = () => {
   );
 };
 const handleSyncPersonInfo = async (row: PersonInfoVO) => {
+  // 先将basicinfo的信息，赋值给form
+  form.value.eduExperienceList = basicInfo.eduExperienceList;
   const res = await addPersonInfoData(form.value);
   const id = res.data;
   proxy?.$modal.msgSuccess('操作成功');
@@ -443,6 +807,8 @@ const getPositionLabel = (positionValue) => {
 };
 onMounted(() => {
   getList();
+  isAllView.value = false;
+  // getResumeInfoByUserId();
 });
 const emits = defineEmits(['sendData']);
 
@@ -455,6 +821,875 @@ const sendDataToParent = (id: number) => {
   console.log('发送子组件的数据:', data);
   emits('sendData', data);
 };
+import { watch, computed, onMounted, ComponentInternalInstance } from 'vue';
+import { WorkExperienceVo, AwardVo, AcademicPositionVo, GcpVo, ClinicalExperienceVo } from '@/api/resume/resumeList/types';
+import useAch from '@/api/resume/achList/hooks/useAch';
+import { EduExperienceVo, ResumeVO } from '@/api/resume/resumeList/types';
+import useUserAuth from '@/api/resume/achList/hooks/useUserAuth';
+import useUpload from '@/api/resume/achList/hooks/useUpload';
+const { initUserInfoAuthStatusMap, userInfoAuthStatusMap } = useUserAuth();
+const { uploadDialog, handleOpenUpload, infoItemForm, resetDialog, handleFilePreview, iframeSrc, filePreviewDialog } = useUpload();
+import { listByIds } from '@/api/system/oss';
+import { getUserProfile, updateUser } from '@/api/system/user/index';
+import { addResume, getResumeByUserId, updateResume } from '@/api/resume/resumeList/index';
+import resumeInfoApply from '@/views/resume/resumeList/components/resumeInfoApply.vue';
+// import { formatDateFromBackend } from '@/utils/formatTime';
+import { UserForm } from '@/api/system/user/types';
+import vueEsign from '@/views/resume/resumeList/vueEsign.vue';
+import { OssForm, OssQuery, OssVO } from '@/api/system/oss/types';
+import { listDept, getDept } from '@/api/system/dept';
+import { useUserStore } from '@/store/modules/user';
+import { setInfoId, genId } from '@/views/resume/utils/common';
+import resumeInfoAuthStatus from '@/views/resume/resumeList/components/resumeInfoAuthStatus.vue';
+import UploadEvidence from '@/views/resume/resumeList/components/UploadEvidence.vue';
+import fileItem from '@/views/resume/resumeList/components/fileItem.vue';
+
+const ossFormRef = ref<ElFormInstance>();
+const basicInfoFormRef = ref<ElFormInstance>();
+const workForm = ref<ElFormInstance>();
+const eduForm = ref<ElFormInstance>();
+const awardForm = ref<ElFormInstance>();
+const gcpForm = ref<ElFormInstance>();
+const clinicalForm = ref<ElFormInstance>();
+const positionForm = ref<ElFormInstance>();
+const isAllView = ref(true);
+const { sys_user_sex } = toRefs<any>(proxy?.useDict('sys_user_sex')); //性别
+const { member_yes_no } = toRefs<any>(proxy?.useDict('member_yes_no')); //是否
+const { resume_degee } = toRefs<any>(proxy?.useDict('resume_degee')); //学位
+const { resume_gcp_train_type } = toRefs<any>(proxy?.useDict('resume_gcp_train_type')); //GCP知识培训
+const { resume_position_title } = toRefs<any>(proxy?.useDict('resume_position_title')); //职称
+const { gcp_level } = toRefs<any>(proxy?.useDict('gcp_level')); //gcp级别
+
+const isView = ref(true); //默认是查看详情 此时表单禁用
+const imageUrl = ref(''); // 用于存储图片的 URL
+const GCPimageUrl = ref(''); // 用于存储图片的 URL
+const oldImageUrl = ref('');
+const oldsignatureOssId = ref('');
+const oldGCPimageUrl = ref('');
+const oldGcpOssId = ref('');
+const hasImage = computed(() => !!basicInfo.signatureOssId); // 计算属性判断是否有图片
+const hasGCPImage = computed(() => !!basicInfo.gcpOssId); // 计算属性判断是否有图片
+const fit = 'contain'; // el-image 的适配方式
+const options = ref([]); // 存储接口返回的选项数据
+const isAuth = ref(true); // 是否需要认证
+// 从pinia获取用户ID
+const userId: any = ref(useUserStore().userId)?.value;
+// 个人成果数据相关
+const { editableTabs, editableTabsValue, initAchCountMap, achCountMap } = useAch();
+// 获取用户信息的认证状态
+// 使用 ResumeVO 作为表单的基础数据结构
+const basicInfo = reactive<ResumeVO>({
+  userId: -1,
+  signatureOssId: '',
+  // gcpOssId: '',
+  name: '',
+  gender: '',
+  organization: '',
+  department: '',
+  position: '',
+  telephone: '',
+  email: '',
+  birth: '',
+  researchDirection: '',
+  isGcp: '0',
+  isGcpTrain: '',
+  gcpTrainType: '',
+  eduExperienceList: [
+    {
+      beginDate: '',
+      endDate: '',
+      school: '',
+      degree: '',
+      mentor: '',
+      uid: '',
+      state: '',
+      ossId: ''
+    }
+  ],
+  workExperienceList: [
+    {
+      beginDate: '',
+      endDate: '',
+      organization: '',
+      department: '',
+      position: '',
+      uid: '',
+      state: '',
+      ossId: ''
+    }
+  ],
+  clinicalExperienceList: [
+    {
+      beginDate: '',
+      endDate: '',
+      organization: '',
+      projectName: '',
+      uid: '',
+      state: '',
+      ossId: ''
+    }
+  ],
+  awardList: [
+    {
+      beginDate: '',
+      name: '',
+      uid: '',
+      state: '',
+      ossId: ''
+    }
+  ],
+  gcpList: [
+    {
+      beginDate: '',
+      level: '',
+      expirationDate: '',
+      isExpiration: '',
+      uid: '',
+      state: '',
+      ossId: ''
+    }
+  ],
+  academicPositionList: [
+    {
+      beginDate: '',
+      endDate: '',
+      organization: '',
+      position: '',
+      uid: '',
+      state: '',
+      ossId: ''
+    }
+  ],
+  gcpOssId: 0
+});
+const userForm = reactive<UserForm>({
+  signatureOssId: undefined,
+  gcpOssId: undefined,
+  userId: undefined,
+  deptId: undefined,
+  userName: '',
+  nickName: undefined,
+  password: '',
+  phonenumber: undefined,
+  email: undefined,
+  sex: undefined,
+  status: '0',
+  remark: '',
+  postIds: [],
+  roleIds: []
+});
+const parseDate = (dateString) => {
+  // 使用正则匹配 'YYYY年MM月' 格式
+  const parts = dateString.match(/(\d{4})年(\d{1,2})月/);
+  if (parts) {
+    const year = parseInt(parts[1], 10);
+    const month = parseInt(parts[2], 10) - 1;
+    return new Date(year, month, 1);
+  }
+  return null;
+};
+
+// 通用禁用日期方法，检查结束日期是否早于开始日期
+const disabledDate = (time, listName, index) => {
+  const beginDate = parseDate(basicInfo[listName][index].beginDate);
+  return beginDate ? time.getTime() < beginDate.getTime() : false;
+};
+
+const handleStartDateChange = (value, listName, index) => {
+  const startDate = parseDate(value);
+  const endDate = parseDate(basicInfo[listName][index].endDate);
+
+  // 如果结束日期在新开始日期之前，则重置结束日期
+  if (startDate && endDate && endDate.getTime() < startDate.getTime()) {
+    basicInfo[listName][index].endDate = ''; // 重置结束日期
+  }
+};
+
+const rules2 = computed(() => {
+  const eduRules = {};
+  basicInfo.eduExperienceList.forEach((edu, index) => {
+    eduRules[`[${index}].beginDate`] = [{ required: true, message: '开始时间必填', trigger: 'change' }];
+    eduRules[`[${index}].endDate`] = [{ required: true, message: '结束时间必填', trigger: 'change' }];
+    eduRules[`[${index}].school`] = [{ required: true, message: '学校必填', trigger: 'blur' }];
+    eduRules[`[${index}].degree`] = [{ required: true, message: '学位必填', trigger: 'blur' }];
+    eduRules[`[${index}].mentor`] = [{ required: true, message: '导师必填', trigger: 'blur' }];
+  });
+
+  const workRules = {};
+  basicInfo.workExperienceList.forEach((work, index) => {
+    workRules[`[${index}].beginDate`] = [{ required: true, message: '开始时间必填', trigger: 'change' }];
+    workRules[`[${index}].endDate`] = [{ required: true, message: '结束时间必填', trigger: 'change' }];
+    workRules[`[${index}].organization`] = [{ required: true, message: '单位必填', trigger: 'blur' }];
+    workRules[`[${index}].department`] = [{ required: true, message: '科室必填', trigger: 'blur' }];
+    workRules[`[${index}].position`] = [{ required: true, message: '职务必填', trigger: 'blur' }];
+  });
+
+  return {
+    basicInfoRules: {
+      name: [{ required: true, message: '姓名必填', trigger: 'blur' }],
+      gender: [{ required: true, message: '性别必填', trigger: 'change' }],
+      organization: [{ required: true, message: '单位必填', trigger: 'blur' }],
+      department: [{ required: true, message: '科室必填', trigger: 'blur' }],
+      signatureOssId: [{ required: true, message: '电子签名必填', trigger: ['blur', 'change'] }],
+      isGcp: [{ required: true, message: '是否有Gcp证书必填', trigger: ['blur', 'change'] }],
+      isGcpTrain: [{ required: true, message: '是否参加GCP知识培训必填', trigger: ['blur', 'change'] }],
+      gcpTrainType: [{ required: true, message: 'GCP知识培训情况必填', trigger: ['blur', 'change'] }],
+      email: [
+        { required: true, message: '邮箱必填', trigger: 'blur' },
+        { type: 'email', message: '请输入有效的邮箱', trigger: ['blur', 'change'] }
+      ],
+      telephone: [{ pattern: /^1[3-9]\d{9}$/, message: '请输入有效的手机号码', trigger: ['blur', 'change'] }],
+      postcode: [{ pattern: /^[0-9]{6}$/, message: '请输入有效的邮编', trigger: ['blur', 'change'] }]
+    },
+    ...eduRules,
+    ...workRules
+  };
+});
+const gcpOssIdRules = computed(() => {
+  return basicInfo.isGcp === 1 ? [{ required: true, message: '请上传GCP证书', trigger: 'change' }] : [];
+});
+// 通用校验规则生成函数
+const createValidationRules = (list, rules) => {
+  const ruleSet = {};
+  list.forEach((item, index) => {
+    const isAnyFieldFilled = rules.some((rule) => item[rule]);
+
+    rules.forEach((rule) => {
+      let message;
+      switch (rule) {
+        case 'beginDate':
+          message = '开始时间必填';
+          break;
+        case 'endDate':
+          message = '结束时间必填';
+          break;
+        case 'organization':
+          message = '单位必填';
+          break;
+        case 'projectName':
+          message = '项目名称必填';
+          break;
+        case 'name':
+          message = '奖项名称必填';
+          break;
+        case 'position':
+          message = '职位名称必填';
+          break;
+        case 'level':
+          message = '证书级别必填';
+          break;
+        default:
+          message = `${rule}必填`;
+      }
+      ruleSet[`[${index}].${rule}`] = isAnyFieldFilled ? [{ required: true, message, trigger: 'change' }] : [];
+    });
+  });
+  return ruleSet;
+};
+
+// 动态校验规则
+const clinicalRules = computed(() => {
+  return createValidationRules(basicInfo.clinicalExperienceList, ['beginDate', 'endDate', 'organization', 'projectName']);
+});
+// 监听数据变化，清除校验状态
+watch(
+  () => basicInfo.clinicalExperienceList,
+  (newList, oldList) => {
+    newList.forEach((clinical, index) => {
+      const isEmpty = !clinical.beginDate && !clinical.endDate && !clinical.organization && !clinical.projectName;
+      if (isEmpty && oldList[index]) {
+        // 清除该条目的所有校验状态
+        clinicalForm.value?.clearValidate(`[${index}].beginDate`);
+        clinicalForm.value?.clearValidate(`[${index}].endDate`);
+        clinicalForm.value?.clearValidate(`[${index}].organization`);
+        clinicalForm.value?.clearValidate(`[${index}].projectName`);
+      }
+    });
+  },
+  { deep: true }
+);
+
+const AwardRules = computed(() => {
+  return createValidationRules(basicInfo.awardList, ['beginDate', 'name']);
+});
+watch(
+  () => basicInfo.awardList,
+  (newList, oldList) => {
+    newList.forEach((award, index) => {
+      const isEmpty = !award.beginDate && !award.name;
+      if (isEmpty && oldList[index]) {
+        // 清除该条目的所有校验状态
+        awardForm.value?.clearValidate(`[${index}].beginDate`);
+        awardForm.value?.clearValidate(`[${index}].name`);
+      }
+    });
+  },
+  { deep: true }
+);
+
+const gcpMap = {
+  0: 5,
+  1: 3
+};
+
+const gcpRules = computed(() => {
+  return createValidationRules(basicInfo.gcpList, ['beginDate', 'level']);
+});
+
+watch(
+  () => basicInfo.gcpList,
+  (newList, oldList) => {
+    newList.forEach((gcp, index) => {
+      const isEmpty = !gcp.beginDate && !gcp.level;
+      if (isEmpty && oldList[index]) {
+        gcpForm.value?.clearValidate(`[${index}].beginDate`);
+        gcpForm.value?.clearValidate(`[${index}].level`);
+      }
+    });
+  },
+  { deep: true }
+);
+
+const positionRules = computed(() => {
+  return createValidationRules(basicInfo.academicPositionList, ['beginDate', 'endDate', 'organization', 'position']);
+});
+watch(
+  () => basicInfo.academicPositionList,
+  (newList, oldList) => {
+    newList.forEach((position, index) => {
+      const isEmpty = !position.beginDate && !position.endDate && !position.organization && !position.position;
+      if (isEmpty && oldList[index]) {
+        positionForm.value?.clearValidate(`[${index}].beginDate`);
+        positionForm.value?.clearValidate(`[${index}].endDate`);
+        positionForm.value?.clearValidate(`[${index}].organization`);
+        positionForm.value?.clearValidate(`[${index}].position`);
+      }
+    });
+  },
+  { deep: true }
+);
+
+const activeNames = ref(['1', '2', '3', '4', '5', '6', '7', '8']);
+const handleChange = (val: string[]) => {
+  // 处理折叠面板的状态变化
+};
+
+// const initFormData = {
+//   file: undefined
+// };
+const treeData = ref([]); // 树形结构数据
+// 将扁平数据转换为树结构的函数
+const buildTree = (data: any[], parentId = 0) => {
+  return data
+    .filter((item) => item.parentId === parentId)
+    .map((item) => ({
+      value: item.deptName,
+      label: item.deptName,
+      director: item.deptId,
+      children: buildTree(data, item.deptId)
+    }));
+};
+// 获取数据并处理成树形结构
+const fetchOptions = async () => {
+  try {
+    const res = await listDept(queryParams.value);
+    options.value = res.data;
+    treeData.value = buildTree(options.value); // 转换为树结构
+  } catch (error) {
+    console.error('获取数据失败：', error);
+  }
+};
+// 选中选项后的回调
+const handleSelect1 = async (item) => {
+  basicInfo.department = item.label;
+};
+// 默认排序
+const defaultSort = ref({ prop: 'createTime', order: 'ascending' });
+// const data = reactive<PageData<OssForm, OssQuery>>({
+//   form: { ...initFormData },
+//   // 查询参数
+//   queryParams: {
+//     pageNum: 1,
+//     pageSize: 10,
+//     fileName: '',
+//     originalName: '',
+//     fileSuffix: '',
+//     createTime: '',
+//     service: '',
+//     orderByColumn: defaultSort.value.prop,
+//     isAsc: defaultSort.value.order
+//   },
+//   ossRules: {
+//     file: [{ required: true, message: '文件不能为空', trigger: 'blur' }]
+//   }
+// });
+// const { queryParams, form, ossRules } = toRefs(data);
+// const dialog = reactive<DialogOption>({
+//   visible: false,
+//   title: ''
+// });
+const changeImageId = ref(undefined);
+/** 图片按钮操作 */
+const handleImageN = () => {
+  reset();
+  dialog.visible = true;
+  dialog.title = '上传GCP证书';
+  changeImageId.value = 3;
+  console.log('我再上传证书');
+};
+const handleSimageN = () => {
+  reset();
+  dialog.visible = true;
+  dialog.title = '上传签名';
+  changeImageId.value = 4;
+};
+const handleImage = () => {
+  reset();
+  dialog.visible = true;
+  dialog.title = '更换GCP证书';
+  changeImageId.value = 2;
+};
+const handleSimage = () => {
+  reset();
+  console.log('handleSimage->', form.value.file);
+  dialog.visible = true;
+  dialog.title = '更换签名';
+  changeImageId.value = 1;
+};
+/** 表单重置 */
+function reset2() {
+  form.value = { ...initFormData };
+  ossFormRef.value?.resetFields();
+}
+/** 文件取消按钮 */
+function ossCancel() {
+  dialog.visible = false;
+  reset();
+}
+/** 文件提交按钮 */
+const ossSubmitForm = () => {
+  dialog.visible = false;
+  if (data) {
+    let updatedBasicInfo;
+    if (changeImageId.value === 1) {
+      updatedBasicInfo = { ...basicInfo, signatureOssId: basicInfo.signatureOssId, Url: imageUrl.value };
+      updateResume(updatedBasicInfo).then((res) => {
+        if (res.code === 200) {
+          proxy?.$modal.msgSuccess('修改信息成功！');
+        } else {
+          proxy?.$modal.msgError('修改信息失败！请联系管理员解决！');
+        }
+      });
+    } else if (changeImageId.value === 2) {
+      updatedBasicInfo = { ...basicInfo, gcpOssId: basicInfo.gcpOssId, Url: GCPimageUrl.value };
+      updateResume(updatedBasicInfo).then((res) => {
+        if (res.code === 200) {
+          proxy?.$modal.msgSuccess('修改信息成功！');
+          getResumeInfoByUserId();
+        } else {
+          proxy?.$modal.msgError('修改信息失败！请联系管理员解决！');
+        }
+      });
+    } else if (changeImageId.value === 3) {
+      updatedBasicInfo = { ...basicInfo, gcpOssId: basicInfo.gcpOssId, Url: GCPimageUrl.value };
+    } else if (changeImageId.value === 4) {
+      updatedBasicInfo = { ...basicInfo, signatureOssId: basicInfo.signatureOssId, Url: imageUrl.value };
+    }
+    // updateResume(updatedBasicInfo).then((res) => {
+    // if (res.code === 200) {
+    //     proxy?.$modal.msgSuccess('修改信息成功！');
+    //   } else {
+    //     proxy?.$modal.msgError('修改信息失败！请联系管理员解决！');
+    //   }
+    // });
+  }
+};
+const handleUpdateData = (data) => {
+  if (data) {
+    if (changeImageId.value === 1) {
+      basicInfo.signatureOssId = data.ossId; //更换签名
+      imageUrl.value = data.url;
+    } else if (changeImageId.value === 2) {
+      basicInfo.gcpOssId = data.ossId; //更换GCP证书图片
+      GCPimageUrl.value = data.url;
+    } else if (changeImageId.value === 3) {
+      basicInfo.gcpOssId = data.ossId; //上传GCP证书图片
+      GCPimageUrl.value = data.url;
+    } else {
+      basicInfo.signatureOssId = data.ossId; //上传GCP证书图片
+      imageUrl.value = data.url;
+    }
+  } else {
+    // 当 data 为 undefined 时清空对应的值
+    if (changeImageId.value === 1 || changeImageId.value === 4) {
+      basicInfo.signatureOssId = oldsignatureOssId.value;
+      imageUrl.value = oldImageUrl.value;
+    } else if (changeImageId.value === 2 || changeImageId.value === 3) {
+      // basicInfo.gcpOssId = oldGcpOssId.value;
+      //  GCPimageUrl.value = oldGCPimageUrl.value;
+    }
+  }
+};
+const addEduExperienceAtIndex = (index: number) => {
+  basicInfo.eduExperienceList.splice(
+    index + 1,
+    0,
+    reactive<EduExperienceVo>({
+      beginDate: '',
+      endDate: '',
+      school: '',
+      degree: '',
+      mentor: '',
+      uid: '',
+      state: '',
+      ossId: ''
+    })
+  );
+};
+
+const removeEduExperience = async (index: number) => {
+  if (basicInfo.eduExperienceList.length > 1) {
+    await proxy?.$modal.confirm(`是否确认删除该教育经历？`);
+    basicInfo.eduExperienceList.splice(index, 1);
+  }
+};
+
+const addWorkExperienceAtIndex = (index: number) => {
+  basicInfo.workExperienceList.splice(
+    index + 1,
+    0,
+    reactive<WorkExperienceVo>({
+      beginDate: '',
+      endDate: '',
+      organization: '',
+      department: '',
+      position: '',
+      uid: '',
+      state: '',
+      ossId: ''
+    })
+  );
+};
+
+const removeWorkExperience = async (index: number) => {
+  if (basicInfo.workExperienceList.length > 1) {
+    await proxy?.$modal.confirm(`是否确认删除该工作经历？`);
+    basicInfo.workExperienceList.splice(index, 1);
+  }
+};
+
+const addClinicalAtIndex = (index: number) => {
+  basicInfo.clinicalExperienceList.splice(
+    index + 1,
+    0,
+    reactive<ClinicalExperienceVo>({
+      beginDate: '',
+      endDate: '',
+      organization: '',
+      projectName: '',
+      uid: '',
+      state: '',
+      ossId: ''
+    })
+  );
+};
+const removeClinical = async (index: number) => {
+  if (basicInfo.clinicalExperienceList.length > 1) {
+    await proxy?.$modal.confirm(`是否确认删除该临床研究经历？`);
+    basicInfo.clinicalExperienceList.splice(index, 1);
+  }
+};
+
+const addGcpAtIndex = (index: number) => {
+  basicInfo.gcpList.splice(
+    index + 1,
+    0,
+    reactive<GcpVo>({
+      beginDate: '',
+      level: '',
+      expirationDate: '',
+      isExpiration: '',
+      uid: '',
+      state: '',
+      ossId: ''
+    })
+  );
+};
+
+const removeGcp = async (index: number) => {
+  if (basicInfo.gcpList.length > 1) {
+    await proxy?.$modal.confirm(`是否确认删除该Gcp证书？`);
+    basicInfo.gcpList.splice(index, 1);
+  }
+};
+
+const addAwardAtIndex = (index: number) => {
+  basicInfo.awardList.splice(
+    index + 1,
+    0,
+    reactive<AwardVo>({
+      beginDate: '',
+      name: '',
+      uid: '',
+      state: '',
+      ossId: ''
+    })
+  );
+};
+
+const removeAward = async (index: number) => {
+  if (basicInfo.awardList.length > 1) {
+    await proxy?.$modal.confirm(`是否确认删除该成果？`);
+    basicInfo.awardList.splice(index, 1);
+  }
+};
+
+const addAcademicPositionAtIndex = (index: number) => {
+  basicInfo.academicPositionList.splice(
+    index + 1,
+    0,
+    reactive<AcademicPositionVo>({
+      beginDate: '',
+      endDate: '',
+      organization: '',
+      position: '',
+      uid: '',
+      state: '',
+      ossId: ''
+    })
+  );
+};
+
+const removeAcademicPosition = async (index: number) => {
+  if (basicInfo.academicPositionList.length > 1) {
+    await proxy?.$modal.confirm(`是否确认删除该学术任职？`);
+    basicInfo.academicPositionList.splice(index, 1);
+  }
+};
+
+// 个人信息数据回显 保存
+const getResumeInfoByUserId = async () => {
+  try {
+    loading.value = true; // 开始加载时设置 loading 为 true
+
+    // 获取用户信息
+    const userRes = await getUserProfile();
+    const { user } = userRes.data;
+    Object.assign(userForm, user);
+
+    // 设置 basicInfo
+    Object.assign(basicInfo, {
+      userId: user.userId,
+      name: user.nickName,
+      gender: user.sex,
+      email: user.email,
+      telephone: user.phonenumber,
+      department: user.deptName,
+      organization: user.tenantName
+    });
+
+    // 获取简历信息
+    const resumeRes = await getResumeByUserId(basicInfo.userId);
+    if (resumeRes.data) {
+      // Object.assign(basicInfo, resumeRes.data);
+      Object.entries(resumeRes.data).forEach(([key, value]) => {
+        if (value !== null) {
+          if (key === 'gender') {
+            basicInfo[key] = String(value); // 确保 gender 为 string 类型
+          } else {
+            basicInfo[key] = value;
+          }
+        }
+      });
+
+      const signatureOssId = resumeRes.data.signatureOssId;
+      // 原来gcp的上传先不用了。
+      //const gcpOssId = resumeRes.data.gcpOssId;
+      // 同时获取 signature 和 gcp 的图片（如果存在）
+      // const [signatureData, gcpData] = await Promise.all([
+      //   signatureOssId ? listByIds(signatureOssId) : Promise.resolve(null),
+      //      gcpOssId ? listByIds(gcpOssId) : Promise.resolve(null)
+      // ]);
+
+      const signatureData = await (signatureOssId ? listByIds(signatureOssId) : Promise.resolve(null));
+      oldsignatureOssId.value = signatureOssId;
+      //      oldGcpOssId.value = gcpOssId;
+      // 处理 signature 图片 URL
+      if (signatureData?.data?.length > 0) {
+        imageUrl.value = signatureData.data[0].url;
+        oldImageUrl.value = signatureData.data[0].url;
+      }
+      // 处理 gcp 图片 URL
+      // if (gcpData?.data?.length > 0) {
+      //   GCPimageUrl.value = oldGCPimageUrl.value = gcpData.data[0].url;
+      // }
+    }
+  } catch (error) {
+    console.error('获取用户数据或简历信息失败:', error);
+  } finally {
+    loading.value = false; // 无论请求成功还是失败，最后都关闭 loading
+  }
+};
+
+const handleUpdateBasicInfo = async (updatedBasicInfo) => {
+  imageUrl.value = updatedBasicInfo.Url;
+  Object.assign(basicInfo, updatedBasicInfo); // 更新 basicInfo 对象
+};
+
+const handleUpdateIsView = (newIsView) => {
+  isView.value = newIsView; // 更新 isView 的值
+};
+// 监听 isView 的变化
+watch(isView, (newValue) => {
+  if (newValue) {
+    getResumeInfoByUserId();
+  }
+});
+const handleEdit = () => {
+  isAllView.value = false;
+};
+const handleCancel = () => {
+  isAllView.value = true;
+};
+//提交保存按钮
+const submitForm2 = async () => {
+  loading.value = true;
+  const validatePromises = [
+    basicInfoFormRef.value?.validate(),
+    workForm.value?.validate(),
+    eduForm.value?.validate(),
+    clinicalForm.value?.validate(),
+    awardForm.value?.validate(),
+    gcpForm.value?.validate(),
+    positionForm.value?.validate()
+  ];
+  try {
+    const results = await Promise.all(validatePromises.map((p) => p.catch(() => false)));
+    const isValid = results.every((result) => result === true);
+    if (!isValid) {
+      proxy?.$modal.msgError('请检查表单信息！');
+      loading.value = false;
+      return; // 直接退出，不再提交表单
+    }
+    const confirmed = await proxy?.$modal.confirm('是否确认提交个人信息？');
+    if (!confirmed) {
+      loading.value = false;
+      return;
+    }
+    // 设置json信息项的ID
+    setInfoId(basicInfo);
+    console.log('basicInfo->', basicInfo);
+    if (basicInfo.id === undefined) {
+      const res = await addResume(basicInfo);
+      if (res.code === 200) {
+        proxy?.$modal.msgSuccess('新增信息成功！');
+        await getResumeInfoByUserId(); // 重新加载表单数据
+      } else {
+        proxy?.$modal.msgError('新增信息失败！请联系管理员解决！');
+      }
+    } else {
+      const res = await updateResume(basicInfo);
+      if (res.code === 200) {
+        proxy?.$modal.msgSuccess('修改信息成功！');
+        await getResumeInfoByUserId(); // 重新加载表单数据
+      } else {
+        proxy?.$modal.msgError('修改信息失败！请联系管理员解决！');
+      }
+    }
+  } catch (error) {
+  } finally {
+    loading.value = false; // 确保加载状态关闭
+  }
+};
+
+/** 修改按钮操作 */
+const changeImage = () => {
+  isView.value = false;
+};
+
+const applyDialog = reactive<DialogOption>({
+  visible: false,
+  title: '信息认证申请'
+});
+
+/**
+ * 去认证
+ */
+const userInfoAuthApply = ref();
+const handleAuth = async () => {
+  applyDialog.visible = true;
+  await nextTick();
+  userInfoAuthApply.value.getInfo();
+};
+
+const handleInfoApplyComplate = async () => {
+  applyDialog.visible = false;
+  // await getResumeInfoByUserId(); // 重新加载表单数据
+  await initUserInfoAuthStatusMap(userId); // 初始化用户信息的认证状态
+};
+
+watch(
+  () => applyDialog.visible,
+  (newValue) => {
+    if (!newValue) {
+      userInfoAuthApply.value.reset();
+    }
+  }
+);
+/**
+ * 关闭证明文件上传窗口
+ */
+const closeUploadDialog = () => {
+  uploadDialog.visible = false;
+};
+/**
+ * 上传证明文件
+ */
+const handleUpload = (form) => {
+  const newForm = { ...form };
+  Object.assign(basicInfo[uploadDialog.infoItemName][uploadDialog.index], newForm);
+  console.log('handleUpload->basicInfo', basicInfo);
+  resetDialog();
+  closeUploadDialog();
+};
+
+/**
+ * handleChangeDate
+ */
+const handleChangeDate = (value) => {
+  console.log('handleChangeDate->', value);
+  updGcpExpiration();
+};
+const handleChangeGcpLevel = (level) => {
+  updGcpExpiration();
+};
+
+const checkGcpIsExpiration = (dateStr, expirationDate) => {
+  const currentDate = new Date();
+  const gcpDate = new Date(dateStr);
+  // 计算N年后的日期
+  const expiryDate = new Date(gcpDate.getFullYear() + expirationDate, gcpDate.getMonth(), gcpDate.getDate());
+  // 如果过期返回true ,否则false
+  return currentDate > expiryDate;
+};
+const updGcpExpiration = () => {
+  basicInfo.gcpList?.forEach((item) => {
+    if (item.level) {
+      item.expirationDate = gcpMap[item.level];
+    }
+    if (item.beginDate && item.expirationDate && item.state != 1 && item.state != 2) {
+      item.isExpiration = String(checkGcpIsExpiration(item.beginDate, item.expirationDate) ? 1 : 0);
+    }
+  });
+};
+
+// onMounted(() => {
+//   getResumeInfoByUserId();
+//   // fetchOptions();
+//   // initAchCountMap(userId); // 初始化个人成果统计数
+//   // initUserInfoAuthStatusMap(userId); // 初始化用户信息的认证状态
+// });
+// 表单提交和取消
 </script>
 
 <style scoped>
@@ -469,5 +1704,22 @@ const sendDataToParent = (id: number) => {
 
 ::v-deep(.el-text) {
   font-size: 15px;
+}
+
+.mb-2 {
+  margin-bottom: 20px;
+}
+.file-preview::v-deep .el-dialog__body {
+  height: calc(100% - 10px);
+  overflow-y: hidden !important;
+}
+
+.preview-iframe {
+  width: 100%;
+  height: 100%;
+}
+
+.gcp-form::v-deep .el-form-item__label-wrap {
+  margin-left: 0 !important;
 }
 </style>

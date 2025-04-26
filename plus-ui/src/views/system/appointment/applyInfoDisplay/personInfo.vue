@@ -1,8 +1,8 @@
 <template>
   <div class="p-2">
-    <div v-loading="loading" class="no-border-card" style="padding: 20px 20px; flex: 1">
-      <el-form ref="personalInfoFormRef" :model="form" :rules="rules" label-width="130" style="padding: 20px 50px">
-        <el-row :gutter="100" style="margin-bottom: 20px; width: 1300px">
+    <div v-loading="loading" class="no-border-card" style="padding: 10px 10px; flex: 1">
+      <el-form ref="personalInfoFormRef" :model="form" :rules="rules" label-width="130" style="padding: 20px 50px" :disabled=true>
+        <el-row :gutter="100" style="margin-bottom: 20px; width: 1200px">
           <el-col :span="8">
             <el-form-item prop="name">
               <template #label><span style="color: red">*</span>姓名</template>
@@ -25,7 +25,7 @@
             </el-form-item>
           </el-col>
         </el-row>
-        <el-row :gutter="100" style="margin-bottom: 20px; width: 1300px">
+        <el-row :gutter="100" style="margin-bottom: 20px; width: 1200px">
           <el-col :span="8">
             <el-form-item label="出生日期" prop="birthDate">
               <el-date-picker v-model="form.birthDate" type="date" placeholder="请选择出生日期" />
@@ -44,7 +44,7 @@
             </el-form-item>
           </el-col>
         </el-row>
-        <el-row :gutter="100" style="margin-bottom: 20px; width: 1300px">
+        <el-row :gutter="100" style="margin-bottom: 20px; width: 1200px">
           <el-col :span="8">
             <el-form-item label="民族" prop="ethnicity">
               <el-input v-model="form.ethnicity" placeholder="请输入民族" />
@@ -63,7 +63,7 @@
             </el-form-item>
           </el-col>
         </el-row>
-        <el-row :gutter="100" style="margin-bottom: 20px; width: 1300px">
+        <el-row :gutter="100" style="margin-bottom: 20px; width: 1200px">
           <el-col :span="8">
             <el-form-item label="最高学历" prop="highestEducation">
               <el-select v-model="form.highestEducation" filterable clearable placeholder="请选择最高学历">
@@ -92,7 +92,7 @@
             </el-form-item>
           </el-col>
         </el-row>
-        <el-row :gutter="100" style="margin-bottom: 20px; width: 1300px">
+        <el-row :gutter="100" style="margin-bottom: 20px; width: 1200px">
           <el-col :span="8">
             <el-form-item label="联系电话" prop="contactPhone">
               <el-input v-model="form.contactPhone" placeholder="请输入联系电话" />
@@ -111,7 +111,7 @@
             </el-form-item>
           </el-col>
         </el-row>
-        <el-row :gutter="100" style="margin-bottom: 20px; width: 1300px">
+        <el-row :gutter="100" style="margin-bottom: 20px; width: 1200px">
           <el-col :span="8">
             <el-form-item label="通讯地址" prop="address">
               <el-input v-model="form.address" placeholder="请输入通讯地址" />
@@ -167,9 +167,260 @@
           </el-form-item>
         </template>
       </el-form>
-      <el-row style="display: flex; justify-content: flex-end">
-        <el-button type="primary" @click="handleSyncPersonInfo">保存</el-button>
-      </el-row>
+      <el-collapse v-model="activeNames">
+        <el-collapse-item name="2">
+          <template #title>
+            <b style="font-size: 18px">教育经历</b>
+          </template>
+          <el-form ref="eduForm" :model="form.eduExperienceList" :disabled="isAllView" :rules="rules" label-width="auto" style="margin: 10px">
+            <el-row v-for="(edu, index) in form.eduExperienceList" :key="index" align="middle" class="mb-2">
+              <el-col :span="4">
+                <el-form-item label="开始时间" :prop="`[${index}].beginDate`">
+                  <el-date-picker
+                    v-model="edu.beginDate"
+                    type="month"
+                    placeholder="选择月份"
+                    format="YYYY年MM月"
+                    value-format="YYYY年M月"
+                    :disabled="userInfoAuthStatusMap[edu.uid]?.disable"
+                    @change="(value) => handleStartDateChange(value, 'eduExperienceList', index)"
+                  />
+                </el-form-item>
+              </el-col>
+              <el-col :span="4">
+                <el-form-item label="结束时间" :prop="`[${index}].endDate`">
+                  <el-date-picker
+                    v-model="edu.endDate"
+                    type="month"
+                    format="YYYY年MM月"
+                    value-format="YYYY年M月"
+                    :disabled-date="(time) => disabledDate(time, 'eduExperienceList', index)"
+                    placeholder="选择月份"
+                    :disabled="userInfoAuthStatusMap[edu.uid]?.disable"
+                  />
+                </el-form-item>
+              </el-col>
+              <el-col :span="4">
+                <el-form-item label="学校" :prop="`[${index}].school`">
+                  <el-input v-model="edu.school" placeholder="请填写学校" :disabled="userInfoAuthStatusMap[edu.uid]?.disable" />
+                </el-form-item>
+              </el-col>
+              <el-col :span="4">
+                <el-form-item label="学位" :prop="`[${index}].degree`">
+                  <el-select v-model="edu.degree" placeholder="请选择学位" clearable :disabled="userInfoAuthStatusMap[edu.uid]?.disable">
+                    <el-option v-for="dict in resume_degee" :key="dict.value" :label="dict.label" :value="dict.value" />
+                  </el-select>
+                </el-form-item>
+              </el-col>
+              <el-col :span="4">
+                <el-form-item label="导师" :prop="`[${index}].mentor`">
+                  <el-input v-model="edu.mentor" placeholder="请填写导师" :disabled="userInfoAuthStatusMap[edu.uid]?.disable" />
+                </el-form-item>
+              </el-col>
+              <el-col :span="2">
+                <el-form-item style="margin-bottom: 0">
+                  <fileItem
+                    :show-upload="!userInfoAuthStatusMap[edu.uid]?.disable"
+                    :oss-id="edu.ossId"
+                    :list="form.value.eduExperienceList"
+                    :list-name="'eduExperienceList'"
+                    :index="index"
+                    @on-open="handleOpenUpload"
+                    @on-view="handleFilePreview"
+                  />
+                </el-form-item>
+              </el-col>
+              <el-col :span="1">
+                <el-form-item>
+                  <el-button type="primary" icon="el-icon-plus" @click="addEduExperienceAtIndex(index)"></el-button>
+                </el-form-item>
+              </el-col>
+              <el-col :span="1">
+                <el-form-item>
+                  <el-button
+                    v-if="!userInfoAuthStatusMap[edu.uid]?.disable"
+                    type="danger"
+                    icon="el-icon-delete"
+                    :disabled="userInfoAuthStatusMap[edu.uid]?.disable"
+                    @click="removeEduExperience(index)"
+                  ></el-button>
+                </el-form-item>
+              </el-col>
+              <resumeInfoAuthStatus v-if="userInfoAuthStatusMap[edu.uid]" :is-auth="isAuth" :data="userInfoAuthStatusMap[edu.uid]" />
+            </el-row>
+          </el-form>
+        </el-collapse-item>
+        <el-collapse-item name="3">
+          <template #title>
+            <b style="font-size: 18px">工作经历</b>
+          </template>
+          <el-form ref="workForm" :model="form.workExperienceList" :disabled="isAllView" :rules="rules" label-width="auto" style="margin: 10px">
+            <el-row v-for="(work, index) in form.workExperienceList" :key="index" align="middle" class="mb-2">
+              <el-col :span="4">
+                <el-form-item label="开始时间" :prop="`[${index}].beginDate`">
+                  <el-date-picker
+                    v-model="work.beginDate"
+                    type="month"
+                    format="YYYY年MM月"
+                    value-format="YYYY年M月"
+                    placeholder="选择月份"
+                    :disabled="userInfoAuthStatusMap[work.uid]?.disable"
+                    @change="(value) => handleStartDateChange(value, 'workExperienceList', index)"
+                  />
+                </el-form-item>
+              </el-col>
+              <el-col :span="4">
+                <el-form-item label="结束时间" :prop="`[${index}].endDate`">
+                  <el-date-picker
+                    v-model="work.endDate"
+                    type="month"
+                    format="YYYY年MM月"
+                    value-format="YYYY年M月"
+                    :disabled-date="(time) => disabledDate(time, 'workExperienceList', index)"
+                    placeholder="选择月份"
+                    :disabled="userInfoAuthStatusMap[work.uid]?.disable"
+                  />
+                </el-form-item>
+              </el-col>
+              <el-col :span="4">
+                <el-form-item label="单位" :prop="`[${index}].organization`">
+                  <el-input v-model="work.organization" placeholder="请填写单位" :disabled="userInfoAuthStatusMap[work.uid]?.disable" />
+                </el-form-item>
+              </el-col>
+              <el-col :span="4">
+                <el-form-item label="科室" :prop="`[${index}].department`">
+                  <el-input v-model="work.department" placeholder="请填写科室" :disabled="userInfoAuthStatusMap[work.uid]?.disable" />
+                </el-form-item>
+              </el-col>
+              <el-col :span="4">
+                <el-form-item label="职务" :prop="`[${index}].position`">
+                  <el-input v-model="work.position" placeholder="请填写职务" :disabled="userInfoAuthStatusMap[work.uid]?.disable" />
+                </el-form-item>
+              </el-col>
+              <el-col :span="2">
+                <el-form-item style="margin-bottom: 0">
+                  <fileItem
+                    :show-upload="!userInfoAuthStatusMap[work.uid]?.disable"
+                    :oss-id="work.ossId"
+                    :list="form.value.workExperienceList"
+                    :list-name="'workExperienceList'"
+                    :index="index"
+                    @on-open="handleOpenUpload"
+                    @on-view="handleFilePreview"
+                  />
+                </el-form-item>
+              </el-col>
+              <el-col :span="1">
+                <el-form-item>
+                  <el-button type="primary" icon="el-icon-plus" @click="addWorkExperienceAtIndex(index)"></el-button>
+                </el-form-item>
+              </el-col>
+              <el-col :span="1">
+                <el-form-item>
+                  <el-button
+                    v-if="!userInfoAuthStatusMap[work.uid]?.disable"
+                    type="danger"
+                    icon="el-icon-delete"
+                    :disabled="userInfoAuthStatusMap[work.uid]?.disable"
+                    @click="removeWorkExperience(index)"
+                  ></el-button>
+                </el-form-item>
+              </el-col>
+              <!-- 显示认证信息 -->
+              <resumeInfoAuthStatus v-if="userInfoAuthStatusMap[work.uid]" :is-auth="isAuth" :data="userInfoAuthStatusMap[work.uid]" />
+            </el-row>
+          </el-form>
+        </el-collapse-item>
+
+        <!-- 临床研究经历 -->
+        <el-collapse-item name="4">
+          <template #title>
+            <b style="font-size: 18px">临床研究经历</b>
+          </template>
+          <el-form
+            ref="clinicalForm"
+            :model="form.clinicalExperienceList"
+            label-width="auto"
+            :rules="clinicalRules"
+            :disabled="isAllView"
+            style="margin: 10px"
+          >
+            <el-row v-for="(clinical, index) in form.clinicalExperienceList" :key="index" align="middle" class="mb-2">
+              <el-col :span="4">
+                <el-form-item label="开始时间" :prop="`[${index}].beginDate`">
+                  <el-date-picker
+                    v-model="clinical.beginDate"
+                    type="month"
+                    format="YYYY年MM月"
+                    value-format="YYYY年M月"
+                    placeholder="选择月份"
+                    :disabled="userInfoAuthStatusMap[clinical.uid]?.disable"
+                    @change="(value) => handleStartDateChange(value, 'clinicalExperienceList', index)"
+                  />
+                </el-form-item>
+              </el-col>
+              <el-col :span="4">
+                <el-form-item label="结束时间" :prop="`[${index}].endDate`">
+                  <el-date-picker
+                    v-model="clinical.endDate"
+                    type="month"
+                    format="YYYY年MM月"
+                    value-format="YYYY年M月"
+                    :disabled-date="(time) => disabledDate(time, 'clinicalExperienceList', index)"
+                    placeholder="选择月份"
+                    :disabled="userInfoAuthStatusMap[clinical.uid]?.disable"
+                  />
+                </el-form-item>
+              </el-col>
+              <el-col :span="4">
+                <el-form-item label="单位" :prop="`[${index}].organization`">
+                  <el-input v-model="clinical.organization" placeholder="请填写单位" :disabled="userInfoAuthStatusMap[clinical.uid]?.disable" />
+                </el-form-item>
+              </el-col>
+              <el-col :span="8">
+                <el-form-item label="项目名称" :prop="`[${index}].projectName`">
+                  <el-input v-model="clinical.projectName" placeholder="请填写项目名称" :disabled="userInfoAuthStatusMap[clinical.uid]?.disable" />
+                </el-form-item>
+              </el-col>
+              <el-col :span="2">
+                <el-form-item style="margin-bottom: 0">
+                  <fileItem
+                    :show-upload="!userInfoAuthStatusMap[clinical.uid]?.disable"
+                    :oss-id="clinical.ossId"
+                    :list="form.value.clinicalExperienceList"
+                    :list-name="'clinicalExperienceList'"
+                    :index="index"
+                    @on-open="handleOpenUpload"
+                    @on-view="handleFilePreview"
+                  />
+                </el-form-item>
+              </el-col>
+              <el-col :span="1">
+                <el-form-item>
+                  <el-button type="primary" icon="el-icon-plus" @click="addClinicalAtIndex(index)"></el-button>
+                </el-form-item>
+              </el-col>
+              <el-col :span="1">
+                <el-form-item>
+                  <el-button
+                    v-if="!userInfoAuthStatusMap[clinical.uid]?.disable"
+                    type="danger"
+                    icon="el-icon-delete"
+                    :disabled="userInfoAuthStatusMap[clinical.uid]?.disable"
+                    @click="removeClinical(index)"
+                  ></el-button>
+                </el-form-item>
+              </el-col>
+              <!-- 显示认证信息 -->
+              <resumeInfoAuthStatus v-if="userInfoAuthStatusMap[clinical.uid]" :is-auth="isAuth" :data="userInfoAuthStatusMap[clinical.uid]" />
+            </el-row>
+          </el-form>
+        </el-collapse-item>
+      </el-collapse>
+
+      <!--      <el-row style="display: flex; justify-content: flex-end">-->
+      <!--        <el-button type="primary" @click="handleSyncPersonInfo">保存</el-button>-->
+      <!--      </el-row>-->
     </div>
   </div>
   <el-row style="display: flex; justify-content: flex-end">
@@ -213,7 +464,7 @@ const dialog = reactive<DialogOption>({
   visible: false,
   title: ''
 });
-
+const activeNames = ref(['1', '2', '3', '4', '5', '6', '7', '8']);
 const initFormData: PersonInfoForm = {
   id: undefined,
   userid: undefined,
@@ -362,13 +613,14 @@ onMounted(() => {
   console.log('rttt' + props.applyData.personInfo);
   form.value = props.applyData.personInfo;
   // getList();
+  loading.value = false;
 });
 const emits = defineEmits(['sendData']);
 
 // 触发自定义事件并传递数据
 const sendDataToParent = (id: number) => {
   const data = {
-    index: 4,
+    index: 1,
     id: id
   };
   console.log('发送子组件的数据:', data);

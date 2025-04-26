@@ -109,11 +109,12 @@ const reset = () => {
 };
 
 const handleSyncPromise = async (row: PromiseVO) => {
-  const res = addPromiseData(form.value).finally(() => (buttonLoading.value = false));
+  const res = await addPromiseData(form.value);
   const id = res.data;
   proxy?.$modal.msgSuccess('操作成功');
   dialog.visible = false;
-  await getList();
+  // await getList();
+  console.log('id : ' + id);
   sendDataToParent(id);
 };
 onMounted(() => {
