@@ -1,252 +1,260 @@
 <template>
-  <div class="p-2">
-    <el-card shadow="hover" style="padding: 20px; min-height: 620px;">
-      <!-- 展示应聘人员信息 -->
-      <div v-if="staffProfile && staffProfile.name">
-        <!-- 标题部分 -->
-        <div class="title-container" style="margin-bottom: 70px">
-          <span class="font-bold">教工卡信息</span>
-          <span color-coolGray font-200>No.{{ staffProfile.staffNumber }}</span>
+  <div>
+    <div class="p-2">
+      <el-card shadow="hover" style="padding: 20px; min-height: 620px;">
+        <!-- 展示应聘人员信息 -->
+        <div v-if="staffProfile && staffProfile.name">
+          <!-- 标题部分 -->
+          <div class="title-container" style="margin-bottom: 70px">
+            <span class="font-bold">教工卡信息</span>
+            <span color-coolGray font-200>No.{{ staffProfile.staffNumber }}</span>
+          </div>
+          <!-- 内容部分 -->
+          <el-row :gutter="20" class="content-row">
+            <!-- 左侧照片 -->
+            <el-col :span="6" class="photo-col">
+              <div class="photo-container">
+                <img :src="imageUrl" alt="照片" class="photo" />
+              </div>
+            </el-col>
+            <!-- 右侧信息 -->
+            <el-col :span="18">
+              <el-row :gutter="20">
+                <!-- 第一行 -->
+                <el-col :span="8">
+                  <el-form-item label="姓名" label-width="80px">
+                    <el-input v-model="staffProfile.name" readonly />
+                  </el-form-item>
+                </el-col>
+                <el-col :span="8">
+                  <el-form-item label="性别" label-width="80px">
+                    <el-input v-model="staffProfile.sex" readonly />
+                  </el-form-item>
+                </el-col>
+                <el-col :span="8">
+                  <el-form-item label="国籍/地区" label-width="80px">
+                    <el-input v-model="staffProfile.region" readonly />
+                  </el-form-item>
+                </el-col>
+                <!-- 第二行 -->
+                <el-col :span="8">
+                  <el-form-item label="出生日期" label-width="80px">
+                    <el-input v-model="staffProfile.birthDay" readonly />
+                  </el-form-item>
+                </el-col>
+                <el-col :span="8">
+                  <el-form-item label="民族" label-width="80px">
+                    <el-input v-model="staffProfile.nationality" readonly />
+                  </el-form-item>
+                </el-col>
+                <el-col :span="8">
+                  <el-form-item label="籍贯" label-width="80px">
+                    <el-input v-model="staffProfile.nativePlace" readonly />
+                  </el-form-item>
+                </el-col>
+                <!-- 第三行 -->
+                <el-col :span="8">
+                  <el-form-item label="联系电话" label-width="80px">
+                    <el-input v-model="staffProfile.phone" readonly />
+                  </el-form-item>
+                </el-col>
+                <el-col :span="8">
+                  <el-form-item label="电子邮箱" label-width="80px">
+                    <el-input v-model="staffProfile.email" readonly />
+                  </el-form-item>
+                </el-col>
+                <el-col :span="8">
+                  <el-form-item label="科室" label-width="80px">
+                    <el-input v-model="staffProfile.department" readonly />
+                  </el-form-item>
+                </el-col>
+                <!-- 第四行 -->
+                <el-col :span="8">
+                  <el-form-item label="婚姻状况" label-width="80px">
+                    <el-input v-model="staffProfile.maritalStatus" readonly />
+                  </el-form-item>
+                </el-col>
+                <el-col :span="8">
+                  <el-form-item label="通讯地址" label-width="80px">
+                    <el-input v-model="staffProfile.contactAddress" readonly />
+                  </el-form-item>
+                </el-col>
+                <el-col :span="8">
+                  <el-form-item label="内部人员" label-width="80px">
+                    <el-input v-model="staffProfile.insider" readonly />
+                  </el-form-item>
+                </el-col>
+              </el-row>
+            </el-col>
+          </el-row>
         </div>
-        <!-- 内容部分 -->
-        <el-row :gutter="20" class="content-row">
-          <!-- 左侧照片 -->
-          <el-col :span="6" class="photo-col">
-            <div class="photo-container">
-              <img :src="imageUrl" alt="照片" class="photo" />
-            </div>
+        <div style="display: flex; justify-content: center; margin-top: 70px">
+          <div v-if="routeParams" class="dialog-footer" style="display: flex; justify-content: center">
+            <el-button :loading="buttonLoading" v-show="reviewButtonShow" type="primary" @click="approvalVerifyOpen">审
+              批
+            </el-button>
+            <el-button type="primary" @click="handleApprovalRecord">流程进度</el-button>
+          </div>
+          <div>
+            <submitVerify
+              ref="submitVerifyRef"
+              :task-variables="taskVariables"
+              @submit-callback="submitCallback"
+              @cancel-callback="cancelCallback"
+              @last-node="lastNodeCallback"
+            />
+            <approvalRecord ref="approvalRecordRef" />
+          </div>
+        </div>
+      </el-card>
+
+      <!--    <div style="margin-top: 20px">-->
+      <!--      <el-card shadow="hover" style="display: flex; flex-direction: column; justify-content: center; min-height: 200px">-->
+      <!--        <div class="title-container" style="margin-bottom: 0px">-->
+      <!--          <span class="font-bold">审批意见</span>-->
+      <!--        </div>-->
+      <!--        <div v-if="routeParams" class="dialog-footer" style="display: flex; justify-content: center">-->
+      <!--          <el-button :loading="buttonLoading" v-show="reviewButtonShow" type="primary" @click="approvalVerifyOpen">审 批</el-button>-->
+      <!--          &lt;!&ndash;          <el-button v-if="staffProfile && staffProfile.id && staffProfile.status !== 'draft'" type="primary" @click="handleApprovalRecord">流程进度</el-button>&ndash;&gt;-->
+      <!--          <el-button type="primary" @click="handleApprovalRecord">流程进度</el-button>-->
+      <!--        </div>-->
+      <!--        <submitVerify-->
+      <!--          ref="submitVerifyRef"-->
+      <!--          :task-variables="taskVariables"-->
+      <!--          @submit-callback="submitCallback"-->
+      <!--          @cancel-callback="cancelCallback"-->
+      <!--          @last-node="lastNodeCallback"-->
+      <!--        />-->
+      <!--        <approvalRecord ref="approvalRecordRef" />-->
+      <!--      </el-card>-->
+      <!--    </div>-->
+    </div>
+
+    <!-- 修改信息的 Dialog -->
+    <el-dialog v-model="dialog.visible" :title="dialog.title" width="1200px" append-to-body>
+      <el-form ref="staffProfileFormRef" :model="form" :rules="rules" label-width="80px">
+        <el-row :gutter="20">
+          <!-- 左侧：上传照片 -->
+          <el-col :span="6">
+            <el-form-item label="照片" prop="picture">
+              <image-upload v-model="form.picture" />
+            </el-form-item>
           </el-col>
-          <!-- 右侧信息 -->
+
+          <!-- 右侧：表单内容 -->
           <el-col :span="18">
             <el-row :gutter="20">
               <!-- 第一行 -->
               <el-col :span="8">
-                <el-form-item label="姓名" label-width="80px">
-                  <el-input v-model="staffProfile.name" readonly />
+                <el-form-item label="姓名" prop="name">
+                  <el-input v-model="form.name" placeholder="请输入用户姓名" />
                 </el-form-item>
               </el-col>
               <el-col :span="8">
-                <el-form-item label="性别" label-width="80px">
-                  <el-input v-model="staffProfile.sex" readonly />
+                <el-form-item label="性别" prop="sex">
+                  <el-select v-model="form.sex" placeholder="请选择性别">
+                    <el-option label="男" value="男" />
+                    <el-option label="女" value="女" />
+                  </el-select>
                 </el-form-item>
               </el-col>
               <el-col :span="8">
-                <el-form-item label="国籍/地区" label-width="80px">
-                  <el-input v-model="staffProfile.region" readonly />
+                <el-form-item label="国籍/地区" prop="region">
+                  <RegionPicker v-model="form.region" required placeholder="请选择省/市/区" size="default"
+                                style="width: 100%" />
                 </el-form-item>
               </el-col>
+              <!--            <el-col :span="8">-->
+              <!--              <el-form-item label="国籍/地区" prop="nationality">-->
+              <!--                <el-input v-model="form.region" placeholder="请输入国籍/地区" />-->
+              <!--              </el-form-item>-->
+              <!--            </el-col>-->
               <!-- 第二行 -->
               <el-col :span="8">
-                <el-form-item label="出生日期" label-width="80px">
-                  <el-input v-model="staffProfile.birthDay" readonly />
+                <el-form-item label="出生日期" prop="birthDay">
+                  <el-date-picker v-model="form.birthDay" type="date" placeholder="请选择出生日期" format="YYYY-MM-DD"
+                                  value-format="YYYY-MM-DD" />
                 </el-form-item>
               </el-col>
               <el-col :span="8">
-                <el-form-item label="民族" label-width="80px">
-                  <el-input v-model="staffProfile.nationality" readonly />
+                <el-form-item label="民族" prop="nationality">
+                  <el-select v-model="form.nationality" placeholder="请选择民族">
+                    <el-option v-for="option in nationalityOptions" :key="option" :label="option" :value="option" />
+                  </el-select>
                 </el-form-item>
               </el-col>
               <el-col :span="8">
-                <el-form-item label="籍贯" label-width="80px">
-                  <el-input v-model="staffProfile.nativePlace" readonly />
+                <el-form-item label="籍贯" prop="nativePlace">
+                  <RegionPicker v-model="form.nativePlace" required placeholder="请输入籍贯" size="default"
+                                style="width: 100%" />
                 </el-form-item>
               </el-col>
+              <!--            <el-col :span="8">-->
+              <!--              <el-form-item label="籍贯" prop="nativePlace">-->
+              <!--                <el-input v-model="form.nativePlace" placeholder="请输入籍贯" />-->
+              <!--              </el-form-item>-->
+              <!--            </el-col>-->
               <!-- 第三行 -->
               <el-col :span="8">
-                <el-form-item label="联系电话" label-width="80px">
-                  <el-input v-model="staffProfile.phone" readonly />
+                <el-form-item label="联系电话" prop="phone">
+                  <el-input v-model="form.phone" placeholder="请输入联系电话" />
+                </el-form-item>
+                c
+              </el-col>
+              <el-col :span="8">
+                <el-form-item label="电子邮箱" prop="email">
+                  <el-input v-model="form.email" placeholder="请输入电子邮箱" />
                 </el-form-item>
               </el-col>
               <el-col :span="8">
-                <el-form-item label="电子邮箱" label-width="80px">
-                  <el-input v-model="staffProfile.email" readonly />
-                </el-form-item>
-              </el-col>
-              <el-col :span="8">
-                <el-form-item label="科室" label-width="80px">
-                  <el-input v-model="staffProfile.department" readonly />
+                <el-form-item label="科室" prop="department">
+                  <el-select v-model="form.department" placeholder="请输入科室">
+                    <el-option label="耳鼻咽喉科" value="耳鼻咽喉科" />
+                    <el-option label="皮肤科" value="皮肤科" />
+                  </el-select>
                 </el-form-item>
               </el-col>
               <!-- 第四行 -->
               <el-col :span="8">
-                <el-form-item label="婚姻状况" label-width="80px">
-                  <el-input v-model="staffProfile.maritalStatus" readonly />
+                <el-form-item label="婚姻状况" prop="maritalStatus">
+                  <el-select v-model="form.maritalStatus" placeholder="请选择婚姻状况">
+                    <el-option label="未婚" value="未婚" />
+                    <el-option label="已婚" value="已婚" />
+                    <el-option label="其他" value="其他" />
+                  </el-select>
                 </el-form-item>
               </el-col>
               <el-col :span="8">
-                <el-form-item label="通讯地址" label-width="80px">
-                  <el-input v-model="staffProfile.contactAddress" readonly />
+                <el-form-item label="通讯地址" prop="contactAddress">
+                  <el-input v-model="form.contactAddress" placeholder="请输入通讯地址" />
                 </el-form-item>
               </el-col>
               <el-col :span="8">
-                <el-form-item label="内部人员" label-width="80px">
-                  <el-input v-model="staffProfile.insider" readonly />
+                <el-form-item label="内部人员" prop="insider">
+                  <el-select v-model="form.insider" placeholder="是否为内部人员">
+                    <el-option label="是" value="是" />
+                    <el-option label="否" value="否" />
+                  </el-select>
                 </el-form-item>
               </el-col>
             </el-row>
           </el-col>
         </el-row>
-      </div>
-      <div style="display: flex; justify-content: center; margin-top: 70px">
-        <div v-if="routeParams" class="dialog-footer" style="display: flex; justify-content: center">
-          <el-button :loading="buttonLoading" v-show="reviewButtonShow" type="primary" @click="approvalVerifyOpen">审 批</el-button>
-          <el-button type="primary" @click="handleApprovalRecord">流程进度</el-button>
+      </el-form>
+      <template #footer>
+        <div class="dialog-footer" style="display: flex; justify-content: center">
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
+          <el-button @click="cancel">取 消</el-button>
         </div>
-        <div>
-          <submitVerify
-            ref="submitVerifyRef"
-            :task-variables="taskVariables"
-            @submit-callback="submitCallback"
-            @cancel-callback="cancelCallback"
-            @last-node="lastNodeCallback"
-          />
-          <approvalRecord ref="approvalRecordRef" />
-        </div>
-      </div>
-    </el-card>
-
-<!--    <div style="margin-top: 20px">-->
-<!--      <el-card shadow="hover" style="display: flex; flex-direction: column; justify-content: center; min-height: 200px">-->
-<!--        <div class="title-container" style="margin-bottom: 0px">-->
-<!--          <span class="font-bold">审批意见</span>-->
-<!--        </div>-->
-<!--        <div v-if="routeParams" class="dialog-footer" style="display: flex; justify-content: center">-->
-<!--          <el-button :loading="buttonLoading" v-show="reviewButtonShow" type="primary" @click="approvalVerifyOpen">审 批</el-button>-->
-<!--          &lt;!&ndash;          <el-button v-if="staffProfile && staffProfile.id && staffProfile.status !== 'draft'" type="primary" @click="handleApprovalRecord">流程进度</el-button>&ndash;&gt;-->
-<!--          <el-button type="primary" @click="handleApprovalRecord">流程进度</el-button>-->
-<!--        </div>-->
-<!--        <submitVerify-->
-<!--          ref="submitVerifyRef"-->
-<!--          :task-variables="taskVariables"-->
-<!--          @submit-callback="submitCallback"-->
-<!--          @cancel-callback="cancelCallback"-->
-<!--          @last-node="lastNodeCallback"-->
-<!--        />-->
-<!--        <approvalRecord ref="approvalRecordRef" />-->
-<!--      </el-card>-->
-<!--    </div>-->
-  </div>
-
-  <!-- 修改信息的 Dialog -->
-  <el-dialog v-model="dialog.visible" :title="dialog.title" width="1200px" append-to-body>
-    <el-form ref="staffProfileFormRef" :model="form" :rules="rules" label-width="80px">
-      <el-row :gutter="20">
-        <!-- 左侧：上传照片 -->
-        <el-col :span="6">
-          <el-form ref="staffProfileFormRef" :model="form" :rules="rules" label-width="80px">
-            <el-form-item label="照片" prop="picture">
-              <image-upload v-model="form.picture" />
-            </el-form-item>
-          </el-form>
-        </el-col>
-
-        <!-- 右侧：表单内容 -->
-        <el-col :span="18">
-          <el-row :gutter="20">
-            <!-- 第一行 -->
-            <el-col :span="8">
-              <el-form-item label="姓名" prop="name">
-                <el-input v-model="form.name" placeholder="请输入用户姓名" />
-              </el-form-item>
-            </el-col>
-            <el-col :span="8">
-              <el-form-item label="性别" prop="sex">
-                <el-select v-model="form.sex" placeholder="请选择性别">
-                  <el-option label="男" value="男" />
-                  <el-option label="女" value="女" />
-                </el-select>
-              </el-form-item>
-            </el-col>
-            <el-col :span="8">
-              <el-form-item label="国籍/地区" prop="region">
-                <RegionPicker v-model="form.region" required placeholder="请选择省/市/区" size="default" style="width: 100%" />
-              </el-form-item>
-            </el-col>
-            <!--            <el-col :span="8">-->
-            <!--              <el-form-item label="国籍/地区" prop="nationality">-->
-            <!--                <el-input v-model="form.region" placeholder="请输入国籍/地区" />-->
-            <!--              </el-form-item>-->
-            <!--            </el-col>-->
-            <!-- 第二行 -->
-            <el-col :span="8">
-              <el-form-item label="出生日期" prop="birthDay">
-                <el-date-picker v-model="form.birthDay" type="date" placeholder="请选择出生日期" format="YYYY-MM-DD" value-format="YYYY-MM-DD" />
-              </el-form-item>
-            </el-col>
-            <el-col :span="8">
-              <el-form-item label="民族" prop="nationality">
-                <el-select v-model="form.nationality" placeholder="请选择民族">
-                  <el-option v-for="option in nationalityOptions" :key="option" :label="option" :value="option" />
-                </el-select>
-              </el-form-item>
-            </el-col>
-            <el-col :span="8">
-              <el-form-item label="籍贯" prop="nativePlace">
-                <RegionPicker v-model="form.nativePlace" required placeholder="请输入籍贯" size="default" style="width: 100%" />
-              </el-form-item>
-            </el-col>
-            <!--            <el-col :span="8">-->
-            <!--              <el-form-item label="籍贯" prop="nativePlace">-->
-            <!--                <el-input v-model="form.nativePlace" placeholder="请输入籍贯" />-->
-            <!--              </el-form-item>-->
-            <!--            </el-col>-->
-            <!-- 第三行 -->
-            <el-col :span="8">
-              <el-form-item label="联系电话" prop="phone"> <el-input v-model="form.phone" placeholder="请输入联系电话" /> </el-form-item>c
-            </el-col>
-            <el-col :span="8">
-              <el-form-item label="电子邮箱" prop="email">
-                <el-input v-model="form.email" placeholder="请输入电子邮箱" />
-              </el-form-item>
-            </el-col>
-            <el-col :span="8">
-              <el-form-item label="科室" prop="department">
-                <el-select v-model="form.department" placeholder="请输入科室">
-                  <el-option label="耳鼻咽喉科" value="耳鼻咽喉科" />
-                  <el-option label="皮肤科" value="皮肤科" />
-                </el-select>
-              </el-form-item>
-            </el-col>
-            <!-- 第四行 -->
-            <el-col :span="8">
-              <el-form-item label="婚姻状况" prop="maritalStatus">
-                <el-select v-model="form.maritalStatus" placeholder="请选择婚姻状况">
-                  <el-option label="未婚" value="未婚" />
-                  <el-option label="已婚" value="已婚" />
-                  <el-option label="其他" value="其他" />
-                </el-select>
-              </el-form-item>
-            </el-col>
-            <el-col :span="8">
-              <el-form-item label="通讯地址" prop="contactAddress">
-                <el-input v-model="form.contactAddress" placeholder="请输入通讯地址" />
-              </el-form-item>
-            </el-col>
-            <el-col :span="8">
-              <el-form-item label="内部人员" prop="insider">
-                <el-select v-model="form.insider" placeholder="是否为内部人员">
-                  <el-option label="是" value="是" />
-                  <el-option label="否" value="否" />
-                </el-select>
-              </el-form-item>
-            </el-col>
-          </el-row>
-        </el-col>
-      </el-row>
-    </el-form>
-    <template #footer>
+      </template>
+    </el-dialog>
+    <el-dialog v-model="cancelDialog.visible" :title="cancelDialog.title" width="400px" append-to-body>
       <div class="dialog-footer" style="display: flex; justify-content: center">
-        <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
-        <el-button @click="cancel">取 消</el-button>
+        <el-button :loading="buttonLoading" type="primary" @click="cancelChangeConfirm">确 定</el-button>
+        <el-button @click="cancelChangeCancel">取 消</el-button>
       </div>
-    </template>
-  </el-dialog>
-  <el-dialog v-model="cancelDialog.visible" :title="cancelDialog.title" width="400px" append-to-body>
-    <div class="dialog-footer" style="display: flex; justify-content: center">
-      <el-button :loading="buttonLoading" type="primary" @click="cancelChangeConfirm">确 定</el-button>
-      <el-button @click="cancelChangeCancel">取 消</el-button>
-    </div>
-  </el-dialog>
+    </el-dialog>
+  </div>
 </template>
 
 <script setup name="StaffProfile" lang="ts">

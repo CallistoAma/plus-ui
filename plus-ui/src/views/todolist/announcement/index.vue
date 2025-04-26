@@ -223,6 +223,7 @@ const toRecruitList = () => {
   proxy.$tab.closePage(proxy.$route);
   proxy.$router.push({
     path: `/todolist/recruitType`,
+    // path: `/appointment/RequestInfo`,
   });
 };
 
