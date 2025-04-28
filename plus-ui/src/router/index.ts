@@ -366,10 +366,39 @@ export const dynamicRoutes: RouteRecordRaw[] = [
         path: 'index',
         component: () => import('@/views/assess/fillOut/assessFillOut.vue'),
         name: 'assessFillOut',
-        meta: { title: '考核填写', activeMenu: '/assess/manage', icon: '' }
+        meta: { title: '考核填写', activeMenu: '/assess/myAssessment', icon: '' }
+      }
+    ]
+  },
+  {
+    path: '/annualAssess/fillOut',
+    component: Layout,
+    hidden: true,
+    permissions: ['workflow:leave:edit'],
+    children: [
+      {
+        path: 'index',
+        component: () => import('@/views/annualAssess/fillOut/assessFillOut.vue'),
+        name: 'annualAssessFillOut',
+        meta: { title: '考核填写', activeMenu: '/annualAssess/myAssessment', icon: '' }
+      }
+    ]
+  },
+  {
+    path: '/assess/fillOutShow',
+    component: Layout,
+    hidden: true,
+    permissions: ['workflow:leave:edit'],
+    children: [
+      {
+        path: 'index',
+        component: () => import('@/views/assess/fillOutShow/assessFillOut.vue'),
+        name: 'assessFillOutShow',
+        meta: { title: '考核填写详情', activeMenu: '/assess/assess/users', icon: '' }
       }
     ]
   }
+
   // {
   //   path: '/assess/fillout',
   //   component: Layout,

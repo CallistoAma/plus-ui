@@ -25,7 +25,7 @@
         </el-row>
       </template>
 
-      <el-table v-loading="loading" :data="appointmentList" @selection-change="handleSelectionChange">
+      <el-table v-loading="loading" :data="bookList" @selection-change="handleSelectionChange">
         <el-table-column v-if="!isAllView" type="selection" width="55" align="center" />
         <el-table-column label="书名" align="center" prop="unitName" />
         <el-table-column label="出版社" align="center" prop="jobCategory" />
@@ -39,7 +39,7 @@
 
     <!-- 添加或修改岗位对话框 -->
     <el-dialog v-model="dialog.visible" :title="dialog.title" width="1000px" append-to-body>
-      <el-table v-loading="loading" :data="appointmentList" @selection-change="handleSelectionChange">
+      <el-table v-loading="loading" :data="bookList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
         <el-table-column label="论文题目" align="center" prop="unitName" />
         <el-table-column label="发表期刊" align="center" prop="jobCategory" />
@@ -69,6 +69,7 @@ import {
 } from '@/api/system/appointment';
 import { AppointmentForm, AppointmentQuery, AppointmentVO } from '@/api/system/appointment/types';
 import router from '@/router';
+import { BookVO } from '@/api/achievement/book/type';
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 
@@ -140,6 +141,7 @@ defineProps({
 
 const { queryParams, form, rules } = toRefs(data);
 
+const bookList = ref<BookVO[]>([]);
 /** 查询租户列表 */
 const getList = async () => {
   loading.value = true;
@@ -255,6 +257,10 @@ const handleExport = () => {
 const getPositionLabel = (positionValue) => {
   return positionMap[positionValue] || '未知职位';
 };
+
+const getData = () => bookList.value;
+defineExpose({ getData });
+
 onMounted(() => {
   getList();
 });

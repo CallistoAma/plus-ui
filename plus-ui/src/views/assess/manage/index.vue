@@ -4,11 +4,6 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item label="考核类型" prop="assessType">
-              <el-select v-model="queryParams.assessType" placeholder="请选择考核类型" clearable>
-                <el-option v-for="dict in assess_type" :key="dict.value" :label="dict.label" :value="dict.value" />
-              </el-select>
-            </el-form-item>
             <el-form-item label="开始日期" prop="startDate">
               <el-date-picker v-model="queryParams.startDate" clearable type="date" value-format="YYYY-MM-DD" placeholder="请选择开始日期" />
             </el-form-item>
@@ -57,11 +52,6 @@
             </div>
           </template>
         </el-table-column>
-        <el-table-column label="考核类型" align="center" prop="assessType">
-          <template #default="scope">
-            <dict-tag :options="assess_type" :value="scope.row.assessType" />
-          </template>
-        </el-table-column>
         <el-table-column label="开始日期" align="center" prop="startDate" width="180">
           <template #default="scope">
             <span>{{ parseTime(scope.row.startDate, '{y}-{m}-{d}') }}</span>
@@ -106,11 +96,7 @@
         <el-form-item label="考核描述" prop="assessDescription">
           <el-input v-model="form.assessDescription" type="textarea" placeholder="请输入考核名称" />
         </el-form-item>
-        <el-form-item label="考核类型" prop="assessType">
-          <el-select v-model="form.assessType" placeholder="请选择考核类型">
-            <el-option v-for="dict in assess_type" :key="dict.value" :label="dict.label" :value="parseInt(dict.value)"></el-option>
-          </el-select>
-        </el-form-item>
+
         <el-form-item label="考核日期">
           <el-date-picker v-model="assessTime" type="daterange" range-separator="To" start-placeholder="开始时间" end-placeholder="结束时间" />
         </el-form-item>
@@ -158,7 +144,6 @@ import api from '@/api/system/user';
 import { getAssessUser } from '@/api/assess/detail';
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
-const { assess_type } = toRefs<any>(proxy?.useDict('assess_type'));
 const { assess_state } = toRefs<any>(proxy?.useDict('assess_state'));
 
 const manageList = ref<ManageVO[]>([]);

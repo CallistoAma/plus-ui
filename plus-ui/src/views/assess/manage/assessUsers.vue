@@ -231,9 +231,9 @@ const handleSelectionChange = (selection: AssessUserVO[]) => {
 const handleSyncAssessment = async (row: ManageVO) => {
   proxy.$tab.closePage(proxy.$route);
   proxy.$router.push({
-    path: `/assess/fillOut/index`,
+    path: `/assess/fillOutShow/index`,
     query: {
-      id: row.id,
+      detailId: row.detailId,
       type: 'view'
     }
   });

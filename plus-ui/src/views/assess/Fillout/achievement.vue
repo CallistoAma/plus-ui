@@ -12,7 +12,7 @@
       <div class="container">
         <div class="component-wrapper">
           <keep-alive>
-            <component :is="getComponent(activeTab)" :is-all-view="isAllView" />
+            <component :is="getComponent(activeTab)" :ref="setRefs(activeTab)" />
           </keep-alive>
         </div>
       </div>
@@ -110,10 +110,29 @@ import ach2 from './achievement/ach2.vue';
 import ach3 from './achievement/ach3.vue';
 import ach4 from './achievement/ach4.vue';
 import ach5 from './achievement/ach5.vue';
+import { AchievementVO } from '@/api/assess/detail/types';
 
 // 定义当前激活的标签页
 const activeTab = ref('psersonInfo');
+const ach1Ref = ref();
+const ach2Ref = ref();
+const ach3Ref = ref();
+const ach4Ref = ref();
+const ach5Ref = ref();
 
+const componentRefs = reactive<Record<string, any>>({
+  'ach1': ach1Ref,
+  'ach2': ach2Ref,
+  'ach3': ach3Ref,
+  'ach4': ach4Ref,
+  'ach5': ach5Ref
+});
+
+const setRefs = (name: string) => (el: any) => {
+  if (el) componentRefs[name] = el;
+};
+
+const achievement = ref<AchievementVO>();
 // 根据激活的标签页返回对应的组件
 const getComponent = (tab) => {
   switch (tab) {
@@ -252,6 +271,19 @@ const handleExport = () => {
 const getPositionLabel = (positionValue) => {
   return positionMap[positionValue] || '未知职位';
 };
+
+const allAch = ref<AchievementVO>();
+
+const getData = () => {
+  allAch.value = {
+    paper: ach1Ref.value?.getData(),
+    book: ach3Ref.value?.getData(),
+    award: ach4Ref.value?.getData(),
+    patent: ach5Ref.value?.getData()
+  };
+};
+defineExpose({ getData });
+
 onMounted(() => {
   getList();
 });

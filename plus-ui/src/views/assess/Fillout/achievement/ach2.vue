@@ -257,4 +257,7 @@ const getPositionLabel = (positionValue) => {
 onMounted(() => {
   getList();
 });
+
+const getData = () => appointmentList.value;
+defineExpose({ getData });
 </script>

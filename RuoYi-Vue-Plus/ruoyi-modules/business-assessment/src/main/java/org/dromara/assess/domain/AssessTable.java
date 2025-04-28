@@ -42,11 +42,6 @@ public class AssessTable extends BaseEntity {
     private String assessDescription;
 
     /**
-     * 考核类型
-     */
-    private Long assessType;
-
-    /**
      * 开始日期
      */
     private Date startDate;

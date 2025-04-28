@@ -7,6 +7,10 @@ export interface ManageVO {
   id: string | number;
 
   /**
+   * 填写详情序号
+   */
+  detailId: string | number;
+  /**
    * 考核名称
    */
   assessName: string;
@@ -20,6 +24,11 @@ export interface ManageVO {
    * 考核类型
    */
   assessType: number;
+
+  /**
+   * 考核年份
+   */
+  assessYear: number;
 
   /**
    * 开始日期
@@ -75,6 +84,10 @@ export interface ManageForm extends BaseEntity {
 }
 
 export interface ManageQuery extends PageQuery {
+  /**
+   * 考核名称
+   */
+  assessName?: string;
   /**
    * 考核类型
    */

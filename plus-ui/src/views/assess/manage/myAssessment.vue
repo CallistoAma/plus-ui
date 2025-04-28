@@ -4,10 +4,8 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item label="考核类型" prop="assessType">
-              <el-select v-model="queryParams.assessType" placeholder="请选择考核类型" clearable>
-                <el-option v-for="dict in assess_type" :key="dict.value" :label="dict.label" :value="dict.value" />
-              </el-select>
+            <el-form-item label="考核名称" prop="assessName">
+              <el-input v-model="queryParams.assessName" placeholder="请输入考核名称" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
               <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
@@ -19,19 +17,13 @@
     </transition>
 
     <el-card shadow="never">
-      <el-table v-loading="loading" :data="publishedAssess" @selection-change="handleSelectionChange">
-        <el-table-column type="selection" width="55" align="center" />
+      <el-table v-loading="loading" :data="assessList" @selection-change="handleSelectionChange">
         <el-table-column label="考核名称" align="center" prop="assessName" />
         <el-table-column label="考核描述" min-width="250" align="left" prop="assessDescription">
           <template #default="{ row }">
             <div style="white-space: pre-line">
               {{ row.assessDescription }}
             </div>
-          </template>
-        </el-table-column>
-        <el-table-column label="考核类型" align="center" prop="assessType">
-          <template #default="scope">
-            <dict-tag :options="assess_type" :value="scope.row.assessType" />
           </template>
         </el-table-column>
         <el-table-column label="开始日期" align="center" prop="startDate" width="180">
@@ -70,9 +62,10 @@
 </template>
 
 <script setup name="Manage" lang="ts">
-import { listManage, getManage, delManage, addManage, updateManage, issueAssessManage } from '@/api/assess/manage';
 import { ManageVO, ManageQuery, ManageForm, assessDetailVO } from '@/api/assess/manage/types';
-import router from '@/router';
+import { listMyAssess } from '@/api/assess/detail';
+import { getUserProfile } from '@/api/system/user';
+import { UserInfoVO } from '@/api/system/user/types';
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 const { assess_type } = toRefs<any>(proxy?.useDict('assess_type'));
@@ -86,6 +79,7 @@ const ids = ref<Array<string | number>>([]);
 const single = ref(true);
 const multiple = ref(true);
 const total = ref(0);
+const userId = ref();
 
 const queryFormRef = ref<ElFormInstance>();
 const manageFormRef = ref<ElFormInstance>();
@@ -113,14 +107,13 @@ const data = reactive<PageData<ManageForm, ManageQuery>>({
   queryParams: {
     pageNum: 1,
     pageSize: 10,
-    assessType: undefined,
+    assessName: undefined,
     startDate: undefined,
     endDate: undefined,
     params: {}
   },
   rules: {
     id: [{ required: true, message: '序号不能为空', trigger: 'blur' }],
-    assessType: [{ required: true, message: '考核类型不能为空', trigger: 'change' }],
     startDate: [{ required: true, message: '开始日期不能为空', trigger: 'blur' }],
     endDate: [{ required: true, message: '截止日期不能为空', trigger: 'blur' }]
   }
@@ -131,9 +124,11 @@ const { queryParams, form, rules } = toRefs(data);
 /** 查询考核列表 */
 const getList = async () => {
   loading.value = true;
-  const res = await listManage(queryParams.value);
+  const userRes = await getUserProfile();
+  const { user } = userRes.data;
+  const res = await listMyAssess(user.userId, queryParams.value);
   assessList.value = res.rows;
-  total.value = true;
+  total.value = res.total;
   loading.value = false;
 };
 
@@ -180,7 +175,7 @@ const handleSyncAssessment = async (row: ManageVO) => {
   proxy.$router.push({
     path: `/assess/fillOut/index`,
     query: {
-      id: row.id,
+      detailId: row.detailId,
       type: 'view'
     }
   });

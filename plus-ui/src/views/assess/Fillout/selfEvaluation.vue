@@ -6,10 +6,10 @@
           <el-input v-model="form.politicalAndEducation" type="textarea" placeholder="请输入个人思想政治表现、立德树人情况" :rows="4" />
         </el-form-item>
         <el-form-item label="教学科研、社会服务和继续教育等情况" label-position="top" class="labelTab">
-          <el-input v-model="form.academicExpertise" type="textarea" placeholder="请输入教学科研、社会服务和继续教育等情况" :rows="4" />
+          <el-input v-model="form.researchAndVolutary" type="textarea" placeholder="请输入教学科研、社会服务和继续教育等情况" :rows="4" />
         </el-form-item>
         <el-form-item label="新一聘期教学科研工作计划" label-position="top" class="labelTab">
-          <el-input v-model="form.researchPlan" type="textarea" placeholder="请输入新一聘期教学科研工作计划" :rows="4" />
+          <el-input v-model="form.newPlan" type="textarea" placeholder="请输入新一聘期教学科研工作计划" :rows="4" />
         </el-form-item>
 
         <el-form-item label="申请人承诺" label-position="top" class="labelTab">
@@ -53,9 +53,8 @@ import { ref } from 'vue';
 const selfEvaluationFormRef = ref(null);
 const form = ref({
   politicalAndEducation: '',
-  academicExpertise: '',
-  researchPlan: '',
-  expectedGoals: ''
+  researchAndVolutary: '',
+  newPlan: ''
 });
 
 const rules = ref({
@@ -64,6 +63,9 @@ const rules = ref({
   researchPlan: [{ required: false, message: '请输入教学科研工作计划', trigger: 'blur' }],
   expectedGoals: [{ required: false, message: '请输入预期目标', trigger: 'blur' }]
 });
+
+const getData = () => form.value;
+defineExpose({ getData });
 </script>
 
 <style scoped>

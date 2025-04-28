@@ -264,6 +264,8 @@ const getPositionLabel = (positionValue) => {
 onMounted(() => {
   getList();
 });
+const getData = () => paperAllList.value;
+defineExpose({ getData });
 
 const emits = defineEmits(['sendData']);
 

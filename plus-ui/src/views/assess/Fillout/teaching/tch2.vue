@@ -276,6 +276,13 @@ const handleExport = () => {
 const getPositionLabel = (positionValue) => {
   return positionMap[positionValue] || '未知职位';
 };
+
+const getData = () => {
+  const list = extracurricularList.value.map((item) => toRaw(item)); // 深度脱响应
+  return list;
+};
+defineExpose({ getData });
+
 onMounted(() => {
   getList();
 });

@@ -86,8 +86,8 @@ public class AssessTableServiceImpl implements IAssessTableService {
     private LambdaQueryWrapper<AssessTable> buildQueryWrapper(AssessTableBo bo) {
         Map<String, Object> params = bo.getParams();
         LambdaQueryWrapper<AssessTable> lqw = Wrappers.lambdaQuery();
+        lqw.like(bo.getAssessName() != null, AssessTable::getAssessName, bo.getAssessName());
         lqw.eq(bo.getAssessState() != null, AssessTable::getAssessState, bo.getAssessState());
-        lqw.eq(bo.getAssessType() != null, AssessTable::getAssessType, bo.getAssessType());
         lqw.eq(bo.getStartDate() != null, AssessTable::getStartDate, bo.getStartDate());
         lqw.eq(bo.getEndDate() != null, AssessTable::getEndDate, bo.getEndDate());
         return lqw;

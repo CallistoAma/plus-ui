@@ -2,7 +2,7 @@
   <div class="p-2">
     <div class="container">
       <div class="tab-nav">
-        <button :class="{ active: activeTab === 'personInfo' }" @click="activeTab = 'personInfo'">
+        <button key="personInfo" :class="{ active: activeTab === 'personInfo' }" @click="activeTab = 'personInfo'">
           <el-icon><UserFilled /></el-icon>
           基本信息
         </button>
@@ -23,13 +23,13 @@
     <el-divider style="margin-top: 0px; margin-bottom: 0px"></el-divider>
     <div v-if="true" class="tab-content">
       <keep-alive>
-        <component :is="getComponent(activeTab)" />
+        <component :is="getComponent(tab)" v-for="tab in Object.keys(componentRefs)" v-show="activeTab === tab" :key="tab" :ref="setRefs(tab)" />
       </keep-alive>
       <div style="display: flex; justify-content: flex-end; gap: 10px">
         <div class="submit">
           <el-button v-if="activeTab !== 'personInfo'" style="width: 100px" @click="goToPreviousStep">上一步</el-button>
           <el-button v-if="activeTab !== 'selfEvaluation'" type="primary" style="width: 100px" @click="goToNextStep">下一步</el-button>
-          <el-button v-if="activeTab === 'selfEvaluation'" type="primary" style="width: 100px" @click="submitForm">提交</el-button>
+          <el-button v-if="activeTab === 'selfEvaluation'" type="primary" style="width: 100px" @click="submitAssess">提交</el-button>
         </div>
       </div>
     </div>
@@ -37,15 +37,41 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
+import { reactive, ref } from 'vue';
 import personInfo from './resumeInfo.vue';
 import achievement from './achievement.vue';
 import teaching from './teaching.vue';
 import selfEvaluation from './selfEvaluation.vue';
 import { Reading } from '@element-plus/icons-vue';
+import { AchievementVO, ResumeInfoVO, SelfEvaluationVO, TeachingVO, TenureAssessmentVO } from '@/api/assess/detail/types';
+import { fillOutAssess, getDetail } from '@/api/assess/detail';
+import { useRouter } from 'vue-router';
+import { getUserProfile } from '@/api/system/user';
 
+const router = useRouter();
+const route = useRoute();
+const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 // 定义当前激活的标签页
 const activeTab = ref('personInfo');
+const personInfoRef = ref();
+const achievementRef = ref();
+const teachingRef = ref();
+const selfEvaluationRef = ref();
+
+const detailId = ref<string | number>();
+const detail = ref<TenureAssessmentVO>();
+const componentRefs = reactive<Record<string, any>>({
+  'personInfo': personInfoRef,
+  'achievement': achievementRef,
+  'teaching': teachingRef,
+  'selfEvaluation': selfEvaluationRef
+});
+
+const setRefs = (name: string) => (el: any) => {
+  if (el) {
+    componentRefs[name] = el;
+  }
+};
 
 // 根据激活的标签页返回对应的组件
 const getComponent = (tab) => {
@@ -94,6 +120,43 @@ const goToNextStep = () => {
       return personInfo;
   }
 };
+
+const submitAssess = async () => {
+  const data = {
+    id: detailId.value,
+    assessId: detail.value.assessId,
+    userId: detail.value.userId,
+    personInfoBo: toRaw(personInfoRef.value?.getData()),
+    achievementBo: toRaw(achievementRef.value?.getData()),
+    teachBo: toRaw(teachingRef.value?.getData()),
+    assessSelfAppraiseBo: toRaw(selfEvaluationRef.value?.getData())
+  };
+  await fillOutAssess(data)
+    .then(() => {
+      // 只有成功时才跳转
+      router.push('/assess/myAssessment');
+      proxy?.$modal.msgSuccess('操作成功');
+    })
+    .catch((error) => {
+      // 失败时提示错误或处理其他逻辑
+      console.log(error);
+      proxy?.$modal.msgError('操作失败，请稍后重试');
+      console.error(error);
+    });
+};
+
+const getInfo = async () => {
+  const res = await getDetail(detailId.value);
+  detail.value = res.data;
+  console.log(detail.value);
+  const userRes = await getUserProfile();
+  console.log(userRes.data);
+};
+
+onMounted(() => {
+  detailId.value = route.query.detailId;
+  getInfo();
+});
 </script>
 
 <style scoped>

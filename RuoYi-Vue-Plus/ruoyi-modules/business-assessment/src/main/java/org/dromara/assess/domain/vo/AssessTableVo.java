@@ -60,12 +60,6 @@ public class AssessTableVo implements Serializable {
     @ExcelProperty(value = "考核描述")
     private String assessDescription;
 
-    /**
-     * 考核类型
-     */
-    @ExcelProperty(value = "考核类型", converter = ExcelDictConvert.class)
-    @ExcelDictFormat(dictType = "assess_type")
-    private Long assessType;
 
     /**
      * 开始日期

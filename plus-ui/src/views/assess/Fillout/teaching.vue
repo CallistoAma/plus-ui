@@ -9,7 +9,7 @@
       <div class="container">
         <div class="component-wrapper">
           <keep-alive>
-            <component :is="getComponent(activeTab)" />
+            <component :is="getComponent(tab)" v-for="tab in Object.keys(componentRefs)" v-show="activeTab === tab" :key="tab" :ref="setRefs(tab)" />
           </keep-alive>
         </div>
       </div>
@@ -19,15 +19,7 @@
 
 <script setup lang="ts">
 import { ref, reactive, onMounted, toRefs, getCurrentInstance } from 'vue';
-import {
-  listAppointment,
-  getAppointment,
-  delAppointment,
-  addAppointment,
-  updateAppointment,
-  changeAppointmentStatus,
-  syncAppointmentPackage
-} from '@/api/system/appointment';
+import { listAppointment, getAppointment, delAppointment } from '@/api/system/appointment';
 import { selectTenantPackage } from '@/api/system/tenantPackage';
 import { AppointmentForm, AppointmentQuery, AppointmentVO } from '@/api/system/appointment/types';
 import { TenantPkgVO } from '@/api/system/tenantPackage/types';
@@ -106,10 +98,24 @@ const data = reactive<{
 import tch1 from './teaching/tch1.vue';
 import tch2 from './teaching/tch2.vue';
 import tch3 from './teaching/tch3.vue';
+import { TeachingVO } from '@/api/assess/detail/types';
 
 // 定义当前激活的标签页
-const activeTab = ref('psersonInfo');
+const activeTab = ref('tch1');
 
+const tch1Ref = ref();
+const tch2Ref = ref();
+const tch3Ref = ref();
+
+const componentRefs = reactive<Record<string, any>>({
+  'tch1': tch1Ref,
+  'tch2': tch2Ref,
+  'tch3': tch3Ref
+});
+
+const setRefs = (name: string) => (el: any) => {
+  if (el) componentRefs[name] = el;
+};
 // 根据激活的标签页返回对应的组件
 const getComponent = (tab) => {
   switch (tab) {
@@ -215,38 +221,17 @@ const handleDelete = async (row?: AppointmentVO) => {
   await getList();
   proxy?.$modal.msgSuccess('删除成功');
 };
-
-/** 同步租户套餐按钮操作 */
-const handleSyncTenantPackage = async (row: AppointmentVO) => {
-  try {
-    await proxy?.$modal.confirm('是否确认同步租户套餐租户编号为"' + row.positionId + '"的数据项？');
-    loading.value = true;
-    // await syncTenantPackage(row.positionIdId, row.packageId);
-    await getList();
-    proxy?.$modal.msgSuccess('同步成功');
-  } catch {
-    return;
-  } finally {
-    loading.value = false;
-  }
+const allTeach = ref<TeachingVO>({} as TeachingVO);
+const getData = () => {
+  allTeach.value = {
+    curriculum: tch1Ref.value?.getData(),
+    extra: tch2Ref.value?.getData(),
+    other: tch3Ref.value?.getData()
+  };
+  return allTeach.value;
 };
 
-/** 导出按钮操作 */
-const handleExport = () => {
-  proxy?.download(
-    'system/tenant/export',
-    {
-      ...queryParams.value
-    },
-    `tenant_${new Date().getTime()}.xlsx`
-  );
-};
-const getPositionLabel = (positionValue) => {
-  return positionMap[positionValue] || '未知职位';
-};
-onMounted(() => {
-  getList();
-});
+defineExpose({ getData });
 </script>
 
 <style scoped>

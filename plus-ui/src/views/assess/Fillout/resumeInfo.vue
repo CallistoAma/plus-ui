@@ -7,75 +7,75 @@
           <el-col :span="8">
             <el-form-item>
               <template #label><span style="color: red">*</span>姓名</template>
-              <el-input v-model="form.name" placeholder="请输入姓名"></el-input>
+              <el-input v-model="basicInfo.name" placeholder="请输入姓名"></el-input>
             </el-form-item>
           </el-col>
 
           <el-col :span="8">
             <el-form-item label="性别">
-              <el-select v-model="form.gender" filterable clearable placeholder="请选择性别">
-                <el-option label="男" value="男" />
-                <el-option label="女" value="女" />
+              <el-select v-model="basicInfo.gender" filterable clearable placeholder="请选择性别">
+                <el-option label="男" value="0" />
+                <el-option label="女" value="1" />
               </el-select>
             </el-form-item>
           </el-col>
 
           <el-col :span="8">
             <el-form-item label="教工号">
-              <el-input v-model="form.staffId" placeholder="请输入教工号"></el-input>
+              <el-input v-model="basicInfo.staffId" placeholder="请输入教工号"></el-input>
             </el-form-item>
           </el-col>
         </el-row>
         <el-row :gutter="100" style="margin-bottom: 20px; width: 1300px">
           <el-col :span="8">
             <el-form-item label="出生日期">
-              <el-date-picker v-model="form.birth" type="date" placeholder="请选择出生日期" />
+              <el-date-picker v-model="basicInfo.birth" clearable type="datetime" value-format="YYYY-MM-DD HH:mm:ss" placeholder="请选择出生日期" />
             </el-form-item>
           </el-col>
 
           <el-col :span="8">
             <el-form-item label="单位">
-              <el-input v-model="form.organization" placeholder="请输入单位"></el-input>
+              <el-input v-model="basicInfo.organization" placeholder="请输入单位"></el-input>
             </el-form-item>
           </el-col>
 
           <el-col :span="8">
             <el-form-item label="科室">
-              <el-input v-model="form.department" placeholder="请输入科室"></el-input>
+              <el-input v-model="basicInfo.department" placeholder="请输入科室"></el-input>
             </el-form-item>
           </el-col>
         </el-row>
         <el-row :gutter="100" style="margin-bottom: 20px; width: 1300px">
           <el-col :span="8">
             <el-form-item label="受聘临床教师职务">
-              <el-input v-model="form.teachingPosition" placeholder="请输入受聘临床教师职务"></el-input>
+              <el-input v-model="basicInfo.teachingPosition" placeholder="请输入受聘临床教师职务"></el-input>
             </el-form-item>
           </el-col>
 
           <el-col :span="8">
             <el-form-item label="医疗职称">
-              <el-input v-model="form.medicalTitle" placeholder="请输入医疗职称"></el-input>
+              <el-input v-model="basicInfo.medicalTitle" placeholder="请输入医疗职称"></el-input>
             </el-form-item>
           </el-col>
 
           <el-col :span="8">
             <el-form-item label="党政职务">
-              <el-input v-model="form.administrativePosition" placeholder="请输入党政职务"></el-input>
+              <el-input v-model="basicInfo.administrativePosition" placeholder="请输入党政职务"></el-input>
             </el-form-item>
           </el-col>
         </el-row>
         <el-row :gutter="100" style="margin-bottom: 20px; width: 1300px">
           <el-col :span="8">
             <el-form-item label="合同期限">
-              <el-input v-model="form.contractTerm" placeholder="请输入合同期限"></el-input>
+              <el-date-picker v-model="basicInfo.contractTerm" clearable type="datetime" value-format="YYYY-MM-DD HH:mm:ss" />
             </el-form-item>
           </el-col>
         </el-row>
         <el-form-item label="本聘期内是否受过各级各类处分" label-position="top">
-          <el-input v-model="form.ifDisciplinaryAction" type="textarea"></el-input>
+          <el-input v-model="basicInfo.ifDisciplinaryAction" type="textarea"></el-input>
         </el-form-item>
         <el-form-item label="出境或外派挂职等（六个月）" label-position="top">
-          <el-input v-model="form.overseasOrExternalSecondment" type="textarea"></el-input>
+          <el-input v-model="basicInfo.overseasOrExternalSecondment" type="textarea"></el-input>
         </el-form-item>
         <el-form-item label="本聘期医院年度考核结果" label-position="top"> </el-form-item>
         <div class="year-result-table">
@@ -105,17 +105,12 @@ import useUserAuth from '@/api/resume/achList/hooks/useUserAuth';
 import { listByIds } from '@/api/system/oss';
 import { getUserProfile, updateUser } from '@/api/system/user/index';
 import { addResume, getResumeByUserId, updateResume } from '@/api/resume/resumeList/index';
-import resumeInfoApply from '@/views/resume/resumeList/components/resumeInfoApply.vue';
 import { UserForm } from '@/api/system/user/types';
-import vueEsign from '@/views/resume/resumeList/vueEsign.vue';
 import { OssForm, OssQuery, OssVO } from '@/api/system/oss/types';
 import { listDept, getDept } from '@/api/system/dept';
 import { useUserStore } from '@/store/modules/user';
-import { setInfoId, genId } from '@/views/resume/utils/common';
-import resumeInfoAuthStatus from '@/views/resume/resumeList/components/resumeInfoAuthStatus.vue';
-import UploadEvidence from '@/views/resume/resumeList/components/UploadEvidence.vue';
-import fileItem from '@/views/resume/resumeList/components/fileItem.vue';
 import useUpload from '@/api/resume/achList/hooks/useUpload';
+import { ResumeInfoVO } from '@/api/assess/detail/types';
 
 const ossFormRef = ref<ElFormInstance>();
 const basicInfoFormRef = ref<ElFormInstance>();
@@ -155,91 +150,12 @@ const { editableTabs, editableTabsValue, initAchCountMap, achCountMap } = useAch
 const { initUserInfoAuthStatusMap, userInfoAuthStatusMap } = useUserAuth();
 const { uploadDialog, handleOpenUpload, infoItemForm, resetDialog, handleFilePreview, iframeSrc, filePreviewDialog } = useUpload();
 
-// 使用 ResumeVO 作为表单的基础数据结构
-const basicInfo = reactive<ResumeVO>({
-  userId: -1,
-  signatureOssId: '',
-  // gcpOssId: '',
-  name: '',
-  gender: '',
-  organization: '',
-  department: '',
-  position: '',
-  telephone: '',
-  email: '',
-  birth: '',
-  researchDirection: '',
-  isGcp: '0',
-  isGcpTrain: '',
-  gcpTrainType: '',
-  eduExperienceList: [
-    {
-      beginDate: '',
-      endDate: '',
-      school: '',
-      degree: '',
-      mentor: '',
-      uid: '',
-      state: '',
-      ossId: ''
-    }
-  ],
-  workExperienceList: [
-    {
-      beginDate: '',
-      endDate: '',
-      organization: '',
-      department: '',
-      position: '',
-      uid: '',
-      state: '',
-      ossId: ''
-    }
-  ],
-  clinicalExperienceList: [
-    {
-      beginDate: '',
-      endDate: '',
-      organization: '',
-      projectName: '',
-      uid: '',
-      state: '',
-      ossId: ''
-    }
-  ],
-  awardList: [
-    {
-      beginDate: '',
-      name: '',
-      uid: '',
-      state: '',
-      ossId: ''
-    }
-  ],
-  gcpList: [
-    {
-      beginDate: '',
-      level: '',
-      expirationDate: '',
-      isExpiration: '',
-      uid: '',
-      state: '',
-      ossId: ''
-    }
-  ],
-  academicPositionList: [
-    {
-      beginDate: '',
-      endDate: '',
-      organization: '',
-      position: '',
-      uid: '',
-      state: '',
-      ossId: ''
-    }
-  ],
-  gcpOssId: 0
-});
+const basicInfo = reactive<ResumeInfoVO>({});
+
+const getData = () => toRaw(basicInfo);
+
+defineExpose({ getData });
+
 const userForm = reactive<UserForm>({
   signatureOssId: undefined,
   gcpOssId: undefined,
@@ -319,23 +235,23 @@ const handleStartDateChange = (value, listName, index) => {
 };
 
 const rules = computed(() => {
-  const eduRules = {};
-  basicInfo.eduExperienceList.forEach((edu, index) => {
-    eduRules[`[${index}].beginDate`] = [{ required: true, message: '开始时间必填', trigger: 'change' }];
-    eduRules[`[${index}].endDate`] = [{ required: true, message: '结束时间必填', trigger: 'change' }];
-    eduRules[`[${index}].school`] = [{ required: true, message: '学校必填', trigger: 'blur' }];
-    eduRules[`[${index}].degree`] = [{ required: true, message: '学位必填', trigger: 'blur' }];
-    eduRules[`[${index}].mentor`] = [{ required: true, message: '导师必填', trigger: 'blur' }];
-  });
-
-  const workRules = {};
-  basicInfo.workExperienceList.forEach((work, index) => {
-    workRules[`[${index}].beginDate`] = [{ required: true, message: '开始时间必填', trigger: 'change' }];
-    workRules[`[${index}].endDate`] = [{ required: true, message: '结束时间必填', trigger: 'change' }];
-    workRules[`[${index}].organization`] = [{ required: true, message: '单位必填', trigger: 'blur' }];
-    workRules[`[${index}].department`] = [{ required: true, message: '科室必填', trigger: 'blur' }];
-    workRules[`[${index}].position`] = [{ required: true, message: '职务必填', trigger: 'blur' }];
-  });
+  // const eduRules = {};
+  // basicInfo.eduExperienceList.forEach((edu, index) => {
+  //   eduRules[`[${index}].beginDate`] = [{ required: true, message: '开始时间必填', trigger: 'change' }];
+  //   eduRules[`[${index}].endDate`] = [{ required: true, message: '结束时间必填', trigger: 'change' }];
+  //   eduRules[`[${index}].school`] = [{ required: true, message: '学校必填', trigger: 'blur' }];
+  //   eduRules[`[${index}].degree`] = [{ required: true, message: '学位必填', trigger: 'blur' }];
+  //   eduRules[`[${index}].mentor`] = [{ required: true, message: '导师必填', trigger: 'blur' }];
+  // });
+  //
+  // const workRules = {};
+  // basicInfo.workExperienceList.forEach((work, index) => {
+  //   workRules[`[${index}].beginDate`] = [{ required: true, message: '开始时间必填', trigger: 'change' }];
+  //   workRules[`[${index}].endDate`] = [{ required: true, message: '结束时间必填', trigger: 'change' }];
+  //   workRules[`[${index}].organization`] = [{ required: true, message: '单位必填', trigger: 'blur' }];
+  //   workRules[`[${index}].department`] = [{ required: true, message: '科室必填', trigger: 'blur' }];
+  //   workRules[`[${index}].position`] = [{ required: true, message: '职务必填', trigger: 'blur' }];
+  // });
 
   return {
     basicInfoRules: {
@@ -353,14 +269,12 @@ const rules = computed(() => {
       ],
       telephone: [{ pattern: /^1[3-9]\d{9}$/, message: '请输入有效的手机号码', trigger: ['blur', 'change'] }],
       postcode: [{ pattern: /^[0-9]{6}$/, message: '请输入有效的邮编', trigger: ['blur', 'change'] }]
-    },
-    ...eduRules,
-    ...workRules
+    }
+    // ...eduRules,
+    // ...workRules
   };
 });
-const gcpOssIdRules = computed(() => {
-  return basicInfo.isGcp === 1 ? [{ required: true, message: '请上传GCP证书', trigger: 'change' }] : [];
-});
+
 // 通用校验规则生成函数
 const createValidationRules = (list, rules) => {
   const ruleSet = {};
@@ -641,25 +555,6 @@ watch(
  */
 const closeUploadDialog = () => {
   uploadDialog.visible = false;
-};
-/**
- * 上传证明文件
- */
-const handleUpload = (form) => {
-  const newForm = { ...form };
-  Object.assign(basicInfo[uploadDialog.infoItemName][uploadDialog.index], newForm);
-  console.log('handleUpload->basicInfo', basicInfo);
-  resetDialog();
-  closeUploadDialog();
-};
-
-const checkGcpIsExpiration = (dateStr, expirationDate) => {
-  const currentDate = new Date();
-  const gcpDate = new Date(dateStr);
-  // 计算N年后的日期
-  const expiryDate = new Date(gcpDate.getFullYear() + expirationDate, gcpDate.getMonth(), gcpDate.getDate());
-  // 如果过期返回true ,否则false
-  return currentDate > expiryDate;
 };
 
 onMounted(() => {

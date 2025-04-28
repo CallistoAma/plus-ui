@@ -51,13 +51,17 @@
         <el-table-column label="授课对象" align="center" prop="courseStudent" />
         <el-table-column label="授课专业" align="center" prop="courseMajor" />
         <el-table-column label="课程类型" align="center" prop="courseType" />
+        <el-table-column label="课程性质" align="center" prop="courseNature" />
         <el-table-column label="授课学期" align="center" prop="courseSemester" />
         <el-table-column label="具体日期" align="center" prop="courseDate" width="180">
           <template #default="scope">
             <span>{{ parseTime(scope.row.courseDate, '{y}-{m}-{d}') }}</span>
           </template>
         </el-table-column>
+        <el-table-column label="授课人数" align="center" prop="courseEnrollment" />
+        <el-table-column label="授课质量" align="center" prop="courseQuality" />
         <el-table-column label="授课学时" align="center" prop="courseHour" />
+        <el-table-column label="备注" align="center" prop="courseRemark" />
         <el-table-column label="附件" align="center" prop="attachment">
           <template #default="{ row }">
             <el-tooltip content="下载" placement="top">
@@ -136,6 +140,12 @@
             <el-option label="见习课" value="见习课"></el-option>
           </el-select>
         </el-form-item>
+        <el-form-item label="课程性质" prop="courseNature">
+          <el-select v-model="form.courseNature" placeholder="请选择课程性质">
+            <el-option label="必修课" value="必修课"></el-option>
+            <el-option label="选修课" value="选修课"></el-option>
+          </el-select>
+        </el-form-item>
         <el-form-item label="授课学期" prop="courseSemester">
           <el-select v-model="form.courseSemester" placeholder="请选择授课学期">
             <el-option label="2020-2021学年第一学期" value="2020-2021学年第一学期"></el-option>
@@ -146,11 +156,20 @@
           <el-date-picker v-model="form.courseDate" clearable type="datetime" value-format="YYYY-MM-DD HH:mm:ss" placeholder="请选择具体日期">
           </el-date-picker>
         </el-form-item>
+        <el-form-item label="授课人数" prop="courseEnrollment">
+          <el-input v-model="form.courseEnrollment" placeholder="请输入授课人数" />
+        </el-form-item>
+        <el-form-item label="课程质量" prop="courseQuality">
+          <el-input v-model="form.courseQuality" placeholder="请输入课程质量" />
+        </el-form-item>
         <el-form-item label="授课学时" prop="courseHour">
           <el-input v-model="form.courseHour" placeholder="请输入授课学时" />
         </el-form-item>
         <el-form-item label="附件" prop="attachment">
           <file-upload v-model="form.attachment" />
+        </el-form-item>
+        <el-form-item label="备注" prop="courseRemark">
+          <el-input v-model="form.courseRemark" placeholder="请输入备注" />
         </el-form-item>
       </el-form>
       <template #footer>
@@ -225,6 +244,10 @@ const initFormData: CurriculumForm = {
   courseSemester: undefined,
   courseDate: undefined,
   courseHour: undefined,
+  courseNature: undefined,
+  courseEnrollment: undefined,
+  courseQuality: undefined,
+  courseRemark: undefined,
   attachment: undefined,
   attachmentName: undefined,
   state: undefined
@@ -246,6 +269,9 @@ const data = reactive<PageData<CurriculumForm, CurriculumQuery>>({
     courseStudent: [{ required: true, message: '授课对象不能为空', trigger: 'change' }],
     courseMajor: [{ required: true, message: '授课专业不能为空', trigger: 'change' }],
     courseType: [{ required: true, message: '课程类型不能为空', trigger: 'change' }],
+    courseNature: [{ required: true, message: '课程性质不能为空', trigger: 'change' }],
+    courseEnrollment: [{ required: true, message: '授课人数不能为空', trigger: 'change' }],
+    courseQuality: [{ required: true, message: '课程质量不能为空', trigger: 'blur' }],
     courseSemester: [{ required: true, message: '授课学期不能为空', trigger: 'change' }],
     courseDate: [{ required: true, message: '具体日期不能为空', trigger: 'blur' }],
     courseHour: [{ required: true, message: '授课学时不能为空', trigger: 'blur' }],
@@ -316,6 +342,7 @@ const handleUpdate = async (row?: CurriculumVO) => {
 const submitForm = () => {
   curriculumFormRef.value?.validate(async (valid: boolean) => {
     if (valid) {
+      buttonLoading.value = true;
       buttonLoading.value = true;
       form.value.attachmentName = await getFileName(form.value.attachment);
       if (form.value.id) {
