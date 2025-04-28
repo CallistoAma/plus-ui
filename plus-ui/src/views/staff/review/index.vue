@@ -90,8 +90,7 @@
         </div>
         <div style="display: flex; justify-content: center; margin-top: 70px">
           <div v-if="routeParams" class="dialog-footer" style="display: flex; justify-content: center">
-            <el-button :loading="buttonLoading" v-show="reviewButtonShow" type="primary" @click="approvalVerifyOpen">审
-              批
+            <el-button :loading="buttonLoading" v-show="reviewButtonShow" type="primary" @click="approvalVerifyOpen">审 批
             </el-button>
             <el-button type="primary" @click="handleApprovalRecord">流程进度</el-button>
           </div>
@@ -100,7 +99,6 @@
               ref="submitVerifyRef"
               :task-variables="taskVariables"
               @submit-callback="submitCallback"
-              @cancel-callback="cancelCallback"
               @last-node="lastNodeCallback"
             />
             <approvalRecord ref="approvalRecordRef" />
@@ -108,26 +106,6 @@
         </div>
       </el-card>
 
-      <!--    <div style="margin-top: 20px">-->
-      <!--      <el-card shadow="hover" style="display: flex; flex-direction: column; justify-content: center; min-height: 200px">-->
-      <!--        <div class="title-container" style="margin-bottom: 0px">-->
-      <!--          <span class="font-bold">审批意见</span>-->
-      <!--        </div>-->
-      <!--        <div v-if="routeParams" class="dialog-footer" style="display: flex; justify-content: center">-->
-      <!--          <el-button :loading="buttonLoading" v-show="reviewButtonShow" type="primary" @click="approvalVerifyOpen">审 批</el-button>-->
-      <!--          &lt;!&ndash;          <el-button v-if="staffProfile && staffProfile.id && staffProfile.status !== 'draft'" type="primary" @click="handleApprovalRecord">流程进度</el-button>&ndash;&gt;-->
-      <!--          <el-button type="primary" @click="handleApprovalRecord">流程进度</el-button>-->
-      <!--        </div>-->
-      <!--        <submitVerify-->
-      <!--          ref="submitVerifyRef"-->
-      <!--          :task-variables="taskVariables"-->
-      <!--          @submit-callback="submitCallback"-->
-      <!--          @cancel-callback="cancelCallback"-->
-      <!--          @last-node="lastNodeCallback"-->
-      <!--        />-->
-      <!--        <approvalRecord ref="approvalRecordRef" />-->
-      <!--      </el-card>-->
-      <!--    </div>-->
     </div>
 
     <!-- 修改信息的 Dialog -->
@@ -560,6 +538,7 @@ const handleStartWorkFlow = async (data: StaffProfileFlowForm) => {
 
 const submitCallback = () => {
   dialog.visible = false;
+  window.history.back(); // 返回上一级页面
 };
 const cancelCallback = () => {
   console.log('删除流程');

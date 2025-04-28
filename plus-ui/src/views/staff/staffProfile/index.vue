@@ -101,11 +101,6 @@
               </el-button>
             </div>
           </el-tooltip>
-          <el-button v-if="staffProfile" v-show="!isEditButtonEnabled" style="margin-left: 20px" type="danger"
-                     @click="cancelChange"
-          >撤回修改
-          </el-button
-          >
         </div>
       </el-card>
 
@@ -263,12 +258,6 @@
         </div>
       </template>
     </el-dialog>
-    <el-dialog v-model="cancelDialog.visible" :title="cancelDialog.title" width="400px" append-to-body>
-      <div class="dialog-footer" style="display: flex; justify-content: center">
-        <el-button :loading="buttonLoading" type="primary" @click="cancelChangeConfirm">确 定</el-button>
-        <el-button @click="cancelChangeCancel">取 消</el-button>
-      </div>
-    </el-dialog>
   </div>
 </template>
 
@@ -397,10 +386,6 @@ const nationalityOptions = [
   '珞巴族',
   '基诺族'
 ];
-const cancelDialog = reactive<DialogOption>({
-  visible: false,
-  title: ''
-});
 
 const initFormData: StaffProfileForm = {
   userId: undefined,
@@ -517,10 +502,13 @@ const reset = () => {
 const getProfile = async () => {
   try {
     loading.value = true;
+    //获得当前用户的用户信息
     userRes.value = await getUserProfile();
     const { user } = userRes.value.data;
     form.value.userId = user.userId;
+    //获得当前用户的教工卡信息
     const res = await getStaffProfile(user.userId);
+    //如果为空，说明没有教工卡信息，是新用户首次申请，标记isNewCreated为true
     if (res.data == null) {
       isNewCreated.value = true;
     } else {
@@ -565,6 +553,7 @@ const changeInfo = () => {
   //浅拷贝
   form.value = Object.assign({}, staffProfile.value);
   console.log('userRes.value.data.user.userId:', userRes.value.data.user.userId);
+  //手动赋值userId，因为如果是新用户，staffProfile为空，浅拷贝之后form没有userId
   form.value.userId = userRes.value.data.user.userId;
 };
 
@@ -577,9 +566,7 @@ const submitForm = async () => {
   staffProfileFormRef.value?.validate(async (valid: boolean) => {
     try {
       buttonLoading.value = true;
-      console.log('submitForm1');
       if (valid) {
-        console.log('submitForm2');
         await submitFlowForm('submit');
       }
     }catch (e) {
@@ -592,43 +579,30 @@ const submitForm = async () => {
 };
 
 const submitFlowForm = async (status: string) => {
-  console.log('submitFlowForm1');
   flowFormData = form.value;
   try {
     buttonLoading.value = true;
     let res: AxiosResponse<StaffProfileFlowVO>;
-    console.log('submitFlowForm2');
-    console.log(form.value);
-    console.log('userId:' + form.value.userId);
+    //先检查有没有进行中的流程
     res = await getStaffProfileFlowByUserId(form.value.userId);
-    console.log('res:', res);
-    console.log('submitFlowForm3');
-    // if (res2.data != null) {
-    //   flowFormData.id = res2.data.id;
-    //   console.log('updateFlow');
-    //   res = await updateStaffProfileFlow(flowFormData);
-    // } else
     if (res.data == null) {
-      console.log('addFlow');
+      //没有进行中的流程，则添加
       res = await addStaffProfileFlow(flowFormData);
     } else {
-      console.log('update');
+      //有进行中的流程，更新
       flowFormData.id = res.data.id;
       res = await updateStaffProfileFlow(flowFormData);
     }
     flowFormData.id = res.data.id;
-    // flowFormData = res.data;
-    console.log('hello');
     if (status === 'draft') {
-      console.log('draft');
       buttonLoading.value = false;
       proxy?.$modal.msgSuccess('暂存成功');
       proxy.$tab.closePage(proxy.$route);
       proxy.$router.go(-1);
     } else {
-      console.log('!draft');
       flowCode.value = flowCodeOptions[0].value;
       dialogVisible.visible = true;
+      //启动工作流
       await handleStartWorkFlow(res.data);
     }
   }catch (e) {
@@ -644,14 +618,8 @@ const handleStartWorkFlow = async (data: StaffProfileFlowForm) => {
   try {
     submitFormData.value.flowCode = flowCode.value;
     submitFormData.value.businessId = data.id;
-    //流程变量
-    taskVariables.value = {
-      staffProfileFlowDays: data.staffProfileFlowDays
-    };
     submitFormData.value.variables = taskVariables.value;
-    console.log('handleStartWorkFlow1');
     const resp = await startWorkFlow(submitFormData.value);
-    console.log('handleStartWorkFlow2');
     if (submitVerifyRef.value) {
       buttonLoading.value = false;
       submitVerifyRef.value.openDialog(resp.data.taskId);
@@ -664,6 +632,7 @@ const handleStartWorkFlow = async (data: StaffProfileFlowForm) => {
 const submitCallback = () => {
   dialog.visible = false;
 };
+//用户取消了更新请求，则删除已经写入数据库的工作流
 const cancelCallback = async () => {
   try {
     await delStaffProfileFlow(flowFormData.id);
@@ -671,41 +640,11 @@ const cancelCallback = async () => {
   }
 };
 
-const cancelChange = async () => {
-  cancelDialog.visible = true;
-  cancelDialog.title = '是否撤回修改申请？';
-};
 
-const cancelChangeConfirm = async () => {
-  try {
-    cancelDialog.visible = false;
-    staffProfile.value.status = '0';
-    await updateStaffProfileStatus(staffProfile.value.userId, staffProfile.value.status).finally(() => (buttonLoading.value = false));
-    proxy?.$modal.msgSuccess('操作成功');
-    await getProfile(); // 重新加载数据
-  }catch (e) {
-
-  }
-};
-
-const cancelChangeCancel = () => {
-  cancelDialog.visible = false;
-};
-
-// 根据步骤索引和当前状态返回步骤状态
-const getStepStatus = (stepIndex: number) => {
-  if (stepIndex < Number(staffProfile.value.status)) {
-    return 'success'; // 已完成步骤
-  } else if (stepIndex === Number(staffProfile.value.status)) {
-    return 'process'; // 当前步骤
-  } else {
-    return 'wait'; // 未完成步骤
-  }
-};
 const loadProfile = async () => {
   const userId = route.query.userId;
+  //如果访问连接有userId作为询问参数，则说明不是当前用户访问自己的教工卡信息，申请按钮不显示
   if (userId) {
-    console.log("userId exist")
     applyButtonShow.value = false;
     await viewProfileFromList(userId);
   } else {

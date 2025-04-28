@@ -190,10 +190,17 @@ export interface StaffProfileListQuery extends PageQuery {
    */
   staffNumber?: string;
 
-    /**
-     * 日期范围参数
-     */
-    params?: any;
+  /**
+   * 日期范围参数
+   */
+  params?: any;
+
+  /**
+   * 流程编码
+   */
+  flowCode?: string;
+
+
 }
 
 
