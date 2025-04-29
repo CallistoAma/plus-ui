@@ -222,8 +222,8 @@ const handleExport = () => {
 const toRecruitList = () => {
   proxy.$tab.closePage(proxy.$route);
   proxy.$router.push({
-    path: `/todolist/recruitType`,
-    // path: `/appointment/RequestInfo`,
+    // path: `/todolist/recruitType`
+    path: `/appointment/RequestInfo`,
   });
 };
 
@@ -231,7 +231,7 @@ const toRecruitList = () => {
 const toRate = () => {
   proxy.$tab.closePage(proxy.$route);
   proxy.$router.push({
-    path: ``,
+    path: `/assess/assess/users`,
   });
 };
 
@@ -239,7 +239,7 @@ const toRate = () => {
 const toFinalRate = () => {
   proxy.$tab.closePage(proxy.$route);
   proxy.$router.push({
-    path: ``,
+    path: `/annualAssess/annualAssess/users`,
   });
 };
 

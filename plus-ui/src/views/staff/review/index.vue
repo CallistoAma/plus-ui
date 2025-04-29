@@ -546,19 +546,14 @@ const cancelCallback = () => {
 };
 
 const lastNodeCallback = () => {
-  console.log('lastNodeCallback');
-  console.log(staffProfile.value);
   //status为1标志流程结束
   staffProfile.value.status = '1';
   updateStaffProfileFlow(staffProfile.value);
   staffProfile.value.status = '0';
-  console.log(isNewAdded.value)
   if (isNewAdded.value) {
-    console.log("1")
     addStaffProfile(staffProfile.value);
   }
   else {
-    console.log("2")
     updateStaffProfile(staffProfile.value);
   }
 };

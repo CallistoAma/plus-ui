@@ -63,7 +63,6 @@
           <template #default="scope">
             <el-tooltip :content="activeTab === 'finished' ? '查看详情' : '审批'" placement="top">
               <el-button
-                v-hasPermi="['staff:staffProfileList:view']"
                 link
                 type="primary"
                 :icon="activeTab === 'finished' ? 'View' : 'Edit'"
@@ -227,12 +226,12 @@ const handleAdd = () => {
 
 const handleTabChange = async (tab: any) => {
   activeTab.value = tab.paneName;
-
   if (tab.paneName === 'approving') {
     loading.value = true;
+    //查询流程编码为staffProfile的工作流
     queryParams.value.flowCode = 'staffProfile';
-
     try {
+      //调用ruoyi框架提供的pageByTaskWait方法，找到当前用户有权审核且流程编码为staffProfile的工作流
       const res = await pageByTaskWait(queryParams.value);
       const ids = res.rows.map((item) => item.businessId);
       const res2 = await getStaffProfileFlowByIds(ids);

@@ -512,6 +512,7 @@ const getProfile = async () => {
     if (res.data == null) {
       isNewCreated.value = true;
     } else {
+      //如果非空，则处理后端传来的数据
       res.data.birthDay = res.data.birthDay.slice(0, 10);
       staffProfile.value = res.data;
       const res2 = await getPhotoLink(staffProfile.value.picture);
@@ -530,7 +531,6 @@ const viewProfileFromList = async (userId: string) => {
   try {
     loading.value = true;
     form.value.userId = userId;
-    console.log(form.value);
     const res = await getStaffProfile(userId);
     res.data.birthDay = res.data.birthDay.slice(0, 10);
     staffProfile.value = res.data;
@@ -552,7 +552,6 @@ const changeInfo = () => {
   // form.value = staffProfile.value;
   //浅拷贝
   form.value = Object.assign({}, staffProfile.value);
-  console.log('userRes.value.data.user.userId:', userRes.value.data.user.userId);
   //手动赋值userId，因为如果是新用户，staffProfile为空，浅拷贝之后form没有userId
   form.value.userId = userRes.value.data.user.userId;
 };
@@ -643,12 +642,18 @@ const cancelCallback = async () => {
 
 const loadProfile = async () => {
   const userId = route.query.userId;
-  //如果访问连接有userId作为询问参数，则说明不是当前用户访问自己的教工卡信息，申请按钮不显示
+  //如果访问路径有userId作为询问参数，则说明不是当前用户访问自己的教工卡信息
   if (userId) {
+    //“申请修改”按钮不显示
     applyButtonShow.value = false;
+    //调用viewProfileFromList方法，传入useId，查找对应用户信息
     await viewProfileFromList(userId);
-  } else {
+  }
+  //如果没有userId，说明是当前用户访问自己的教工卡信息
+  else {
+    //“申请修改”按钮显示
     applyButtonShow.value = true;
+    //调用getProfile方法，查找当前用户的教工卡信息
     await getProfile();
   }
 };

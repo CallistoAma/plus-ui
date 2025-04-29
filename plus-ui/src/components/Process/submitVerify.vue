@@ -313,9 +313,7 @@ const handleCompleteTask = async () => {
     emits('submitCallback');
     proxy?.$modal.msgSuccess('操作成功');
     //如果当前是最后一个审批节点，则发送回调
-    console.log('下一个审批节点：', nextNodeList.value[0]);
     if (nextNodeList.value[0].nodeName === '结束') {
-      console.log("当前是最后一个审批节点！")
       emits('lastNode');
     }
   } finally {
