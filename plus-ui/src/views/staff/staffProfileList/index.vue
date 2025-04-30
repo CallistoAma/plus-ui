@@ -235,7 +235,6 @@ const handleTabChange = async (tab: any) => {
       const res = await pageByTaskWait(queryParams.value);
       const ids = res.rows.map((item) => item.businessId);
       const res2 = await getStaffProfileFlowByIds(ids);
-
       staffProfileListList.value = res2.rows;
       total.value = res2.total;
     } catch (error) {

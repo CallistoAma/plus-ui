@@ -193,7 +193,8 @@ const initFormData: AppointmentForm = {
 // 定义本地数据源映射
 const positionMap = {
   1: '教授',
-  2: '副教授'
+  2: '副教授',
+  3: '助理教授'
 };
 const data = reactive<PageData<AppointmentForm, AppointmentQuery>>({
   form: { ...initFormData },

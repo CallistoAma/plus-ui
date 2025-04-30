@@ -92,8 +92,7 @@ export interface VariableVo {
 }
 
 export interface TaskCountVo {
-  toDoCount: number;
-  initiateCount: number;
-  copyCount:number;
-  completedCount:number;
+  recruitCount: number;
+  rateCount: number;
+  finalRateCount: number;
 }
