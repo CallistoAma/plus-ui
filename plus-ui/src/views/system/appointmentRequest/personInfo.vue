@@ -105,8 +105,8 @@
         </el-row>
         <el-row :gutter="100" style="margin-bottom: 20px; width: 1300px">
           <el-col :span="8">
-            <el-form-item label="联系电话" prop="contactPhone">
-              <el-input v-model="form.contactPhone" placeholder="请输入联系电话" />
+            <el-form-item label="联系电话" prop="telephone">
+              <el-input v-model="form.telephone" placeholder="请输入联系电话" />
             </el-form-item>
           </el-col>
 
@@ -808,7 +808,7 @@ const getPositionLabel = (positionValue) => {
 onMounted(() => {
   getList();
   isAllView.value = false;
-  // getResumeInfoByUserId();
+  getResumeInfoByUserId();
 });
 const emits = defineEmits(['sendData']);
 
@@ -1485,7 +1485,7 @@ const getResumeInfoByUserId = async () => {
       email: user.email,
       telephone: user.phonenumber,
       department: user.deptName,
-      organization: user.tenantName
+      // organization: user.tenantName
     });
 
     // 获取简历信息
@@ -1501,6 +1501,7 @@ const getResumeInfoByUserId = async () => {
           }
         }
       });
+
 
       const signatureOssId = resumeRes.data.signatureOssId;
       // 原来gcp的上传先不用了。
@@ -1524,6 +1525,7 @@ const getResumeInfoByUserId = async () => {
       //   GCPimageUrl.value = oldGCPimageUrl.value = gcpData.data[0].url;
       // }
     }
+    form.value = basicInfo;
   } catch (error) {
     console.error('获取用户数据或简历信息失败:', error);
   } finally {
@@ -1682,14 +1684,6 @@ const updGcpExpiration = () => {
     }
   });
 };
-
-// onMounted(() => {
-//   getResumeInfoByUserId();
-//   // fetchOptions();
-//   // initAchCountMap(userId); // 初始化个人成果统计数
-//   // initUserInfoAuthStatusMap(userId); // 初始化用户信息的认证状态
-// });
-// 表单提交和取消
 </script>
 
 <style scoped>

@@ -48,7 +48,7 @@
 
     <!-- 添加或修改岗位对话框 -->
     <el-dialog v-model="dialog.visible" :title="dialog.title" width="1000px" append-to-body>
-      <el-table v-loading="loading" :data="otherList" @selection-change="handleSelectionChange">
+      <el-table ref="tableRef" v-loading="loading" :data="otherList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
         <el-table-column label="工作类型" align="center" prop="jobType" />
         <el-table-column label="具体内容" align="center" prop="jobContent" />
@@ -63,7 +63,7 @@
       </el-table>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
+          <el-button :loading="buttonLoading" type="primary"@click="handleConfirmSelect">确 定</el-button>
           <el-button @click="cancel">取 消</el-button>
         </div>
       </template>
@@ -85,9 +85,10 @@ import { AppointmentForm, AppointmentQuery, AppointmentVO } from '@/api/system/a
 import router from '@/router';
 import { OtherVO } from '@/api/achievement/other/types';
 import { getOtherDatas, listOther } from '@/api/achievement/other';
+import { AwardVO } from "@/api/achievement/award/types";
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
-
+const tableRef = ref(null);
 const appointmentList = ref<AppointmentVO[]>([]);
 const buttonLoading = ref(false);
 const loading = ref(true);
@@ -165,6 +166,7 @@ const handleConfirmSelect = async (row?: OtherVO) => {
   // await proxy?.$modal.confirm('是否确认删除记录编号为"' + _ids + '"的数据项？');
   proxy?.$modal.msgSuccess('添加成功');
   dialog.visible = false;
+
   await getListByids();
 };
 
@@ -191,12 +193,28 @@ const getFileName = (name: string) => {
 const getListByids = async (row?: OtherVO) => {
   const _ids = row?.id !== undefined ? [row.id] : Array.isArray(ids.value) ? ids.value : [];
   loading.value = true;
-  const res = await getOtherDatas(_ids);
-  otherListids.value = res.data;
-  // total2.value = res.data.total;
+  // 过滤出匹配 ID 的数据
+  const itemsToAdd = otherList.value.filter((item) => _ids.includes(item.id));
+
+  itemsToAdd.forEach((item) => {
+    if (!otherListids.value.some((existing) => existing.id === item.id)) {
+      otherListids.value.push(item);
+    }
+  });
   loading.value = false;
 
   sendDataToParent(_ids);
+};
+
+const clearSelectedRowsByIds = (ids) => {
+  if (tableRef.value) {
+    ids.forEach((id) => {
+      const row = otherList.value.find((item) => item.id === id);
+      if (row) {
+        tableRef.value.toggleRowSelection(row, false);
+      }
+    });
+  }
 };
 
 // 取消按钮
@@ -238,15 +256,21 @@ const handleAdd = () => {
 };
 
 /** 删除按钮操作 */
-const handleDelete = async (row?: AwardVO) => {
+const handleDelete = async (row?: OtherVO) => {
   // 处理从表格中删除
   const _ids = row?.id || ids.value;
   await proxy?.$modal.confirm('是否确认删除岗位id为"' + _ids + '"的数据项？');
   // loading.value = true;
   // await delAward(_ids).finally(() => (loading.value = false));
+  if (Array.isArray(_ids)) {
+    otherListids.value = otherListids.value.filter((item) => !_ids.includes(item.id));
+  } else {
+    otherListids.value = otherListids.value.filter((item) => item.id !== _ids);
+  }
   ids.value = ids.value.filter((id) => id !== _ids);
-  await getListByids();
-  proxy?.$modal.msgSuccess('删除成功');
+  sendDataToParent(_ids);
+  clearSelectedRowsByIds(_ids);
+  // proxy?.$modal.msgSuccess('删除成功');
 };
 
 /** 同步租户套餐按钮操作 */

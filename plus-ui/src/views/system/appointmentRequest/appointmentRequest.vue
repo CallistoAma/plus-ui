@@ -103,6 +103,7 @@ import Tab1 from './achievement.vue';
 import Tab2 from './teaching.vue';
 import promise from './promise.vue';
 import selfAppraise from './selfAppraise.vue';
+import defaultvue from './empty.vue';
 import {
   addAppointmentTableData,
   getAppointmentTableDetail,
@@ -118,7 +119,7 @@ import SubmitVerify from '@/components/Process/submitVerify.vue';
 import ApprovalRecord from '@/components/Process/approvalRecord.vue';
 
 // 定义当前激活的标签页
-const activeTab = ref('personInfo');
+const activeTab = ref('defaultvue');
 
 // 根据激活的标签页返回对应的组件
 const getComponent = (tab) => {
@@ -134,7 +135,7 @@ const getComponent = (tab) => {
     case 'promise':
       return promise;
     default:
-      return personInfo;
+      return defaultvue;
   }
 };
 const { form, rules } = toRefs(data);

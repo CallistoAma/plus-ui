@@ -44,7 +44,7 @@
 
     <!-- 添加或修改岗位对话框 -->
     <el-dialog v-model="dialog.visible" :title="dialog.title" width="1000px" append-to-body>
-      <el-table v-loading="loading" :data="curriculumList" @selection-change="handleSelectionChange">
+      <el-table ref="tableRef" v-loading="loading" :data="curriculumList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
         <el-table-column label="课程名称" align="center" prop="courseName" />
         <el-table-column label="授课对象" align="center" prop="courseStudent" />
@@ -72,7 +72,7 @@ import { AwardVO } from '@/api/achievement/award/types';
 import { getAwardDatas } from '@/api/achievement/award';
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
-
+const tableRef = ref(null);
 const appointmentList = ref<AppointmentVO[]>([]);
 const buttonLoading = ref(false);
 const loading = ref(true);
@@ -196,7 +196,16 @@ const handleQuery = () => {
   queryParams.value.pageNum = 1;
   getList();
 };
-
+const clearSelectedRowsByIds = (ids) => {
+  if (tableRef.value) {
+    ids.forEach((id) => {
+      const row = curriculumList.value.find((item) => item.id === id);
+      if (row) {
+        tableRef.value.toggleRowSelection(row, false);
+      }
+    });
+  }
+};
 /** 重置按钮操作 */
 const resetQuery = () => {
   queryFormRef.value?.resetFields();
@@ -230,12 +239,18 @@ const handleAdd = () => {
 const handleDelete = async (row?: AwardVO) => {
   // 处理从表格中删除
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm('是否确认删除岗位id为"' + _ids + '"的数据项？');
+  await proxy?.$modal.confirm('是否确认取消选择岗位id为"' + _ids + '"的数据项？');
   // loading.value = true;
   // await delAward(_ids).finally(() => (loading.value = false));
+  if (Array.isArray(_ids)) {
+    curriculumListids.value = curriculumListids.value.filter((item) => !_ids.includes(item.id));
+  } else {
+    curriculumListids.value = curriculumListids.value.filter((item) => item.id !== _ids);
+  }
   ids.value = ids.value.filter((id) => id !== _ids);
-  await getListByids();
-  proxy?.$modal.msgSuccess('删除成功');
+  sendDataToParent(_ids);
+  clearSelectedRowsByIds(_ids);
+  // proxy?.$modal.msgSuccess('删除成功22');
 };
 
 /** 同步租户套餐按钮操作 */

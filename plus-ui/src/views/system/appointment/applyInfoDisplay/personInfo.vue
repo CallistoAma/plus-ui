@@ -94,8 +94,8 @@
         </el-row>
         <el-row :gutter="100" style="margin-bottom: 20px; width: 1200px">
           <el-col :span="8">
-            <el-form-item label="联系电话" prop="contactPhone">
-              <el-input v-model="form.contactPhone" placeholder="请输入联系电话" />
+            <el-form-item label="联系电话" prop="telephone">
+              <el-input v-model="form.telephone" placeholder="请输入联系电话" />
             </el-form-item>
           </el-col>
 
@@ -431,7 +431,12 @@
 <script setup name="AppointRequest" lang="ts">
 import { ref } from 'vue';
 import { addPersonInfoData, getPersonInfoDetail, listPersonInfo } from '@/api/appointmentRequest/personInfo';
-import { PersonInfoVO, PersonInfoQuery, PersonInfoForm } from '@/api/appointmentRequest/personInfo/types';
+import {
+  PersonInfoVO,
+  PersonInfoQuery,
+  PersonInfoForm,
+  EduExperienceVo, WorkExperienceVo, ClinicalExperienceVo, GcpVo, AwardVo, AcademicPositionVo
+} from "@/api/appointmentRequest/personInfo/types";
 import router from '@/router';
 import { listTenant } from '@/api/system/tenant';
 const personalInfoFormRef = ref(null);
@@ -495,7 +500,11 @@ const initFormData: PersonInfoForm = {
   hasTrainingCertificate: undefined,
   status: undefined,
   extJson: undefined,
-  standby1: undefined
+  standby1: undefined,
+  eduExperienceList: undefined,
+  workExperienceList: undefined,
+  clinicalExperienceList: undefined,
+  academicPositionList: undefined
 };
 // 定义本地数据源映射
 const positionMap = {
@@ -612,6 +621,7 @@ const props = defineProps({
 onMounted(() => {
   console.log('rttt' + props.applyData.personInfo);
   form.value = props.applyData.personInfo;
+  console.log(form.value);
   // getList();
   loading.value = false;
 });

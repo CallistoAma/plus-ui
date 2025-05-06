@@ -53,7 +53,7 @@
 
     <!-- 添加或修改岗位对话框 -->
     <el-dialog v-model="dialog.visible" :title="dialog.title" width="1000px" append-to-body>
-      <el-table v-loading="loading" :data="awardList" @selection-change="handleAwardSelectionChange">
+      <el-table ref="tableRef" v-loading="loading" :data="awardList" @selection-change="handleAwardSelectionChange">
         <el-table-column type="selection" width="55" align="center" fixed />
         <el-table-column label="颁奖日期" align="center" prop="awardDate" />
         <el-table-column label="奖项等级" align="center" prop="level" />
@@ -148,7 +148,7 @@ const queryParams = ref<AwardQuery>({
 });
 
 const { form, rules } = toRefs(data);
-
+const tableRef = ref(null);
 const handleAwardSelectionChange = (selection: AwardVO[]) => {
   ids.value = selection.map((item) => item.id);
   single.value = selection.length != 1;
@@ -183,11 +183,18 @@ const getAllList = async (row?: AwardVO) => {
 const getListByids = async (row?: AwardVO) => {
   const _ids = row?.id !== undefined ? [row.id] : Array.isArray(ids.value) ? ids.value : [];
   loading.value = true;
-  const res = await getAwardDatas(_ids);
-  awardListids.value = res.data;
-  // total2.value = res.data.total;
-  loading.value = false;
+  // const res = await getAwardDatas(_ids);
+  // awardListids.value = res.data;
+  // // total2.value = res.data.total;
+  // loading.value = false;
+  // 过滤出匹配 ID 的数据
+  const itemsToAdd = awardList.value.filter((item) => _ids.includes(item.id));
 
+  itemsToAdd.forEach((item) => {
+    if (!otherListids.value.some((existing) => existing.id === item.id)) {
+      otherListids.value.push(item);
+    }
+  });
   sendDataToParent(_ids);
 };
 
@@ -236,9 +243,24 @@ const handleDelete = async (row?: AwardVO) => {
   await proxy?.$modal.confirm('是否确认删除岗位id为"' + _ids + '"的数据项？');
   // loading.value = true;
   // await delAward(_ids).finally(() => (loading.value = false));
+  if (Array.isArray(_ids)) {
+    awardListids.value = awardListids.value.filter((item) => !_ids.includes(item.id));
+  } else {
+    awardListids.value = awardListids.value.filter((item) => item.id !== _ids);
+  }
   ids.value = ids.value.filter((id) => id !== _ids);
-  await getListByids();
-  proxy?.$modal.msgSuccess('删除成功');
+  sendDataToParent(_ids);
+  clearSelectedRowsByIds(_ids);
+};
+const clearSelectedRowsByIds = (ids) => {
+  if (tableRef.value) {
+    ids.forEach((id) => {
+      const row = awardListids.value.find((item) => item.id === id);
+      if (row) {
+        tableRef.value.toggleRowSelection(row, false);
+      }
+    });
+  }
 };
 
 onMounted(() => {

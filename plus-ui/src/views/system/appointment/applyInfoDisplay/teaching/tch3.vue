@@ -5,19 +5,19 @@
     <el-card shadow="hover">
       <template #header>
         <el-row :gutter="10" class="mb8">
-          <el-col :span="1.5">
-            <el-button v-hasPermi="['system:tenant:add']" type="primary" plain icon="Plus" @click="handleAdd">选择</el-button>
-          </el-col>
+<!--          <el-col :span="1.5">-->
+<!--            <el-button v-hasPermi="['system:tenant:add']" type="primary" plain icon="Plus" @click="handleAdd">选择</el-button>-->
+<!--          </el-col>-->
           <!--          <el-col :span="1.5" >-->
           <!--            <el-button v-hasPermi="['system:tenant:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()"-->
           <!--            >选择</el-button-->
           <!--            >-->
           <!--          </el-col>-->
-          <el-col :span="1.5">
-            <el-button v-hasPermi="['system:tenant:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">
-              删除
-            </el-button>
-          </el-col>
+<!--          <el-col :span="1.5">-->
+<!--            <el-button v-hasPermi="['system:tenant:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">-->
+<!--              删除-->
+<!--            </el-button>-->
+<!--          </el-col>-->
           <!--          <el-col :span="1.5">-->
           <!--            <el-button v-hasPermi="['system:tenant:export']" type="warning" plain icon="Download" @click="handleExport">导出</el-button>-->
           <!--          </el-col>-->
@@ -25,7 +25,7 @@
         </el-row>
       </template>
 
-      <el-table v-loading="loading" :data="otherListids" @selection-change="handleSelectionChange">
+      <el-table v-loading="loading" :data="otherListids" @selection-change="handleSelectionChange" :disabled="true">
         <el-table-column type="selection" width="55" align="center" />
         <el-table-column label="工作类型" align="center" prop="jobType" />
         <el-table-column label="具体内容" align="center" prop="jobContent" />
@@ -258,11 +258,23 @@ const handleSyncAward = async (row: AwardVO) => {
 };
 
 onMounted(() => {
-  getList();
+  if (props.applyData && props.applyData.curricula) {
+    otherListids.value = props.applyData.other;
+    console.info('1111', otherListids.value);
+    total.value = props.applyData.curricula.length;
+    loading.value = false;
+  } else {
+    getList();
+  }
 });
 
 const emits = defineEmits(['sendData']);
-
+const props = defineProps({
+  applyData: {
+    type: Object,
+    required: false
+  }
+});
 // 触发自定义事件并传递数据
 const sendDataToParent = (_ids: (string | number)[]) => {
   const data = {

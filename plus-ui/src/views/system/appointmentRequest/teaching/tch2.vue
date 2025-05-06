@@ -41,7 +41,7 @@
 
     <!-- 添加或修改岗位对话框 -->
     <el-dialog v-model="dialog.visible" :title="dialog.title" width="1000px" append-to-body>
-      <el-table v-loading="loading" :data="extracurricularList" @selection-change="handleSelectionChange">
+      <el-table ref="tableRef" v-loading="loading" :data="extracurricularList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
 
         <el-table-column label="工作内容" align="center" prop="jobContent" />
@@ -73,7 +73,7 @@ import {
 import { ExtracurricularVO } from '@/api/achievement/extracurricular/types';
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
-
+const tableRef = ref(null);
 const appointmentList = ref<AppointmentVO[]>([]);
 const buttonLoading = ref(false);
 const loading = ref(true);
@@ -149,7 +149,7 @@ const handleExtracurricularSelectionChange = (selection: ExtracurricularVO[]) =>
 const handleConfirmSelect = async (row?: ExtracurricularVO) => {
   const _ids = row?.id !== undefined ? [row.id] : Array.isArray(ids.value) ? ids.value : [];
   // await proxy?.$modal.confirm('是否确认删除记录编号为"' + _ids + '"的数据项？');
-  await getextracurricularmDatas(_ids);
+  // await getextracurricularmDatas(_ids);
   proxy?.$modal.msgSuccess('添加成功');
   dialog.visible = false;
   await getListByids();
@@ -179,14 +179,28 @@ const getFileName = (name: string) => {
 const getListByids = async (row?: ExtracurricularVO) => {
   const _ids = row?.id !== undefined ? [row.id] : Array.isArray(ids.value) ? ids.value : [];
   loading.value = true;
-  const res = await getextracurricularmDatas(_ids);
-  extracurricularListids.value = res.data;
-  // total2.value = res.data.total;
-  loading.value = false;
+  // 过滤出匹配 ID 的数据
+  const itemsToAdd = extracurricularList.value.filter((item) => _ids.includes(item.id));
+
+  itemsToAdd.forEach((item) => {
+    if (!extracurricularListids.value.some((existing) => existing.id === item.id)) {
+      extracurricularListids.value.push(item);
+    }
+  });
 
   sendDataToParent(_ids);
+  loading.value = false;
 };
-
+const clearSelectedRowsByIds = (ids) => {
+  if (tableRef.value) {
+    ids.forEach((id) => {
+      const row = extracurricularList.value.find((item) => item.id === id);
+      if (row) {
+        tableRef.value.toggleRowSelection(row, false);
+      }
+    });
+  }
+};
 // 取消按钮
 const cancel = () => {
   reset();
@@ -229,12 +243,18 @@ const handleAdd = () => {
 const handleDelete = async (row?: ExtracurricularVO) => {
   // 处理从表格中删除
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm('是否确认删除岗位id为"' + _ids + '"的数据项？');
+  await proxy?.$modal.confirm('是否确认取消选择岗位id为"' + _ids + '"的数据项？');
   // loading.value = true;
   // await delExtracurricular(_ids).finally(() => (loading.value = false));
+  if (Array.isArray(_ids)) {
+    extracurricularListids.value = extracurricularListids.value.filter((item) => !_ids.includes(item.id));
+  } else {
+    extracurricularListids.value = extracurricularListids.value.filter((item) => item.id !== _ids);
+  }
   ids.value = ids.value.filter((id) => id !== _ids);
-  await getListByids();
-  proxy?.$modal.msgSuccess('删除成功');
+  sendDataToParent(_ids);
+  clearSelectedRowsByIds(_ids);
+  // proxy?.$modal.msgSuccess('删除成功');
 };
 
 /** 同步租户套餐按钮操作 */

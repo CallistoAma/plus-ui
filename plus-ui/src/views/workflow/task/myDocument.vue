@@ -108,7 +108,9 @@ import { categoryTree } from '@/api/workflow/category';
 import { CategoryTreeVO } from '@/api/workflow/category/types';
 import { FlowInstanceQuery, FlowInstanceVO } from '@/api/workflow/instance/types';
 import workflowCommon from '@/api/workflow/workflowCommon';
-import { RouterJumpVo } from '@/api/workflow/workflowCommon/types';
+import { RouterJumpVo, RouterJumpVo2 } from "@/api/workflow/workflowCommon/types";
+import { getTask } from "@/api/workflow/task";
+import { getAppointmentFlow } from "@/api/workflow/appointmentFlow";
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 const { wf_business_status } = toRefs<any>(proxy?.useDict('wf_business_status'));
 const queryFormRef = ref<ElFormInstance>();
@@ -251,10 +253,22 @@ const handleOpen = async (row, type) => {
       formCustom: row.formCustom,
       formPath: row.formPath
     });
-    if(type==='view')
+    if (type === 'view')
       workflowCommon.routerJump3(routerJumpVo3, proxy);
-    else if(type==='update')
+    else if (type === 'update')
       workflowCommon.routerJump4(routerJumpVo3, proxy);
+  } else if (row.flowCode === 'appointment') {
+    // const res = await getTask(String(row.id));
+    const res2 = await getAppointmentFlow(row.businessId);
+    const routerJumpVo = reactive<RouterJumpVo2>({
+      businessId: row.businessId,
+      taskId: row.id,
+      type: type,
+      formCustom: row.formCustom,
+      formPath: row.formPath,
+      appointmentId: res2.data.appointmentFlowType
+    });
+    workflowCommon.routerJump2(routerJumpVo, proxy);
   }
 };
 </script>

@@ -5,19 +5,19 @@
     <el-card shadow="hover">
       <template #header>
         <el-row :gutter="10" class="mb8">
-          <el-col :span="1.5">
-            <el-button v-hasPermi="['system:tenant:add']" type="primary" plain icon="Plus" @click="handleAdd">选择</el-button>
-          </el-col>
+<!--          <el-col :span="1.5">-->
+<!--            <el-button v-hasPermi="['system:tenant:add']" type="primary" plain icon="Plus" @click="handleAdd">选择</el-button>-->
+<!--          </el-col>-->
           <!--          <el-col :span="1.5" >-->
           <!--            <el-button v-hasPermi="['system:tenant:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()"-->
           <!--            >选择</el-button-->
           <!--            >-->
           <!--          </el-col>-->
-          <el-col :span="1.5">
-            <el-button v-hasPermi="['system:tenant:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">
-              删除
-            </el-button>
-          </el-col>
+<!--          <el-col :span="1.5">-->
+<!--            <el-button v-hasPermi="['system:tenant:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">-->
+<!--              删除-->
+<!--            </el-button>-->
+<!--          </el-col>-->
           <!--          <el-col :span="1.5">-->
           <!--            <el-button v-hasPermi="['system:tenant:export']" type="warning" plain icon="Download" @click="handleExport">导出</el-button>-->
           <!--          </el-col>-->
@@ -25,7 +25,7 @@
         </el-row>
       </template>
 
-      <el-table v-loading="loading" :data="curriculumListids" @selection-change="handleSelectionChange">
+      <el-table v-loading="loading" :data="curriculumListids" @selection-change="handleSelectionChange" :disabled="true">
         <el-table-column type="selection" width="55" align="center" />
         <el-table-column label="课程名称" align="center" prop="courseName" />
         <el-table-column label="授课对象" align="center" prop="courseStudent" />
