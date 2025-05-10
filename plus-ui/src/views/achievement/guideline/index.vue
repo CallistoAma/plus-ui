@@ -5,7 +5,7 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form :model="queryParams" ref="queryFormRef" :inline="true">
-            <el-form-item label="指南名称"  prop="name">
+            <el-form-item label="名称"  prop="name">
               <el-input v-model="queryParams.name" placeholder="请输入指南名称" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item label="期刊"  prop="periodical">
@@ -16,10 +16,10 @@
               <el-date-picker v-model="queryParams.year" type="year" value-format="YYYY" laceholder="发表年份"  clearable
                               @change="handleQuery" />
             </el-form-item>
-            <el-form-item label="署名作者"  prop="namedAuthor">
-              <el-input v-model="queryParams.namedAuthor" placeholder="请输入署名作者" clearable
-                        @keyup.enter="handleQuery" />
-            </el-form-item>
+<!--            <el-form-item label="署名作者"  prop="namedAuthor">-->
+<!--              <el-input v-model="queryParams.namedAuthor" placeholder="请输入署名作者" clearable-->
+<!--                        @keyup.enter="handleQuery" />-->
+<!--            </el-form-item>-->
             <el-form-item label="作者"  prop="author">
               <el-input v-model="queryParams.author" placeholder="请输入作者" clearable @keyup.enter="handleQuery" />
             </el-form-item>
@@ -27,6 +27,17 @@
               <el-input v-model="queryParams.organization" placeholder="请输入机构" clearable
                         @keyup.enter="handleQuery" />
             </el-form-item>
+            <el-form-item label="类型" prop="type">
+              <el-select v-model="queryParams.type" placeholder="请选择类型" clearable @change="handleQuery">
+                <el-option label="指南" value="指南" />
+                <el-option label="共识" value="共识" />
+                <el-option label="建议" value="建议" />
+                <el-option label="规范" value="规范" />
+                <el-option label="其他" value="其他" />
+              </el-select>
+            </el-form-item>
+
+
             <el-form-item label="认领状态" prop="claimState">
               <el-select v-model="queryParams.claimState" placeholder="请选择认领状态" clearable @change="handleQuery">
                 <el-option
@@ -55,9 +66,9 @@
           <el-col :span="1.5">
             <el-button type="primary" plain icon="Plus" @click="handleAdd()">新增</el-button>
           </el-col>
-          <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()">修改</el-button>
-          </el-col>
+<!--          <el-col :span="1.5">-->
+<!--            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()">修改</el-button>-->
+<!--          </el-col>-->
           <el-col :span="1.5">
             <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">删除</el-button>
           </el-col>
@@ -81,11 +92,18 @@
       </template>
       <el-table v-loading="loading" :data="GuidelineList" @selection-change="handleGuidelineSelectionChange">
         <el-table-column type="selection" width="55" align="center" fixed />
-        <el-table-column label="指南名称" align="center" prop="name" width="300" />
+        <el-table-column label="名称" align="center" prop="name" width="300" />
         <el-table-column label="期刊" align="center" width="200" prop="periodical" />
         <el-table-column label="发表年份" align="center" prop="year" />
-<!--        <el-table-column label="署名作者" align="center" width="250" prop="namedAuthor" />-->
         <el-table-column label="作者" align="center" prop="author" />
+        <el-table-column label="类型" align="center" width="150" prop="type">
+          <template #default="scope">
+            <el-tag>
+              {{ getTagLabel(scope.row.type) }}
+            </el-tag>
+          </template>
+        </el-table-column>
+        <el-table-column label="机构" align="center" width="300" prop="organization" />
         <el-table-column label="认领状态" align="center" prop="claimState">
           <template #default="scope">
             <el-tag size="small" :type="getTagType(scope.row.claimState)">
@@ -93,7 +111,6 @@
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="机构" align="center" width="300" prop="organization" />
         <el-table-column label="操作" align="center" width="200" class-name="small-padding fixed-width" fixed="right">
           <template #default="scope">
             <el-button icon="View" type='primary' @click="handleView(scope.row)" link size="small">查看</el-button>
@@ -102,16 +119,17 @@
               type="primary" icon="Pointer" @click="handleClaim(scope.row)" link
               size="small">认领
             </el-button>
-            <el-button v-if="scope.row.claimState===ClaimStateEnum.DRAFT ||
-            scope.row.claimState===ClaimStateEnum.BACK || scope.row.claimState===ClaimStateEnum.CANCEL
-            || scope.row.claimState===ClaimStateEnum.ADMIN" type="primary" icon="Edit" @click="handleUpdate(scope.row)"
+            <el-button v-if="canEditOrDelete(scope.row)"
+                       type="primary" icon="Edit" @click="handleUpdate(scope.row)"
                        link size="small">修改
             </el-button>
-            <el-button v-if="scope.row.claimState===ClaimStateEnum.DRAFT ||
-            scope.row.claimState===ClaimStateEnum.BACK || scope.row.claimState===ClaimStateEnum.CANCEL
-            || scope.row.claimState===ClaimStateEnum.ADMIN" type="danger" icon="Delete" @click="handleDelete(scope.row)"
+            <el-button v-if="canEditOrDelete(scope.row)"
+                       type="danger" icon="Delete" @click="handleDelete(scope.row)"
                        link size="small">删除
             </el-button>
+            <el-button v-if="scope.row.claimState === ClaimStateEnum.FINISH"
+                       icon="Histogram" size="small" link type="primary"
+                       @click="handleShowBusiness(scope.row)">关联项目</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -130,52 +148,53 @@
                :rules="rules">
         <el-row>
           <el-col :span="12">
-            <el-form-item label="指南名称" prop="name">
-              <el-input v-model="guidelineForm.name" placeholder="指南名称" />
+            <el-form-item label="类型" prop="type">
+              <el-select v-model="guidelineForm.type" placeholder="请选择类型" clearable>
+                <el-option label="指南" value="指南" />
+                <el-option label="共识" value="共识" />
+                <el-option label="建议" value="建议" />
+                <el-option label="规范" value="规范" />
+                <el-option label="其他" value="其他" />
+              </el-select>
             </el-form-item>
           </el-col>
+          <el-col :span="12">
+            <el-form-item label="名称" prop="name">
+              <el-input v-model="guidelineForm.name" placeholder="名称" />
+            </el-form-item>
+          </el-col>
+
+        </el-row>
+        <el-row>
           <el-col :span="12">
             <el-form-item label="期刊" prop="periodical">
               <el-input v-model="guidelineForm.periodical" placeholder="期刊" />
             </el-form-item>
           </el-col>
-        </el-row>
-        <el-row>
           <el-col :span="12">
             <el-form-item label="发表年份" prop="year">
               <el-date-picker v-model="guidelineForm.year" type="year" value-format="YYYY" laceholder="发表年份" />
             </el-form-item>
           </el-col>
-          <el-col :span="12">
-            <el-form-item label="署名作者" prop="namedAuthor">
-              <el-input v-model="guidelineForm.namedAuthor" placeholder="署名作者" />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="12">
-            <el-form-item label="一级学会" prop="primarySocietyr">
-              <el-input v-model="guidelineForm.primarySocietyr" placeholder="一级学会" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="二级学会" prop="secondarySociety">
-              <el-input v-model="guidelineForm.secondarySociety" placeholder="二级学会" />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="12">
-            <el-form-item label="学组" prop="researchGroup">
-              <el-input v-model="guidelineForm.researchGroup" placeholder="学组" />
-            </el-form-item>
-          </el-col>
 <!--          <el-col :span="12">-->
-<!--            <el-form-item label="作者" prop="author">-->
-<!--              <el-input v-model="guidelineForm.author" placeholder="作者" />-->
+<!--            <el-form-item label="署名作者" prop="namedAuthor">-->
+<!--              <el-input v-model="guidelineForm.namedAuthor" placeholder="署名作者" />-->
 <!--            </el-form-item>-->
 <!--          </el-col>-->
         </el-row>
+        <el-row>
+          <el-col :span="12">
+            <el-form-item label="机构" prop="organization">
+              <el-input v-model="guidelineForm.organization" placeholder="机构" />
+            </el-form-item>
+          </el-col>
+<!--          <el-col :span="12" >-->
+<!--            <el-form-item label="作者" prop="author">-->
+<!--              <el-input v-model="guidelineForm.author" placeholder="作者" disabled/>-->
+<!--            </el-form-item>-->
+<!--          </el-col>-->
+        </el-row>
+
         <el-row>
           <el-col :span="24">
             <div v-for="(author, index) in authorList" :key="index" class="author-row">
@@ -240,17 +259,30 @@
           </el-col>
         </el-row>
         <el-row>
-<!--          <el-col :span="12">-->
-<!--            <el-form-item label="作者类型" prop="authorType">-->
-<!--              <el-input v-model="guidelineForm.authorType" placeholder="作者类型" />-->
-<!--            </el-form-item>-->
-<!--          </el-col>-->
           <el-col :span="12">
-            <el-form-item label="机构" prop="organization">
-              <el-input v-model="guidelineForm.organization" placeholder="机构" />
+            <el-form-item label="一级学会" prop="primarySocietyr">
+              <el-input v-model="guidelineForm.primarySocietyr" placeholder="一级学会" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="二级学会" prop="secondarySociety">
+              <el-input v-model="guidelineForm.secondarySociety" placeholder="二级学会" />
             </el-form-item>
           </el-col>
         </el-row>
+        <el-row>
+          <el-col :span="12">
+            <el-form-item label="学组" prop="researchGroup">
+              <el-input v-model="guidelineForm.researchGroup" placeholder="学组" />
+            </el-form-item>
+          </el-col>
+          <!--          <el-col :span="12">-->
+          <!--            <el-form-item label="作者" prop="author">-->
+          <!--              <el-input v-model="guidelineForm.author" placeholder="作者" />-->
+          <!--            </el-form-item>-->
+          <!--          </el-col>-->
+        </el-row>
+
         <el-row>
           <el-col :span="12">
             <el-form-item label="网址" prop="url">
@@ -327,6 +359,13 @@
         </div>
       </template>
     </el-dialog>
+    <el-dialog v-model="showBusinessDialog" title="成果关联项目详情" width="800px">
+      <AchBusinessList
+        v-if="showBusinessDialog"
+        :ach-type="AchievementTypeEnum.GUIDELINE"
+        :original-id="selectedAch.id"
+      />
+    </el-dialog>
   </div>
 </template>
 <script setup lang="ts">
@@ -338,11 +377,24 @@ import {
   updateGuidelineData,
   delGuidelineData
 } from '@/api/achievement/guideline';
-import { ClaimStateConfig, ClaimStateEnum } from '@/api/achievement/type';
+import { AchievementTypeEnum, ClaimStateConfig, ClaimStateEnum } from '@/api/achievement/type';
 import { globalHeaders } from '@/utils/request';
 import { ref } from 'vue';
 import { AwardVO } from '@/api/achievement/award/types';
 import { ElButton, ElCol, ElDatePicker, ElFormItem, ElInput, ElRow } from 'element-plus';
+import AchBusinessList from '@/views/achievement/ach_project/AchBusinessList.vue';
+
+// 返回标签文本
+const getTagLabel = (type: string) => {
+  switch (type) {
+    case '指南': return '指南';
+    case '共识': return '共识';
+    case '建议': return '建议';
+    case '规范': return '规范';
+    case '其他': return '其他';
+    default: return '未知';
+  }
+};
 
 const router = useRouter();
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
@@ -396,6 +448,7 @@ const queryParams = ref<GuidelineQuery>({
   author: '',
   organization: '',
   claimState: undefined,
+  type:'',
   pageSize: 10,
   pageNum: 1
 });
@@ -414,7 +467,8 @@ const guidelineForm = ref<GuidelineVO>({
   url: '',
   replacedName: '',
   replacedYear: '',
-  file: ''
+  file: '',
+  type:''
 });
 
 const authorList = ref([
@@ -459,7 +513,7 @@ const rules = ref({
   periodical: [{ required: true, message: '请输入期刊', trigger: 'blur' }],
   year: [{ required: true, message: '请输入发表年份', trigger: 'blur' }],
   namedAuthor: [{ required: true, message: '请输入署名作者', trigger: 'blur' }],
-  // author: [{ required: true, message: '请输入作者', trigger: 'blur' }],
+  type: [{ required: true, message: '请选择类型', trigger: 'blur' }],
   organization: [{ required: true, message: '请输入机构', trigger: 'blur' }]
 });
 
@@ -493,8 +547,7 @@ const handleGuidelineSelectionChange = (selection: GuidelineVO[]) => {
 const getList = async () => {
   loading.value = true;
   const res = await listGuideline(queryParams.value);
-  // GuidelineList.value = res.data.records;
-  GuidelineList.value = null;
+  GuidelineList.value = res.data.records;
   total.value = res.data.total;
   loading.value = false;
 };
@@ -628,7 +681,36 @@ const handleView = (row?: GuidelineVO) => {
     }
   });
 };
+
+const showBusinessDialog = ref(false);
+const selectedAch = reactive<{ id: string }>({ id: '' });
+
+import { nextTick } from 'vue';
+import useUserStore from "@/store/modules/user";
+
+const handleShowBusiness = async (row: any) => {
+  selectedAch.id = row.id;
+
+  await nextTick(); // 等 selectedAch 更新完
+  showBusinessDialog.value = true;     // 再打开 dialog
+
+};
+
+const userStore = useUserStore();
+
+const isAdmin = computed(() => {
+  return userStore.roles.includes('achunit') || userStore.roles.includes('superadmin')
+})
+
+const canEditOrDelete = (row) => {
+  if (row.claimState === ClaimStateEnum.ADMIN) {
+    return isAdmin.value
+  }
+  return row.claimState === ClaimStateEnum.DRAFT ||
+    row.claimState === ClaimStateEnum.BACK ||
+    row.claimState === ClaimStateEnum.CANCEL
+}
 onMounted(() => {
-  // getList();
+  getList();
 });
 </script>

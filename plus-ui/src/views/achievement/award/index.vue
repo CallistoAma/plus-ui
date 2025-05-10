@@ -52,9 +52,9 @@
           <el-col :span="1.5">
             <el-button type="primary" plain icon="Plus" @click="handleAdd()">新增</el-button>
           </el-col>
-          <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()">修改</el-button>
-          </el-col>
+<!--          <el-col :span="1.5">-->
+<!--            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()">修改</el-button>-->
+<!--          </el-col>-->
           <el-col :span="1.5">
             <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">删除</el-button>
           </el-col>
@@ -105,12 +105,7 @@
               >认领
             </el-button>
             <el-button
-              v-if="
-                scope.row.claimState === ClaimStateEnum.DRAFT ||
-                scope.row.claimState === ClaimStateEnum.BACK ||
-                scope.row.claimState === ClaimStateEnum.CANCEL ||
-                scope.row.claimState === ClaimStateEnum.ADMIN
-              "
+              v-if="canEditOrDelete(scope.row)"
               type="primary"
               icon="Edit"
               @click="handleUpdate(scope.row)"
@@ -119,12 +114,7 @@
               >修改
             </el-button>
             <el-button
-              v-if="
-                scope.row.claimState === ClaimStateEnum.DRAFT ||
-                scope.row.claimState === ClaimStateEnum.BACK ||
-                scope.row.claimState === ClaimStateEnum.CANCEL ||
-                scope.row.claimState === ClaimStateEnum.ADMIN
-              "
+              v-if="canEditOrDelete(scope.row)"
               type="danger"
               icon="Delete"
               @click="handleDelete(scope.row)"
@@ -132,6 +122,8 @@
               size="small"
               >删除
             </el-button>
+            <el-button v-if="scope.row.claimState === ClaimStateEnum.FINISH"
+              icon="Histogram" size="small" link type="primary" @click="handleShowBusiness(scope.row)">关联项目</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -147,16 +139,62 @@
               <el-date-picker v-model="awardForm.awardDate" placeholder="颁奖日期" type="date" value-format="YYYY-MM-DD" />
             </el-form-item>
           </el-col>
+
           <el-col :span="12">
-            <el-form-item label="奖项等级" prop="level">
-              <el-input v-model="awardForm.level" placeholder="请输入奖项等级" />
+            <el-form-item label="申请年度" prop="applyYear">
+              <el-date-picker
+                v-model="awardForm.applyYear"
+                placeholder="请选择申请年度"
+                type="year"
+              />
+            </el-form-item>
+          </el-col>
+
+        </el-row>
+        <el-row>
+          <el-col :span="12">
+            <el-form-item label="奖项类型" prop="type">
+              <el-select
+                v-model="awardForm.type"
+                placeholder="请选择奖项类型"
+                filterable
+                allow-create
+              >
+                <el-option v-for="item in typeOptions" :key="item.value" :label="item.label" :value="item.value" />
+              </el-select>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="奖项类别" prop="category">
+                <el-select
+                  v-model="awardForm.category"
+                  placeholder="请选择奖项类别"
+                  filterable
+                  allow-create
+                >
+                  <el-option v-for="item in categoryOptions" :key="item.value" :label="item.label" :value="item.value" />
+                </el-select>
             </el-form-item>
           </el-col>
         </el-row>
         <el-row>
           <el-col :span="12">
-            <el-form-item label="奖项类型" prop="type">
-              <el-input v-model="awardForm.type" placeholder="请输入奖项类型" />
+            <el-form-item label="奖项等级" prop="level">
+              <el-select
+                v-model="awardForm.level"
+                placeholder="请选择或输入奖项等级"
+                filterable
+                allow-create
+                @change="handleLevelChange"
+                clearable
+              >
+                <el-option
+                  v-for="(option, index) in awardOptions"
+                  :key="index"
+                  :label="option.label"
+                  :value="option.value"
+                />
+              </el-select>
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -168,7 +206,7 @@
         <el-row>
           <el-col :span="12">
             <el-form-item label="所有完成人" prop="primaryContributors">
-              <el-input v-model="awardForm.primaryContributors" placeholder="所有完成人" style="width: 100%" disabled type="textarea" :rows="4" />
+              <el-input v-model="awardForm.primaryContributors" placeholder="所有完成人" style="width: 100%" disabled type="textarea" :rows="2" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -186,28 +224,6 @@
                     <el-input v-model="author.name" placeholder="完成人" />
                   </el-form-item>
                 </el-col>
-
-<!--                <el-col :span="12">-->
-<!--                  <el-form-item label="身份">-->
-<!--                    <el-select v-model="author.identity" placeholder="选择身份" clearable multiple>-->
-<!--                      <el-option label="教师" value="教师" />-->
-<!--                      <el-option label="本科生" value="本科生" />-->
-<!--                      <el-option label="硕士" value="硕士" />-->
-<!--                      <el-option label="博士" value="博士" />-->
-<!--                      <el-option label="博士后" value="博士后" />-->
-<!--                    </el-select>-->
-<!--                  </el-form-item>-->
-<!--                </el-col>-->
-
-<!--                <el-col :span="6">-->
-<!--                  <el-form-item label="校内外">-->
-<!--                    <el-select v-model="author.location" placeholder="请选择" clearable>-->
-<!--                      <el-option label="校内" value="校内" />-->
-<!--                      <el-option label="校外" value="校外" />-->
-<!--                    </el-select>-->
-<!--                  </el-form-item>-->
-<!--                </el-col>-->
-
                 <el-col :span="1">
                   <el-form-item>
                     <el-button @click="removeAuthor(index)" type="danger" icon="el-icon-delete" />
@@ -240,16 +256,6 @@
           <el-col :span="12">
             <el-form-item label="推荐单位" prop="recommendOrganization">
               <el-input v-model="awardForm.recommendOrganization" placeholder="请输入推荐单位" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="奖项类别" prop="category">
-              <el-select v-model="awardForm.category" placeholder="请选择奖项类别">
-                <el-option label="国家级" value="国家级"></el-option>
-                <el-option label="省部级" value="省部级"></el-option>
-                <el-option label="地市级" value="地市级"></el-option>
-                <el-option label="社会力量" value="社会力量"></el-option>
-              </el-select>
             </el-form-item>
           </el-col>
         </el-row>
@@ -306,22 +312,24 @@
         </div>
       </template>
     </el-dialog>
+
+    <el-dialog v-model="showBusinessDialog" title="成果关联项目详情" width="800px">
+      <AchBusinessList
+        v-if="showBusinessDialog"
+        :ach-type="AchievementTypeEnum.AWARD"
+        :original-id="selectedAch.id"
+      />
+    </el-dialog>
   </div>
 </template>
 <script setup lang="ts">
 import { AwardVO, AwardQuery } from '@/api/achievement/award/types';
-import {
-  listAward,
-  getAwardDetail,
-  addAwardData,
-  updateAwardData,
-  delAwardData,
-  getAwardDatas
-} from "@/api/achievement/award";
+import { listAward, getAwardDetail, addAwardData, updateAwardData, delAwardData } from '@/api/achievement/award';
 import { ref } from 'vue';
-import { ClaimStateConfig, ClaimStateEnum } from '@/api/achievement/type';
+import { AchievementTypeEnum, ClaimStateConfig, ClaimStateEnum } from '@/api/achievement/type';
 import { globalHeaders } from '@/utils/request';
 import { ElCol, ElDatePicker, ElFormItem, ElInput, ElRow } from 'element-plus';
+import AchBusinessList from '@/views/achievement/ach_project/AchBusinessList.vue';
 
 const router = useRouter();
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
@@ -380,12 +388,21 @@ const queryParams = ref<AwardQuery>({
 });
 
 const awardForm = ref<AwardVO>({
-  awardDate: '',
+  applyYear: "",
+  awardDate: "",
+  category: "",
+  claimState: undefined,
+  completionUnit: "",
   file: undefined,
-  level: '',
-  primaryContributors: '',
-  primaryContributorsJson: '',
-  type: ''
+  id: 0,
+  level: "",
+  organization: "",
+  primaryContributors: "",
+  primaryContributorsJson: "",
+  projectCode: "",
+  projectName: "",
+  recommendOrganization: "",
+  type: ""
 });
 const authorList = ref([
   {
@@ -433,7 +450,36 @@ const rules = ref({
   category: [{ required: true, message: '请选择奖项类别', trigger: 'blur' }],
   projectCode: [{ required: true, message: '请输入项目编号', trigger: 'blur' }],
 });
+// 默认奖项选项
+const awardOptions = reactive([
+  { label: "特等奖", value: "特等奖" },
+  { label: "一等奖", value: "一等奖" },
+  { label: "二等奖", value: "二等奖" },
+  { label: "三等奖", value: "三等奖" },
+  { label: "不设等级", value: "不设等级" },
+  { label: "金奖", value: "金奖" },
+  { label: "银奖", value: "银奖" },
+  { label: "优秀奖", value: "优秀奖" },
+  { label: "外观设计奖", value: "外观设计奖" },
+]);
+const typeOptions = [
+  { label: "政府类奖", value: "政府类奖" },
+  { label: "社会力量奖", value: "社会力量奖" },
+  { label: "其他", value: "其他" }
+];
 
+const categoryOptions = reactive([
+    { label: "国家级", value: "国家级" },
+    { label: "省部级", value: "省部级" },
+    { label: "地市级", value: "地市级" },
+    { label: "专利奖", value: "专利奖" }
+]);
+// 动态添加自定义选项
+const handleLevelChange = (value) => {
+  if (!awardOptions.some((option) => option.value === value)) {
+    awardOptions.push({ label: value, value });
+  }
+};
 const dialog = reactive({
   visible: false,
   title: ''
@@ -478,21 +524,23 @@ const handleDetail = async (row?: AwardVO) => {
 };
 
 //修改获奖数据
-const handleUpdate = (row?: AwardVO) => {
+const handleUpdate = async (row?: AwardVO) => {
   awardDialog.visible = true;
   awardDialog.title = '修改获奖数据';
-  if (row?.primaryContributorsJson) {
-    authorList.value = JSON.parse(row.primaryContributorsJson);
+  const res = await getAwardDetail(row.id);
+  if (res.data?.primaryContributorsJson) {
+    authorList.value = JSON.parse(res.data.primaryContributorsJson);
   } else {
     authorList.value = [
       {
         index: 1,
         name: '',
-        identity: ''
+        identity: '',
+        location: ''
       }
     ];
   }
-  awardForm.value = row;
+  awardForm.value = res.data;
   updateOrView.value = false;
 };
 
@@ -600,6 +648,36 @@ const handleView = (row?: AwardVO) => {
     }
   });
 };
+
+const showBusinessDialog = ref(false);
+const selectedAch = reactive<{ id: string }>({ id: '' });
+
+import { nextTick } from 'vue';
+import useUserStore from "@/store/modules/user";
+
+const handleShowBusiness = async (row: any) => {
+  selectedAch.id = row.id;
+
+  await nextTick(); // 等 selectedAch 更新完
+  showBusinessDialog.value = true;     // 再打开 dialog
+
+};
+
+
+const userStore = useUserStore();
+
+const isAdmin = computed(() => {
+  return userStore.roles.includes('achunit') || userStore.roles.includes('superadmin')
+})
+
+const canEditOrDelete = (row) => {
+  if (row.claimState === ClaimStateEnum.ADMIN) {
+    return isAdmin.value
+  }
+  return row.claimState === ClaimStateEnum.DRAFT ||
+    row.claimState === ClaimStateEnum.BACK ||
+    row.claimState === ClaimStateEnum.CANCEL
+}
 onMounted(() => {
   getList();
 });

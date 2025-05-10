@@ -18,19 +18,25 @@
           </el-col>
           <el-col :span="8">
             <el-form-item label="岗位名称">
-              <span>{{ initFormData.jobName }}</span>
+              <span>{{ formattedJobNames }}</span>
             </el-form-item>
           </el-col>
         </el-row>
         <el-row>
           <el-col :span="8">
-            <el-form-item label="依托的人才计划">
+            <el-form-item label="岗位编码">
               <span>{{ initFormData.talentProgram }}</span>
             </el-form-item>
           </el-col>
+
           <el-col :span="8">
-            <el-form-item label="设岗专业">
-              <span>{{ initFormData.discipline }}</span>
+            <el-form-item label="学历要求">
+              <span>{{ initFormData.educationalRequirements }}</span>
+            </el-form-item>
+          </el-col>
+          <el-col :span="8">
+            <el-form-item label="学位要求">
+              <span>{{ initFormData.degreeRequirements }}</span>
             </el-form-item>
           </el-col>
           <el-col :span="8">
@@ -50,6 +56,28 @@
           <el-col :span="24">
             <el-form-item label="岗位要求">
               <span>{{ initFormData.jobRequirements }}</span>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row>
+          <el-col :span="24">
+            <el-form-item label="研究方向">
+              <span>{{ initFormData.discipline }}</span>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row>
+          <el-col :span="24">
+            <el-form-item label="应聘方式">
+              <span>{{ initFormData.applyWay }}</span>
+            </el-form-item>
+          </el-col>
+        </el-row>
+
+        <el-row>
+          <el-col :span="24">
+            <el-form-item label="备注">
+              <span>{{ initFormData.other }}</span>
             </el-form-item>
           </el-col>
         </el-row>
@@ -98,6 +126,20 @@ const handleSyncAppointment = async () => {
     }
   });
 };
+const positionMap = {
+  1: '教授',
+  2: '副教授',
+  3: '助理教授'
+};
+// Vue 3 Composition API 写法
+const formattedJobNames = computed(() => {
+  if (!initFormData.jobName) return '';
+
+  const ids = initFormData.jobName.split(',');
+  return ids
+    .map((id) => positionMap[id] || id) // 映射ID到标签，不存在则显示ID
+    .join('、'); // 使用顿号连接多个标签
+});
 const init = async () => {
   const id = Number(route.params.positionId as string);
   initFormData.positionId = id;

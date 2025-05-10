@@ -16,6 +16,7 @@ export interface ResearchPlatformVO {
   approvalDate: string; // 批准时间
   assessment: string; // 考核
   remarks: string; // 备注
+  claimState:number;
 }
 
 export interface ResearchPlatformDTO {

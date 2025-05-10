@@ -27,5 +27,8 @@ export interface MeetingInfoVO {
   attendeeName?: string; // 姓名（参会时）
   reportTitle?: string; // 报告题目（参会时）
   remarks?: string; // 备注
+  coOrganizer?:string;
+  claimState:number;
+  filler?:string;
   meetingMode: string; // 会议模式
 }

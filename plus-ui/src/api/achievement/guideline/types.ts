@@ -15,6 +15,7 @@ export interface GuidelineVO {
   replacedYear?: string;     //被替代年份
   claimState?: string|number; //状态
   file:string|number;
+  type:string;
 }
 
 export interface GuidelineQuery extends PageQuery {
@@ -25,4 +26,5 @@ export interface GuidelineQuery extends PageQuery {
   author?: string;   //作者
   organization?: string;   //机构
   claimState?: string|number; //状态
+  type:string;
 }

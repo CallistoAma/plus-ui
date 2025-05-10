@@ -54,21 +54,21 @@
               </el-select>
             </el-form-item>
 
-            <el-form-item label="项目状态" prop="projectStatus">
-              <el-select
-                v-model="queryParams.projectStatus"
-                placeholder="请选择项目状态"
-                clearable
-                @change="handleQuery"
-              >
-                <el-option
-                  v-for="option in projectStatusOptions"
-                  :key="option.dictCode"
-                  :label="option.dictLabel"
-                  :value="option.dictValue"
-                />
-              </el-select>
-            </el-form-item>
+<!--            <el-form-item label="项目状态" prop="projectStatus">-->
+<!--              <el-select-->
+<!--                v-model="queryParams.projectStatus"-->
+<!--                placeholder="请选择项目状态"-->
+<!--                clearable-->
+<!--                @change="handleQuery"-->
+<!--              >-->
+<!--                <el-option-->
+<!--                  v-for="option in projectStatusOptions"-->
+<!--                  :key="option.dictCode"-->
+<!--                  :label="option.dictLabel"-->
+<!--                  :value="option.dictValue"-->
+<!--                />-->
+<!--              </el-select>-->
+<!--            </el-form-item>-->
             <el-form-item>
               <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
               <el-button icon="Refresh" @click="resetQuery">重置</el-button>
@@ -117,28 +117,44 @@
 
       <el-table v-loading="loading" :data="registrationList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column label="单位" align="center" prop="unit"/>
+<!--        <el-table-column label="单位" align="center" prop="unit"/>-->
+        <el-table-column label="项目名称" align="center" prop="projectName" width="350px"/>
         <el-table-column label="项目来源" align="center" prop="projectSource"/>
         <el-table-column label="项目类别" align="center" prop="projectCategory"/>
         <el-table-column label="项目编号" align="center" prop="projectNumber"/>
         <el-table-column label="负责人" align="center" prop="leader"/>
-        <el-table-column label="项目名称" align="center" prop="projectName" width="260px"/>
-        <el-table-column label="资助经费（万元）" align="center" prop="funding" />
-        <el-table-column label="主导单位" align="center" prop="leadingUnit" />
-        <el-table-column label="合作单位" align="center" prop="cooperatingUnit"/>
+<!--        <el-table-column label="资助经费（万元）" align="center" prop="funding" />-->
+<!--        <el-table-column label="牵头单位" align="center" prop="leadingUnit" />-->
+<!--        <el-table-column label="合作单位" align="center" prop="cooperatingUnit"/>-->
         <el-table-column label="开始日期" align="center" prop="startDate" :formatter="dateFormatter2" width="120px"/>
         <el-table-column label="结束日期" align="center" prop="endDate" :formatter="dateFormatter2" width="120px"/>
-        <el-table-column label="项目状态" align="center" prop="projectStatus"/>
+<!--        <el-table-column label="项目状态" align="center" prop="projectStatus" v-hasPermi="['achievement:pr_registration:import']"/>-->
+        <el-table-column label="认领状态" align="center" prop="claimState">
+          <template #default="scope">
+            <el-tag size="small" :type="getTagType(scope.row.claimState)">
+              {{ getClaimStateDescription(scope.row.claimState) }}
+            </el-tag>
+          </template>
+        </el-table-column>
         <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip content="修改" placement="top">
-              <el-button v-hasPermi="['achievement:registration:edit']" link type="primary" icon="Edit"
-                         @click="handleUpdate(scope.row)"></el-button>
-            </el-tooltip>
-            <el-tooltip content="删除" placement="top">
-              <el-button v-hasPermi="['achievement:registration:remove']" link type="primary" icon="Delete"
-                         @click="handleDelete(scope.row)"></el-button>
-            </el-tooltip>
+            <el-button type="primary" icon="View" @click="handleView(scope.row)" link size="small">查看</el-button>
+            <el-button v-if="scope.row.claimState===ClaimStateEnum.DRAFT ||
+            scope.row.claimState===ClaimStateEnum.BACK || scope.row.claimState===ClaimStateEnum.CANCEL"
+                       type="primary" icon="Pointer" @click="handleClaim(scope.row)" link
+                       size="small">认领
+            </el-button>
+            <el-button v-if="canEditOrDelete(scope.row)"
+                       type="primary" icon="Edit" @click="handleUpdate(scope.row)" link
+                       size="small">修改
+            </el-button>
+            <el-button v-if="canEditOrDelete(scope.row)"
+                       type="danger" icon="Delete" @click="handleDelete(scope.row)" link
+                       size="small">删除
+            </el-button>
+<!--            <el-button v-if="scope.row.claimState === ClaimStateEnum.FINISH || scope.row.claimState===ClaimStateEnum.ADMIN"-->
+<!--                       icon="Histogram" size="small" link type="primary"-->
+<!--                       @click="handleShowBusiness(scope.row)">关联项目</el-button>-->
           </template>
         </el-table-column>
       </el-table>
@@ -220,6 +236,11 @@
               <el-input-number v-model="form.funding" placeholder="请输入资助经费" style="width: 200px"/>
             </el-form-item>
           </el-col>
+          <el-col :span="12">
+            <el-form-item label="外拨经费" prop="externalFund">
+              <el-input v-model="form.externalFund" type="number" placeholder="请输入外拨经费（元）" />
+            </el-form-item>
+          </el-col>
         </el-row>
         <el-row :gutter="20">
           <el-col :span="12">
@@ -227,7 +248,7 @@
               <el-input v-model="form.projectName" placeholder="请输入项目名称"/>
             </el-form-item>
           </el-col>
-          <el-col :span="12">
+          <el-col :span="12" v-hasPermi="['achievement:pr_registration:downloadTemplate']">
             <el-form-item label="项目状态" prop="projectStatus">
               <el-select
                 v-model="form.projectStatus"
@@ -246,8 +267,8 @@
         </el-row>
         <el-row :gutter="20">
           <el-col :span="12">
-            <el-form-item label="主导单位" prop="leadingUnit">
-              <el-input v-model="form.leadingUnit" placeholder="请输入主导单位"/>
+            <el-form-item label="牵头单位" prop="leadingUnit">
+              <el-input v-model="form.leadingUnit" placeholder="请输入牵头单位"/>
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -278,7 +299,7 @@
           </el-col>
         </el-row>
       </el-form>
-      <template #footer>
+      <template #footer v-if="isEdit">
         <div class="dialog-footer">
           <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
           <el-button @click="cancel">取 消</el-button>
@@ -307,10 +328,10 @@
         <div class="el-upload__text">将文件拖到此处，或<em>点击上传</em></div>
         <template #tip>
           <div class="text-center el-upload__tip">
-<!--            <div class="el-upload__tip">-->
-<!--              <el-checkbox v-model="upload.isReview" />-->
-<!--              是否需要用户认领审核-->
-<!--            </div>-->
+            <div class="el-upload__tip">
+              <el-checkbox v-model="upload.isReview" />
+              是否需要用户认领审核
+            </div>
             <span style="color:red">仅允许导入xls、xlsx格式文件。</span>
             <el-link type="primary" :underline="false" style="font-size: 12px; vertical-align: baseline"
                      @click="importTemplate">下载模板
@@ -326,6 +347,13 @@
       </template>
     </el-dialog>
 
+<!--    <el-dialog v-model="showBusinessDialog" title="成果关联项目详情" width="800px">-->
+<!--      <AchBusinessList-->
+<!--        v-if="showBusinessDialog"-->
+<!--        :ach-type="AchievementTypeEnum.BOOK"-->
+<!--        :original-id="selectedAch.id"-->
+<!--      />-->
+<!--    </el-dialog>-->
   </div>
 </template>
 
@@ -344,6 +372,7 @@ import api from "@/api/system/user";
 import {getDicts} from "@/api/system/dict/data";
 import {getDept} from "@/api/system/dept";
 import { globalHeaders } from '@/utils/request';
+import {AchievementTypeEnum, ClaimStateConfig, ClaimStateEnum} from "@/api/achievement/type";
 
 const registrationList = ref([]);
 const loading = ref(false);
@@ -355,7 +384,7 @@ const multiple = ref(true);
 const total = ref(0);
 const deptOptions = ref<DeptVO[]>([]);
 const formRef = ref<ElFormInstance>();
-
+const isEdit = ref(true);
 const {proxy} = getCurrentInstance() as ComponentInternalInstance;
 
 const queryParams = reactive({
@@ -388,6 +417,14 @@ const upload = reactive<ImportOption>({
   url: import.meta.env.VITE_APP_BASE_API + '/ach/project/registration/import'
 
 });
+
+const getClaimStateDescription = (claimState) => {
+  return ClaimStateConfig[claimState]?.description || '未知状态';
+};
+// 根据状态返回标签类型
+const getTagType = (claimState) => {
+  return ClaimStateConfig[claimState]?.tagType || 'info';
+};
 const form = reactive({
   id: null,
   unit: '',
@@ -403,6 +440,8 @@ const form = reactive({
   leadingUnit: '',
   cooperatingUnit: '',
   projectStatus: '',
+  externalFund:undefined,
+  claimState:undefined,
   remarks: ''
 });
 const projectCategoryOptions = ref([]);
@@ -419,9 +458,10 @@ const rules = {
   funding: [{required: true, message: '资助经费不能为空', trigger: 'blur', type: 'number'}],
   startDate: [{required: true, message: '开始日期不能为空', trigger: 'change'}],
   endDate: [{required: true, message: '结束日期不能为空', trigger: 'change'}],
-  leadingUnit: [{required: true, message: '主导单位不能为空', trigger: 'blur'}],
+  leadingUnit: [{required: true, message: '牵头单位不能为空', trigger: 'blur'}],
   cooperatingUnit: [{required: true, message: '合作单位不能为空', trigger: 'blur'}],
-  projectStatus: [{required: true, message: '项目状态不能为空', trigger: 'change'}]
+  externalFund: [{required: true, message: '外拨经费不能为空', trigger: 'blur'}],
+  // projectStatus: [{required: true, message: '项目状态不能为空', trigger: 'change'}]
 };
 
 const dialog = reactive({
@@ -450,23 +490,62 @@ const resetQuery = () => {
 };
 
 const handleAdd = () => {
-  Object.keys(form).forEach((key) => (form[key] = ''));
-  dialog.visible = true;
-  dialog.title = '新增项目登记信息';
+  // proxy.$tab.closePage(proxy.$route);
+  proxy.$router.push({
+    path: `/workflow/achievement/info/project/claim`,
+    query: {
+      type: 'add'
+    }
+  });
 };
 const reset = () => {
   // form.value = { ...initFormData };
   formRef.value?.resetFields();
 };
-const handleUpdate = async (row?:any) => {
+const handleView = async (row?:any) => {
   reset();
   const _id = row?.id || ids.value[0];
   const res = await getProjectRegistrationById(_id);
   Object.assign(form, res.data);
   dialog.visible = true;
-  dialog.title = '编辑项目';
+  isEdit.value = false;
+  dialog.title = '查看项目';
 };
 
+const handleUpdate = async (row?:any) => {
+  reset();
+  const _id = row?.id || ids.value[0];
+  const res = await getProjectRegistrationById(_id);
+  Object.assign(form, res.data);
+  isEdit.value = true;
+  dialog.visible = true;
+  dialog.title = '编辑项目';
+};
+const handleClaim = (row?: any) => {
+  proxy.$tab.closePage(proxy.$route);
+  proxy.$router.push({
+    path: `/workflow/achievement/info/project/claim`,
+    query: {
+      id: row.id,
+      type: 'claim'
+    }
+  });
+};
+
+const showBusinessDialog = ref(false);
+const selectedAch = reactive<{ id: string }>({ id: '' });
+
+import { nextTick } from 'vue';
+import AchBusinessList from '@/views/achievement/ach_project/AchBusinessList.vue';
+import useUserStore from "@/store/modules/user";
+
+const handleShowBusiness = async (row: any) => {
+  selectedAch.id = row.id;
+
+  await nextTick(); // 等 selectedAch 更新完
+  showBusinessDialog.value = true;     // 再打开 dialog
+
+};
 const cancel = () => {
   dialog.visible = false;
   // reset();
@@ -579,6 +658,20 @@ const handleExport = () => {
     `registration_${new Date().getTime()}.xlsx`
   );
 };
+const userStore = useUserStore();
+
+const isAdmin = computed(() => {
+  return userStore.roles.includes('achunit') || userStore.roles.includes('superadmin')
+})
+
+const canEditOrDelete = (row) => {
+  if (row.claimState === ClaimStateEnum.ADMIN) {
+    return isAdmin.value
+  }
+  return row.claimState === ClaimStateEnum.DRAFT ||
+    row.claimState === ClaimStateEnum.BACK ||
+    row.claimState === ClaimStateEnum.CANCEL
+}
 onMounted(() => {
   getList();
   initTreeData();

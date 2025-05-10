@@ -31,8 +31,7 @@ export const updateAwardData = (data: AwardVO) => {
     method: 'put',
     data: data
   });
-}
-
+};
 
 export function delAwardData(ids: any): AxiosPromise<any> {
   return request({
@@ -41,6 +40,7 @@ export function delAwardData(ids: any): AxiosPromise<any> {
     method: 'delete'
   });
 }
+
 export function getAwardDatas(ids: any): AxiosPromise<any> {
   return request({
     url: '/ach/award/listByIds',

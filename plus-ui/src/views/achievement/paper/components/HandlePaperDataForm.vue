@@ -22,13 +22,13 @@
       </el-col>
       <el-col :span="12">
         <el-form-item label="所有作者" prop="allAuthors">
-          <el-input v-model="handleForm.allAuthors" placeholder="所有作者" type="textarea" :rows="3"
-                    style="width: 100%"  disabled :value="allAuthorsFullNames"/>
+          <el-input v-if="!isAdminHandle" v-model="handleForm.allAuthors" placeholder="所有作者" type="textarea" :rows="3" style="width: 100%"  disabled :value="allAuthorsFullNames"/>
+          <el-input v-else v-model="handleForm.allAuthors" placeholder="所有作者" type="textarea" :rows="3" style="width: 100%" />
         </el-form-item>
       </el-col>
     </el-row>
     <el-row>
-      <el-col :span="12">
+      <el-col :span="6">
         <el-form-item label="期刊类型" prop="journalType">
           <!--          <el-input v-model="handleForm.journalType" placeholder="期刊类型" style="width: 100%" />-->
           <el-select
@@ -45,20 +45,18 @@
           </el-select>
         </el-form-item>
       </el-col>
-      <el-col :span="12">
+      <el-col :span="6">
         <el-form-item label="文献类型" prop="documentType">
           <el-input v-model="handleForm.documentType" placeholder="文献类型" style="width: 100%"
           />
         </el-form-item>
       </el-col>
-    </el-row>
-    <el-row>
-      <el-col :span="12">
+      <el-col :span="6">
         <el-form-item label="JCR大类" prop="jcrCategory">
           <el-input v-model="handleForm.jcrCategory" placeholder="JCR大类" style="width: 100%" />
         </el-form-item>
       </el-col>
-      <el-col :span="12">
+      <el-col :span="6">
         <el-form-item label="是否顶刊" prop="isTopJournal">
           <el-select v-model="handleForm.isTopJournal" placeholder="请选择" clearable>
             <el-option label="是" :value="true" />
@@ -66,10 +64,33 @@
           </el-select>
         </el-form-item>
       </el-col>
+<!--    </el-row>-->
+
+<!--    <el-row>-->
+
     </el-row>
     <el-row>
+      <el-col :span="20">
+        <el-form-item label="附件" prop="file">
+          <fileUpload v-model="handleForm.file" />
+        </el-form-item>
+      </el-col>
+    </el-row>
+    <!-- 论文详情和修改表单中的企业合作字段 -->
+    <el-row>
       <el-col :span="12">
-        <el-form-item label="第一单位是否厦大" prop="isFirstUnitXmu">
+        <el-form-item label="是否企业合作" prop="isEnterpriseCooperation">
+          <el-select v-model="handleForm.isEnterpriseCooperation" placeholder="请选择" clearable>
+            <el-option label="是" :value="true" />
+            <el-option label="否" :value="false" />
+          </el-select>
+        </el-form-item>
+      </el-col>
+    </el-row>
+
+    <el-row>
+      <el-col :span="12">
+        <el-form-item label="第一单位是否厦门大学" prop="isFirstUnitXmu">
           <el-select v-model="handleForm.isFirstUnitXmu" placeholder="请选择" clearable>
             <el-option label="是" :value="true" />
             <el-option label="否" :value="false" />
@@ -77,18 +98,19 @@
         </el-form-item>
       </el-col>
       <el-col :span="12">
-        <el-form-item label="第一单位是否有厦大医学院" prop="isFirstUnitXmuMedical">
-          <el-select v-model="handleForm.isFirstUnitXmuMedical" placeholder="请选择" clearable>
+        <el-form-item label="我校唯一通讯单位" prop="isXmuOnlyCorrespondingUnit">
+          <el-select v-model="handleForm.isXmuOnlyCorrespondingUnit" placeholder="请选择" clearable>
             <el-option label="是" :value="true" />
             <el-option label="否" :value="false" />
           </el-select>
         </el-form-item>
       </el-col>
+
     </el-row>
     <el-row>
       <el-col :span="12">
-        <el-form-item label="我校唯一通讯单位" prop="isXmuOnlyCorrespondingUnit">
-          <el-select v-model="handleForm.isXmuOnlyCorrespondingUnit" placeholder="请选择" clearable>
+        <el-form-item label="第一单位是否有厦门大学医学院" prop="isFirstUnitXmuMedical">
+          <el-select v-model="handleForm.isFirstUnitXmuMedical" placeholder="请选择" clearable>
             <el-option label="是" :value="true" />
             <el-option label="否" :value="false" />
           </el-select>
@@ -104,7 +126,7 @@
       </el-col>
     </el-row>
 
-    <el-row>
+    <el-row v-if="!isAdminHandle">
       <el-col :span="24">
         <div v-for="(author, index) in handleForm.authorList" :key="index" class="author-row">
           <el-row>
@@ -125,8 +147,9 @@
                     <template #default>
                       <div>
                         <span>{{ user.nickName }}</span>
-                        <span v-if="user.phonenumber" style="margin-left: 10px; color: gray;">{{ user.phonenumber }}</span>
-                        <span v-else style="margin-left: 10px; color: gray;">暂无手机号</span>
+                        <span v-if="user.employeeCode" style="margin-left: 10px; color: gray;">教工号：{{ user.employeeCode }}</span>
+                        <span v-else-if="user.phonenumber" style="margin-left: 10px; color: gray;">手机号：{{ user.phonenumber }}</span>
+                        <span v-else style="margin-left: 10px; color: gray;">暂无教工号、手机号</span>
                       </div>
                     </template>
                   </el-option>
@@ -162,7 +185,7 @@
           <el-row>
 
             <el-col :span="6">
-              <el-form-item label="作者第一单位是否为厦大">
+              <el-form-item label="作者第一单位是否为本单位">
                 <el-select v-model="author.location" placeholder="请选择" clearable>
                   <el-option label="是" :value="1" />
                   <el-option label="否" :value="0" />
@@ -177,13 +200,13 @@
 
             <el-col :span="1">
               <el-form-item label="">
-                <el-button @click="removeAuthor(index)" type="danger" icon="el-icon-delete" />
+                <el-button @click="removeAuthor(index)" type="danger" icon="Delete" />
               </el-form-item>
             </el-col>
 
             <el-col :span="1">
               <el-form-item label="">
-                <el-button @click="addAuthor" type="primary" icon="el-icon-plus"></el-button>
+                <el-button @click="addAuthor" type="primary" icon="Plus"></el-button>
               </el-form-item>
             </el-col>
           </el-row>
@@ -194,28 +217,28 @@
     <el-row>
       <el-col :span="12">
         <el-form-item label="第一作者" prop="firstAuthors">
-          <el-input v-model="handleForm.firstAuthors" placeholder="第一作者"  disabled :value="firstAuthorName"
-          />
+          <el-input v-if="!isAdminHandle" v-model="handleForm.firstAuthors" placeholder="第一作者"  disabled   :value="firstAuthorName"/>
+          <el-input v-else v-model="handleForm.firstAuthors" placeholder="第一作者"/>
         </el-form-item>
       </el-col>
       <el-col :span="12">
         <el-form-item label="第一作者单位" prop="firstAuthorsUnits">
-          <el-input v-model="handleForm.firstAuthorsUnits" placeholder="第一作者单位" disabled :value="firstAuthorUnit"
-          />
+          <el-input v-if="!isAdminHandle" v-model="handleForm.firstAuthorsUnits" placeholder="第一作者单位" disabled :value="firstAuthorUnit"/>
+          <el-input v-else v-model="handleForm.firstAuthorsUnits" placeholder="第一作者单位"/>
         </el-form-item>
       </el-col>
     </el-row>
     <el-row>
       <el-col :span="12">
         <el-form-item label="通讯作者" prop="correspondingAuthors">
-          <el-input v-model="handleForm.correspondingAuthors" placeholder="通讯作者" disabled :value="reprintAuthorName"
-          />
+          <el-input v-if="!isAdminHandle" v-model="handleForm.correspondingAuthors" placeholder="通讯作者" disabled :value="reprintAuthorName"/>
+          <el-input v-else v-model="handleForm.correspondingAuthors" placeholder="通讯作者"/>
         </el-form-item>
       </el-col>
       <el-col :span="12">
         <el-form-item label="通讯作者第一单位" prop="correspondingAuthorsUnits">
-          <el-input v-model="handleForm.correspondingAuthorsUnits" placeholder="通讯作者单位" disabled :value="reprintAuthorUnit"
-          />
+          <el-input v-if="!isAdminHandle" v-model="handleForm.correspondingAuthorsUnits" placeholder="通讯作者单位" disabled :value="reprintAuthorUnit"/>
+          <el-input v-else v-model="handleForm.correspondingAuthorsUnits" placeholder="通讯作者单位"/>
         </el-form-item>
       </el-col>
     </el-row>
@@ -297,7 +320,6 @@
 import { defineProps, onMounted, ref } from 'vue';
 import { ElCol, ElForm, ElFormItem, ElRow } from 'element-plus';
 const userOptions = ref<UserVO[]>([]);
-
 const journalTypeOptions = ref([]);
 import { PaperHandleDataVO } from '@/api/achievement/paper/type';
 import { getDicts } from '@/api/system/dict/data';
@@ -320,9 +342,9 @@ const rules = ref({
   //   { required: true, message: '请输入所有作者', trigger: 'blur' }
   //   // { min: 5, max: 200, message: '长度在 5 到 200 个字符之间', trigger: 'blur' },
   // ],
-  journalType: [
-    { required: true, message: '请选择期刊类型', trigger: 'change' }
-  ],
+  // journalType: [
+  //   { required: true, message: '请选择期刊类型', trigger: 'change' }
+  // ],
   documentType: [
     { required: true, message: '请输入文献类型', trigger: 'blur' }
   ],
@@ -400,6 +422,10 @@ const props = defineProps({
   handleForm: {
     type: Object as () => PaperHandleDataVO,
     required: true
+  },
+  isAdminHandle: {
+    type: Boolean,
+    default: false
   }
 });
 

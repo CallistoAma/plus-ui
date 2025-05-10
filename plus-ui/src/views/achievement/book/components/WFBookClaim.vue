@@ -132,7 +132,7 @@
                   </el-form-item>
                 </el-col>
 
-                <el-col :span="8">
+                <el-col :span="12">
                   <el-form-item label="身份">
                     <el-select v-model="author.identity" placeholder="选择身份" clearable multiple>
                       <el-option label="教师" value="教师" />
@@ -143,48 +143,42 @@
                     </el-select>
                   </el-form-item>
                 </el-col>
-                &nbsp;&nbsp;&nbsp;&nbsp;
-                <el-button @click="removeAuthor(index)" type="danger" icon="el-icon-delete" />
-                <el-button @click="addAuthor" type="primary" icon="el-icon-plus"></el-button>
-<!--                <el-col :span="6">-->
-<!--                  <el-form-item label="校内外">-->
-<!--                    <el-select v-model="author.location" placeholder="请选择" clearable>-->
-<!--                      <el-option label="校内" value="校内" />-->
-<!--                      <el-option label="校外" value="校外" />-->
-<!--                    </el-select>-->
-<!--                  </el-form-item>-->
-<!--                </el-col>-->
-<!--  -->
-<!--                <el-col :span="1">-->
-<!--                  <el-form-item label="">-->
-<!--                    <el-button @click="removeAuthor(index)" type="danger" icon="el-icon-delete" />-->
-<!--                  </el-form-item>-->
-<!--                </el-col>-->
+                <!-- 本人撰写字数（千字） -->
+                <el-col :span="12">
+                  <el-form-item label="本人撰写字数（千字）">
+                    <el-input
+                      v-model="author.personalWords"
+                      placeholder="本人撰写字数（千字）"></el-input>
+                  </el-form-item>
+                </el-col>
 
-<!--                <el-col :span="1">-->
-<!--                  <el-form-item label="">-->
-<!--                    <el-button @click="addAuthor" type="primary" icon="el-icon-plus"></el-button>-->
-<!--                  </el-form-item>-->
-<!--                </el-col>-->
+                <!-- 类别 -->
+                <el-col :span="10">
+                  <el-form-item label="类别">
+                    <el-select
+                      v-model="author.category"
+                      placeholder="请选择类别"
+                      filterable
+                      allow-create
+                      default-first-option
+                    >
+                      <el-option label="主编" value="主编" />
+                      <el-option label="副主编" value="副主编" />
+                      <el-option label="编委" value="编委" />
+                      <el-option label="其他" value="其他" />
+                    </el-select>
+                  </el-form-item>
+                </el-col>
+                &nbsp;&nbsp;&nbsp;&nbsp;
+                <el-button @click="removeAuthor(index)" type="danger" icon="Delete" />
+                <el-button @click="addAuthor" type="primary" icon="Plus"></el-button>
               </el-row>
             </div>
           </el-col>
         </el-row>
 
         <el-row>
-          <!-- 类别 -->
-          <el-col :span="12">
-            <el-form-item label="类别" prop="category">
-              <el-input
-                v-model="bookForm.category"
-                placeholder="类别"
-                :style="{ color: isFieldChanged('CATEGORY') ? 'red' : 'inherit' }"
-              />
-              <span v-if="isFieldChanged('CATEGORY')" style="color: red; font-size: 14px;">
-        修改前: {{ getOldValue('CATEGORY') }}
-      </span>
-            </el-form-item>
-          </el-col>
+
 
           <!-- 著作总字数（千字） -->
           <el-col :span="12">
@@ -202,19 +196,7 @@
         </el-row>
 
         <el-row>
-          <!-- 本人撰写字数（千字） -->
-          <el-col :span="12">
-            <el-form-item label="本人撰写字数（千字）" prop="personalWords">
-              <el-input
-                v-model="bookForm.personalWords"
-                placeholder="本人撰写字数（千字）"
-                :style="{ color: isFieldChanged('PERSONAL_WORDS') ? 'red' : 'inherit' }"
-              />
-              <span v-if="isFieldChanged('PERSONAL_WORDS')" style="color: red; font-size: 14px;">
-        修改前: {{ getOldValue('PERSONAL_WORDS') }}
-      </span>
-            </el-form-item>
-          </el-col>
+
 
           <!-- 著作类别 -->
           <el-col :span="12">
@@ -351,6 +333,7 @@ import { BookVO } from '@/api/achievement/book/type';
 import { getAchHistoryLastByAchId, getAchUser } from '@/api/achievement';
 import { AchievementTypeEnum, TableNameEnum } from '@/api/achievement/type';
 import { getDicts } from '@/api/system/dict/data';
+import useUserStore from "@/store/modules/user";
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 const buttonLoading = ref(false);
@@ -364,8 +347,8 @@ const achUserForm = ref({
 const routeParams = ref<Record<string, any>>({});
 //提交流程数据
 const submitFormData = ref<StartProcessBo>({
-  businessKey: '',
-  tableName: '',
+  businessId: '',
+  flowCode: '',
   variables: {}
 });
 const getRelation = async () => {
@@ -379,7 +362,6 @@ const submitVerifyRef = ref<InstanceType<typeof SubmitVerify>>();
 const approvalRecordRef = ref<InstanceType<typeof ApprovalRecord>>();
 
 const initFormData: BookVO = {
-  id: 0,
   unit: '',
   bookName: '',
   author: '',
@@ -407,7 +389,9 @@ const authorList = ref([
     index: 1,
     name: '',
     identity: '',
-    location: ''
+    location: '',
+    personalWords:'',
+    category:''
   }
 ]);
 // 添加新的作者行
@@ -416,7 +400,9 @@ const addAuthor = () => {
     index: authorList.value.length + 1,
     name: '',
     identity: '',
-    location: ''
+    location: '',
+    personalWords:'',
+    category:''
   });
 };
 
@@ -438,13 +424,10 @@ const authorNames = computed(() => {
 });
 const rules = ref({
   bookName: [{ required: true, message: '请输入书名', trigger: 'blur' }],
-  // author: [{ required: true, message: '请输入作者', trigger: 'blur' }],
   publisher: [{ required: true, message: '请输入出版社', trigger: 'blur' }],
   publishDate: [{ required: true, message: '请选择出版日期', trigger: 'change' }],
   isbn: [{ required: true, message: '请输入书号', trigger: 'blur' }],
-  category: [{ required: true, message: '请输入分类', trigger: 'blur' }],
   totalWords: [{ required: true, message: '请输入总字数', trigger: 'blur' }],
-  personalWords: [{ required: true, message: '请输入个人字数', trigger: 'blur' }],
   bookType: [{ required: true, message: '请选择著作类别', trigger: 'change' }]
 });
 
@@ -483,42 +466,51 @@ const reset = () => {
   bookForm.value = initFormData;
 };
 /* 认领按钮 */
-const submitForm = (status: string) => {
+const submitForm = async (status: string) => {
+  bookForm.value.author = authorNames.value;
+
+  const valid = await new Promise<boolean>((resolve) => {
+    bookFormRef.value?.validate((valid: boolean) => resolve(valid));
+  });
+  if (!valid) return;
+
+  buttonLoading.value = true;
   try {
-    bookForm.value.author = authorNames.value;
-    bookFormRef.value?.validate(async (valid: boolean) => {
-      if (valid) {
-        buttonLoading.value = true;
-        let res: AxiosResponse<BookVO>;
-        bookForm.value.authorJson = JSON.stringify(authorList.value);
-        if (bookForm.value.id) {
-          await updateBookData(bookForm.value);
-        } else {
-          res = await addBookData(bookForm.value);
-          bookForm.value.id = res.data.id;
-        }
-        if (status === 'draft') {
-          buttonLoading.value = false;
-          proxy?.$modal.msgSuccess('暂存成功');
-          proxy.$tab.closePage(proxy.$route);
-          proxy.$router.go(-1);
-        } else {
-          await handleStartWorkFlow(bookForm.value);
-        }
-      }
-    });
+    bookForm.value.authorJson = JSON.stringify(authorList.value);
+    let res: AxiosResponse<BookVO>;
+
+    if (bookForm.value.id) {
+      await updateBookData(bookForm.value);
+    } else {
+      res = await addBookData(bookForm.value);
+      bookForm.value.id = res.data.id;
+    }
+
+    if (status === 'draft') {
+      proxy?.$modal.msgSuccess('暂存成功');
+      proxy.$tab.closePage(proxy.$route);
+      proxy.$router.go(-1);
+    } else {
+      await handleStartWorkFlow(bookForm.value);
+    }
+  } catch (err) {
+    proxy?.$modal.msgError('提交失败，请检查数据或网络');
+    console.error(err);
   } finally {
     buttonLoading.value = false;
   }
 };
 
+const deptId: any = ref(useUserStore().deptId)?.value;
+
 //发起流程
 const handleStartWorkFlow = async (data: BookVO) => {
   try {
-    submitFormData.value.businessKey = data.id;
+    submitFormData.value.businessId = data.id;
     //流程变量
     taskVariables.value = {
-      entity: data
+      entity: data,
+      deptId: deptId
     };
     submitFormData.value.variables = taskVariables.value;
 
@@ -551,7 +543,7 @@ const getUserRoleKey = async () => {    //判断用户权限 发起单位认领 
     tableName = 'book' + roleTableMap['achperson'];
   }
   // 设置表名
-  submitFormData.value.tableName = tableName;
+  submitFormData.value.flowCode = tableName;
 };
 
 //审批

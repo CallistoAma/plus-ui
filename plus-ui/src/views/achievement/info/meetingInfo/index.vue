@@ -20,7 +20,7 @@
               </el-select>
             </el-form-item>
             <el-form-item label="会议模式" prop="meetingMode">
-              <el-select v-model="queryParams.meetingMode" placeholder="请选择" @change="handleQuery" clearable >
+              <el-select v-model="queryParams.meetingMode" placeholder="请选择" @change="handleQuery" clearable>
                 <el-option
                   v-for="option in meetingCodeOptions"
                   :key="option.dictCode"
@@ -67,8 +67,9 @@
               导入
             </el-button>
           </el-col>
-           <el-col :span="1.5">
-            <el-button  v-hasPermi="['achievement:meeting:export']" type="warning" plain icon="Download" @click="handleExport()">导出
+          <el-col :span="1.5">
+            <el-button v-hasPermi="['achievement:meeting:export']" type="warning" plain icon="Download"
+                       @click="handleExport()">导出
             </el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @query-table="getList"></right-toolbar>
@@ -81,23 +82,35 @@
         <el-table-column label="会议时间" align="center" prop="meetingTime" :formatter="dateFormatter2"/>
         <el-table-column label="地点（国家）" align="center" prop="locationCountry"/>
         <el-table-column label="地点（城市）" align="center" prop="locationCity"/>
-        <el-table-column label="是否国际会议" align="center" prop="isInternational" >
+        <el-table-column label="是否国际会议" align="center" prop="isInternational">
           <template #default="{row}">
             <span>{{ row.isInternational === 1 ? '是' : '否' }}</span>
           </template>
         </el-table-column>
         <el-table-column label="会议类型" align="center" prop="meetingType"/>
-        <el-table-column label="备注" align="center" prop="remarks"/>
+        <el-table-column label="认领状态" align="center" prop="claimState">
+          <template #default="scope">
+            <el-tag size="small" :type="getTagType(scope.row.claimState)">
+              {{ getClaimStateDescription(scope.row.claimState) }}
+            </el-tag>
+          </template>
+        </el-table-column>
         <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip content="修改" placement="top">
-              <el-button v-hasPermi="['achievement:meeting:edit']" link type="primary" icon="Edit"
-                         @click="handleUpdate(scope.row)"></el-button>
-            </el-tooltip>
-            <el-tooltip content="删除" placement="top">
-              <el-button v-hasPermi="['achievement:meeting:remove']" link type="primary" icon="Delete"
-                         @click="handleDelete(scope.row)"></el-button>
-            </el-tooltip>
+            <el-button type="primary" icon="View" @click="handleView(scope.row)" link size="small">查看</el-button>
+            <el-button v-if="scope.row.claimState===ClaimStateEnum.DRAFT ||
+            scope.row.claimState===ClaimStateEnum.BACK || scope.row.claimState===ClaimStateEnum.CANCEL"
+                       type="primary" icon="Pointer" @click="handleClaim(scope.row)" link
+                       size="small">认领
+            </el-button>
+            <el-button v-if="canEditOrDelete(scope.row)"
+                       type="primary" icon="Edit" @click="handleUpdate(scope.row)" link
+                       size="small">修改
+            </el-button>
+            <el-button v-if="canEditOrDelete(scope.row)"
+                       type="danger" icon="Delete" @click="handleDelete(scope.row)" link
+                       size="small">删除
+            </el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -106,71 +119,123 @@
                   :total="total" @pagination="getList"/>
     </el-card>
 
-    <el-dialog v-model="dialog.visible" :title="dialog.title" width="600px" append-to-body>
+    <el-dialog v-model="dialog.visible" :title="dialog.title" width="1000px" append-to-body>
       <el-form ref="formRef" :model="form" :rules="rules" label-width="120px">
-        <el-form-item label="会议名称" prop="meetingName">
-          <el-input v-model="form.meetingName" placeholder="请输入会议名称"/>
-        </el-form-item>
-        <el-form-item label="会议时间" prop="meetingTime">
-          <el-date-picker v-model="form.meetingTime" type="date" value-format="YYYY-MM-DD"
-                          placeholder="请选择会议时间"/>
-        </el-form-item>
-        <el-form-item label="地点（国家）" prop="locationCountry">
-          <el-input v-model="form.locationCountry" placeholder="请输入国家"/>
-        </el-form-item>
-        <el-form-item label="地点（城市）" prop="locationCity">
-          <el-input v-model="form.locationCity" placeholder="请输入城市"/>
-        </el-form-item>
-        <el-form-item label="是否国际会议" prop="isInternational">
-          <el-select v-model="form.isInternational" placeholder="请选择">
-            <el-option label="是" :value="1"/>
-            <el-option label="否" :value="0"/>
-          </el-select>
-        </el-form-item>
-        <el-form-item label="会议模式" prop="meetingMode">
-          <el-select v-model="form.meetingMode" placeholder="请选择">
-            <el-option
-              v-for="option in meetingCodeOptions"
-              :key="option.dictCode"
-              :label="option.dictLabel"
-              :value="option.dictValue"
-            />
-          </el-select>
-        </el-form-item>
-        <el-form-item label="会议类型" prop="meetingType">
-          <el-select
-            v-model="form.meetingType"
-            placeholder="请选择会议类型"
-            clearable
-          >
-            <el-option
-              v-for="option in meetingTypeOptions"
-              :key="option.dictCode"
-              :label="option.dictLabel"
-              :value="option.dictValue"
-            />
-          </el-select>
-        </el-form-item>
-        <el-form-item v-if="form.meetingType !== '参会'" label="主办单位" prop="organizer">
-          <el-input v-model="form.organizer" placeholder="请输入主办单位"/>
-        </el-form-item>
-        <el-form-item v-if="form.meetingType !== '参会'" label="承办单位" prop="undertaker">
-          <el-input v-model="form.undertaker" placeholder="请输入承办单位"/>
-        </el-form-item>
-        <el-form-item v-if="form.meetingType !== '参会'" label="参会人数" prop="participantsNumber">
-          <el-input-number v-model="form.participantsNumber" placeholder="请输入参会人数" style="width: 200px"/>
-        </el-form-item>
-        <el-form-item v-if="form.meetingType === '参会'" label="姓名" prop="attendeeName">
-          <el-input v-model="form.attendeeName" placeholder="请输入姓名"/>
-        </el-form-item>
-        <el-form-item v-if="form.meetingType === '参会'" label="报告题目" prop="reportTitle">
-          <el-input v-model="form.reportTitle" placeholder="请输入报告题目"/>
-        </el-form-item>
-        <el-form-item label="备注" prop="remarks">
-          <el-input v-model="form.remarks" type="textarea" placeholder="请输入备注"/>
-        </el-form-item>
+        <el-row :gutter="20">
+          <el-col :span="12">
+            <el-form-item label="会议名称" prop="meetingName">
+              <el-input v-model="form.meetingName" placeholder="请输入会议名称"/>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="会议时间" prop="meetingTime">
+              <el-date-picker v-model="form.meetingTime" type="date" value-format="YYYY-MM-DD"
+                              placeholder="请选择会议时间"/>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row :gutter="20">
+          <el-col :span="12">
+            <el-form-item label="地点（国家）" prop="locationCountry">
+              <el-input v-model="form.locationCountry" placeholder="请输入国家"/>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="地点（城市）" prop="locationCity">
+              <el-input v-model="form.locationCity" placeholder="请输入城市"/>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row :gutter="20">
+          <el-col :span="12">
+            <el-form-item label="是否国际会议" prop="isInternational">
+              <el-select v-model="form.isInternational" placeholder="请选择">
+                <el-option label="是" :value="1"/>
+                <el-option label="否" :value="0"/>
+              </el-select>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="会议模式" prop="meetingMode">
+              <el-select v-model="form.meetingMode" placeholder="请选择">
+                <el-option
+                  v-for="option in meetingCodeOptions"
+                  :key="option.dictCode"
+                  :label="option.dictLabel"
+                  :value="option.dictValue"
+                />
+              </el-select>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row :gutter="20">
+          <el-col :span="12">
+            <el-form-item label="会议类型" prop="meetingType">
+              <el-select
+                v-model="form.meetingType"
+                placeholder="请选择会议类型"
+                clearable
+              >
+                <el-option
+                  v-for="option in meetingTypeOptions"
+                  :key="option.dictCode"
+                  :label="option.dictLabel"
+                  :value="option.dictValue"
+                />
+              </el-select>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item v-if="form.meetingType !== '参会'" label="主办单位" prop="organizer">
+              <el-input v-model="form.organizer" placeholder="请输入主办单位"/>
+            </el-form-item>
+            <el-form-item v-if="form.meetingType === '参会'" label="参会人" prop="attendeeName">
+              <el-input v-model="form.attendeeName" placeholder="请输入参会人"/>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row :gutter="20">
+          <el-col :span="12">
+            <el-form-item v-if="form.meetingType !== '参会'" label="承办单位" prop="undertaker">
+              <el-input v-model="form.undertaker" placeholder="请输入承办单位"/>
+            </el-form-item>
+            <el-form-item v-if="form.meetingType === '参会'" label="报告题目" prop="reportTitle">
+              <el-input v-model="form.reportTitle" placeholder="请输入报告题目"/>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item v-if="form.meetingType !== '参会'" label="参会人数" prop="participantsNumber">
+              <el-input-number v-model="form.participantsNumber" placeholder="请输入参会人数" style="width: 200px"/>
+            </el-form-item>
+            <el-form-item v-if="form.meetingType === '参会'" label="备注" prop="remarks">
+              <el-input v-model="form.remarks" type="textarea" placeholder="请输入备注"/>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row :gutter="20">
+          <el-col :span="12">
+            <el-form-item v-if="form.meetingType !== '参会'" label="填写人" prop="filler">
+              <el-input v-model="form.filler" placeholder="请输入填写人" style="width: 200px"/>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item v-if="form.meetingType === '协办'" label="协办单位" prop="coOrganizer">
+              <el-input v-model="form.coOrganizer"  placeholder="请输入协办单位"/>
+            </el-form-item>
+            <el-form-item v-if="form.meetingType !== '参会'&&form.meetingType !== '协办'" label="备注" prop="remarks">
+              <el-input v-model="form.remarks" type="textarea" placeholder="请输入备注"/>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row :gutter="20">
+          <el-col :span="12">
+            <el-form-item v-if="form.meetingType === '协办'" label="备注" prop="remarks">
+              <el-input v-model="form.remarks" type="textarea" placeholder="请输入备注"/>
+            </el-form-item>
+          </el-col>
+        </el-row>
       </el-form>
-      <template #footer>
+      <template #footer v-if="dialog.submitVisible">
         <el-button @click="dialog.visible = false">取消</el-button>
         <el-button type="primary" @click="submitForm">提交</el-button>
       </template>
@@ -192,15 +257,15 @@
         drag
       >
         <el-icon class="el-icon--upload">
-          <i-ep-upload-filled />
+          <i-ep-upload-filled/>
         </el-icon>
         <div class="el-upload__text">将文件拖到此处，或<em>点击上传</em></div>
         <template #tip>
           <div class="text-center el-upload__tip">
-<!--            <div class="el-upload__tip">-->
-<!--              <el-checkbox v-model="upload.isReview" />-->
-<!--              是否需要用户认领审核-->
-<!--            </div>-->
+            <div class="el-upload__tip">
+              <el-checkbox v-model="upload.isReview"/>
+              是否需要用户认领审核
+            </div>
             <span style="color:red">仅允许导入xls、xlsx格式文件。</span>
             <el-link type="primary" :underline="false" style="font-size: 12px; vertical-align: baseline"
                      @click="importTemplate">下载模板
@@ -230,7 +295,10 @@ import {
 import {MeetingInfoQuery, MeetingInfoVO} from "@/api/achievement/info/meetingInfo/type";
 import {dateFormatter2} from "@/utils/formatTime";
 import {getDicts} from "@/api/system/dict/data";
-import { globalHeaders } from '@/utils/request';
+import {globalHeaders} from '@/utils/request';
+import {ClaimStateConfig, ClaimStateEnum} from "@/api/achievement/type";
+import {ElCol} from "element-plus";
+import useUserStore from "@/store/modules/user";
 
 const meetingList = ref<MeetingInfoVO>([]);
 const loading = ref(false);
@@ -250,7 +318,7 @@ const queryParams = ref<MeetingInfoQuery>({
   pageSize: 10,
   meetingName: '',
   meetingType: '',
-  meetingMode:''
+  meetingMode: ''
 });
 const uploadRef = ref<ElUploadInstance>();
 /*** 标准导入参数 */
@@ -271,6 +339,13 @@ const upload = reactive<ImportOption>({
   url: import.meta.env.VITE_APP_BASE_API + '/ach/meeting/info/import'
 
 });
+const getClaimStateDescription = (claimState) => {
+  return ClaimStateConfig[claimState]?.description || '未知状态';
+};
+// 根据状态返回标签类型
+const getTagType = (claimState) => {
+  return ClaimStateConfig[claimState]?.tagType || 'info';
+};
 const initFormData: MeetingInfoVO = {
   id: null,
   meetingName: '',
@@ -285,7 +360,10 @@ const initFormData: MeetingInfoVO = {
   attendeeName: '',
   reportTitle: '',
   remarks: '',
-  meetingMode: ''
+  meetingMode: '',
+  coOrganizer: '',
+  claimState: null,
+  filler: ''
 };
 
 const form = ref<MeetingInfoVO>(initFormData);
@@ -297,7 +375,7 @@ const dialog = reactive<DialogOption>({
 const meetingTypeOptions = ref([]);
 const meetingCodeOptions = ref([]);
 const validateOrganizerFields = (rule, value, callback) => {
-  if (form.meetingType !== '参会' && !value) {
+  if (form.value.meetingType !== '参会' && !value) {
     callback(new Error(rule.message));
   } else {
     callback();
@@ -305,7 +383,14 @@ const validateOrganizerFields = (rule, value, callback) => {
 };
 
 const validateParticipantFields = (rule, value, callback) => {
-  if (form.meetingType === '参会' && !value) {
+  if (form.value.meetingType === '参会' && !value) {
+    callback(new Error(rule.message));
+  } else {
+    callback();
+  }
+};
+const validateCoFields = (rule, value, callback) => {
+  if (form.value.meetingType === '协办' && !value) {
     callback(new Error(rule.message));
   } else {
     callback();
@@ -319,7 +404,9 @@ const rules = {
   locationCity: [{required: true, message: '地点（城市）不能为空', trigger: 'blur'}],
   isInternational: [{required: true, message: '是否国际会议不能为空', trigger: 'change'}],
   meetingMode: [{required: true, message: '会议模式不能为空', trigger: 'change'}],
+  filler: [{required: true, validator: validateOrganizerFields, message: '填写人不能为空', trigger: 'blur'}],
   organizer: [{required: true, validator: validateOrganizerFields, message: '主办单位不能为空', trigger: 'blur'}],
+  coOrganizer: [{required: true, validator: validateCoFields, message: '协办单位不能为空', trigger: 'blur'}],
   undertaker: [{required: true, validator: validateOrganizerFields, message: '承办单位不能为空', trigger: 'blur'}],
   participantsNumber: [{
     required: true,
@@ -327,7 +414,7 @@ const rules = {
     message: '参会人数不能为空',
     trigger: 'blur'
   }],
-  attendeeName: [{required: true, validator: validateParticipantFields, message: '姓名不能为空', trigger: 'blur'}],
+  attendeeName: [{required: true, validator: validateParticipantFields, message: '参会人不能为空', trigger: 'blur'}],
   reportTitle: [{required: true, validator: validateParticipantFields, message: '报告题目不能为空', trigger: 'blur'}],
 };
 
@@ -360,11 +447,21 @@ const handleSelectionChange = (selection: MeetingInfoVO[]) => {
   single.value = selection.length != 1;
   multiple.value = !selection.length;
 };
-
-const handleAdd = () => {
+const handleView = async (row) => {
   reset();
+  form.value = row;
+  dialog.title = "查看会议信息";
   dialog.visible = true;
-  dialog.title = '新增会议信息';
+  dialog.submitVisible = false;
+};
+const handleAdd = () => {
+  proxy.$tab.closePage(proxy.$route);
+  proxy.$router.push({
+    path: `/workflow/achievement/info/meeting/claim`,
+    query: {
+      type: 'add'
+    }
+  });
 };
 
 const handleUpdate = async (row) => {
@@ -374,8 +471,18 @@ const handleUpdate = async (row) => {
   form.value = res.data;
   dialog.visible = true;
   dialog.title = '编辑会议信息';
+  dialog.submitVisible = true;
 };
-
+const handleClaim = (row?: any) => {
+  proxy.$tab.closePage(proxy.$route);
+  proxy.$router.push({
+    path: `/workflow/achievement/info/meeting/claim`,
+    query: {
+      id: row.id,
+      type: 'claim'
+    }
+  });
+};
 const submitForm = () => {
   formRef.value?.validate(async (valid: boolean) => {
 
@@ -448,6 +555,22 @@ const initDictData = async () => {
     meetingTypeOptions.value = res.data;
   });
 };
+
+
+const userStore = useUserStore();
+
+const isAdmin = computed(() => {
+  return userStore.roles.includes('achunit') || userStore.roles.includes('superadmin')
+})
+
+const canEditOrDelete = (row) => {
+  if (row.claimState === ClaimStateEnum.ADMIN) {
+    return isAdmin.value
+  }
+  return row.claimState === ClaimStateEnum.DRAFT ||
+    row.claimState === ClaimStateEnum.BACK ||
+    row.claimState === ClaimStateEnum.CANCEL
+}
 onMounted(() => {
   getList();
   initDictData();

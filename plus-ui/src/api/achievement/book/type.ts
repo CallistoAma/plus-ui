@@ -6,7 +6,7 @@ export interface BookQuery extends PageQuery {
 }
 
 export interface BookVO {
-  id: number;
+  id?: number;
   unit: string;
   bookName: string;
   author: string;

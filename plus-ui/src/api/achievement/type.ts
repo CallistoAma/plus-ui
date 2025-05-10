@@ -37,6 +37,10 @@ export enum AchievementTypeEnum {
   AWARD = 3,    // 获奖
   GUIDELINE = 4,     // 指南
   BOOK = 5,     // 书籍
+  PR_REGISTRATION = 6,     // 项目登记
+  SOCIAL_POSITION = 7,
+  RESEARCH_PLATFORM = 8,
+  MEETING_INFO = 9,
 }
 
 // AchievementTypeEnglish 映射类型码到英文小写名称
@@ -46,7 +50,11 @@ export const AchievementTypeEnglish = {
   [AchievementTypeEnum.PATENT]: 'patent',
   [AchievementTypeEnum.AWARD]: 'award',
   [AchievementTypeEnum.GUIDELINE]: 'guideline',
-  [AchievementTypeEnum.BOOK]: 'book'
+  [AchievementTypeEnum.BOOK]: 'book',
+  [AchievementTypeEnum.PR_REGISTRATION]: 'pr_registration',
+  [AchievementTypeEnum.SOCIAL_POSITION]: 'social_position',
+  [AchievementTypeEnum.RESEARCH_PLATFORM]: 'research_platform',
+  [AchievementTypeEnum.MEETING_INFO]: 'meeting_info',
 };
 export const AchievementTypeChinese = {
   [AchievementTypeEnum.PAPER]: '论文',
@@ -55,6 +63,10 @@ export const AchievementTypeChinese = {
   [AchievementTypeEnum.AWARD]: '获奖',
   [AchievementTypeEnum.GUIDELINE]: '指南',
   [AchievementTypeEnum.BOOK]: '专著',
+  [AchievementTypeEnum.PR_REGISTRATION]: '项目登记',
+  [AchievementTypeEnum.SOCIAL_POSITION]: '社会任职',
+  [AchievementTypeEnum.RESEARCH_PLATFORM]: '科研平台',
+  [AchievementTypeEnum.MEETING_INFO]: '会议信息',
 };
 // 根据码获取对应的英文名称
 export function getAchievementTypeEnglishByCode(code: number): string {
@@ -72,7 +84,11 @@ export const TableNameToAchievementType = {
   'ach_patent': AchievementTypeEnum.PATENT,
   'ach_award': AchievementTypeEnum.AWARD,
   'ach_guideline': AchievementTypeEnum.GUIDELINE,
-  'ach_book_info': AchievementTypeEnum.BOOK
+  'ach_book_info': AchievementTypeEnum.BOOK,
+  'ach_pr_registration': AchievementTypeEnum.PR_REGISTRATION,
+  'ach_social_positions': AchievementTypeEnum.SOCIAL_POSITION,
+  'ach_research_platform': AchievementTypeEnum.RESEARCH_PLATFORM,
+  'ach_meeting_info': AchievementTypeEnum.MEETING_INFO
 };
 
 // 根据表名获取对应的成果类型中文名称
@@ -93,5 +109,9 @@ export enum TableNameEnum {
   ACH_PATENT = 'ach_patent',            // 专利表
   ACH_AWARD = 'ach_award',              // 获奖表
   ACH_GUIDELINE = 'ach_guideline',      // 指南表
-  ACH_BOOK = 'ach_book_info'            // 专著表
+  ACH_BOOK = 'ach_book_info',            // 专著表
+  ACH_PR_REGISTRATION = 'ach_pr_registration',
+  ACH_SOCIAL_POSITION = 'ach_social_positions',
+  ACH_RESEARCH_PLATFORM = 'ach_research_platform',
+  ACH_MEETING_INFO = 'ach_meeting_info',
 }

@@ -9,26 +9,20 @@
               <el-input v-model="queryParams.publishId" placeholder="请输入专利号" clearable
                         @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="专利标题" style="width: 350px" prop="title">
-              <el-input v-model="queryParams.title" placeholder="请输入专利标题" clearable @keyup.enter="handleQuery" />
+            <el-form-item label="专利名称" style="width: 350px" prop="title">
+              <el-input v-model="queryParams.title" placeholder="请输入专利名称" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item label="发明人" style="width: 350px" prop="authorFullNames">
               <el-input v-model="queryParams.authorFullNames" placeholder="请输入发明人" clearable
                         @keyup.enter="handleQuery" />
-            </el-form-item>
-            <el-form-item label="专利码" prop="code">
-              <el-input v-model="queryParams.code" placeholder="请输入专利码" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item label="专利类型" prop="type">
               <el-select v-model="queryParams.type" placeholder="请选择专利类型" @change="handleQuery" clearable>
                 <el-option label="授权发明" value="授权发明"></el-option>
                 <el-option label="发明申请" value="发明申请"></el-option>
                 <el-option label="发明专利" value="发明专利"></el-option>
+                <el-option label="软件著作" value="软件著作"></el-option>
               </el-select>
-            </el-form-item>
-            <el-form-item label="受理机构" style="width: 350px" prop="office">
-              <el-input v-model="queryParams.office" placeholder="请输入受理机构" clearable
-                        @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item label="认领状态" prop="claimState">
               <el-select v-model="queryParams.claimState" placeholder="请选择认领状态" clearable @change="handleQuery">
@@ -58,9 +52,9 @@
           <el-col :span="1.5">
             <el-button type="primary" plain icon="Plus" @click="handleAdd()">新增</el-button>
           </el-col>
-          <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()">修改</el-button>
-          </el-col>
+<!--          <el-col :span="1.5">-->
+<!--            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()">修改</el-button>-->
+<!--          </el-col>-->
           <el-col :span="1.5">
             <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">删除</el-button>
           </el-col>
@@ -85,17 +79,39 @@
       </template>
       <el-table v-loading="loading" :data="patentList" @selection-change="handlePatentSelectionChange">
         <el-table-column type="selection" width="55" align="center" fixed />
-        <el-table-column label="专利号" align="center" prop="publishId" width="150" />
-        <el-table-column label="专利标题" align="center" width="300" prop="title" />
-        <el-table-column label="发明人" align="center" width="350" prop="authorFullNames" />
-        <el-table-column label="首次公开日期" align="center" width="150" prop="firstPubDate" />
-        <!--        <el-table-column label="专利摘要" align="center" width="600" prop="summary" />-->
-        <el-table-column label="专利码" align="center" prop="code" />
+<!--        <el-table-column label="专利号" align="center" prop="publishId" width="150" />-->
+        <el-table-column label="名称" align="center" width="350">
+          <template #default="scope">
+            <div v-if="scope.row.type !== '软件著作'">
+              {{ scope.row.title }} <!-- 专利名称 -->
+            </div>
+            <div v-else>
+              {{ scope.row.copyrightName }} <!-- 软著名称 -->
+            </div>
+          </template>
+        </el-table-column>
+        <el-table-column label="申请人" align="center" width="350" prop="authorFullNames" />
+        <el-table-column label="日期" align="center" >
+          <template #default="scope">
+            <div v-if="scope.row.type !== '软件著作'">
+              {{ scope.row.authorizationDate }}
+            </div>
+            <div v-else>
+              {{ scope.row.preApplyDate }} <!-- 软著名称 -->
+            </div>
+          </template>
+        </el-table-column>
+        <el-table-column label="单位" align="center"  prop="" >
+          <template #default="scope">
+            <div v-if="scope.row.type !== '软件著作'">
+              {{ scope.row.staUnit }} <!-- 专利名称 -->
+            </div>
+            <div v-else>
+              {{ scope.row.softwareUnit }} <!-- 软著名称 -->
+            </div>
+          </template>
+        </el-table-column>
         <el-table-column label="专利类型" align="center" prop="type" />
-        <!--        <el-table-column label="IPC" align="center" width="250" prop="ipc" />-->
-        <!--        <el-table-column label="法律状态" align="center" width="250" prop="legalStatus" />-->
-        <!--        <el-table-column label="价值估算" align="center" width="150" prop="worth" />-->
-        <!--        <el-table-column label="受理机构" align="center" width="150" prop="office" />-->
         <el-table-column label="认领状态" align="center" width="100" prop="claimState">
           <template #default="scope">
             <el-tag size="small" :type="getTagType(scope.row.claimState)">
@@ -110,16 +126,15 @@
             scope.row.claimState===ClaimStateEnum.BACK || scope.row.claimState===ClaimStateEnum.CANCEL" type="primary"
                        icon="Pointer" @click="handleClaim(scope.row)" link size="small">认领
             </el-button>
-            <el-button v-if="scope.row.claimState===ClaimStateEnum.DRAFT ||
-            scope.row.claimState===ClaimStateEnum.BACK || scope.row.claimState===ClaimStateEnum.CANCEL
-            || scope.row.claimState===ClaimStateEnum.ADMIN" type="primary" icon="Edit" @click="handleUpdate(scope.row)"
+            <el-button v-if="canEditOrDelete(scope.row)" type="primary" icon="Edit" @click="handleUpdate(scope.row)"
                        link size="small">修改
             </el-button>
-            <el-button v-if="scope.row.claimState===ClaimStateEnum.DRAFT ||
-            scope.row.claimState===ClaimStateEnum.BACK || scope.row.claimState===ClaimStateEnum.CANCEL
-            || scope.row.claimState===ClaimStateEnum.ADMIN" type="danger" icon="Delete" @click="handleDelete(scope.row)"
+            <el-button v-if="canEditOrDelete(scope.row)" type="danger" icon="Delete" @click="handleDelete(scope.row)"
                        link size="small">删除
             </el-button>
+            <el-button v-if="scope.row.claimState === ClaimStateEnum.FINISH"
+                       icon="Histogram" size="small" link type="primary"
+                       @click="handleShowBusiness(scope.row)">关联项目</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -134,381 +149,410 @@
 
     <!--    显示/修改对话框-->
     <el-dialog :title="patentDialog.title" v-model="patentDialog.visible" width="1400px" append-to-body>
-      <el-form ref="patentFormRef" :model="patentForm" align-center label-width="180px" :disabled="updateOrView"
-               :rules="rules">
-        <el-row>
-          <el-col :span="12">
-            <el-form-item label="专利号" prop="publishId">
-              <el-input v-model="patentForm.publishId" placeholder="专利号" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="专利标题" prop="title">
-              <el-input v-model="patentForm.title" placeholder="专利标题" />
-            </el-form-item>
-          </el-col>
-        </el-row>
-
-        <el-row>
-          <el-col :span="12">
-            <el-form-item label="申请日期" prop="applicationDate">
-              <el-date-picker
-                v-model="patentForm.applicationDate"
-                placeholder="申请日期"
-                type="date"
-                value-format="YYYY-MM-DD"
-              />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="公布日期" prop="pubDate">
-              <el-date-picker
-                v-model="patentForm.pubDate"
-                placeholder="公布日期"
-                type="date"
-                value-format="YYYY-MM-DD"
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="12">
-            <el-form-item label="当前申请人" prop="tcurrentProposer">
-              <el-input v-model="patentForm.tcurrentProposer" placeholder="当前申请人" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="原申请人（组织）" prop="origProposer">
-              <el-input v-model="patentForm.origProposer" placeholder="原申请人（组织）" />
-            </el-form-item>
-          </el-col>
-        </el-row>
-
-        <el-row>
-          <el-col :span="12">
-            <el-form-item label="首次公开日期 " prop="firstPubDate">
-              <el-date-picker
-                v-model="patentForm.firstPubDate"
-                placeholder="首次公开日期"
-                type="date"
-                value-format="YYYY-MM-DD"
-              />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="申请号" prop="applicationId">
-              <el-input v-model="patentForm.applicationId" placeholder="申请号" />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="12">
-            <el-form-item label="专利摘要" prop="summary">
-              <el-input v-model="patentForm.summary" placeholder="专利摘要" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="专利码" prop="code">
-              <el-input v-model="patentForm.code" placeholder="专利码" />
-            </el-form-item>
-          </el-col>
-        </el-row>
+      <el-form ref="patentFormRef" :model="patentForm" align-center label-width="180px" :disabled="updateOrView" :rules="rules">
+        <!-- 专利类型选择 -->
         <el-row>
           <el-col :span="12">
             <el-form-item label="专利类型" prop="type">
-              <el-select
-                v-model="patentForm.type"
-                placeholder="请选择专利类型"
-                clearable
-              >
+              <el-select v-model="patentForm.type" placeholder="请选择专利类型" clearable>
                 <el-option label="授权发明" value="授权发明"></el-option>
                 <el-option label="发明申请" value="发明申请"></el-option>
                 <el-option label="发明专利" value="发明专利"></el-option>
+                <el-option label="软件著作" value="软件著作"></el-option>
               </el-select>
             </el-form-item>
           </el-col>
-<!--          <el-col :span="12">-->
-<!--            <el-form-item label="发明人" prop="authorFullNames">-->
-<!--              <el-input v-model="patentForm.authorFullNames" placeholder="发明人" type="textarea" :rows="5" />-->
-<!--            </el-form-item>-->
-<!--          </el-col>-->
         </el-row>
 
-        <el-row>
-          <el-col :span="24">
-            <div v-for="(author, index) in authorList" :key="index" class="author-row">
-              <el-row>
-                <el-col :span="12">
-                  <el-form-item :label="'排序: ' + (index + 1)+'  发明人'">
-                    <el-input v-model="author.name" placeholder="发明人" />
-                  </el-form-item>
-                </el-col>
+        <!-- 软著字段：仅在选择“软件著作”时显示 -->
+        <template v-if="patentForm.type === '软件著作'">
+          <el-row>
+            <el-col :span="12">
+              <el-form-item label="著作权名称" prop="copyrightName">
+                <el-input v-model="patentForm.copyrightName" placeholder="著作权名称" />
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="著作权名称（预申请）" prop="preCopyrightName">
+                <el-input v-model="patentForm.preCopyrightName" placeholder="著作权名称（预申请）" />
+              </el-form-item>
+            </el-col>
+          </el-row>
 
-                <el-col :span="8">
-                  <el-form-item label="身份">
-                    <el-select v-model="author.identity" placeholder="选择身份" clearable multiple>
-                      <el-option label="教师" value="教师" />
-                      <el-option label="本科生" value="本科生" />
-                      <el-option label="硕士" value="硕士" />
-                      <el-option label="博士" value="博士" />
-                      <el-option label="博士后" value="博士后" />
-                    </el-select>
-                  </el-form-item>
-                </el-col>
-                &nbsp;&nbsp;&nbsp;&nbsp;
-                <el-button @click="removeAuthor(index)" type="danger" icon="el-icon-delete" />
-                <el-button @click="addAuthor" type="primary" icon="el-icon-plus"></el-button>
+          <el-row>
+            <el-col :span="12">
+              <el-form-item label="软件简称" prop="softwareAbbreviation">
+                <el-input v-model="patentForm.softwareAbbreviation" placeholder="软件简称" />
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="著作权状态" prop="copyrightStatus">
+                <el-select v-model="patentForm.copyrightStatus" placeholder="著作权状态">
+                  <el-option label="预申请" value="预申请" />
+                  <el-option label="已登记" value="已登记" />
+                </el-select>
+              </el-form-item>
+            </el-col>
+          </el-row>
 
-<!--                <el-col :span="6">-->
-<!--                  <el-form-item label="校内外">-->
-<!--                    <el-select v-model="author.location" placeholder="请选择" clearable>-->
-<!--                      <el-option label="校内" value="校内" />-->
-<!--                      <el-option label="校外" value="校外" />-->
-<!--                    </el-select>-->
-<!--                  </el-form-item>-->
-<!--                </el-col>-->
+          <el-row>
+            <el-col :span="12">
+              <el-form-item label="预申请时间" prop="preApplyDate">
+                <el-date-picker v-model="patentForm.preApplyDate" type="date" placeholder="选择时间" value-format="YYYY-MM-DD" />
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="著作权人" prop="copyrightOwner">
+                <el-input v-model="patentForm.copyrightOwner" placeholder="著作权人" />
+              </el-form-item>
+            </el-col>
+          </el-row>
 
-<!--                <el-col :span="1">-->
-<!--                  <el-form-item label="">-->
-<!--                    <el-button @click="removeAuthor(index)" type="danger" icon="el-icon-delete" />-->
-<!--                  </el-form-item>-->
-<!--                </el-col>-->
+          <el-row>
+            <el-col :span="12">
+              <el-form-item label="是否代理" prop="hasProxy">
+                <el-radio-group v-model="patentForm.hasProxy">
+                  <el-radio :label="true" :value="true">是</el-radio>
+                  <el-radio :label="false" :value="false">否</el-radio>
+                </el-radio-group>
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="代理机构" prop="proxyAgency">
+                <el-input v-model="patentForm.proxyAgency" placeholder="代理机构" />
+              </el-form-item>
+            </el-col>
+          </el-row>
 
-<!--                <el-col :span="1">-->
-<!--                  <el-form-item label="">-->
-<!--                    <el-button @click="addAuthor" type="primary" icon="el-icon-plus"></el-button>-->
-<!--                  </el-form-item>-->
-<!--                </el-col>-->
-              </el-row>
-            </div>
-          </el-col>
-        </el-row>
+          <el-row>
+            <el-col :span="12">
+              <el-form-item label="代理联系人" prop="proxyContact">
+                <el-input v-model="patentForm.proxyContact" placeholder="代理联系人" />
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="代理联系电话" prop="proxyPhone">
+                <el-input v-model="patentForm.proxyPhone" placeholder="代理联系电话" />
+              </el-form-item>
+            </el-col>
+          </el-row>
+          <el-row>
+            <el-col :span="24">
+              <div v-for="(author, index) in authorList" :key="index" class="author-row">
+                <el-row>
+                  <el-col :span="12">
+                    <el-form-item :label="'排序: ' + (index + 1)+'  申请人'">
+                      <el-input v-model="author.name" placeholder="申请人" />
+                    </el-form-item>
+                  </el-col>
 
-        <el-row>
-          <el-col :span="12">
-            <el-form-item label="当前第一申请人" prop="curFirstProposer">
-              <el-input v-model="patentForm.curFirstProposer" placeholder="当前第一申请人" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="当前第一申请人地址" prop="curFirstProposerAddress">
-              <el-input v-model="patentForm.curFirstProposerAddress" placeholder="当前第一申请人地址" />
-            </el-form-item>
-          </el-col>
-        </el-row>
+                  <el-col :span="8">
+                    <el-form-item label="身份">
+                      <el-select v-model="author.identity" placeholder="选择身份" clearable multiple>
+                        <el-option label="教师" value="教师" />
+                        <el-option label="本科生" value="本科生" />
+                        <el-option label="硕士" value="硕士" />
+                        <el-option label="博士" value="博士" />
+                        <el-option label="博士后" value="博士后" />
+                      </el-select>
+                    </el-form-item>
+                  </el-col>
+                  &nbsp;&nbsp;&nbsp;&nbsp;
+                  <el-button @click="removeAuthor(index)" type="danger" icon="el-icon-delete" />
+                  <el-button @click="addAuthor" type="primary" icon="el-icon-plus"></el-button>
+                </el-row>
+              </div>
+            </el-col>
+          </el-row>
 
-        <el-row>
-          <el-col :span="12">
-            <el-form-item label="IPC" prop="ipc">
-              <el-input v-model="patentForm.ipc" placeholder="IPC" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="非专利引用文献" prop="nonPatentReference">
-              <el-input v-model="patentForm.nonPatentReference" placeholder="非专利引用文献" />
-            </el-form-item>
-          </el-col>
-        </el-row>
+          <el-row>
+            <el-col :span="12">
+              <el-form-item label="版本号" prop="versionNumber">
+                <el-input v-model="patentForm.versionNumber" placeholder="版本号" />
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="登记号" prop="registerCode">
+                <el-input v-model="patentForm.registerCode" placeholder="登记号" />
+              </el-form-item>
+            </el-col>
+          </el-row>
 
-        <el-row>
-          <el-col :span="12">
-            <el-form-item label="非专利引用文献数量" prop="nnonPatentReference">
-              <el-input v-model="patentForm.nnonPatentReference" placeholder="非专利引用文献数量" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="被引用的专利列表" prop="patentCited">
-              <el-input v-model="patentForm.patentCited" placeholder="被引用的专利列表" />
-            </el-form-item>
-          </el-col>
-        </el-row>
+          <el-row>
+            <el-col :span="12">
+              <el-form-item label="登记日期" prop="registerDate">
+                <el-date-picker v-model="patentForm.registerDate" type="date" placeholder="登记日期" value-format="YYYY-MM-DD" />
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="学科门类" prop="disciplineCategory">
+                <el-input v-model="patentForm.disciplineCategory" placeholder="学科门类" />
+              </el-form-item>
+            </el-col>
+          </el-row>
 
-        <el-row>
-          <el-col :span="12">
-            <el-form-item label="被引用的专利数量" prop="npatentCited">
-              <el-input v-model="patentForm.npatentCited" placeholder="被引用的专利数量" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="引用专利" prop="patentCite">
-              <el-input v-model="patentForm.patentCite" placeholder="引用专利" />
-            </el-form-item>
-          </el-col>
-        </el-row>
+          <el-row>
+            <el-col :span="12">
+              <el-form-item label="一级学科" prop="firstLevelSubject">
+                <el-input v-model="patentForm.firstLevelSubject" placeholder="一级学科" />
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="所属单位" prop="softwareUnit">
+                <el-input v-model="patentForm.softwareUnit" placeholder="所属单位" />
+              </el-form-item>
+            </el-col>
+          </el-row>
 
-        <el-row>
-          <el-col :span="12">
-            <el-form-item label="引用的专利数量" prop="npatentCite">
-              <el-input v-model="patentForm.npatentCite" placeholder="引用的专利数量" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="3年内被引用数量" prop="ncited3year">
-              <el-input v-model="patentForm.ncited3year" placeholder="3年内被引用数量" />
-            </el-form-item>
-          </el-col>
-        </el-row>
+          <el-row>
+            <el-col :span="12">
+              <el-form-item label="证书编号" prop="certificateNumber">
+                <el-input v-model="patentForm.certificateNumber" placeholder="证书编号" />
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="学校署名" prop="isFirstUnit">
+                <el-select v-model="patentForm.isFirstUnit" placeholder="请选择学校署名">
+                  <el-option label="第一单位" value="第一单位" />
+                  <el-option label="非第一单位" value="非第一单位" />
+                </el-select>
+              </el-form-item>
+            </el-col>
+          </el-row>
 
-        <el-row>
-          <el-col :span="12">
-            <el-form-item label="5年内被引用数量" prop="ncited5year">
-              <el-input v-model="patentForm.ncited5year" placeholder="5年内被引用数量" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="专利的法律状态" prop="legalStatus">
-              <el-input v-model="patentForm.legalStatus" placeholder="专利的法律状态" />
-            </el-form-item>
-          </el-col>
-        </el-row>
+          <el-row>
+            <el-col :span="12">
+              <el-form-item label="开发形式" prop="developmentForm">
+                <el-input v-model="patentForm.developmentForm" placeholder="开发形式" />
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="课题组负责人" prop="courseLeader">
+                <el-input v-model="patentForm.courseLeader" placeholder="课题组负责人" />
+              </el-form-item>
+            </el-col>
+          </el-row>
 
-        <el-row>
-          <el-col :span="12">
-            <el-form-item label="专利价值估算" prop="worth">
-              <el-input v-model="patentForm.worth" placeholder="专利价值估算" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="原申请人的文本描述" prop="torigProposer">
-              <el-input v-model="patentForm.torigProposer" placeholder="原申请人的文本描述" />
-            </el-form-item>
-          </el-col>
-        </el-row>
+          <el-row>
+            <el-col :span="12">
+              <el-form-item label="联系人" prop="contactName">
+                <el-input v-model="patentForm.contactName" placeholder="联系人" />
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="联系人电话" prop="contactPhone">
+                <el-input v-model="patentForm.contactPhone" placeholder="联系人电话" />
+              </el-form-item>
+            </el-col>
+          </el-row>
+        </template>
 
-        <el-row>
-          <el-col :span="12">
-            <el-form-item label="原申请人所属国家" prop="origProposerNation">
-              <el-input v-model="patentForm.origProposerNation" placeholder="原申请人所属国家" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="当前申请人所属国家" prop="currentProposerNation">
-              <el-input v-model="patentForm.currentProposerNation" placeholder="当前申请人所属国家" />
-            </el-form-item>
-          </el-col>
-        </el-row>
+        <!-- 专利字段：仅在选择“软件著作”以外类型时显示 -->
+        <template v-else>
+          <el-row>
+            <el-col :span="12">
+              <el-form-item label="专利号" prop="publishId">
+                <el-input v-model="patentForm.publishId" placeholder="专利号" />
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="专利名称" prop="title">
+                <el-input v-model="patentForm.title" placeholder="专利名称" />
+              </el-form-item>
+            </el-col>
+          </el-row>
 
-        <el-row>
-          <el-col :span="12">
-            <el-form-item label="专利申请的受理机构" prop="office">
-              <el-input v-model="patentForm.office" placeholder="专利申请的受理机构" />
-            </el-form-item>
-          </el-col>
-        </el-row>
+          <el-row>
+            <el-col :span="12">
+              <el-form-item label="申请日期" prop="applicationDate">
+                <el-date-picker
+                  v-model="patentForm.applicationDate"
+                  placeholder="申请日期"
+                  type="date"
+                  value-format="YYYY-MM-DD"
+                />
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="专利权人" prop="patentOwner">
+                <el-input v-model="patentForm.patentOwner" placeholder="专利权人" />
+              </el-form-item>
+            </el-col>
+          </el-row>
+          <el-row>
 
-        <el-row>
-          <el-col :span="12">
-            <el-form-item label="专利权人" prop="patentOwner">
-              <el-input v-model="patentForm.patentOwner" placeholder="专利权人" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="授权国家或地区" prop="grantCountryOrRegion">
-              <el-input v-model="patentForm.grantCountryOrRegion" placeholder="授权国家或地区" />
-            </el-form-item>
-          </el-col>
-        </el-row>
+            <el-col :span="12">
+              <el-form-item label="申请人" prop="authorFullNames">
+                <el-input v-model="patentForm.authorFullNames" placeholder="申请人"  disabled/>
+              </el-form-item>
+            </el-col>
+          </el-row>
 
-        <el-row>
-          <el-col :span="12">
-            <el-form-item label="是否转化" prop="isTransformed">
-              <el-radio-group v-model="patentForm.isTransformed">
-                <el-radio :label="1">是</el-radio>
-                <el-radio :label="0">否</el-radio>
-              </el-radio-group>
-            </el-form-item>
-          </el-col>
-        </el-row>
+          <el-row>
+            <el-col :span="12">
+              <el-form-item label="统计单位" prop="staUnit">
+                <el-input v-model="patentForm.staUnit" placeholder="统计单位" />
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="申请单位" prop="applyUnit">
+                <el-input v-model="patentForm.applyUnit" placeholder="申请单位" />
+              </el-form-item></el-col>
+          </el-row>
 
-        <el-row v-if="patentForm.isTransformed === 1">
-          <el-col :span="12">
-            <el-form-item label="单位" prop="unit">
-              <el-input v-model="patentForm.unit" placeholder="单位" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="项目名称" prop="projectName">
-              <el-input v-model="patentForm.projectName" placeholder="项目名称" />
-            </el-form-item>
-          </el-col>
-        </el-row>
+          <!-- 新增字段 -->
+          <el-row>
+            <el-col :span="12">
+              <el-form-item label="国别" prop="country">
+                <el-input v-model="patentForm.country" placeholder="国别" />
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="授权日期" prop="authorizationDate">
+                <el-date-picker v-model="patentForm.authorizationDate" type="date" placeholder="授权日期" value-format="YYYY-MM-DD" />
+              </el-form-item>
+            </el-col>
+          </el-row>
 
-        <el-row v-if="patentForm.isTransformed === 1">
-          <el-col :span="12">
-            <el-form-item label="项目负责人" prop="projectLeader">
-              <el-input v-model="patentForm.projectLeader" placeholder="项目负责人" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="签订时间" prop="signingDate">
-              <el-date-picker
-                v-model="patentForm.signingDate"
-                type="date"
-                placeholder="选择签订时间"
-                format="YYYY-MM-DD"
-                value-format="YYYY-MM-DD"
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
+          <el-row>
+            <el-col :span="12">
+              <el-form-item label="公开号" prop="publicationNumber">
+                <el-input v-model="patentForm.publicationNumber" placeholder="公开号" />
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="申请号" prop="applicationNumber">
+                <el-input v-model="patentForm.applicationNumber" placeholder="申请号" />
+              </el-form-item>
+            </el-col>
+          </el-row>
 
-        <el-row v-if="patentForm.isTransformed === 1">
-          <el-col :span="12">
-            <el-form-item label="转化方式" prop="transformationMethod">
-              <el-input v-model="patentForm.transformationMethod" placeholder="转化方式" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="合同金额（万元）" prop="contractAmount">
-              <el-input-number v-model="patentForm.contractAmount" :precision="2" placeholder="合同金额（万元）" />
-            </el-form-item>
-          </el-col>
-        </el-row>
+          <el-row>
+            <el-col :span="24">
+              <div v-for="(author, index) in authorList" :key="index" class="author-row">
+                <el-row>
+                  <el-col :span="12">
+                    <el-form-item :label="'排序: ' + (index + 1)+'  申请人'">
+                      <el-input v-model="author.name" placeholder="申请人" />
+                    </el-form-item>
+                  </el-col>
 
-        <el-row v-if="patentForm.isTransformed === 1">
-          <el-col :span="12">
-            <el-form-item label="合作单位/转化单位" prop="cooperatingUnit">
-              <el-input v-model="patentForm.cooperatingUnit" placeholder="合作单位/转化单位" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="到账情况" prop="paymentStatus">
-              <el-input v-model="patentForm.paymentStatus" placeholder="到账情况" />
-            </el-form-item>
-          </el-col>
-        </el-row>
+                  <el-col :span="8">
+                    <el-form-item label="身份">
+                      <el-select v-model="author.identity" placeholder="选择身份" clearable multiple>
+                        <el-option label="教师" value="教师" />
+                        <el-option label="本科生" value="本科生" />
+                        <el-option label="硕士" value="硕士" />
+                        <el-option label="博士" value="博士" />
+                        <el-option label="博士后" value="博士后" />
+                      </el-select>
+                    </el-form-item>
+                  </el-col>
+                  &nbsp;&nbsp;&nbsp;&nbsp;
+                  <el-button @click="removeAuthor(index)" type="danger" icon="el-icon-delete" />
+                  <el-button @click="addAuthor" type="primary" icon="el-icon-plus"></el-button>
+                </el-row>
+              </div>
+            </el-col>
+          </el-row>
 
-        <el-row v-if="patentForm.isTransformed === 1">
-          <el-col :span="12">
-            <el-form-item label="学院分配（万元）" prop="collegeDistribution">
-              <el-input-number v-model="patentForm.collegeDistribution" :precision="2" placeholder="学院分配（万元）" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="课题组分配（万元）" prop="groupDistribution">
-              <el-input-number v-model="patentForm.groupDistribution" :precision="2" placeholder="课题组分配（万元）" />
-            </el-form-item>
-          </el-col>
-        </el-row>
+          <el-row>
+            <el-col :span="12">
+              <el-form-item label="是否转化" prop="isTransformed">
+                <el-radio-group v-model="patentForm.isTransformed">
+                  <el-radio :label="1">是</el-radio>
+                  <el-radio :label="0">否</el-radio>
+                </el-radio-group>
+              </el-form-item>
+            </el-col>
+          </el-row>
 
+          <el-row v-if="patentForm.isTransformed === 1">
+            <el-col :span="12">
+              <el-form-item label="单位" prop="unit">
+                <el-input v-model="patentForm.unit" placeholder="单位" />
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="项目名称" prop="projectName">
+                <el-input v-model="patentForm.projectName" placeholder="项目名称" />
+              </el-form-item>
+            </el-col>
+          </el-row>
+
+          <el-row v-if="patentForm.isTransformed === 1">
+            <el-col :span="12">
+              <el-form-item label="项目负责人" prop="projectLeader">
+                <el-input v-model="patentForm.projectLeader" placeholder="项目负责人" />
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="签订时间" prop="signingDate">
+                <el-date-picker
+                  v-model="patentForm.signingDate"
+                  type="date"
+                  placeholder="选择签订时间"
+                  format="YYYY-MM-DD"
+                  value-format="YYYY-MM-DD"
+                />
+              </el-form-item>
+            </el-col>
+          </el-row>
+
+          <el-row v-if="patentForm.isTransformed === 1">
+            <el-col :span="12">
+              <el-form-item label="转化方式" prop="transformationMethod">
+                <el-input v-model="patentForm.transformationMethod" placeholder="转化方式" />
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="合同金额（万元）" prop="contractAmount">
+                <el-input-number v-model="patentForm.contractAmount" :precision="2" placeholder="合同金额（万元）" />
+              </el-form-item>
+            </el-col>
+          </el-row>
+
+          <el-row v-if="patentForm.isTransformed === 1">
+            <el-col :span="12">
+              <el-form-item label="合作单位/转化单位" prop="cooperatingUnit">
+                <el-input v-model="patentForm.cooperatingUnit" placeholder="合作单位/转化单位" />
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="到账情况" prop="paymentStatus">
+                <el-input v-model="patentForm.paymentStatus" placeholder="到账情况" />
+              </el-form-item>
+            </el-col>
+          </el-row>
+
+          <el-row v-if="patentForm.isTransformed === 1">
+            <el-col :span="12">
+              <el-form-item label="学院分配（万元）" prop="collegeDistribution">
+                <el-input-number v-model="patentForm.collegeDistribution" :precision="2" placeholder="学院分配（万元）" />
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="课题组分配（万元）" prop="groupDistribution">
+                <el-input-number v-model="patentForm.groupDistribution" :precision="2" placeholder="课题组分配（万元）" />
+              </el-form-item>
+            </el-col>
+          </el-row>
+        </template>
+
+        <!-- 共同字段部分（无论类型，始终显示） -->
         <el-row>
           <el-form-item label="备注" prop="remarks" style="width: 1500px">
             <el-input v-model="patentForm.remarks" placeholder="备注" type="textarea" :rows="5" />
           </el-form-item>
         </el-row>
 
+        <!-- 其他字段显示 -->
         <el-row :gutter="20">
           <el-col :span="20">
-            <el-form-item label="附件" prop="file">
+            <el-form-item label="证明文件" prop="file">
               <fileUpload v-model="patentForm.file" />
             </el-form-item>
           </el-col>
-        </el-row>
-
-        <el-row>
-          <el-form-item label="专利说明书" prop="tutorial" style="width: 1500px">
-            <el-input v-model="patentForm.tutorial" placeholder="专利说明书" type="textarea" :rows="5" />
-          </el-form-item>
         </el-row>
       </el-form>
       <template #footer v-if="!updateOrView">
@@ -558,7 +602,16 @@
         </div>
       </template>
     </el-dialog>
+    <el-dialog v-model="showBusinessDialog" title="成果关联项目详情" width="800px">
+      <AchBusinessList
+        v-if="showBusinessDialog"
+        :ach-type="AchievementTypeEnum.PATENT"
+        :original-id="selectedAch.id"
+      />
+    </el-dialog>
+
   </div>
+
 </template>
 
 <script setup lang="ts">
@@ -571,8 +624,9 @@ import { PatentQuery, PatentVO } from '@/api/achievement/patent/types';
 import { ref } from 'vue';
 import { globalHeaders } from '@/utils/request';
 import { updateStandardData } from '@/api/achievement/standard';
-import { ClaimStateConfig, ClaimStateEnum } from '@/api/achievement/type';
-import { ElCol, ElDatePicker, ElFormItem, ElInput, ElRow } from 'element-plus';
+import { AchievementTypeEnum, ClaimStateConfig, ClaimStateEnum } from '@/api/achievement/type';
+import { ElButton, ElCol, ElDatePicker, ElFormItem, ElInput, ElRow } from 'element-plus';
+import AchBusinessList from '@/views/achievement/ach_project/AchBusinessList.vue';
 
 const router = useRouter();
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
@@ -623,60 +677,61 @@ const queryParams = ref<PatentQuery>({
   publishId: '',
   title: '',
   authorFullNames: '',
-  code: '',
   type: '',
-  office: '',
   claimState: undefined
 });
 
 const patentForm = ref<PatentVO>({
+  applicationNumber: "",
+  authorFullNamesJson: "",
+  authorizationDate: "",
+  certificateNumber: "",
+  contactName: "",
+  contactPhone: "",
+  copyrightName: "",
+  copyrightOwner: "",
+  copyrightStatus: "",
+  country: "",
+  courseLeader: "",
+  developmentForm: "",
+  disciplineCategory: "",
+  firstLevelSubject: "",
+  hasProxy: 0,
+  isFirstUnit: "",
+  preApplyDate: "",
+  preCopyrightName: "",
+  proxyAgency: "",
+  proxyContact: "",
+  proxyPhone: "",
+  publicationNumber: "",
+  registerCode: "",
+  registerDate: "",
+  softwareAbbreviation: "",
+  softwareUnit: "",
+  versionNumber: "",
+  id: 0,
+  publishId: '',
+  title: '',
   applicationDate: '',
-  applicationId: '',
   authorFullNames: '',
-  authorFullNamesJson: '',
-  code: '',
-  collegeDistribution: 0,
+  type: '',
+  isTransformed: 0,
+  unit: '',
+  projectName: '',
+  projectLeader: '',
+  signingDate: '',
+  transformationMethod: '',
   contractAmount: 0,
   cooperatingUnit: '',
-  curFirstProposer: '',
-  curFirstProposerAddress: '',
-  currentProposerNation: '',
-  file: undefined,
-  firstPubDate: '',
-  groupDistribution: 0,
-  id: 0,
-  ipc: '',
-  isTransformed: 0,
-  legalStatus: '',
-  ncited3year: 0,
-  ncited5year: 0,
-  nnonPatentReference: 0,
-  nonPatentReference: '',
-  npatentCite: 0,
-  npatentCited: 0,
-  office: '',
-  origProposer: '',
-  origProposerNation: '',
-  patentCite: '',
-  patentCited: '',
   paymentStatus: '',
-  projectLeader: '',
-  projectName: '',
-  pubDate: '',
-  publishId: '',
+  collegeDistribution: 0,
+  groupDistribution: 0,
   remarks: '',
-  signingDate: '',
-  summary: '',
-  tcurrentProposer: '',
-  title: '',
-  torigProposer: '',
-  transformationMethod: '',
-  tutorial: '',
-  type: '',
-  unit: '',
-  worth: '',
-  patentOwner: '',
-  grantCountryOrRegion: ''
+  file: '',
+  staUnit: '',
+  applyUnit: '',
+  applyDate: '',
+  patentOwner: ''
 });
 const validateIsTransformed = (rule, value, callback) => {
   if (patentForm.value.isTransformed === 1 && !value) {
@@ -685,7 +740,13 @@ const validateIsTransformed = (rule, value, callback) => {
     callback();
   }
 };
-
+const validateIsSoftware = (rule, value, callback) => {
+  if (patentForm.value.type === "软件著作" && !value) {
+    callback(new Error(rule.message));
+  } else {
+    callback();
+  }
+};
 const authorList = ref([
   {
     index: 1,
@@ -707,7 +768,7 @@ const addAuthor = () => {
 // 删除某一行作者信息
 const removeAuthor = (index) => {
   if (authorList.value.length === 1) {
-    ElMessage.warning('至少保留一行发明人信息');
+    ElMessage.warning('至少保留一行申请人信息');
     return;
   }
   authorList.value.splice(index, 1);
@@ -725,16 +786,7 @@ const rules = ref({
   publishId: [{ required: true, message: '请输入专利号', trigger: 'blur' }],
   title: [{ required: true, message: '请输入专利标题', trigger: 'blur' }],
   applicationDate: [{ required: true, message: '请输入申请日期', trigger: 'blur' }],
-  pubDate: [{ required: true, message: '请输入公布日期', trigger: 'blur' }],
-  tCurrentProposer: [{ required: true, message: '请输入当前申请人', trigger: 'blur' }],
-  origProposer: [{ required: true, message: '请输入原申请人', trigger: 'blur' }],
-  // authorFullNames: [{ required: true, message: '请输入发明人', trigger: 'blur' }],
-  firstPubDate: [{ required: true, message: '请输入首次公开日期', trigger: 'blur' }],
-  applicationId: [{ required: true, message: '请输入申请号', trigger: 'blur' }],
-  summary: [{ required: true, message: '请输入专利摘要', trigger: 'blur' }],
-  code: [{ required: true, message: '请输入专利码', trigger: 'blur' }],
   type: [{ required: true, message: '请输入专利类型', trigger: 'change' }],
-  office: [{ required: true, message: '请输入受理机构', trigger: 'blur' }],
   isTransformed: [{ required: true, message: '请选择是否转化', trigger: 'change' }],
   unit: [{ required: true, validator: validateIsTransformed, message: '请输入单位', trigger: 'blur' }],
   projectName: [{ required: true, validator: validateIsTransformed, message: '请输入项目名称', trigger: 'blur' }],
@@ -766,7 +818,56 @@ const rules = ref({
     message: '请输入课题组分配金额',
     trigger: 'blur'
   }],
-  remarks: [{ required: false, message: '请输入备注', trigger: 'blur' }]
+  remarks: [{ required: false, message: '请输入备注', trigger: 'blur' }],
+  // 软著相关字段：如果是软著类型则必填
+  copyrightName: [
+    { required: true,validator:validateIsSoftware, message: '请输入著作权名称', trigger: 'blur' }
+  ],
+  preCopyrightName: [
+    { required: true,validator:validateIsSoftware, message: '请输入预申请著作权名称', trigger: 'blur' }
+  ],
+  preApplyDate: [
+    { required: true,validator:validateIsSoftware, message: '请输入预申请时间', trigger: 'blur' }
+  ],
+  copyrightOwner: [
+    { required: true,validator:validateIsSoftware, message: '请输入著作权人', trigger: 'blur' }
+  ],
+  hasProxy: [
+    { required: true,message: '请选择是否代理', trigger: 'change' }
+  ],
+  proxyAgency: [
+    { required: true,validator:validateIsSoftware, message: '请输入代理机构', trigger: 'blur' }
+  ],
+  proxyContact: [
+    { required: true,validator:validateIsSoftware, message: '请输入代理联系人', trigger: 'blur' }
+  ],
+  proxyPhone: [
+    { required: true,validator:validateIsSoftware, message: '请输入代理联系电话', trigger: 'blur' }
+  ],
+  disciplineCategory: [
+    { required: true,validator:validateIsSoftware, message: '请输入学科门类', trigger: 'blur' }
+  ],
+  firstLevelSubject: [
+    { required: true,validator:validateIsSoftware, message: '请输入一级学科', trigger: 'blur' }
+  ],
+  softwareUnit: [
+    { required: true,validator:validateIsSoftware, message: '请输入所属单位', trigger: 'blur' }
+  ],
+  isFirstUnit: [
+    { required: true,validator:validateIsSoftware, message: '请选择学校署名', trigger: 'change' }
+  ],
+  developmentForm: [
+    { required: true,validator:validateIsSoftware, message: '请输入开发形式', trigger: 'blur' }
+  ],
+  courseLeader: [
+    { required: true,validator:validateIsSoftware,message: '请输入课题组负责人', trigger: 'blur' }
+  ],
+  contactName: [
+    { required: true,validator:validateIsSoftware, message: '请输入联系人', trigger: 'blur' }
+  ],
+  contactPhone: [
+    { required: true,validator:validateIsSoftware, message: '请输入联系人电话', trigger: 'blur' }
+  ]
 });
 
 const patentDialog = reactive<DialogOption>({
@@ -795,11 +896,9 @@ const handlePatentSelectionChange = (selection: PatentVO[]) => {
 
 const getList = async () => {
   loading.value = true;
-  // const res = await listPatentData(queryParams.value);
-  // patentList.value = res.rows;
-  patentList.value = null;
-  // total.value = res.total;
-  total.value = 0;
+  const res = await listPatentData(queryParams.value);
+  patentList.value = res.rows;
+  total.value = res.total;
   loading.value = false;
 };
 
@@ -933,6 +1032,36 @@ const handleView = (row?: PatentVO) => {
     }
   });
 };
+
+const showBusinessDialog = ref(false);
+const selectedAch = reactive<{ id: string }>({ id: '' });
+
+import { nextTick } from 'vue';
+import useUserStore from "@/store/modules/user";
+
+const handleShowBusiness = async (row: any) => {
+  selectedAch.id = row.id;
+
+  await nextTick(); // 等 selectedAch 更新完
+  showBusinessDialog.value = true;     // 再打开 dialog
+
+};
+
+
+const userStore = useUserStore();
+
+const isAdmin = computed(() => {
+  return userStore.roles.includes('achunit') || userStore.roles.includes('superadmin')
+})
+
+const canEditOrDelete = (row) => {
+  if (row.claimState === ClaimStateEnum.ADMIN) {
+    return isAdmin.value
+  }
+  return row.claimState === ClaimStateEnum.DRAFT ||
+    row.claimState === ClaimStateEnum.BACK ||
+    row.claimState === ClaimStateEnum.CANCEL
+}
 onMounted(() => {
   getList();
 });

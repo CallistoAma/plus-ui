@@ -67,11 +67,11 @@
       <el-table v-loading="loading" element-loading-text="数据正在加载中，请耐心等待..." :data="paperDataList"
                 @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" fixed />
-        <el-table-column label="论文名称" align="center" width="400" prop="paperTitle" fixed />
+        <el-table-column label="论文名称" align="center" prop="paperTitle" fixed />
         <el-table-column label="单位" align="center" prop="unit" />
-        <el-table-column label="系部中心" align="center" width="180" prop="departmentCenter" />
+        <el-table-column label="系部中心" align="center"  prop="departmentCenter" />
         <!--        <el-table-column label="出版类型" align="center" prop="publicationType" width="150"/>-->
-        <el-table-column label="作者" align="center" width="400" prop="authors" />
+        <el-table-column label="作者" align="center"  prop="authors" />
         <!--        <el-table-column label="刊物名称" align="center" width="200" prop="sourceTitle"/>-->
         <!--        <el-table-column label="文献类型" align="center" prop="documentType" width="150"/>-->
         <el-table-column label="认领状态" align="center" width="100" prop="claimState">
@@ -81,7 +81,7 @@
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="操作" align="center" width="250" class-name="small-padding fixed-width" fixed="right">
+        <el-table-column label="操作" align="center"  class-name="small-padding fixed-width" fixed="right">
           <template #default="scope">
             <el-button icon="View" @click="showOriginDetail(scope.row)" size="small" link type="primary">查看
             </el-button>
@@ -89,6 +89,7 @@
                        v-if="scope.row.claimState===ClaimStateEnum.DRAFT || scope.row.claimState===ClaimStateEnum.BACK|| scope.row.claimState===ClaimStateEnum.CANCEL"
                        icon="Pointer" @click="handleClaim(scope.row)" size="small" link>认领
             </el-button>
+            <br>
             <el-button
               v-if="scope.row.claimState===ClaimStateEnum.DRAFT ||scope.row.claimState===ClaimStateEnum.BACK || scope.row.claimState===ClaimStateEnum.CANCEL"
               type="primary" icon="Edit" @click="handleUpdate(scope.row)" link size="small">修改
@@ -106,7 +107,7 @@
                   @pagination="getList" />
     </el-card>
     <!-- 显示原始数据详情对话框-->
-    <el-dialog v-model="dialog.visible" :title="dialog.title" width="80%" append-to-body>
+    <el-dialog v-model="dialog.visible" :title="dialog.title" width="85%" append-to-body>
       <el-form ref="originFormRef" :model="originForm" :rules="rules" label-width="180px" :disabled="disabled">
         <!-- 论文名称和出版社 -->
         <el-row>
@@ -225,8 +226,9 @@
                         <template #default>
                           <div>
                             <span>{{ user.nickName }}</span>
-                            <span v-if="user.phonenumber" style="margin-left: 10px; color: gray;">{{ user.phonenumber }}</span>
-                            <span v-else style="margin-left: 10px; color: gray;">暂无手机号</span>
+                            <span v-if="user.employeeCode" style="margin-left: 10px; color: gray;">教工号：{{ user.employeeCode }}</span>
+                            <span v-else-if="user.phonenumber" style="margin-left: 10px; color: gray;">手机号：{{ user.phonenumber }}</span>
+                            <span v-else style="margin-left: 10px; color: gray;">暂无教工号、手机号</span>
                           </div>
                         </template>
                       </el-option>
@@ -260,7 +262,7 @@
 
               <el-row>
                 <el-col :span="6">
-                  <el-form-item label="作者第一单位是否为厦大">
+                  <el-form-item label="作者第一单位是否为厦门大学医学院">
                     <el-select v-model="author.location" placeholder="请选择" clearable>
                       <el-option label="是" :value="1" />
                       <el-option label="否" :value="0" />
@@ -275,13 +277,13 @@
 
                 <el-col :span="1">
                   <el-form-item label="">
-                    <el-button @click="removeAuthor(index)" type="danger" icon="el-icon-delete" />
+                    <el-button @click="removeAuthor(index)" type="danger" icon="Delete" />
                   </el-form-item>
                 </el-col>
 
                 <el-col :span="1">
                   <el-form-item label="">
-                    <el-button @click="addAuthor" type="primary" icon="el-icon-plus"></el-button>
+                    <el-button @click="addAuthor" type="primary" icon="Plus"></el-button>
                   </el-form-item>
                 </el-col>
               </el-row>
@@ -373,10 +375,19 @@
         <!-- 国际标准刊号 (ISSN) -->
         <el-row>
           <el-col :span="12">
-            <el-form-item label="国际标准刊号" prop="issn">
-              <el-input v-model="originForm.issn" placeholder="国际标准刊号" style="width: 100%" />
+            <el-form-item label="issn/eissn" prop="issn">
+              <el-input v-model="originForm.issn" placeholder="issn/eissn" style="width: 100%" />
             </el-form-item>
           </el-col>
+          <!-- 论文详情和修改表单中的企业合作字段 -->
+            <el-col :span="12">
+              <el-form-item label="是否企业合作" prop="isEnterpriseCooperation">
+                <el-select v-model="originForm.isEnterpriseCooperation" placeholder="请选择" clearable>
+                  <el-option label="是" :value="true" />
+                  <el-option label="否" :value="false" />
+                </el-select>
+              </el-form-item>
+            </el-col>
         </el-row>
 
         <!-- 期刊缩写和期刊ISO缩写 -->
@@ -466,13 +477,13 @@
         <!-- 论文唯一标识 (DOI) 和唯一WOS ID -->
         <el-row>
           <el-col :span="12">
-            <el-form-item label="论文唯一标识" prop="doi">
-              <el-input v-model="originForm.doi" placeholder="论文唯一标识" style="width: 100%" />
+            <el-form-item label="doi" prop="doi">
+              <el-input v-model="originForm.doi" placeholder="doi" style="width: 100%" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="唯一WOS ID" prop="uniqueWosId">
-              <el-input v-model="originForm.uniqueWosId" placeholder="唯一WOS ID" style="width: 100%" />
+            <el-form-item label="wos" prop="uniqueWosId">
+              <el-input v-model="originForm.uniqueWosId" placeholder="wos" style="width: 100%" />
             </el-form-item>
           </el-col>
         </el-row>
@@ -574,8 +585,8 @@ const queryFormRef = ref<ElFormInstance>();
 
 //提交流程数据
 const submitFormData = ref<StartProcessBo>({
-  businessKey: '',
-  tableName: '',
+  businessId: '',
+  flowCode: '',
   variables: {}
 });
 const userOptions = ref<UserVO[]>([]);
@@ -641,7 +652,8 @@ const originInitForm: PaperOriginDataVO = {
   unit: '',
   volume: '',
   file: '',
-  authorsJson: ''
+  authorsJson: '',
+  isEnterpriseCooperation:undefined,
 };
 const authorList = ref([
   {
@@ -682,6 +694,7 @@ const rules = {
   publicationYear: [{ required: true, message: '出版年份为必填项', trigger: 'blur' }],
   issn: [{ required: true, message: '国际标准刊号为必填项', trigger: 'blur' }],
   doi: [{ required: true, message: '论文唯一标识为必填项', trigger: 'blur' }],
+  uniqueWosId: [{ required: true, message: 'wos为必填项', trigger: 'blur' }],
   keywords: [{ required: true, message: '关键词为必填项', trigger: 'blur' }],
   file: [{ required: true, message: '证明文件必须上传', trigger: 'change' }]
 };
@@ -726,7 +739,8 @@ const addAuthor = () => {
     identity: '',
     address: '',
     location: '',
-    authorCategory: ''
+    authorCategory: '',
+    sysUserId: ''
   });
 };
 
@@ -938,7 +952,7 @@ const getUserRoleKey = async () => {    //判断用户权限 发起单位认领 
     tableName = 'paper' + roleTableMap['achperson'];
   }
   // 设置表名
-  submitFormData.value.tableName = tableName;
+  submitFormData.value.flowCode = tableName;
 };
 const getUserSelect = async () => {
   const res = await api.listUser();

@@ -162,7 +162,13 @@
             </el-form-item>
           </el-col>
         </el-row>
-
+        <el-row >
+          <el-col :span="20">
+            <el-form-item label="附件" prop="file">
+              <fileUpload v-model="paperForm.file" />
+            </el-form-item>
+          </el-col>
+        </el-row>
         <el-row>
           <el-col :span="12">
             <el-form-item label="JCR大类" prop="JCR_CATEGORY">
@@ -195,7 +201,23 @@
 
         <el-row>
           <el-col :span="12">
-            <el-form-item label="第一单位是否厦大" prop="isFirstUnitXmu">
+            <el-form-item label="是否企业合作" prop="IS_ENTERPRISE_COOPERATION">
+              <el-input
+                :value="paperForm.isEnterpriseCooperation ? '是' : '否'"
+                style="width: 100%;"
+                :style="{ color: isFieldChanged('IS_ENTERPRISE_COOPERATION') ? 'red' : 'inherit' }"
+                readonly
+              />
+              <span v-if="isFieldChanged('IS_ENTERPRISE_COOPERATION')" style="color: red; font-size: 14px;">
+      修改前: {{ getOldValue('IS_ENTERPRISE_COOPERATION') ? '是' : '否' }}
+    </span>
+            </el-form-item>
+          </el-col>
+        </el-row>
+
+        <el-row>
+          <el-col :span="12">
+            <el-form-item label="第一单位是否厦门大学" prop="isFirstUnitXmu">
               <el-input :value="paperForm.isFirstUnitXmu ? '是' : '否'" style="width: 100%;"
                         :style="{ color: isFieldChanged('IS_FIRST_UNIT_XMU') ? 'red' : 'inherit' }" readonly/>
               <span v-if="isFieldChanged('IS_FIRST_UNIT_XMU')" style="color: red; font-size: 14px;">
@@ -204,7 +226,7 @@
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="第一单位是否有厦大医学院" prop="isFirstUnitXmuMedical">
+            <el-form-item label="第一单位是否有厦门大学医学院" prop="isFirstUnitXmuMedical">
               <el-input :value="paperForm.isFirstUnitXmuMedical ? '是' : '否'" style="width: 100%;"
                         :style="{ color: isFieldChanged('IS_FIRST_UNIT_XMU_MEDICAL') ? 'red' : 'inherit' }" readonly/>
               <span v-if="isFieldChanged('IS_FIRST_UNIT_XMU_MEDICAL')" style="color: red; font-size: 14px;">
@@ -264,8 +286,9 @@
                     <template #default>
                       <div>
                         <span>{{ user.nickName }}</span>
-                        <span v-if="user.phonenumber" style="margin-left: 10px; color: gray;">{{ user.phonenumber }}</span>
-                        <span v-else style="margin-left: 10px; color: gray;">暂无手机号</span>
+                        <span v-if="user.employeeCode" style="margin-left: 10px; color: gray;">教工号：{{ user.employeeCode }}</span>
+                        <span v-else-if="user.phonenumber" style="margin-left: 10px; color: gray;">手机号：{{ user.phonenumber }}</span>
+                        <span v-else style="margin-left: 10px; color: gray;">暂无教工号、手机号</span>
                       </div>
                     </template>
                   </el-option>
@@ -300,7 +323,7 @@
 
           <el-row>
             <el-col :span="6">
-              <el-form-item label="作者第一单位是否为厦大">
+              <el-form-item label="作者第一单位是否为本单位">
                 <el-select v-model="author.location" placeholder="请选择" clearable disabled>
                   <el-option label="是" :value="1" />
                   <el-option label="否" :value="0" />
@@ -608,7 +631,9 @@ import { getAchHistoryLastByAchId, getAchUser } from '@/api/achievement';
 import { AchievementTypeEnum, TableNameEnum } from '@/api/achievement/type';
 import { getDicts } from '@/api/system/dict/data';
 import { UserVO } from '@/api/system/user/types';
+import useUserStore from '@/store/modules/user';
 const userOptions = ref<UserVO[]>([]);
+const deptId: any = ref(useUserStore().deptId)?.value;
 
 const achUserForm = ref({
   userNames: undefined,
@@ -622,8 +647,8 @@ const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 const routeParams = ref<Record<string, any>>({});
 //提交流程数据
 const submitFormData = ref<StartProcessBo>({
-  businessKey: '',
-  tableName: '',
+  businessId: '',
+  flowCode: '',
   variables: {}
 });
 const journalTypeOptions = ref([]);
@@ -659,6 +684,7 @@ const initFormData: PaperForm = {
   publicationYear: '',
   publicationMonth: '',
   volume: '',
+  file:'',
   issue: '',
   startPage: '',
   endPage: '',
@@ -670,6 +696,7 @@ const initFormData: PaperForm = {
   paperId: 0,
   authorsJson: '',
   authorList:[],
+  isEnterpriseCooperation:undefined,
 };
 const paperForm = ref(initFormData);
 const changedData = ref<Record<string, string>>({}); // 保存修改的字段及前后值
@@ -694,11 +721,14 @@ const getInfo = () => {
     Object.assign(paperForm.value, res.data);
     loading.value = false;
     buttonLoading.value = false;
-    getAchHistoryLastByAchId(paperForm.value.id, { tableName: TableNameEnum.ACH_PAPER }).then(res => {
-      if (res.data.changedData) {
-        changedData.value = JSON.parse(res.data.changedData);
-      }
-    });
+    if(paperForm.value.id!=null){
+      getAchHistoryLastByAchId(paperForm.value.id, { tableName: TableNameEnum.ACH_PAPER }).then(res => {
+        if (res.data.changedData) {
+          changedData.value = JSON.parse(res.data.changedData);
+        }
+      });
+    }
+
   });
 };
 // 获取修改前的值
@@ -717,27 +747,33 @@ const isFieldChanged = (key: string) => {
 };
 /* 认领按钮 */
 const submitForm = async () => {
+  const valid = await new Promise<boolean>((resolve) => {
+    paperFormRef.value?.validate((v: boolean) => resolve(v));
+  });
+  if (!valid) return;
+
+  buttonLoading.value = true;
   try {
-    paperFormRef.value?.validate(async (valid: boolean) => {
-      if (valid) {
-        buttonLoading.value = true;
-        let res: AxiosResponse<PaperDataVO>;
-        await handleStartWorkFlow(paperForm.value);
-      }
-    });
+    let res: AxiosResponse<PaperDataVO>;
+    await handleStartWorkFlow(paperForm.value);
+  } catch (err) {
+    proxy?.$modal.msgError('启动流程失败，请稍后重试');
+    console.error(err);
   } finally {
     buttonLoading.value = false;
   }
 };
 
+
 //发起流程
 const handleStartWorkFlow = async (data: any) => {
   try {
-    // submitFormData.value.tableName = 'paper_uclaim';
-    submitFormData.value.businessKey = data.paperId;
+
+    submitFormData.value.businessId = data.paperId;
     //流程变量
     taskVariables.value = {
-      entity: data
+      entity: data,
+      deptId: deptId
     };
     submitFormData.value.variables = taskVariables.value;
 
@@ -805,7 +841,7 @@ const getUserRoleKey = async () => {    //判断用户权限 发起单位认领 
     tableName = roleTableMap['achperson'];
   }
   // 设置表名
-  submitFormData.value.tableName = tableName;
+  submitFormData.value.flowCode = tableName;
 };
 
 const initDictData = async () => {

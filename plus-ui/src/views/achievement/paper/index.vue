@@ -118,42 +118,43 @@
       <el-table v-loading="loading" :data="handleList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" fixed />
         <el-table-column label="论文名称" align="center" width="400" prop="paperTitle" fixed />
-        <el-table-column label="单位" align="center" prop="unit" />
+<!--        <el-table-column label="单位" align="center" prop="unit" />-->
         <el-table-column label="系部中心" align="center" prop="departmentCenter" />
-        <el-table-column label="刊物名称" align="center" prop="journalName" width="200" />
-        <el-table-column label="期刊类型" align="center" prop="journalType" />
-        <el-table-column label="是否顶刊" align="center" prop="isTopJournal">
-          <template #default="scope">
-            {{ scope.row.isTopJournal ? '是' : '否' }}
-          </template>
-        </el-table-column>
-        <el-table-column label="文献类型" align="center" prop="documentType" />
-        <el-table-column label="JCR大类" align="center" prop="jcrCategory" />
-        <el-table-column label="影响因子" align="center" prop="impactFactor" />
-        <el-table-column label="文章第一单位是否厦大" align="center" prop="isFirstUnitXmu">
-          <template #default="scope">
-            {{ scope.row.isFirstUnitXmu ? '是' : '否' }}
-          </template>
-        </el-table-column>
-        <el-table-column label="文章第一单位内是否有厦大医学院" align="center" prop="isFirstUnitXmuMedical">
-          <template #default="scope">
-            {{ scope.row.isFirstUnitXmuMedical ? '是' : '否' }}
-          </template>
-        </el-table-column>
-        <el-table-column label="是否我校唯一通讯单位" align="center" prop="isXmuOnlyCorrespondingUnit">
-          <template #default="scope">
-            {{ scope.row.isXmuOnlyCorrespondingUnit ? '是' : '否' }}
-          </template>
-        </el-table-column>
-        <el-table-column label="是否境外合作" align="center" prop="isInternationalCollaboration">
-          <template #default="scope">
-            {{ scope.row.isInternationalCollaboration ? '是' : '否' }}
-          </template>
-        </el-table-column>
-        <el-table-column label="第一作者" align="center" prop="firstAuthors" />
+
+<!--        <el-table-column label="是否顶刊" align="center" prop="isTopJournal">-->
+<!--          <template #default="scope">-->
+<!--            {{ scope.row.isTopJournal ? '是' : '否' }}-->
+<!--          </template>-->
+<!--        </el-table-column>-->
+<!--        <el-table-column label="文献类型" align="center" prop="documentType" />-->
+<!--        <el-table-column label="JCR大类" align="center" prop="jcrCategory" />-->
+<!--        <el-table-column label="影响因子" align="center" prop="impactFactor" />-->
+<!--        <el-table-column label="文章第一单位是否厦门大学" align="center" prop="isFirstUnitXmu">-->
+<!--          <template #default="scope">-->
+<!--            {{ scope.row.isFirstUnitXmu ? '是' : '否' }}-->
+<!--          </template>-->
+<!--        </el-table-column>-->
+<!--        <el-table-column label="文章第一单位内是否有厦门大学医学院" align="center" prop="isFirstUnitXmuMedical">-->
+<!--          <template #default="scope">-->
+<!--            {{ scope.row.isFirstUnitXmuMedical ? '是' : '否' }}-->
+<!--          </template>-->
+<!--        </el-table-column>-->
+<!--        <el-table-column label="是否我校唯一通讯单位" align="center" prop="isXmuOnlyCorrespondingUnit">-->
+<!--          <template #default="scope">-->
+<!--            {{ scope.row.isXmuOnlyCorrespondingUnit ? '是' : '否' }}-->
+<!--          </template>-->
+<!--        </el-table-column>-->
+<!--        <el-table-column label="是否境外合作" align="center" prop="isInternationalCollaboration">-->
+<!--          <template #default="scope">-->
+<!--            {{ scope.row.isInternationalCollaboration ? '是' : '否' }}-->
+<!--          </template>-->
+<!--        </el-table-column>-->
+        <el-table-column label="第一作者" align="center" prop="firstAuthors" width="150"/>
         <el-table-column label="第一作者单位" align="center" prop="firstAuthorsUnits" width="300" />
         <el-table-column label="通讯作者" align="center" prop="correspondingAuthors" width="300" />
         <el-table-column label="通讯作者单位" align="center" prop="correspondingAuthorsUnits" width="400" />
+        <el-table-column label="刊物名称" align="center" prop="journalName" width="200" />
+        <el-table-column label="期刊类型" align="center" prop="journalType" />
         <el-table-column label="所有作者" align="center" width="400" prop="allAuthors" />
         <el-table-column label="发表年份" align="center" prop="publicationYear" />
         <el-table-column label="发表月份" align="center" prop="publicationMonth" />
@@ -169,6 +170,8 @@
           <template #default="scope">
             <el-button type="primary" icon="Edit" @click="showDetail(scope.row)" link size="small">详细信息</el-button>
             <!--            <el-button type="danger" icon="Delete" @click="unclaim(scope.row)" link size="small">取消认领</el-button>-->
+            <el-button
+                       icon="Histogram" size="small" link type="primary" @click="handleShowBusiness(scope.row)">关联项目</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -176,8 +179,8 @@
     </el-card>
 
     <!-- 预览详情对话框 -->
-    <el-dialog v-model="formDialog.visible" :title="formDialog.title" width="1500px" append-to-body>
-      <HandlePaperDataForm :handle-form="handleForm" />
+    <el-dialog v-model="formDialog.visible" :title="formDialog.title" width="1800px" append-to-body>
+      <HandlePaperDataForm :handle-form="handleForm" :is-admin-handle="isAdminHandle"/>
     </el-dialog>
 
     <!-- 用户导入对话框 -->
@@ -214,6 +217,14 @@
         </div>
       </template>
     </el-dialog>
+
+    <el-dialog v-model="showBusinessDialog" title="成果关联项目详情" width="800px">
+      <AchBusinessList
+        v-if="showBusinessDialog"
+        :ach-type="AchievementTypeEnum.PAPER"
+        :original-id=" selectedAch.id"
+      />
+    </el-dialog>
   </div>
 </template>
 
@@ -226,6 +237,7 @@ import { getPaperHandleDataList } from '@/api/achievement/paper';
 import HandlePaperDataForm from '@/views/achievement/paper/components/HandlePaperDataForm.vue';
 import { PaperHandleDataVO, PaperHandleQuery } from '@/api/achievement/paper/type';
 import { globalHeaders } from '@/utils/request';
+import { AchievementTypeEnum, ClaimStateEnum } from '@/api/achievement/type';
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 const handleList = ref<PaperHandleDataVO[]>([]);
@@ -288,6 +300,7 @@ const queryParams = reactive<PaperHandleQuery>({
   impactFactorMin:null,
   impactFactorMax:null
 });
+const isAdminHandle = ref(false);
 const handleForm = ref<PaperHandleDataVO>({
   allAuthors: '',
   claimState: 0,
@@ -326,10 +339,9 @@ const handleForm = ref<PaperHandleDataVO>({
 
 const getList = async () => {
   loading.value = true;
-  // const res = await getPaperHandleDataList(queryParams);
-  handleList.value = null;
-  // handleList.value = res.rows;
-  // total.value = res.total;
+  const res = await getPaperHandleDataList(queryParams);
+  handleList.value = res.rows;
+  total.value = res.total;
   loading.value = false;
 };
 
@@ -359,9 +371,24 @@ const handleSelectionChange = (selection: any[]) => {
 };
 
 const showDetail = async (row?: any) => {
+  // console.log(row);
   formDialog.visible = true;
   formDialog.title = '查看详情';
   row.authorList = JSON.parse(row?.authorsJson);
+  // if(row?.paperId <  0 ){ //如果原始论文id是负数 则是管理员收录
+  //   isAdminHandle.value = true;
+  //   row.authorList = [
+  //     {
+  //       index: 1,
+  //       name: '',
+  //       identity: '',
+  //       address: '',
+  //       location: '',
+  //       authorCategory: ''
+  //     }]
+  // }else{
+  //   isAdminHandle.value = false;
+  // }
   handleForm.value = row;
 };
 const handleExport = async () => {
@@ -403,6 +430,20 @@ const importTemplate = () => {
   proxy?.download('/ach/paper/importHandleTemplate', {}, `paper_template_${new Date().getTime()}.xlsx`);
 };
 
+
+const showBusinessDialog = ref(false);
+const selectedAch = reactive<{ id: string }>({ id: '' });
+
+import { nextTick } from 'vue';
+import AchBusinessList from '@/views/achievement/ach_project/AchBusinessList.vue';
+
+const handleShowBusiness = async (row: any) => {
+  selectedAch.id = row.id;
+
+  await nextTick(); // 等 selectedAch 更新完
+  showBusinessDialog.value = true;     // 再打开 dialog
+
+};
 onMounted(() => {
   getList();
 });

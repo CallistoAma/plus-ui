@@ -54,19 +54,34 @@
         <el-table-column label="单位" align="center" prop="unit"/>
         <el-table-column label="类型" align="center" prop="type"/>
         <el-table-column label="所在系部/科室" align="center" prop="department"/>
-        <el-table-column label="任职时间" align="center" prop="termTime" :formatter="dateFormatter2"/>
-        <el-table-column label="备注" align="center" prop="remarks"/>
+        <el-table-column label="任职时间" align="center" :formatter="dateFormatter2">
+          <template #default="scope">
+            {{scope.row.termStartTime}} --- {{scope.row.termEndTime}}
+          </template>
+        </el-table-column>
+        <el-table-column label="认领状态" align="center" prop="claimState">
+          <template #default="scope">
+            <el-tag size="small" :type="getTagType(scope.row.claimState)">
+              {{ getClaimStateDescription(scope.row.claimState) }}
+            </el-tag>
+          </template>
+        </el-table-column>
         <el-table-column label="操作" align="center">
           <template #default="scope">
-            <el-tooltip content="查看" placement="top">
-              <el-button type="primary" link icon="View" @click="handleView(scope.row)"></el-button>
-            </el-tooltip>
-            <el-tooltip content="修改" placement="top">
-              <el-button v-hasPermi="['achievement:position:edit']" type="primary" link icon="Edit" @click="handleUpdate(scope.row)"></el-button>
-            </el-tooltip>
-            <el-tooltip content="删除" placement="top">
-              <el-button v-hasPermi="['achievement:position:remove']" type="danger" link icon="Delete" @click="handleDelete(scope.row)"></el-button>
-            </el-tooltip>
+            <el-button type="primary" icon="View" @click="handleView(scope.row)" link size="small">查看</el-button>
+            <el-button v-if="scope.row.claimState===ClaimStateEnum.DRAFT ||
+            scope.row.claimState===ClaimStateEnum.BACK || scope.row.claimState===ClaimStateEnum.CANCEL"
+                       type="primary" icon="Pointer" @click="handleClaim(scope.row)" link
+                       size="small">认领
+            </el-button>
+            <el-button v-if="canEditOrDelete(scope.row)"
+                       type="primary" icon="Edit" @click="handleUpdate(scope.row)" link
+                       size="small">修改
+            </el-button>
+            <el-button v-if="canEditOrDelete(scope.row)"
+                       type="danger" icon="Delete" @click="handleDelete(scope.row)" link
+                       size="small">删除
+            </el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -91,19 +106,19 @@
             </el-form-item>
           </el-col>
         </el-row>
+        <el-row :gutter="20">
+          <el-col :span="12">
+            <el-form-item label="姓名（中文）" prop="nameCn">
+              <el-input v-model="form.nameCn"/>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="姓名（英文）" prop="nameEn">
+              <el-input v-model="form.nameEn"/>
+            </el-form-item>
+          </el-col>
+        </el-row>
         <template v-if="form.type === '学会任职'">
-          <el-row :gutter="20">
-            <el-col :span="12">
-              <el-form-item label="姓名（中文）" prop="nameCn">
-                <el-input v-model="form.nameCn"/>
-              </el-form-item>
-            </el-col>
-            <el-col :span="12">
-              <el-form-item label="姓名（英文）" prop="nameEn">
-                <el-input v-model="form.nameEn"/>
-              </el-form-item>
-            </el-col>
-          </el-row>
           <el-row :gutter="20">
             <el-col :span="12">
               <el-form-item label="一级学会" prop="primarySociety">
@@ -143,7 +158,16 @@
           <el-row :gutter="20">
             <el-col :span="12">
               <el-form-item label="任职时间" prop="termTime">
-                <el-date-picker v-model="form.termTime" type="date" value-format="YYYY-MM-DD" placeholder="选择任职时间"/>
+                <el-date-picker
+                  v-model="form.termTime"
+                  type="daterange"
+                  start-placeholder="开始日期"
+                  end-placeholder="结束日期"
+                  range-separator="-"
+                  value-format="YYYY-MM-DD"
+                  unlink-panels
+                  style="width: 100%;"
+                />
               </el-form-item>
             </el-col>
             <el-col :span="12">
@@ -168,25 +192,13 @@
           </el-row>
           <el-row :gutter="20">
             <el-col :span="12">
-              <el-form-item label="ISSN" prop="issn">
-                <el-input v-model="form.issn"/>
+              <el-form-item label="ISSN" prop="issn" >
+                <el-input v-model="form.issn" placeholder="如果没有可填写无"/>
               </el-form-item>
             </el-col>
             <el-col :span="12">
               <el-form-item label="eISSN" prop="eissn">
-                <el-input v-model="form.eissn"/>
-              </el-form-item>
-            </el-col>
-          </el-row>
-          <el-row :gutter="20">
-            <el-col :span="12">
-              <el-form-item label="专家姓名（中文）" prop="expertNameCn">
-                <el-input v-model="form.expertNameCn"/>
-              </el-form-item>
-            </el-col>
-            <el-col :span="12">
-              <el-form-item label="专家姓名（英文）" prop="expertNameEn">
-                <el-input v-model="form.expertNameEn"/>
+                <el-input v-model="form.eissn" placeholder="如果没有可填写无"/>
               </el-form-item>
             </el-col>
           </el-row>
@@ -210,7 +222,13 @@
             </el-col>
             <el-col :span="12">
               <el-form-item label="任职时间" prop="termTime">
-                <el-date-picker v-model="form.termTime" type="date" value-format="YYYY-MM-DD"  placeholder="选择任职时间"/>
+                <el-date-picker v-model="form.termTime" type="daterange"
+                                start-placeholder="开始日期"
+                                end-placeholder="结束日期"
+                                range-separator="-"
+                                value-format="YYYY-MM-DD"
+                                unlink-panels
+                                style="width: 100%;"/>
               </el-form-item>
             </el-col>
           </el-row>
@@ -255,10 +273,10 @@
         <div class="el-upload__text">将文件拖到此处，或<em>点击上传</em></div>
         <template #tip>
           <div class="text-center el-upload__tip">
-<!--            <div class="el-upload__tip">-->
-<!--              <el-checkbox v-model="upload.isReview" />-->
-<!--              是否需要用户认领审核-->
-<!--            </div>-->
+            <div class="el-upload__tip">
+              <el-checkbox v-model="upload.isReview" />
+              是否需要用户认领审核
+            </div>
             <span style="color:red">仅允许导入xls、xlsx格式文件。</span>
             <el-link type="primary" :underline="false" style="font-size: 12px; vertical-align: baseline"
                      @click="importTemplate">下载模板
@@ -288,9 +306,11 @@ import {
 import {SocialPositionQuery, SocialPositionVO} from "@/api/achievement/info/socialPosition/type.js";
 import {dateFormatter2} from "@/utils/formatTime";
 import { globalHeaders } from '@/utils/request';
+import {ClaimStateConfig, ClaimStateEnum} from "@/api/achievement/type";
+import useUserStore from "@/store/modules/user";
 
 
-const socialPositionList = ref<SocialPositionVO>([]);
+const socialPositionList = ref<SocialPositionVO>();
 const loading = ref(false);
 const buttonLoading = ref(false);
 const showSearch = ref(true);
@@ -328,6 +348,15 @@ const upload = reactive<ImportOption>({
   url: import.meta.env.VITE_APP_BASE_API + '/ach/social/position/import'
 
 });
+
+const getClaimStateDescription = (claimState) => {
+  return ClaimStateConfig[claimState]?.description || '未知状态';
+};
+// 根据状态返回标签类型
+const getTagType = (claimState) => {
+  return ClaimStateConfig[claimState]?.tagType || 'info';
+};
+
 const initFormData:SocialPositionVO = {
   id: null,
   unit: "",
@@ -344,12 +373,13 @@ const initFormData:SocialPositionVO = {
   journalName: "",
   issn: "",
   eissn: "",
-  expertNameCn: "",
-  expertNameEn: "",
   positionEn: "",
   researchDirection: "",
   officialLink: "",
   termTime: null,
+  termStartTime: null,
+  termEndTime: null,
+  claimState:null,
   remarks: "",
 };
 
@@ -380,13 +410,11 @@ const rules = {
   nameCn: [{ required: true, message: "姓名（中文）不能为空", trigger: "blur" }],
   nameEn: [{ required: true, message: "姓名（英文）不能为空", trigger: "blur" }],
   type: [{ required: true, message: "类型不能为空", trigger: "change" }],
-  termTime: [{ required: true, message: "任职时间不能为空", trigger: "change" }],
+  termTime: [{ type: 'array',required: true, message: "请选择任职时间范围", trigger: "change" }],
   journalType: [{  required: true, validator: validateJournalFields, message: "期刊类型不能为空", trigger: "blur" }],
   journalName: [{  required: true, validator: validateJournalFields, message: "期刊英文名称不能为空", trigger: "blur" }],
   issn: [{  required: true, validator: validateJournalFields, message: "ISSN不能为空", trigger: "blur" }],
   eissn: [{  required: true, validator: validateJournalFields, message: "eISSN不能为空", trigger: "blur" }],
-  expertNameCn: [{  required: true, validator: validateJournalFields, message: "专家姓名（中文）不能为空", trigger: "blur" }],
-  expertNameEn: [{  required: true, validator: validateJournalFields, message: "专家姓名（英文）不能为空", trigger: "blur" }],
   positionEn: [{  required: true, validator: validateJournalFields, message: "职位（英文）不能为空", trigger: "blur" }],
   researchDirection: [{  required: true, validator: validateJournalFields, message: "研究方向不能为空", trigger: "blur" }],
   officialLink: [{  required: true, validator: validateJournalFields, message: "期刊官网编委会任职链接不能为空", trigger: "blur" }],
@@ -398,10 +426,21 @@ const rules = {
   societyPosition: [{  required: true,validator: validateSocietyFields, message: "学会职务不能为空", trigger: "blur" }],
 };
 
+watch(() => form.value.termTime, (newVal) => {
+  if (Array.isArray(newVal) && newVal.length === 2) {
+    form.value.termStartTime = newVal[0];
+    form.value.termEndTime = newVal[1];
+  } else {
+    form.value.termStartTime = '';
+    form.value.termEndTime = '';
+  }
+});
+
 const getList = async () => {
   loading.value = true;
   const res = await listSocialPositions(queryParams.value);
   socialPositionList.value = res.rows;
+  fillTermTime();
   total.value = res.total;
   loading.value = false;
 };
@@ -433,15 +472,18 @@ const handleSelectionChange = (selection: SocialPositionVO[]) => {
 };
 
 const handleAdd = () => {
-  reset();
-  disabled.value = false;
-  dialog.title = "新增社会任职项";
-  dialog.visible = true;
-  dialog.submitVisible = true;
+  // proxy.$tab.closePage(proxy.$route);
+  proxy.$router.push({
+    path: `/workflow/achievement/info/social/claim`,
+    query: {
+      type: 'add'
+    }
+  });
 };
 const handleView = async (row) => {
   reset();
   form.value=row;
+  fillTermTime();
   dialog.title = "查看社会任职项";
   dialog.visible = true;
   dialog.submitVisible = false;
@@ -452,12 +494,22 @@ const handleUpdate = async (row?:any) => {
   const _id = row?.id || ids.value[0];
   const res = await getSocialPositionDetail(_id);
   disabled.value = true;
-  form.value= res.data;
+  form.value= res.data
+  fillTermTime();
   dialog.title = "修改社会任职项";
   dialog.visible = true;
   dialog.submitVisible = true;
 };
-
+const handleClaim = (row?: any) => {
+  proxy.$tab.closePage(proxy.$route);
+  proxy.$router.push({
+    path: `/workflow/achievement/info/social/claim`,
+    query: {
+      id: row.id,
+      type: 'claim'
+    }
+  });
+};
 const submitForm = () => {
   formRef.value?.validate(async (valid: boolean) => {
     if (valid) {
@@ -477,7 +529,7 @@ const submitForm = () => {
 
 const handleDelete = async (row?: SocialPositionVO) => {
   const _ids = row?.id !== undefined ? [row.id] : Array.isArray(ids.value) ? ids.value : [];
-  await proxy?.$modal.confirm('是否确认删除测试单编号为"' + _ids + '"的数据项？').finally(() => (loading.value = false));
+  await proxy?.$modal.confirm('是否确认删除编号为"' + _ids + '"的数据项？').finally(() => (loading.value = false));
   await deleteSocialPositions(_ids);
   proxy?.$modal.msgSuccess('删除成功');
   await getList();
@@ -530,8 +582,8 @@ const handleTypeChange = (value) => {
       journalName: "",
       issn: "",
       eissn: "",
-      expertNameCn: "",
-      expertNameEn: "",
+      nameCn: "",
+      nameEn: "",
       positionEn: "",
       researchDirection: "",
       officialLink: "",
@@ -549,7 +601,28 @@ const handleTypeChange = (value) => {
     });
   }
 };
+const fillTermTime = () => {
+  if (form.value.termStartTime && form.value.termEndTime) {
+    form.value.termTime = [form.value.termStartTime, form.value.termEndTime];
+  } else {
+    form.value.termTime = [];
+  }
+};
 
+const userStore = useUserStore();
+
+const isAdmin = computed(() => {
+  return userStore.roles.includes('achunit') || userStore.roles.includes('superadmin')
+})
+
+const canEditOrDelete = (row) => {
+  if (row.claimState === ClaimStateEnum.ADMIN) {
+    return isAdmin.value
+  }
+  return row.claimState === ClaimStateEnum.DRAFT ||
+    row.claimState === ClaimStateEnum.BACK ||
+    row.claimState === ClaimStateEnum.CANCEL
+}
 onMounted(() => {
   getList();
 });

@@ -137,6 +137,14 @@
                 <el-col :span="12">
                   <el-form-item :label="'排序: ' + (index + 1)+'  起草人'">
                     <el-input v-model="author.name" placeholder="起草人" />
+<!--                    <el-select v-model="author.name" placeholder="请选择用户,如果不在本系统内请直接输入" clearable  filterable allow-create>-->
+<!--                      <el-option-->
+<!--                        v-for="user in userOptions"-->
+<!--                        :key="user.userId"-->
+<!--                        :label="user.nickName"-->
+<!--                        :value="user.userId">-->
+<!--                      </el-option>-->
+<!--                    </el-select>-->
                   </el-form-item>
                 </el-col>
                 <el-col :span="8">
@@ -151,28 +159,8 @@
                   </el-form-item>
                 </el-col>
                 &nbsp;&nbsp;&nbsp;&nbsp;
-                <el-button @click="removeAuthor(index)" type="danger" icon="el-icon-delete" />
-                <el-button @click="addAuthor" type="primary" icon="el-icon-plus"></el-button>
-<!--                <el-col :span="6">-->
-<!--                  <el-form-item label="校内外">-->
-<!--                    <el-select v-model="author.location" placeholder="请选择" clearable>-->
-<!--                      <el-option label="校内" value="校内" />-->
-<!--                      <el-option label="校外" value="校外" />-->
-<!--                    </el-select>-->
-<!--                  </el-form-item>-->
-<!--                </el-col>-->
-<!--                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-->
-<!--                <el-col :span="1">-->
-<!--                  <el-form-item label="">-->
-<!--                    <el-button @click="removeAuthor(index)" type="danger" icon="el-icon-delete" />-->
-<!--                  </el-form-item>-->
-<!--                </el-col>-->
-
-<!--                <el-col :span="1">-->
-<!--                  <el-form-item label="">-->
-<!--                    <el-button @click="addAuthor" type="primary" icon="el-icon-plus"></el-button>-->
-<!--                  </el-form-item>-->
-<!--                </el-col>-->
+                <el-button @click="removeAuthor(index)" type="danger" icon="Delete" />
+                <el-button @click="addAuthor" type="primary" icon="Plus"></el-button>
               </el-row>
             </div>
           </el-col>
@@ -234,10 +222,19 @@ import { ComponentInternalInstance, nextTick, ref } from 'vue';
 import { AxiosResponse } from 'axios';
 import { startWorkFlow } from '@/api/workflow/task';
 import { StandardVO } from '@/api/achievement/standard/types';
-import { getStandardDetail, addStandardData, updateStandardData } from '@/api/achievement/standard';
-import { getUserProfile } from '@/api/system/user';
+import {
+  getStandardDetail,
+  addStandardData,
+  updateStandardData,
+  checkStandardCodeUnique
+} from '@/api/achievement/standard';
+import api, { getUserProfile } from '@/api/system/user';
 import { getAchHistoryLastByAchId, getAchUser } from '@/api/achievement';
 import { AchievementTypeEnum, ClaimStateEnum, TableNameEnum, TableNameToAchievementType } from '@/api/achievement/type';
+import useUserStore from "@/store/modules/user";
+import {UserVO} from "@/api/system/user/types";
+const deptId: any = ref(useUserStore().deptId)?.value;
+const userOptions = ref<UserVO[]>([]);
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 const buttonLoading = ref(false);
@@ -251,8 +248,8 @@ const achUserForm = ref({
 const routeParams = ref<Record<string, any>>({});
 //提交流程数据
 const submitFormData = ref<StartProcessBo>({
-  businessKey: '',
-  tableName: '',
+  businessId: '',
+  flowCode: '',
   variables: {}
 });
 
@@ -323,11 +320,27 @@ const removeAuthor = (index) => {
 const draftsmanNames = computed(() => {
   return authorList.value.map(author => author.name).join('、');
 });
-
+const validateCodeUnique = async (rule: any, value: string, callback: any) => {
+  if (!value) return callback();
+  try {
+    const res = await checkStandardCodeUnique(value,standardForm.value.id); // 注意传入当前id避免误判
+    if (res.data) {
+      callback(new Error('该标准号已存在,请重新输入'));
+    } else {
+      callback();
+    }
+  } catch (error) {
+    console.error('校验失败:', error);
+    callback(new Error('校验失败，请稍后重试'));
+  }
+};
 const rules = ref({
   type: [{ required: true, message: '请输入类型', trigger: 'blur' }],
   name: [{ required: true, message: '请输入标准号', trigger: 'blur' }],
-  code: [{ required: true, message: '请输入标准名', trigger: 'blur' }],
+  code: [
+    { required: true, message: '请输入标准号', trigger: 'blur' },
+    { validator: validateCodeUnique, trigger: 'blur' }
+  ],
   publishDate: [
     { required: true, message: '请输入发布日期', trigger: 'blur' },
     { validator: validateDates, trigger: 'change' }
@@ -374,42 +387,47 @@ const reset = () => {
   standardForm.value = initFormData;
 };
 /* 认领按钮 */
-const submitForm = (status: string) => {
+const submitForm = async (status: string) => {
+  buttonLoading.value = true;
   try {
     standardForm.value.draftsman = draftsmanNames.value;
-    standardFormRef.value?.validate(async (valid: boolean) => {
-      if (valid) {
-        buttonLoading.value = true;
-        let res: AxiosResponse<StandardVO>;
-        standardForm.value.draftsmanJson = JSON.stringify(authorList.value);
-        if (standardForm.value.id) {
-          res = await updateStandardData(standardForm.value);
-        } else {
-          res = await addStandardData(standardForm.value);
-          standardForm.value.id = res.data.id;
-        }
-        if (status === 'draft') {
-          buttonLoading.value = false;
-          proxy?.$modal.msgSuccess('暂存成功');
-          await proxy.$tab.closePage(proxy.$route);
-          proxy.$router.go(-1);
-        } else {
-          await handleStartWorkFlow(standardForm.value);
-        }
-      }
-    });
+
+    await standardFormRef.value?.validate(); // 若验证失败会 throw
+    standardForm.value.draftsmanJson = JSON.stringify(authorList.value);
+
+    let res: AxiosResponse<StandardVO>;
+    if (standardForm.value.id) {
+      res = await updateStandardData(standardForm.value);
+    } else {
+      res = await addStandardData(standardForm.value);
+      standardForm.value.id = res.data.id;
+    }
+
+    if (status === 'draft') {
+      proxy?.$modal.msgSuccess('暂存成功');
+      await proxy.$tab.closePage(proxy.$route);
+      proxy.$router.go(-1);
+    } else {
+      await handleStartWorkFlow(standardForm.value);
+    }
+  } catch (error) {
+    proxy?.$modal.msgError('提交失败，请检查表单或接口');
+    console.error(error);
   } finally {
     buttonLoading.value = false;
   }
 };
 
+
+
 //发起流程
 const handleStartWorkFlow = async (data: StandardVO) => {
   try {
-    submitFormData.value.businessKey = data.id;
+    submitFormData.value.businessId = data.id;
     //流程变量
     taskVariables.value = {
-      entity: data
+      entity: data,
+      deptId: deptId
     };
     submitFormData.value.variables = taskVariables.value;
 
@@ -442,7 +460,7 @@ const getUserRoleKey = async () => {    //判断用户权限 发起单位认领 
     tableName = 'standard' + roleTableMap['achperson'];
   }
   // 设置表名
-  submitFormData.value.tableName = tableName;
+  submitFormData.value.flowCode = tableName;
 };
 
 //审批
@@ -479,9 +497,13 @@ const goBack = () => {
   proxy.$tab.closePage(proxy.$route);
   proxy.$router.go(-1);
 };
-
+const getUserSelect = async () => {
+  const res = await api.listUser();
+  userOptions.value = res.rows;
+};
 onMounted(() => {
   getUserRoleKey();
+  getUserSelect();
   nextTick(async () => {
     routeParams.value = proxy.$route.query;
     reset();

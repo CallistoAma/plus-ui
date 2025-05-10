@@ -22,8 +22,8 @@
                 <el-option v-for="(label, value) in positionMap" :key="value" :label="label" :value="value"></el-option>
               </el-select>
             </el-form-item>
-            <el-form-item label="人才计划" prop="talentProgram">
-              <el-input v-model="queryParams.talentProgram" placeholder="请输入人才计划" clearable @keyup.enter="handleQuery" />
+            <el-form-item label="岗位编码" prop="talentProgram">
+              <el-input v-model="queryParams.talentProgram" placeholder="请输入岗位编码" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item label="设岗学科" prop="discipline">
               <el-input v-model="queryParams.discipline" placeholder="请输入设岗学科" clearable @keyup.enter="handleQuery" />
@@ -65,8 +65,12 @@
         <el-table-column v-if="true" label="序号" align="center" prop="positionId" />
         <el-table-column label="所属学院" align="center" prop="unitName" />
         <el-table-column label="岗位类型" align="center" prop="jobCategory" />
-        <el-table-column label="岗位名称" align="center" prop="jobName" />
-        <el-table-column label="依托的人才计划" align="center" prop="talentProgram" />
+        <el-table-column label="岗位名称" align="center" width="180">
+          <template #default="scope">
+            <span>{{ formatJobNames(scope.row.jobName) }}</span>
+          </template>
+        </el-table-column>
+        <el-table-column label="岗位编码" align="center" prop="talentProgram" />
         <el-table-column label="设岗学科" align="center" prop="discipline" />
         <el-table-column label="职位类型" align="center" width="180">
           <template #default="scope">
@@ -102,35 +106,43 @@
         <el-form-item label="单位名称" prop="unitName">
           <el-input v-model="form.unitName" placeholder="请输入单位名称" />
         </el-form-item>
-        <el-form-item label="职位类别" prop="jobCategory">
-          <el-input v-model="form.jobCategory" placeholder="请输入职位类别" />
+        <el-form-item label="岗位类别" prop="jobCategory">
+          <el-input v-model="form.jobCategory" placeholder="请输入岗位类别" />
         </el-form-item>
-        <el-form-item label="职位名称" prop="jobName">
-          <el-input v-model="form.jobName" placeholder="请输入职位类别" />
-        </el-form-item>
-        <!--        <el-form-item label="部门id" prop="jobName">-->
-        <!--          <el-input v-model="form.jobCategory" placeholder="请输入职位类别" />-->
-        <!--        </el-form-item>-->
-        <el-form-item label="职位类型" prop="positionName">
-          <el-select v-model="queryParams.positionName" filterable clearable placeholder="请选择/输入数据源名称">
-            <el-option key="" label="全部" value="" />
+        <el-form-item label="岗位名称" prop="jobName">
+          <el-select v-model="selectedJobNames" filterable clearable multiple collapse-tags placeholder="请选择岗位名称">
             <el-option v-for="(label, value) in positionMap" :key="value" :label="label" :value="value"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="人才计划" prop="talentProgram">
-          <el-input v-model="form.talentProgram" placeholder="请输入人才计划" />
+        <el-form-item label="系" prop="positionName">
+          <el-input v-model="form.positionName" placeholder="请输入系（所、平台、流动站）" />
         </el-form-item>
-        <el-form-item label="设岗学科" prop="discipline">
-          <el-input v-model="form.discipline" placeholder="请输入设岗学科" />
+        <el-form-item label="岗位编码" prop="talentProgram">
+          <el-input v-model="form.talentProgram" placeholder="请输入岗位编码" />
+        </el-form-item>
+        <el-form-item label="研究方向" prop="discipline">
+          <el-input v-model="form.discipline" placeholder="请输入研究方向" type="textarea" :autosize="{ minRows: 1, maxRows: 5 }" />
+        </el-form-item>
+        <el-form-item label="学历要求" prop="educationalRequirements">
+          <el-input v-model="form.educationalRequirements" placeholder="学历要求" />
+        </el-form-item>
+        <el-form-item label="学位要求" prop="degreeRequirements">
+          <el-input v-model="form.degreeRequirements" placeholder="学位要求" />
+        </el-form-item>
+        <el-form-item label="应聘方式" prop="applyWay">
+          <el-input v-model="form.applyWay" placeholder="应聘方式" type="textarea" :autosize="{ minRows: 2, maxRows: 5 }" />
         </el-form-item>
         <el-form-item label="岗位要求" prop="jobRequirements">
-          <el-input v-model="form.jobRequirements" placeholder="岗位要求" />
+          <el-input v-model="form.jobRequirements" placeholder="岗位要求" type="textarea" :autosize="{ minRows: 2, maxRows: 5 }" />
         </el-form-item>
         <el-form-item label="联系人" prop="contactPerson">
           <el-input v-model="form.contactPerson" placeholder="请输入联系人" />
         </el-form-item>
-        <el-form-item label="联系电话" prop="contactInfo">
+        <el-form-item label="联系方式" prop="contactInfo">
           <el-input v-model="form.contactInfo" placeholder="请输入联系电话" />
+        </el-form-item>
+        <el-form-item label="备注" prop="other">
+          <el-input v-model="form.other" placeholder="备注" type="textarea" :autosize="{ minRows: 2, maxRows: 5 }" />
         </el-form-item>
       </el-form>
       <template #footer>
@@ -196,7 +208,8 @@ const initFormData: AppointmentForm = {
 // 定义本地数据源映射
 const positionMap = {
   1: '教授',
-  2: '副教授'
+  2: '副教授',
+  3: '助理教授'
 };
 const data = reactive<PageData<AppointmentForm, AppointmentQuery>>({
   form: { ...initFormData },
@@ -216,10 +229,7 @@ const data = reactive<PageData<AppointmentForm, AppointmentQuery>>({
     unitName: [{ required: true, message: '', trigger: 'blur' }],
     jobCategory: [{ required: true, message: '', trigger: 'blur' }],
     jobName: [{ required: true, message: '', trigger: 'blur' }],
-    discipline: [
-      { required: true, message: '', trigger: 'blur' },
-      { min: 0, max: 20, message: '', trigger: 'blur' }
-    ]
+    discipline: [{ required: true, message: '', trigger: 'blur' }]
   }
 });
 
@@ -251,7 +261,22 @@ const handleStatusChange = async (row: AppointmentVO) => {
   //   row.status = row.status === '0' ? '1' : '0';
   // }
 };
+// Vue 3 Composition API 写法
+const formatJobNames = (jobIds) => {
+  if (!jobIds) return '-'; // 处理空值
 
+  const ids = jobIds.split(',');
+  return ids.map((id) => positionMap[id] || `未知(${id})`).join('、');
+};
+// 临时存储多选值的数组，通过计算属性与 form.jobName 同步
+const selectedJobNames = computed({
+  get() {
+    return form.value.jobName ? form.value.jobName.split(',') : [];
+  },
+  set(val) {
+    form.value.jobName = val.join(','); // 提交时拼接为字符串
+  }
+});
 // 取消按钮
 const cancel = () => {
   reset();

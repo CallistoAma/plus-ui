@@ -5,7 +5,7 @@
       <div v-show="showSearch" class="search">
         <el-form ref="queryFormRef" :model="queryParams" :inline="true">
           <el-form-item label="用户" prop="userId">
-            <el-select v-model="queryParams.userId" placeholder="请选择用户" clearable @change="handleQuery">
+            <el-select v-model="queryParams.userId" placeholder="请选择用户" clearable @change="handleQuery" filterable>
               <el-option
                 v-for="user in userOptions"
                 :key="user.userId"
@@ -32,12 +32,7 @@
           </el-form-item>
           <el-form-item label="成果类型" prop="achType">
             <el-select v-model="queryParams.achType" placeholder="请选择成果类型" clearable @change="handleQuery">
-              <el-option label="论文" :value="0"></el-option>
-              <el-option label="标准" :value="1"></el-option>
-              <el-option label="专利" :value="2"></el-option>
-              <el-option label="获奖" :value="3"></el-option>
-              <el-option label="指南" :value="4"></el-option>
-              <el-option label="专著" :value="5"></el-option>
+              <el-option v-for="(label, value) in AchievementTypeChinese" :key="value" :label="label" :value="value"/>
             </el-select>
           </el-form-item>
           <el-form-item label="匹配来源" prop="dataSource">
@@ -75,7 +70,7 @@
         </el-table-column>
         <el-table-column label="成果类型" align="center" prop="achType">
           <template #default="scope">
-            {{ getAchTypeLabel(scope.row.achType) }}
+            <el-tag type="primary">{{ getAchievementTypeChineseByCode(scope.row.achType) || '未知类型' }}</el-tag>
           </template>
         </el-table-column>
         <el-table-column label="所属个人" align="center" prop="userIds" width="250">
@@ -131,13 +126,8 @@
           <el-input v-model="achUserForm.allAuthors" readonly type="textarea" :rows=5></el-input>
         </el-form-item>
         <el-form-item label="所属个人">
-          <el-select v-model="achUserForm.userIds" multiple clearable>
-            <el-option
-              v-for="user in userOptions"
-              :key="user.userId"
-              :label="user.nickName"
-              :value="user.userId">
-            </el-option>
+          <el-select v-model="achUserForm.userIds" filterable multiple clearable>
+            <el-option v-for="user in userOptions" :key="user.userId" :label="user.nickName" :value="user.userId"> </el-option>
           </el-select>
         </el-form-item>
         <el-form-item label="所属部门">
@@ -196,7 +186,7 @@
             <el-table-column label="涉及作者" align="center" prop="allAuthors" width="250"/>
             <el-table-column label="成果类型" align="center" prop="achType">
               <template #default="scope">
-                {{ getAchTypeLabel(scope.row.achType) }}
+                <el-tag type="primary">{{ getAchievementTypeChineseByCode(scope.row.achType) || '未知类型' }}</el-tag>
               </template>
             </el-table-column>
             <el-table-column label="所属个人" align="center" prop="username">
@@ -256,7 +246,7 @@
           <el-input v-model="tempMatchData.allAuthors" readonly type="textarea" :rows="5"></el-input>
         </el-form-item>
         <el-form-item label="所属个人">
-          <el-select v-model="tempMatchData.userIds" clearable multiple>
+          <el-select v-model="tempMatchData.userIds" filterable clearable multiple >
             <el-option
               v-for="user in userOptions"
               :key="user.userId"
@@ -297,6 +287,7 @@ import dayjs from 'dayjs';
 import {DeptVO} from "@/api/system/dept/types";
 import {UserVO} from "@/api/system/user/types";
 import {updateConfigByKey} from "@/api/system/config";
+import {AchievementTypeChinese, getAchievementTypeChineseByCode} from "@/api/achievement/type";
 
 const {proxy} = getCurrentInstance() as ComponentInternalInstance;
 
@@ -368,7 +359,7 @@ const achUserForm = ref({
 });
 // 成就类型标签映射
 const getAchTypeLabel = (achType: any) => {
-  const labels = ["论文", "标准", "专利", "获奖", "指南"];
+  const labels = ["论文", "标准", "专利", "获奖", "指南","专著"];
   return labels[achType] || "未知";
 };
 

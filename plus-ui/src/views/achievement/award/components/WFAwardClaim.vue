@@ -65,7 +65,7 @@
                :disabled="routeParams.type === 'view'" :rules="rules">
         <el-row>
           <!-- 获奖日期 -->
-          <el-col :span="12">
+          <el-col :span="6">
             <el-form-item label="颁奖日期" prop="awardDate">
               <el-date-picker v-model="awardForm.awardDate" placeholder="请输入颁奖日期" type="date"
                               value-format="YYYY-MM-DD"
@@ -75,22 +75,21 @@
       </span>
             </el-form-item>
           </el-col>
-
-          <!-- 奖项等级 -->
-<!--          <el-col :span="12">-->
-<!--            <el-form-item label="请输入奖项等级" prop="level">-->
-<!--              <el-input-->
-<!--                v-model="awardForm.level"-->
-<!--                placeholder="奖项等级"-->
-<!--                :style="{ color: isFieldChanged('LEVEL') ? 'red' : 'inherit' }"-->
-<!--              />-->
-<!--              <span v-if="isFieldChanged('LEVEL')" style="color: red; font-size: 14px;">-->
-<!--        修改前: {{ getOldValue('LEVEL') }}-->
-<!--      </span>-->
-<!--            </el-form-item>-->
-<!--          </el-col>-->
+          <el-col :span="6">
+            <el-form-item label="申请年度" prop="applyYear">
+              <el-date-picker
+                v-model="awardForm.applyYear"
+                placeholder="请选择申请年度"
+                type="year"
+                :style="{ color: isFieldChanged('YEAR') ? 'red' : 'inherit' }"
+              />
+              <span v-if="isFieldChanged('APPLY_YEAR')" style="color: red; font-size: 14px;">
+      修改前: {{ getOldValue('APPLY_YEAR') }}
+    </span>
+            </el-form-item>
+          </el-col>
           <el-col :span="12">
-            <el-form-item label="请输入奖项等级" prop="level">
+            <el-form-item label="奖项等级" prop="level">
               <el-select
                 v-model="awardForm.level"
                 placeholder="请选择或输入奖项等级"
@@ -117,14 +116,56 @@
         <el-row>
           <!-- 奖项类型 -->
           <el-col :span="12">
-            <el-form-item label="奖项类型" prop="type">
+          <el-form-item label="奖项类型" prop="type">
+            <el-select
+              v-model="awardForm.type"
+              placeholder="请选择奖项类型"
+              filterable
+              allow-create
+              :style="{ color: isFieldChanged('TYPE') ? 'red' : 'inherit' }"
+            >
+              <el-option v-for="item in typeOptions" :key="item.value" :label="item.label" :value="item.value" />
+            </el-select>
+            <span v-if="isFieldChanged('TYPE')" style="color: red; font-size: 14px;">
+      修改前: {{ getOldValue('TYPE') }}
+    </span>
+          </el-form-item>
+        </el-col>
+          <el-col :span="12">
+            <el-form-item label="奖项类别" prop="category">
+                <el-select
+                  v-model="awardForm.category"
+                  placeholder="请选择奖项类别"
+                  filterable
+                  allow-create
+                  :style="{ color: isFieldChanged('CATEGORY') ? 'red' : 'inherit' }"
+                >
+                  <el-option v-for="item in categoryOptions" :key="item.value" :label="item.label" :value="item.value" />
+                </el-select>
+              <span v-if="isFieldChanged('CATEGORY')" style="color: red; font-size: 14px;">
+    修改前: {{ getOldValue('CATEGORY') }}
+  </span>
+            </el-form-item>
+          </el-col>
+
+
+        </el-row>
+
+        <el-row>
+
+          <!-- 所有完成人 -->
+          <el-col :span="12">
+            <el-form-item label="所有完成人" prop="primaryContributors">
               <el-input
-                v-model="awardForm.type"
-                placeholder="请输入奖项类型"
-                :style="{ color: isFieldChanged('TYPE') ? 'red' : 'inherit' }"
+                v-model="awardForm.primaryContributors"
+                placeholder="请输入所有完成人"
+                type="textarea"
+                :rows="2"
+                :disabled="routeParams.type !== 'add'"
+                :style="{ color: isFieldChanged('PRIMARY_CONTRIBUTORS') ? 'red' : 'inherit' }"
               />
-              <span v-if="isFieldChanged('TYPE')" style="color: red; font-size: 14px;">
-        修改前: {{ getOldValue('TYPE') }}
+              <span v-if="isFieldChanged('PRIMARY_CONTRIBUTORS')" style="color: red; font-size: 14px;">
+        修改前: {{ getOldValue('PRIMARY_CONTRIBUTORS') }}
       </span>
             </el-form-item>
           </el-col>
@@ -142,42 +183,8 @@
       </span>
             </el-form-item>
           </el-col>
-        </el-row>
 
-        <el-row>
 
-          <!-- 所有完成人 -->
-          <el-col :span="12">
-            <el-form-item label="所有完成人" prop="primaryContributors">
-              <el-input
-                v-model="awardForm.primaryContributors"
-                placeholder="请输入所有完成人"
-                type="textarea"
-                :rows="3"
-                :disabled="routeParams.type !== 'add'"
-                :style="{ color: isFieldChanged('PRIMARY_CONTRIBUTORS') ? 'red' : 'inherit' }"
-              />
-              <span v-if="isFieldChanged('PRIMARY_CONTRIBUTORS')" style="color: red; font-size: 14px;">
-        修改前: {{ getOldValue('PRIMARY_CONTRIBUTORS') }}
-      </span>
-            </el-form-item>
-          </el-col>
-
-          <!-- 项目名称 -->
-          <el-col :span="12">
-            <el-form-item label="项目名称" prop="projectName">
-              <el-input
-                v-model="awardForm.projectName"
-                placeholder="请输入项目名称"
-                type="textarea"
-                :rows="2"
-                :style="{ color: isFieldChanged('PROJECT_NAME') ? 'red' : 'inherit' }"
-              />
-              <span v-if="isFieldChanged('PROJECT_NAME')" style="color: red; font-size: 14px;">
-        修改前: {{ getOldValue('PROJECT_NAME') }}
-      </span>
-            </el-form-item>
-          </el-col>
         </el-row>
 
         <el-row v-if="routeParams.type !== 'add'">
@@ -189,36 +196,14 @@
                     <el-input v-model="author.name" placeholder="主要完成人" />
                   </el-form-item>
                 </el-col>
-
-<!--                <el-col :span="12">-->
-<!--                  <el-form-item label="身份">-->
-<!--                    <el-select v-model="author.identity" placeholder="选择身份" clearable multiple>-->
-<!--                      <el-option label="教师" value="教师" />-->
-<!--                      <el-option label="本科生" value="本科生" />-->
-<!--                      <el-option label="硕士" value="硕士" />-->
-<!--                      <el-option label="博士" value="博士" />-->
-<!--                      <el-option label="博士后" value="博士后" />-->
-<!--                    </el-select>-->
-<!--                  </el-form-item>-->
-<!--                </el-col>-->
-
-<!--                <el-col :span="6">-->
-<!--                  <el-form-item label="校内外">-->
-<!--                    <el-select v-model="author.location" placeholder="请选择" clearable>-->
-<!--                      <el-option label="校内" value="校内" />-->
-<!--                      <el-option label="校外" value="校外" />-->
-<!--                    </el-select>-->
-<!--                  </el-form-item>-->
-<!--                </el-col>-->
-                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                 <el-col :span="1">
                   <el-form-item >
-                    <el-button @click="removeAuthor(index)" type="danger" icon="el-icon-delete" />
+                    <el-button @click="removeAuthor(index)" type="danger" icon="Delete" />
                   </el-form-item>
                 </el-col>
                 <el-col :span="1">
                   <el-form-item >
-                    <el-button @click="addAuthor" type="primary" icon="el-icon-plus"></el-button>
+                    <el-button @click="addAuthor" type="primary" icon="Plus"></el-button>
                   </el-form-item>
                 </el-col>
               </el-row>
@@ -227,6 +212,19 @@
         </el-row>
 
         <el-row>
+          <!-- 项目名称 -->
+          <el-col :span="12">
+            <el-form-item label="项目名称" prop="projectName">
+              <el-input
+                v-model="awardForm.projectName"
+                placeholder="请输入项目名称"
+                :style="{ color: isFieldChanged('PROJECT_NAME') ? 'red' : 'inherit' }"
+              />
+              <span v-if="isFieldChanged('PROJECT_NAME')" style="color: red; font-size: 14px;">
+        修改前: {{ getOldValue('PROJECT_NAME') }}
+      </span>
+            </el-form-item>
+          </el-col>
           <!-- 颁奖机构 -->
           <el-col :span="12">
             <el-form-item label="颁奖机构" prop="organization">
@@ -240,7 +238,9 @@
       </span>
             </el-form-item>
           </el-col>
+        </el-row>
 
+        <el-row>
           <!-- 完成单位 -->
           <el-col :span="12">
             <el-form-item label="完成单位" prop="completionUnit">
@@ -254,9 +254,6 @@
       </span>
             </el-form-item>
           </el-col>
-        </el-row>
-
-        <el-row>
           <!-- 推荐单位 -->
           <el-col :span="12">
             <el-form-item label="推荐单位" prop="recommendOrganization">
@@ -271,24 +268,6 @@
             </el-form-item>
           </el-col>
 
-          <!-- 奖项类别 -->
-          <el-col :span="12">
-            <el-form-item label="奖项类别" prop="category">
-              <el-select
-                v-model="awardForm.category"
-                placeholder="请选择奖项类别"
-                :style="{ color: isFieldChanged('CATEGORY') ? 'red' : 'inherit' }"
-              >
-                <el-option label="国家级" value="国家级"></el-option>
-                <el-option label="省部级" value="省部级"></el-option>
-                <el-option label="地市级" value="地市级"></el-option>
-                <el-option label="社会力量" value="社会力量"></el-option>
-              </el-select>
-              <span v-if="isFieldChanged('CATEGORY')" style="color: red; font-size: 14px;">
-        修改前: {{ getOldValue('CATEGORY') }}
-      </span>
-            </el-form-item>
-          </el-col>
         </el-row>
 
         <el-row :gutter="20">
@@ -321,6 +300,7 @@ import { getAwardDetail, updateAwardData, addAwardData } from '@/api/achievement
 import { AxiosResponse } from 'axios';
 import { getAchHistoryLastByAchId, getAchUser } from '@/api/achievement';
 import { AchievementTypeEnum, ClaimStateEnum, TableNameEnum } from '@/api/achievement/type';
+import useUserStore from "@/store/modules/user";
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 const buttonLoading = ref(false);
@@ -331,8 +311,8 @@ const awardFormRef = ref<ElFormInstance>();
 const routeParams = ref<Record<string, any>>({});
 //提交流程数据
 const submitFormData = ref<StartProcessBo>({
-  businessKey: '',
-  tableName: '',
+  businessId: '',
+  flowCode: '',
   variables: {}
 });
 const achUserForm = ref({
@@ -359,6 +339,7 @@ const initFormData: AwardVO = {
   recommendOrganization: '',
   category: '',
   primaryContributorsJson: '',
+  applyYear: '', // 申请年度
 };
 const changedData = ref<Record<string, string>>({}); // 保存修改的字段及前后值
 
@@ -422,7 +403,7 @@ const rules = ref({
   level: [{ required: true, message: '请输入奖项等级', trigger: 'blur' }],
   type: [{ required: true, message: '请输入奖项类型', trigger: 'blur' }],
   awardDate: [{ required: true, message: '请选择颁奖日期', trigger: 'blur' }],
-  primaryContributors: [{ required: true, message: '请输入所有完成人,用"、"分隔', trigger: 'blur' },
+  primaryContributors: [{ required: true, message: '请输入所有完成人，用中文"、"分隔', trigger: 'blur' },
     {
       validator: validatePunctuation, // 使用自定义校验函数
       trigger: 'blur',
@@ -433,13 +414,31 @@ const rules = ref({
   recommendOrganization: [{ required: true, message: '请输入推荐单位', trigger: 'blur' }],
   category: [{ required: true, message: '请选择奖项类别', trigger: 'blur' }],
   projectCode: [{ required: true, message: '请输入项目编号', trigger: 'blur' }],
+  applyYear: [{ required: true, message: '请选择申请年度', trigger: 'blur' }],
+
 });
-// 默认奖项选项
 const awardOptions = reactive([
-  { label: "科学技术重大贡献奖", value: "科学技术重大贡献奖" },
-  { label: "自然科学奖", value: "自然科学奖" },
-  { label: "技术发明奖", value: "技术发明奖" },
-  { label: "科学技术进步奖", value: "科学技术进步奖" },
+  { label: "特等奖", value: "特等奖" },
+  { label: "一等奖", value: "一等奖" },
+  { label: "二等奖", value: "二等奖" },
+  { label: "三等奖", value: "三等奖" },
+  { label: "不设等级", value: "不设等级" },
+  { label: "金奖", value: "金奖" },
+  { label: "银奖", value: "银奖" },
+  { label: "优秀奖", value: "优秀奖" },
+  { label: "外观设计奖", value: "外观设计奖" },
+]);
+const typeOptions = [
+  { label: "政府类奖", value: "政府类奖" },
+  { label: "社会力量奖", value: "社会力量奖" },
+  { label: "其他", value: "其他" }
+];
+
+const categoryOptions = reactive([
+  { label: "国家级", value: "国家级" },
+  { label: "省部级", value: "省部级" },
+  { label: "地市级", value: "地市级" },
+  { label: "专利奖", value: "专利奖" }
 ]);
 // 动态添加自定义选项
 const handleLevelChange = (value) => {
@@ -481,44 +480,53 @@ const reset = () => {
   awardForm.value = initFormData;
 };
 /* 认领按钮 */
-const submitForm = (status: string) => {
+const submitForm = async (status: string) => {
+  if (routeParams.value.type !== 'add') {
+    awardForm.value.primaryContributors = primaryContributors.value;
+  }
+
+  const valid = await new Promise<boolean>((resolve) => {
+    awardFormRef.value?.validate((valid: boolean) => resolve(valid));
+  });
+  if (!valid) return;
+
+  buttonLoading.value = true;
   try {
-    if(routeParams.value.type !== 'add') {
-      awardForm.value.primaryContributors = primaryContributors.value;
+    awardForm.value.primaryContributorsJson = JSON.stringify(authorList.value);
+    let res: AxiosResponse<AwardVO>;
+
+    if (awardForm.value.id) {
+      await updateAwardData(awardForm.value);
+    } else {
+      res = await addAwardData(awardForm.value);
+      awardForm.value.id = res.data.id;
     }
-    awardFormRef.value?.validate(async (valid: boolean) => {
-      if (valid) {
-        buttonLoading.value = true;
-        let res: AxiosResponse<AwardVO>;
-        awardForm.value.primaryContributorsJson = JSON.stringify(authorList.value);
-        if (awardForm.value.id) {
-          await updateAwardData(awardForm.value);
-        } else {
-          res = await addAwardData(awardForm.value);
-          awardForm.value.id = res.data.id;
-        }
-        if (status === 'draft') {
-          buttonLoading.value = false;
-          proxy?.$modal.msgSuccess('暂存成功');
-          proxy.$tab.closePage(proxy.$route);
-          proxy.$router.go(-1);
-        } else {
-          await handleStartWorkFlow(awardForm.value);
-        }
-      }
-    });
+
+    if (status === 'draft') {
+      proxy?.$modal.msgSuccess('暂存成功');
+      proxy.$tab.closePage(proxy.$route);
+      proxy.$router.go(-1);
+    } else {
+      await handleStartWorkFlow(awardForm.value);
+    }
+  } catch (err) {
+    proxy?.$modal.msgError('提交失败，请检查数据或网络');
+    console.error(err);
   } finally {
     buttonLoading.value = false;
   }
 };
 
+const deptId: any = ref(useUserStore().deptId)?.value;
+
 //发起流程
 const handleStartWorkFlow = async (data: AwardVO) => {
   try {
-    submitFormData.value.businessKey = data.id;
+    submitFormData.value.businessId = data.id;
     //流程变量
     taskVariables.value = {
-      entity: data
+      entity: data,
+      deptId: deptId
     };
     submitFormData.value.variables = taskVariables.value;
 
@@ -551,7 +559,7 @@ const getUserRoleKey = async () => {    //判断用户权限 发起单位认领 
     tableName = 'award' + roleTableMap['achperson'];
   }
   // 设置表名
-  submitFormData.value.tableName = tableName;
+  submitFormData.value.flowCode = tableName;
 };
 
 //审批

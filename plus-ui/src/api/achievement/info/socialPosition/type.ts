@@ -24,11 +24,12 @@ export interface SocialPositionVO {
   journalName?: string;
   issn?: string;
   eissn?: string;
-  expertNameCn?: string;
-  expertNameEn?: string;
   positionEn?: string;
   researchDirection?: string;
   officialLink?: string;
-  termTime?: string;
+  termTime?: string[];
+  termStartTime: null,
+  termEndTime: null,
+  claimState?: number;
   remarks?: string;
 }

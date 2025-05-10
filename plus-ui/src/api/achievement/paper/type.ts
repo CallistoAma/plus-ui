@@ -41,6 +41,8 @@ export interface PaperOriginDataVO { //论文原始数据
   remarks: string;
   file: string|number;
   authorsJson: string, // 作者列表
+
+  isEnterpriseCooperation:boolean;//是否企业合作
 }
 
 export interface PaperHandleDataVO { //处理的论文数据
@@ -54,6 +56,7 @@ export interface PaperHandleDataVO { //处理的论文数据
   jcrCategory: string;
   impactFactor: string;
   documentType: string;
+  file: string|number;
   isGraduatePublished: boolean;
   isFirstUnitXmu: boolean;
   isFirstUnitXmuMedical: boolean;
@@ -78,6 +81,8 @@ export interface PaperHandleDataVO { //处理的论文数据
   remarks: string;
   authorsJson: string;
   authorList:[];
+  isEnterpriseCooperation:boolean;//是否企业合作
+
 }
 
 

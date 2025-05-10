@@ -22,9 +22,9 @@
                 <el-option v-for="(label, value) in positionMap" :key="value" :label="label" :value="value"></el-option>
               </el-select>
             </el-form-item>
-              <el-form-item label="设岗学科" prop="discipline">
-                  <el-input v-model="queryParams.discipline" placeholder="请输入设岗学科" clearable @keyup.enter="handleQuery" />
-              </el-form-item>
+            <el-form-item label="设岗学科" prop="discipline">
+              <el-input v-model="queryParams.discipline" placeholder="请输入设岗学科" clearable @keyup.enter="handleQuery" />
+            </el-form-item>
             <el-form-item>
               <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
               <el-button icon="Refresh" @click="resetQuery">重置</el-button>
@@ -35,13 +35,16 @@
     </transition>
 
     <el-card shadow="hover">
-
       <el-table v-loading="loading" :data="appointmentList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
         <el-table-column v-if="true" label="序号" align="center" prop="positionId" />
         <el-table-column label="所属学院" align="center" prop="unitName" />
         <el-table-column label="岗位类型" align="center" prop="jobCategory" />
-        <el-table-column label="岗位名称" align="center" prop="jobName" />
+        <el-table-column label="岗位名称" align="center" width="180">
+          <template #default="scope">
+            <span>{{ formatJobNames(scope.row.jobName) }}</span>
+          </template>
+        </el-table-column>
         <el-table-column label="依托的人才计划" align="center" prop="talentProgram" />
         <el-table-column label="设岗学科" align="center" prop="discipline" />
         <el-table-column label="职位类型" align="center" width="180">
@@ -52,7 +55,7 @@
 
         <el-table-column width="150" label="操作" align="center" fixed="right" class-name="small-padding fixed-width">
           <template #default="scope">
-          <el-button type="primary"  @click="handleSyncAppointment(scope.row)">去申请</el-button>
+            <el-button type="primary" @click="handleSyncAppointment(scope.row)">去申请</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -71,9 +74,9 @@
         <el-form-item label="职位名称" prop="jobName">
           <el-input v-model="form.jobName" placeholder="请输入职位类别" />
         </el-form-item>
-<!--        <el-form-item label="部门id" prop="jobName">-->
-<!--          <el-input v-model="form.jobCategory" placeholder="请输入职位类别" />-->
-<!--        </el-form-item>-->
+        <!--        <el-form-item label="部门id" prop="jobName">-->
+        <!--          <el-input v-model="form.jobCategory" placeholder="请输入职位类别" />-->
+        <!--        </el-form-item>-->
         <el-form-item label="职位类型" prop="positionName">
           <el-select v-model="queryParams.positionName" filterable clearable placeholder="请选择/输入数据源名称">
             <el-option key="" label="全部" value="" />
@@ -108,18 +111,18 @@
 
 <script setup name="Tenant" lang="ts">
 import {
-    listAppointment,
-    getAppointment,
-    delAppointment,
-    addAppointment,
-    updateAppointment,
-    changeAppointmentStatus,
-    syncAppointmentPackage,
+  listAppointment,
+  getAppointment,
+  delAppointment,
+  addAppointment,
+  updateAppointment,
+  changeAppointmentStatus,
+  syncAppointmentPackage
 } from '@/api/system/appointment';
 import { selectTenantPackage } from '@/api/system/tenantPackage';
 import { AppointmentForm, AppointmentQuery, AppointmentVO } from '@/api/system/appointment/types';
 import { TenantPkgVO } from '@/api/system/tenantPackage/types';
-import router from "@/router";
+import router from '@/router';
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 
@@ -142,24 +145,25 @@ const dialog = reactive<DialogOption>({
 });
 
 const initFormData: AppointmentForm = {
-    positionId: undefined,
-    unitName : undefined,
-    jobCategory : undefined,
-    jobName: undefined,
-    deptId: undefined,
-    positionName: undefined,
-    talentProgram: undefined,
-    discipline: undefined,
-    contactPerson: undefined,
-    contactInfo: undefined,
-    creationTime: undefined,
-    deadline: undefined,
-    jobRequirements: undefined,
+  positionId: undefined,
+  unitName: undefined,
+  jobCategory: undefined,
+  jobName: undefined,
+  deptId: undefined,
+  positionName: undefined,
+  talentProgram: undefined,
+  discipline: undefined,
+  contactPerson: undefined,
+  contactInfo: undefined,
+  creationTime: undefined,
+  deadline: undefined,
+  jobRequirements: undefined
 };
 // 定义本地数据源映射
 const positionMap = {
   1: '教授',
-  2: '副教授'
+  2: '副教授',
+  3: '助理教授'
 };
 const data = reactive<PageData<AppointmentForm, AppointmentQuery>>({
   form: { ...initFormData },
@@ -172,21 +176,26 @@ const data = reactive<PageData<AppointmentForm, AppointmentQuery>>({
     jobName: undefined,
     discipline: undefined,
     positionName: undefined,
-    talentProgram: undefined,
+    talentProgram: undefined
   },
   rules: {
     appointmentId: [{ required: false, true: '租户编号不能为空', trigger: 'blur' }],
     unitName: [{ required: true, message: '联系人不能为空', trigger: 'blur' }],
     jobCategory: [{ required: true, message: '联系电话不能为空', trigger: 'blur' }],
     jobName: [{ required: true, message: '企业名称不能为空', trigger: 'blur' }],
-    discipline:[
+    discipline: [
       { required: true, message: '用户名不能为空', trigger: 'blur' },
       { min: 2, max: 20, message: '用户名称长度必须介于 2 和 20 之间', trigger: 'blur' }
-    ],
-
+    ]
   }
 });
+// Vue 3 Composition API 写法
+const formatJobNames = (jobIds) => {
+  if (!jobIds) return '-'; // 处理空值
 
+  const ids = jobIds.split(',');
+  return ids.map((id) => positionMap[id] || `未知(${id})`).join('、');
+};
 const { queryParams, form, rules } = toRefs(data);
 
 /** 查询所有租户套餐 */
@@ -302,7 +311,7 @@ const handleSyncTenantPackage = async (row: AppointmentVO) => {
   try {
     await proxy?.$modal.confirm('是否确认同步租户套餐租户编号为"' + row.positionId + '"的数据项？');
     loading.value = true;
-   // await syncTenantPackage(row.positionIdId, row.packageId);
+    // await syncTenantPackage(row.positionIdId, row.packageId);
     await getList();
     proxy?.$modal.msgSuccess('同步成功');
   } catch {

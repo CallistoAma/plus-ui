@@ -56,9 +56,9 @@
           <el-col :span="1.5">
             <el-button type="primary" plain icon="Plus" @click="handleAdd()">新增</el-button>
           </el-col>
-          <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()">修改</el-button>
-          </el-col>
+<!--          <el-col :span="1.5">-->
+<!--            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()">修改</el-button>-->
+<!--          </el-col>-->
           <el-col :span="1.5">
             <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">删除</el-button>
           </el-col>
@@ -107,18 +107,16 @@
                        type="primary" icon="Pointer" @click="handleClaim(scope.row)" link
                        size="small">认领
             </el-button>
-            <el-button v-if="scope.row.claimState===ClaimStateEnum.DRAFT ||
-            scope.row.claimState===ClaimStateEnum.BACK || scope.row.claimState===ClaimStateEnum.CANCEL
-            || scope.row.claimState===ClaimStateEnum.ADMIN"
+            <el-button v-if="canEditOrDelete(scope.row)"
                        type="primary" icon="Edit" @click="handleUpdate(scope.row)" link
                        size="small">修改
             </el-button>
-            <el-button v-if="scope.row.claimState===ClaimStateEnum.DRAFT ||
-            scope.row.claimState===ClaimStateEnum.BACK || scope.row.claimState===ClaimStateEnum.CANCEL
-            || scope.row.claimState===ClaimStateEnum.ADMIN"
+            <el-button v-if="canEditOrDelete(scope.row)"
                        type="danger" icon="Delete" @click="handleDelete(scope.row)" link
                        size="small">删除
             </el-button>
+            <el-button v-if="scope.row.claimState===ClaimStateEnum.FINISH"
+              icon="Histogram" size="small" link type="primary" @click="handleShowBusiness(scope.row)">关联项目</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -201,26 +199,6 @@
                 &nbsp;&nbsp;&nbsp;&nbsp;
                 <el-button @click="removeAuthor(index)" type="danger" icon="el-icon-delete" />
                 <el-button @click="addAuthor" type="primary" icon="el-icon-plus"></el-button>
-<!--                <el-col :span="6">-->
-<!--                  <el-form-item label="校内外">-->
-<!--                    <el-select v-model="author.location" placeholder="请选择" clearable>-->
-<!--                      <el-option label="校内" value="校内" />-->
-<!--                      <el-option label="校外" value="校外" />-->
-<!--                    </el-select>-->
-<!--                  </el-form-item>-->
-<!--                </el-col>-->
-
-<!--                <el-col :span="2">-->
-<!--                  <el-form-item label="">-->
-<!--                    <el-button @click="removeAuthor(index)" type="danger" icon="el-icon-delete" />-->
-<!--                  </el-form-item>-->
-<!--                </el-col>-->
-
-<!--                <el-col :span="2">-->
-<!--                  <el-form-item label="">-->
-<!--                    <el-button @click="addAuthor" type="primary" icon="el-icon-plus"></el-button>-->
-<!--                  </el-form-item>-->
-<!--                </el-col>-->
               </el-row>
             </div>
           </el-col>
@@ -303,6 +281,14 @@
         </div>
       </template>
     </el-dialog>
+
+    <el-dialog v-model="showBusinessDialog" title="成果关联项目详情" width="800px">
+      <AchBusinessList
+        v-if="showBusinessDialog"
+        :ach-type="AchievementTypeEnum.STANDARD"
+        :original-id=" selectedAch.id"
+      />
+    </el-dialog>
   </div>
 </template>
 
@@ -311,15 +297,17 @@ import { StandardVO, StandardQuery } from '@/api/achievement/standard/types';
 import {
   listStandard,
   updateStandardData,
-  delStandardData
+  delStandardData, checkStandardCodeUnique
 } from '@/api/achievement/standard';
 import { globalHeaders } from '@/utils/request';
 import { ref } from 'vue';
-import { ClaimStateEnum, ClaimStateConfig } from '@/api/achievement/type';
-import { ElCol, ElDatePicker, ElFormItem, ElRow } from 'element-plus'; // 导入枚举
-
+import { ClaimStateEnum, ClaimStateConfig, AchievementTypeEnum } from '@/api/achievement/type';
+import {ElCol, ElDatePicker, ElFormItem, ElInput, ElRow} from 'element-plus';
+import { getAchBusiness } from '@/api/pro_ach'; // 导入枚举
+import AchBusinessList from '@/views/achievement/ach_project/AchBusinessList.vue';
 const router = useRouter();
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
+const userOptions = ref<UserVO[]>([]);
 
 const loading = ref(true);
 const showSearch = ref(true);
@@ -390,7 +378,8 @@ const authorList = ref([
     index: 1,
     name: '',
     identity: '',
-    location: ''
+    location: undefined,
+    id:undefined
   }
 ]);
 // 添加新的作者行
@@ -399,7 +388,8 @@ const addAuthor = () => {
     index: authorList.value.length + 1,
     name: '',
     identity: '',
-    location: ''
+    location: undefined,
+    id:undefined
   });
 };
 
@@ -419,11 +409,28 @@ const removeAuthor = (index) => {
 const draftsmanNames = computed(() => {
   return authorList.value.map(author => author.name).join('、');
 });
+const validateCodeUnique = async (rule: any, value: string, callback: any) => {
+  if (!value) return callback();
+  try {
+    const res = await checkStandardCodeUnique(value,standardForm.value.id); // 注意传入当前id避免误判
+    if (res.data) {
+      callback(new Error('该标准号已存在,请重新输入'));
+    } else {
+      callback();
+    }
+  } catch (error) {
+    console.error('校验失败:', error);
+    callback(new Error('校验失败，请稍后重试'));
+  }
+};
 
 const rules = ref({
   type: [{ required: true, message: '请输入类型', trigger: 'blur' }],
   name: [{ required: true, message: '请输入标准号', trigger: 'blur' }],
-  code: [{ required: true, message: '请输入标准名', trigger: 'blur' }],
+  code: [
+    { required: true, message: '请输入标准号', trigger: 'blur' },
+    { validator: validateCodeUnique, trigger: 'blur' }
+  ],
   publishDate: [{ required: true, message: '请输入发布日期', trigger: 'blur' }],
   implementationDate: [{ required: true, message: '请输入实施日期', trigger: 'blur' }],
   organization: [{ required: true, message: '请输入起草单位', trigger: 'blur' }],
@@ -454,9 +461,9 @@ const handleStandardSelectionChange = (selection: StandardVO[]) => {
 };
 const getList = async () => {
   loading.value = true;
-  // const res = await listStandard(queryParams.value);
-  standardList.value = null;
-  // total.value = res.data.total;
+  const res = await listStandard(queryParams.value);
+  standardList.value = res.data.records;
+  total.value = res.data.total;
   loading.value = false;
 };
 
@@ -481,7 +488,8 @@ const handleUpdate = (row?: StandardVO) => {
         index: 1,
         name: '',
         identity: '',
-        location: ''
+        location: undefined,
+        id:undefined
       }
     ];
   }
@@ -508,6 +516,23 @@ const handleDelete = async (row?: StandardVO) => {
   proxy?.$modal.msgSuccess('删除成功');
   await getList();
 };
+
+const showBusinessDialog = ref(false);
+const selectedAch = reactive<{ id: string }>({ id: '' });
+
+import { nextTick } from 'vue';
+import {UserVO} from "@/api/system/user/types";
+import api from "@/api/system/user";
+import useUserStore from "@/store/modules/user";
+
+const handleShowBusiness = async (row: any) => {
+  selectedAch.id = row.id;
+
+  await nextTick(); // 等 selectedAch 更新完
+  showBusinessDialog.value = true;     // 再打开 dialog
+
+};
+
 
 const submitForm = () => {
   standardForm.value.draftsman = draftsmanNames.value;
@@ -591,7 +616,27 @@ const handleView = (row?: StandardVO) => {
     }
   });
 };
+
+const userStore = useUserStore();
+
+const isAdmin = computed(() => {
+  return userStore.roles.includes('achunit') || userStore.roles.includes('superadmin')
+})
+
+const canEditOrDelete = (row) => {
+  if (row.claimState === ClaimStateEnum.ADMIN) {
+    return isAdmin.value
+  }
+  return row.claimState === ClaimStateEnum.DRAFT ||
+    row.claimState === ClaimStateEnum.BACK ||
+    row.claimState === ClaimStateEnum.CANCEL
+}
+const getUserSelect = async () => {
+  const res = await api.listUser();
+  userOptions.value = res.rows;
+};
 onMounted(() => {
+  // getUserSelect();
   getList();
 });
 </script>

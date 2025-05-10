@@ -9,12 +9,6 @@
               <el-input v-model="queryParams.bookName" placeholder="请输入著作名称" clearable
                         @keyup.enter="handleQuery" />
             </el-form-item>
-            <!--            <el-form-item label="作者"  prop="author">-->
-            <!--              <el-input v-model="queryParams.author" placeholder="请输入作者" clearable @keyup.enter="handleQuery" />-->
-            <!--            </el-form-item>-->
-            <!--            <el-form-item label="出版社"  prop="publisher">-->
-            <!--              <el-input v-model="queryParams.publisher" placeholder="请输入出版社" clearable @keyup.enter="handleQuery" />-->
-            <!--            </el-form-item>-->
             <el-form-item label="认领状态" prop="claimState">
               <el-select v-model="queryParams.claimState" placeholder="请选择认领状态" clearable @change="handleQuery">
                 <el-option
@@ -43,9 +37,9 @@
           <el-col :span="1.5">
             <el-button type="primary" plain icon="Plus" @click="handleAdd()">新增</el-button>
           </el-col>
-          <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()">修改</el-button>
-          </el-col>
+<!--          <el-col :span="1.5">-->
+<!--            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()">修改</el-button>-->
+<!--          </el-col>-->
           <el-col :span="1.5">
             <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">删除</el-button>
           </el-col>
@@ -69,9 +63,9 @@
       </template>
       <el-table v-loading="loading" :data="bookList" @selection-change="handleBookSelectionChange">
         <el-table-column type="selection" width="55" align="center" fixed />
-        <el-table-column label="著作名称" align="center" prop="bookName" width="150" />
+        <el-table-column label="著作名称" align="center" prop="bookName" width="350" />
         <el-table-column label="作者" align="center" width="150" prop="author" />
-        <el-table-column label="作者署名单位" align="center" prop="authorAffiliation" />
+<!--        <el-table-column label="作者署名单位" align="center" prop="authorAffiliation" />-->
         <el-table-column label="书号" align="center" prop="isbn" />
         <el-table-column label="出版社" align="center" prop="publisher" />
         <el-table-column label="出版日期" align="center" prop="publishDate" />
@@ -85,15 +79,22 @@
         <el-table-column label="操作" align="center" class-name="small-padding fixed-width" fixed="right">
           <template #default="scope">
             <el-button type="primary" icon="View" @click="handleView(scope.row)" link size="small">查看</el-button>
-            <el-button v-if="scope.row.claimState===0 || scope.row.claimState===4 || scope.row.claimState===5"
-                       type="primary" icon="Pointer" @click="handleClaim(scope.row)" link size="small">认领
+            <el-button v-if="scope.row.claimState===ClaimStateEnum.DRAFT ||
+            scope.row.claimState===ClaimStateEnum.BACK || scope.row.claimState===ClaimStateEnum.CANCEL"
+                       type="primary" icon="Pointer" @click="handleClaim(scope.row)" link
+                       size="small">认领
             </el-button>
-            <el-button v-if="scope.row.claimState===0 || scope.row.claimState===4 || scope.row.claimState===5"
-                       type="primary" icon="Edit" @click="handleUpdate(scope.row)" link size="small">修改
+            <el-button v-if="canEditOrDelete(scope.row)"
+                       type="primary" icon="Edit" @click="handleUpdate(scope.row)" link
+                       size="small">修改
             </el-button>
-            <el-button v-if="scope.row.claimState===0 || scope.row.claimState===4 || scope.row.claimState===5"
-                       type="danger" icon="Delete" @click="handleDelete(scope.row)" link size="small">删除
+            <el-button v-if="canEditOrDelete(scope.row)"
+                       type="danger" icon="Delete" @click="handleDelete(scope.row)" link
+                       size="small">删除
             </el-button>
+            <el-button v-if="scope.row.claimState === ClaimStateEnum.FINISH"
+                       icon="Histogram" size="small" link type="primary"
+                       @click="handleShowBusiness(scope.row)">关联项目</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -128,11 +129,12 @@
               <el-input v-model="bookForm.authorAffiliation" placeholder="作者署名单位" />
             </el-form-item>
           </el-col>
-<!--          <el-col :span="12">-->
-<!--            <el-form-item label="作者" prop="author">-->
-<!--              <el-input v-model="bookForm.author" placeholder="作者" />-->
-<!--            </el-form-item>-->
-<!--          </el-col>-->
+          <el-col :span="12">
+            <el-form-item label="作者" prop="author">
+              <el-input v-model="bookForm.author" placeholder="作者"  :value="authorNames"
+                        disabled/>
+            </el-form-item>
+          </el-col>
         </el-row>
         <el-row>
           <el-col :span="24">
@@ -155,50 +157,40 @@
                     </el-select>
                   </el-form-item>
                 </el-col>
+              </el-row>
+              <el-row>
+                <el-col :span="12">
+                  <el-form-item label="类别">
+                    <el-select
+                      v-model="author.category"
+                      placeholder="请选择类别"
+                      filterable
+                      allow-create
+                      default-first-option
+                    >
+                      <el-option label="主编" value="主编" />
+                      <el-option label="副主编" value="副主编" />
+                      <el-option label="编委" value="编委" />
+                      <el-option label="其他" value="其他" />
+                    </el-select>
+                  </el-form-item>
+                </el-col>
+                <el-col :span="8">
+                  <el-form-item label="本人撰写字数（千字）">
+                    <el-input v-model="author.personalWords" placeholder="本人撰写字数（千字）" />
+                  </el-form-item>
+                </el-col>
                 &nbsp;&nbsp;&nbsp;&nbsp;
                 <el-button @click="removeAuthor(index)" type="danger" icon="el-icon-delete" />
                 <el-button @click="addAuthor" type="primary" icon="el-icon-plus"></el-button>
-
-<!--                <el-col :span="6">-->
-<!--                  <el-form-item label="校内外">-->
-<!--                    <el-select v-model="author.location" placeholder="请选择" clearable>-->
-<!--                      <el-option label="校内" value="校内" />-->
-<!--                      <el-option label="校外" value="校外" />-->
-<!--                    </el-select>-->
-<!--                  </el-form-item>-->
-<!--                </el-col>-->
-
-<!--                <el-col :span="1">-->
-<!--                  <el-form-item label="">-->
-<!--                    <el-button @click="removeAuthor(index)" type="danger" icon="el-icon-delete" />-->
-<!--                  </el-form-item>-->
-<!--                </el-col>-->
-
-<!--                <el-col :span="1">-->
-<!--                  <el-form-item label="">-->
-<!--                    <el-button @click="addAuthor" type="primary" icon="el-icon-plus"></el-button>-->
-<!--                  </el-form-item>-->
-<!--                </el-col>-->
               </el-row>
             </div>
           </el-col>
         </el-row>
         <el-row>
           <el-col :span="12">
-            <el-form-item label="类别" prop="category">
-              <el-input v-model="bookForm.category" placeholder="类别" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
             <el-form-item label="著作总字数（千字）" prop="totalWords">
               <el-input v-model="bookForm.totalWords" placeholder="著作总字数（千字）" />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="12">
-            <el-form-item label="本人撰写字数（千字）" prop="personalWords">
-              <el-input v-model="bookForm.personalWords" placeholder="本人撰写字数（千字）" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -305,6 +297,14 @@
         </div>
       </template>
     </el-dialog>
+
+    <el-dialog v-model="showBusinessDialog" title="成果关联项目详情" width="800px">
+      <AchBusinessList
+        v-if="showBusinessDialog"
+        :ach-type="AchievementTypeEnum.BOOK"
+        :original-id="selectedAch.id"
+      />
+    </el-dialog>
   </div>
 </template>
 
@@ -317,7 +317,7 @@ import {
 import { BookQuery, BookVO } from '@/api/achievement/book/type';
 import { ref } from 'vue';
 import { globalHeaders } from '@/utils/request';
-import { ClaimStateConfig } from '@/api/achievement/type';
+import { AchievementTypeEnum, ClaimStateConfig, ClaimStateEnum } from '@/api/achievement/type';
 import { ElCol, ElDatePicker, ElFormItem, ElInput, ElRow } from 'element-plus';
 import { getDicts } from '@/api/system/dict/data';
 
@@ -393,7 +393,9 @@ const authorList = ref([
     index: 1,
     name: '',
     identity: '',
-    location: ''
+    location: '',
+    personalWords:'',
+    category:''
   }
 ]);
 // 添加新的作者行
@@ -402,7 +404,9 @@ const addAuthor = () => {
     index: authorList.value.length + 1,
     name: '',
     identity: '',
-    location: ''
+    location: '',
+    personalWords:'',
+    category:''
   });
 };
 
@@ -425,10 +429,11 @@ const authorNames = computed(() => {
 
 const rules = ref({
   bookName: [{ required: true, message: '请输入书名', trigger: 'blur' }],
-  // author: [{ required: true, message: '请输入作者', trigger: 'blur' }],
   publisher: [{ required: true, message: '请输入出版社', trigger: 'blur' }],
   publishDate: [{ required: true, message: '请选择出版日期', trigger: 'change' }],
-  claimState: [{ required: true, message: '请选择认领状态', trigger: 'change' }]
+  isbn: [{ required: true, message: '请输入书号', trigger: 'blur' }],
+  totalWords: [{ required: true, message: '请输入总字数', trigger: 'blur' }],
+  bookType: [{ required: true, message: '请选择著作类别', trigger: 'change' }]
 });
 
 const bookDialog = reactive<DialogOption>({
@@ -457,8 +462,7 @@ const handleBookSelectionChange = (selection: BookVO[]) => {
 const getList = async () => {
   loading.value = true;
   const res = await listBookData(queryParams.value);
-  // bookList.value = res.rows;
-  bookList.value = null;
+  bookList.value = res.rows;
   total.value = res.total;
   loading.value = false;
 };
@@ -484,7 +488,9 @@ const handleUpdate = (row?: BookVO) => {
         index: 1,
         name: '',
         identity: '',
-        location: ''
+        location: '',
+        personalWords:'',
+        category:''
       }
     ];
   }
@@ -593,14 +599,41 @@ const handleView = (row?: BookVO) => {
   });
 };
 
+const showBusinessDialog = ref(false);
+const selectedAch = reactive<{ id: string }>({ id: '' });
 
+import { nextTick } from 'vue';
+import AchBusinessList from '@/views/achievement/ach_project/AchBusinessList.vue';
+import useUserStore from "@/store/modules/user";
+
+const handleShowBusiness = async (row: any) => {
+  selectedAch.id = row.id;
+
+  await nextTick(); // 等 selectedAch 更新完
+  showBusinessDialog.value = true;     // 再打开 dialog
+
+};
+const userStore = useUserStore();
+
+const isAdmin = computed(() => {
+  return userStore.roles.includes('achunit') || userStore.roles.includes('superadmin')
+})
+
+const canEditOrDelete = (row) => {
+  if (row.claimState === ClaimStateEnum.ADMIN) {
+    return isAdmin.value
+  }
+  return row.claimState === ClaimStateEnum.DRAFT ||
+    row.claimState === ClaimStateEnum.BACK ||
+    row.claimState === ClaimStateEnum.CANCEL
+}
 const initDictData = async () => {
   getDicts('ach_book_type').then(res => {
     bookTypeOptions.value = res.data;
   });
 };
 onMounted(() => {
-  // getList();
-  // initDictData();
+  getList();
+  initDictData();
 });
 </script>

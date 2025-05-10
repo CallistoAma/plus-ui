@@ -41,3 +41,14 @@ export function delStandardData(ids: any): AxiosPromise<any> {
     method: 'delete'
   });
 }
+
+export function checkStandardCodeUnique(code: string,id:any): AxiosPromise<any> {
+  return request({
+    url: 'ach/standard/checkCodeUnique',
+    params: {
+      code:code,
+      id:id
+    },
+    method: 'get'
+  });
+}
