@@ -299,7 +299,7 @@
               </el-col>
               <el-col :span="1">
                 <el-form-item>
-                  <el-button type="primary" icon="el-icon-plus" @click="addEduExperienceAtIndex(index)"></el-button>
+                  <el-button type="primary" icon="el-icon-plus" @click="addEduExperienceAtIndex(index)">+</el-button>
                 </el-form-item>
               </el-col>
               <el-col :span="1">
@@ -310,7 +310,7 @@
                     icon="el-icon-delete"
                     :disabled="userInfoAuthStatusMap[edu.uid]?.disable"
                     @click="removeEduExperience(index)"
-                  ></el-button>
+                  >-</el-button>
                 </el-form-item>
               </el-col>
               <resumeInfoAuthStatus v-if="userInfoAuthStatusMap[edu.uid]" :is-auth="isAuth" :data="userInfoAuthStatusMap[edu.uid]" />
@@ -381,7 +381,7 @@
               </el-col>
               <el-col :span="1">
                 <el-form-item>
-                  <el-button type="primary" icon="el-icon-plus" @click="addWorkExperienceAtIndex(index)"></el-button>
+                  <el-button type="primary" icon="el-icon-plus" @click="addWorkExperienceAtIndex(index)">+</el-button>
                 </el-form-item>
               </el-col>
               <el-col :span="1">
@@ -392,7 +392,7 @@
                     icon="el-icon-delete"
                     :disabled="userInfoAuthStatusMap[work.uid]?.disable"
                     @click="removeWorkExperience(index)"
-                  ></el-button>
+                  >-</el-button>
                 </el-form-item>
               </el-col>
               <!-- 显示认证信息 -->
@@ -466,7 +466,7 @@
               </el-col>
               <el-col :span="1">
                 <el-form-item>
-                  <el-button type="primary" icon="el-icon-plus" @click="addClinicalAtIndex(index)"></el-button>
+                  <el-button type="primary" icon="el-icon-plus" @click="addClinicalAtIndex(index)">+</el-button>
                 </el-form-item>
               </el-col>
               <el-col :span="1">
@@ -477,7 +477,7 @@
                     icon="el-icon-delete"
                     :disabled="userInfoAuthStatusMap[clinical.uid]?.disable"
                     @click="removeClinical(index)"
-                  ></el-button>
+                  >-</el-button>
                 </el-form-item>
               </el-col>
               <!-- 显示认证信息 -->
@@ -486,154 +486,154 @@
           </el-form>
         </el-collapse-item>
 
-        <!-- GCP证书 -->
-        <el-collapse-item name="5">
-          <template #title>
-            <b style="font-size: 18px">GCP证书</b>
-          </template>
-          <el-form
-            ref="gcpForm"
-            class="gcp-form"
-            :model="basicInfo.gcpList"
-            :rules="gcpRules"
-            label-width="auto"
-            :disabled="isAllView"
-            style="margin: 10px"
-          >
-            <el-row v-for="(gcp, index) in basicInfo.gcpList" :key="index" align="middle" class="mb-2">
-              <el-col :span="4">
-                <el-form-item label="获得时间" :prop="`[${index}].beginDate`">
-                  <el-date-picker
-                    v-model="gcp.beginDate"
-                    type="date"
-                    format="YYYY年MM月DD日"
-                    value-format="YYYY-MM-DD"
-                    placeholder="选择时间"
-                    :disabled="userInfoAuthStatusMap[gcp.uid]?.disable"
-                    @change="handleChangeDate"
-                  />
-                </el-form-item>
-              </el-col>
-              <el-col :span="6">
-                <el-form-item label="证书级别" :prop="`[${index}].level`">
-                  <el-select
-                    v-model="gcp.level"
-                    placeholder="请选择证书级别"
-                    clearable
-                    :disabled="userInfoAuthStatusMap[gcp.uid]?.disable"
-                    @change="handleChangeGcpLevel"
-                  >
-                    <el-option v-for="dict in gcp_level" :key="dict.value" :label="dict.label" :value="dict.value" />
-                  </el-select>
-                </el-form-item>
-              </el-col>
-              <el-col :span="5">
-                <el-form-item label="有效期（年）" :prop="`[${index}].expirationDate`" class="ml-5">
-                  <el-input v-model="gcp.expirationDate" placeholder="证书有效期" disabled />
-                </el-form-item>
-              </el-col>
-              <el-col :span="5">
-                <el-form-item label="是否到期" :prop="`[${index}].isExpiration`" label-position="right" class="ml-5">
-                  <el-radio-group v-model="gcp.isExpiration" disabled>
-                    <el-radio v-for="dict in member_yes_no" :key="dict.value" :label="dict.label" :value="dict.value">{{ dict.label }}</el-radio>
-                  </el-radio-group>
-                </el-form-item>
-              </el-col>
-              <el-col :span="2">
-                <el-form-item style="margin-bottom: 0">
-                  <fileItem
-                    :show-upload="!userInfoAuthStatusMap[gcp.uid]?.disable"
-                    :oss-id="gcp.ossId"
-                    :list="basicInfo.gcpList"
-                    :list-name="'gcpList'"
-                    :index="index"
-                    @on-open="handleOpenUpload"
-                    @on-view="handleFilePreview"
-                  />
-                </el-form-item>
-              </el-col>
+<!--        &lt;!&ndash; GCP证书 &ndash;&gt;-->
+<!--        <el-collapse-item name="5">-->
+<!--          <template #title>-->
+<!--            <b style="font-size: 18px">GCP证书</b>-->
+<!--          </template>-->
+<!--          <el-form-->
+<!--            ref="gcpForm"-->
+<!--            class="gcp-form"-->
+<!--            :model="basicInfo.gcpList"-->
+<!--            :rules="gcpRules"-->
+<!--            label-width="auto"-->
+<!--            :disabled="isAllView"-->
+<!--            style="margin: 10px"-->
+<!--          >-->
+<!--            <el-row v-for="(gcp, index) in basicInfo.gcpList" :key="index" align="middle" class="mb-2">-->
+<!--              <el-col :span="4">-->
+<!--                <el-form-item label="获得时间" :prop="`[${index}].beginDate`">-->
+<!--                  <el-date-picker-->
+<!--                    v-model="gcp.beginDate"-->
+<!--                    type="date"-->
+<!--                    format="YYYY年MM月DD日"-->
+<!--                    value-format="YYYY-MM-DD"-->
+<!--                    placeholder="选择时间"-->
+<!--                    :disabled="userInfoAuthStatusMap[gcp.uid]?.disable"-->
+<!--                    @change="handleChangeDate"-->
+<!--                  />-->
+<!--                </el-form-item>-->
+<!--              </el-col>-->
+<!--              <el-col :span="6">-->
+<!--                <el-form-item label="证书级别" :prop="`[${index}].level`">-->
+<!--                  <el-select-->
+<!--                    v-model="gcp.level"-->
+<!--                    placeholder="请选择证书级别"-->
+<!--                    clearable-->
+<!--                    :disabled="userInfoAuthStatusMap[gcp.uid]?.disable"-->
+<!--                    @change="handleChangeGcpLevel"-->
+<!--                  >-->
+<!--                    <el-option v-for="dict in gcp_level" :key="dict.value" :label="dict.label" :value="dict.value" />-->
+<!--                  </el-select>-->
+<!--                </el-form-item>-->
+<!--              </el-col>-->
+<!--              <el-col :span="5">-->
+<!--                <el-form-item label="有效期（年）" :prop="`[${index}].expirationDate`" class="ml-5">-->
+<!--                  <el-input v-model="gcp.expirationDate" placeholder="证书有效期" disabled />-->
+<!--                </el-form-item>-->
+<!--              </el-col>-->
+<!--              <el-col :span="5">-->
+<!--                <el-form-item label="是否到期" :prop="`[${index}].isExpiration`" label-position="right" class="ml-5">-->
+<!--                  <el-radio-group v-model="gcp.isExpiration" disabled>-->
+<!--                    <el-radio v-for="dict in member_yes_no" :key="dict.value" :label="dict.label" :value="dict.value">{{ dict.label }}</el-radio>-->
+<!--                  </el-radio-group>-->
+<!--                </el-form-item>-->
+<!--              </el-col>-->
+<!--              <el-col :span="2">-->
+<!--                <el-form-item style="margin-bottom: 0">-->
+<!--                  <fileItem-->
+<!--                    :show-upload="!userInfoAuthStatusMap[gcp.uid]?.disable"-->
+<!--                    :oss-id="gcp.ossId"-->
+<!--                    :list="basicInfo.gcpList"-->
+<!--                    :list-name="'gcpList'"-->
+<!--                    :index="index"-->
+<!--                    @on-open="handleOpenUpload"-->
+<!--                    @on-view="handleFilePreview"-->
+<!--                  />-->
+<!--                </el-form-item>-->
+<!--              </el-col>-->
 
-              <el-col :span="1">
-                <el-form-item>
-                  <el-button type="primary" icon="el-icon-plus" @click="addGcpAtIndex(index)"></el-button>
-                </el-form-item>
-              </el-col>
-              <el-col :span="1">
-                <el-form-item>
-                  <el-button
-                    v-if="!userInfoAuthStatusMap[gcp.uid]?.disable"
-                    type="danger"
-                    icon="el-icon-delete"
-                    :disabled="userInfoAuthStatusMap[gcp.uid]?.disable"
-                    @click="removeGcp(index)"
-                  ></el-button>
-                </el-form-item>
-              </el-col>
-              <!-- 显示认证信息 -->
-              <resumeInfoAuthStatus v-if="userInfoAuthStatusMap[gcp.uid]" :is-auth="isAuth" :data="userInfoAuthStatusMap[gcp.uid]" />
-            </el-row>
-          </el-form>
-        </el-collapse-item>
+<!--              <el-col :span="1">-->
+<!--                <el-form-item>-->
+<!--                  <el-button type="primary" icon="el-icon-plus" @click="addGcpAtIndex(index)"></el-button>-->
+<!--                </el-form-item>-->
+<!--              </el-col>-->
+<!--              <el-col :span="1">-->
+<!--                <el-form-item>-->
+<!--                  <el-button-->
+<!--                    v-if="!userInfoAuthStatusMap[gcp.uid]?.disable"-->
+<!--                    type="danger"-->
+<!--                    icon="el-icon-delete"-->
+<!--                    :disabled="userInfoAuthStatusMap[gcp.uid]?.disable"-->
+<!--                    @click="removeGcp(index)"-->
+<!--                  ></el-button>-->
+<!--                </el-form-item>-->
+<!--              </el-col>-->
+<!--              &lt;!&ndash; 显示认证信息 &ndash;&gt;-->
+<!--              <resumeInfoAuthStatus v-if="userInfoAuthStatusMap[gcp.uid]" :is-auth="isAuth" :data="userInfoAuthStatusMap[gcp.uid]" />-->
+<!--            </el-row>-->
+<!--          </el-form>-->
+<!--        </el-collapse-item>-->
 
         <!-- 获奖 -->
-        <el-collapse-item name="6">
-          <template #title>
-            <b style="font-size: 18px">获奖</b>
-          </template>
-          <el-form ref="awardForm" :model="basicInfo.awardList" :rules="AwardRules" label-width="auto" :disabled="isAllView" style="margin: 10px">
-            <el-row v-for="(award, index) in basicInfo.awardList" :key="index" align="middle" class="mb-2">
-              <el-col :span="4">
-                <el-form-item label="获得时间" :prop="`[${index}].beginDate`">
-                  <el-date-picker
-                    v-model="award.beginDate"
-                    type="month"
-                    format="YYYY年MM月"
-                    value-format="YYYY年M月"
-                    placeholder="选择月份"
-                    :disabled="userInfoAuthStatusMap[award.uid]?.disable"
-                  />
-                </el-form-item>
-              </el-col>
-              <el-col :span="16">
-                <el-form-item label="奖项名称" :prop="`[${index}].name`">
-                  <el-input v-model="award.name" placeholder="请填写奖项名称" :disabled="userInfoAuthStatusMap[award.uid]?.disable" />
-                </el-form-item>
-              </el-col>
-              <el-col :span="2">
-                <el-form-item style="margin-bottom: 0">
-                  <fileItem
-                    :show-upload="!userInfoAuthStatusMap[award.uid]?.disable"
-                    :oss-id="award.ossId"
-                    :list="basicInfo.awardList"
-                    :list-name="'awardList'"
-                    :index="index"
-                    @on-open="handleOpenUpload"
-                    @on-view="handleFilePreview"
-                  />
-                </el-form-item>
-              </el-col>
-              <el-col :span="1">
-                <el-form-item>
-                  <el-button type="primary" icon="el-icon-plus" @click="addAwardAtIndex(index)"></el-button>
-                </el-form-item>
-              </el-col>
-              <el-col :span="1">
-                <el-form-item>
-                  <el-button
-                    v-if="!userInfoAuthStatusMap[award.uid]?.disable"
-                    type="danger"
-                    icon="el-icon-delete"
-                    :disabled="userInfoAuthStatusMap[award.uid]?.disable"
-                    @click="removeAward(index)"
-                  ></el-button>
-                </el-form-item>
-              </el-col>
+<!--        <el-collapse-item name="6">-->
+<!--          <template #title>-->
+<!--            <b style="font-size: 18px">获奖</b>-->
+<!--          </template>-->
+<!--          <el-form ref="awardForm" :model="basicInfo.awardList" :rules="AwardRules" label-width="auto" :disabled="isAllView" style="margin: 10px">-->
+<!--            <el-row v-for="(award, index) in basicInfo.awardList" :key="index" align="middle" class="mb-2">-->
+<!--              <el-col :span="4">-->
+<!--                <el-form-item label="获得时间" :prop="`[${index}].beginDate`">-->
+<!--                  <el-date-picker-->
+<!--                    v-model="award.beginDate"-->
+<!--                    type="month"-->
+<!--                    format="YYYY年MM月"-->
+<!--                    value-format="YYYY年M月"-->
+<!--                    placeholder="选择月份"-->
+<!--                    :disabled="userInfoAuthStatusMap[award.uid]?.disable"-->
+<!--                  />-->
+<!--                </el-form-item>-->
+<!--              </el-col>-->
+<!--              <el-col :span="16">-->
+<!--                <el-form-item label="奖项名称" :prop="`[${index}].name`">-->
+<!--                  <el-input v-model="award.name" placeholder="请填写奖项名称" :disabled="userInfoAuthStatusMap[award.uid]?.disable" />-->
+<!--                </el-form-item>-->
+<!--              </el-col>-->
+<!--              <el-col :span="2">-->
+<!--                <el-form-item style="margin-bottom: 0">-->
+<!--                  <fileItem-->
+<!--                    :show-upload="!userInfoAuthStatusMap[award.uid]?.disable"-->
+<!--                    :oss-id="award.ossId"-->
+<!--                    :list="basicInfo.awardList"-->
+<!--                    :list-name="'awardList'"-->
+<!--                    :index="index"-->
+<!--                    @on-open="handleOpenUpload"-->
+<!--                    @on-view="handleFilePreview"-->
+<!--                  />-->
+<!--                </el-form-item>-->
+<!--              </el-col>-->
+<!--              <el-col :span="1">-->
+<!--                <el-form-item>-->
+<!--                  <el-button type="primary" icon="el-icon-plus" @click="addAwardAtIndex(index)"></el-button>-->
+<!--                </el-form-item>-->
+<!--              </el-col>-->
+<!--              <el-col :span="1">-->
+<!--                <el-form-item>-->
+<!--                  <el-button-->
+<!--                    v-if="!userInfoAuthStatusMap[award.uid]?.disable"-->
+<!--                    type="danger"-->
+<!--                    icon="el-icon-delete"-->
+<!--                    :disabled="userInfoAuthStatusMap[award.uid]?.disable"-->
+<!--                    @click="removeAward(index)"-->
+<!--                  ></el-button>-->
+<!--                </el-form-item>-->
+<!--              </el-col>-->
 
-              <!-- 显示认证信息 -->
-              <resumeInfoAuthStatus v-if="userInfoAuthStatusMap[award.uid]" :is-auth="isAuth" :data="userInfoAuthStatusMap[award.uid]" />
-            </el-row>
-          </el-form>
-        </el-collapse-item>
+<!--              &lt;!&ndash; 显示认证信息 &ndash;&gt;-->
+<!--              <resumeInfoAuthStatus v-if="userInfoAuthStatusMap[award.uid]" :is-auth="isAuth" :data="userInfoAuthStatusMap[award.uid]" />-->
+<!--            </el-row>-->
+<!--          </el-form>-->
+<!--        </el-collapse-item>-->
 
         <!-- 学术任职 -->
         <el-collapse-item name="7">
@@ -700,7 +700,7 @@
               </el-col>
               <el-col :span="1">
                 <el-form-item>
-                  <el-button type="primary" icon="el-icon-plus" @click="addAcademicPositionAtIndex(index)"></el-button>
+                  <el-button type="primary" icon="el-icon-plus" @click="addAcademicPositionAtIndex(index)">+</el-button>
                 </el-form-item>
               </el-col>
               <el-col :span="1">
@@ -711,7 +711,7 @@
                     icon="el-icon-delete"
                     :disabled="userInfoAuthStatusMap[position.uid]?.disable"
                     @click="removeAcademicPosition(index)"
-                  ></el-button>
+                  >-</el-button>
                 </el-form-item>
               </el-col>
               <!-- 显示认证信息 -->
@@ -720,24 +720,24 @@
           </el-form>
         </el-collapse-item>
 
-        <el-collapse-item name="8">
-          <template #title>
-            <b style="font-size: 18px">个人成果</b>
-          </template>
-          <div>
-            <!-- 个人成果列表 -->
-            <el-tabs v-model="editableTabsValue" type="card" class="demo-tabs">
-              <el-tab-pane
-                v-for="item in editableTabs"
-                :key="item.name"
-                :label="item.title + '(' + (item.count > -1 ? item.count : 0) + ')'"
-                :name="item.name"
-              >
-                <component :is="item.commpent" v-if="editableTabsValue == item.name" :user-id="userId"></component>
-              </el-tab-pane>
-            </el-tabs>
-          </div>
-        </el-collapse-item>
+<!--        <el-collapse-item name="8">-->
+<!--          <template #title>-->
+<!--            <b style="font-size: 18px">个人成果</b>-->
+<!--          </template>-->
+<!--          <div>-->
+<!--            &lt;!&ndash; 个人成果列表 &ndash;&gt;-->
+<!--            <el-tabs v-model="editableTabsValue" type="card" class="demo-tabs">-->
+<!--              <el-tab-pane-->
+<!--                v-for="item in editableTabs"-->
+<!--                :key="item.name"-->
+<!--                :label="item.title + '(' + (item.count > -1 ? item.count : 0) + ')'"-->
+<!--                :name="item.name"-->
+<!--              >-->
+<!--                <component :is="item.commpent" v-if="editableTabsValue == item.name" :user-id="userId"></component>-->
+<!--              </el-tab-pane>-->
+<!--            </el-tabs>-->
+<!--          </div>-->
+<!--        </el-collapse-item>-->
       </el-collapse>
       <!-- <div class="dialog-footer" style="text-align: center; width: 100%; margin: 20px">
         <el-button type="primary" @click="submitForm" :disabled="disabled" style="width: 100px">确定修改</el-button>
@@ -1514,9 +1514,10 @@ const submitForm = async () => {
     workForm.value?.validate(),
     eduForm.value?.validate(),
     clinicalForm.value?.validate(),
-    awardForm.value?.validate(),
-    gcpForm.value?.validate(),
+    // awardForm.value?.validate(),
+    // gcpForm.value?.validate(),
     positionForm.value?.validate()
+
   ];
   try {
     const results = await Promise.all(validatePromises.map((p) => p.catch(() => false)));
@@ -1555,6 +1556,7 @@ const submitForm = async () => {
   } finally {
     loading.value = false; // 确保加载状态关闭
   }
+  handleCancel();
 };
 
 /** 修改按钮操作 */

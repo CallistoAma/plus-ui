@@ -221,7 +221,16 @@ const handleSyncPaperOriginData = async (row: PaperOriginDataVO) => {
 };
 
 onMounted(() => {
-  getList();
+  // console.log('tab4' + props.applyData.awardPoList);
+  // if (props.applyData && props.applyData.awardPoList) {
+  //   awardListids.value = props.applyData.awardPoList;
+  //   total.value = props.applyData.awardPoList.length;
+  //   console.info(awardList.value);
+  //   loading.value = false;
+  // } else {
+  //   getList();
+  // }
+  loading.value = false;
 });
 
 const emits = defineEmits(['sendData']);

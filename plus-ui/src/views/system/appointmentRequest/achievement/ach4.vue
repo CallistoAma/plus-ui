@@ -191,11 +191,12 @@ const getListByids = async (row?: AwardVO) => {
   const itemsToAdd = awardList.value.filter((item) => _ids.includes(item.id));
 
   itemsToAdd.forEach((item) => {
-    if (!otherListids.value.some((existing) => existing.id === item.id)) {
-      otherListids.value.push(item);
+    if (!awardListids.value.some((existing) => existing.id === item.id)) {
+      awardListids.value.push(item);
     }
   });
   sendDataToParent(_ids);
+  loading.value = false;
 };
 
 // 取消按钮

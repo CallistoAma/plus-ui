@@ -265,6 +265,11 @@ const openDialog = async (id?: string) => {
   const nextData = await getNextNodeList(data);
   nextNodeList.value = nextData.data;
   loading.value = false;
+  console.log(task);
+  // if (task.value.flowCode == 'appointment') {
+  //   console.log('test appointment');
+  //   await handleCompleteTask();
+  // }
 };
 
 onMounted(() => {});
@@ -304,7 +309,7 @@ const handleCompleteTask = async () => {
     });
     form.value.flowCopyList = flowCopyList;
   }
-  await proxy?.$modal.confirm('是否确认提交？');
+  // await proxy?.$modal.confirm('是否确认提交？');
   loading.value = true;
   buttonDisabled.value = true;
   try {

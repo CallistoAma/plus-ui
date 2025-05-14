@@ -508,6 +508,8 @@ const submitForm = async (status: string) => {
       proxy.$router.go(-1);
     } else {
       await handleStartWorkFlow(awardForm.value);
+      proxy?.$modal.msgSuccess('提交成功');
+      goBack();
     }
   } catch (err) {
     proxy?.$modal.msgError('提交失败，请检查数据或网络');

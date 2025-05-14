@@ -1,44 +1,44 @@
 <template>
-  <div class="p-2">
-    <div class="container">
-      <div class="tab-nav">
-        <button :class="{ active: activeTab === 'personInfo' }" @click="activeTab = 'personInfo'">
-          <el-icon><UserFilled /></el-icon>
-          基本信息
-        </button>
-        <button :class="{ active: activeTab === 'tab1' }" @click="activeTab = 'tab1'">
-          <el-icon><DataBoard /></el-icon>
-          个人业绩
-        </button>
-        <button :class="{ active: activeTab === 'tab2' }" @click="activeTab = 'tab2'">
-          <el-icon><Reading /></el-icon>
-          教学工作
-        </button>
-        <button :class="{ active: activeTab === 'tab3' }" @click="activeTab = 'tab3'">
-          <el-icon><Comment /></el-icon>
-          自我评价
-        </button>
-        <button :class="{ active: activeTab === 'promise' }" @click="activeTab = 'promise'">
-          <el-icon><Check /></el-icon>
-          申请人承诺
-        </button>
+    <div class="p-2">
+      <div class="container">
+        <div class="tab-nav">
+          <button :class="{ active: activeTab === 'personInfo' }" @click="activeTab = 'personInfo'">
+            <el-icon><UserFilled /></el-icon>
+            基本信息
+          </button>
+          <button :class="{ active: activeTab === 'tab1' }" @click="activeTab = 'tab1'">
+            <el-icon><DataBoard /></el-icon>
+            个人业绩
+          </button>
+          <button :class="{ active: activeTab === 'tab2' }" @click="activeTab = 'tab2'">
+            <el-icon><Reading /></el-icon>
+            教学工作
+          </button>
+          <button :class="{ active: activeTab === 'tab3' }" @click="activeTab = 'tab3'">
+            <el-icon><Comment /></el-icon>
+            自我评价
+          </button>
+          <button :class="{ active: activeTab === 'promise' }" @click="activeTab = 'promise'">
+            <el-icon><Check /></el-icon>
+            申请人承诺
+          </button>
+        </div>
       </div>
-    </div>
-    <el-divider style="margin-top: 0px; margin-bottom: 0px"></el-divider>
-    <div v-if="true" class="tab-content">
-      <keep-alive>
-        <component :is="getComponent(activeTab)" :achievement-data="form.positionId" @send-data="handleReceivedData" />
-      </keep-alive>
-      <div style="display: flex; justify-content: flex-end; gap: 10px">
-        <div class="submit">
-          <el-button v-if="activeTab !== 'personInfo'" style="width: 100px" @click="goToPreviousStep">上一步</el-button>
-          <el-button v-if="activeTab !== 'promise'" type="primary" style="width: 100px" @click="goToNextStep">下一步</el-button>
-          <el-button v-if="activeTab === 'promise'" type="primary" style="width: 100px" @click="handleSyncSubmit">提交</el-button>
-          <submitVerify ref="submitVerifyRef" :task-variables="taskVariables" @submit-callback="submitCallback" />
+      <el-divider style="margin-top: 0px; margin-bottom: 0px"></el-divider>
+      <div v-if="true" class="tab-content">
+        <keep-alive>
+          <component :is="getComponent(activeTab)" :achievement-data="form.positionId" @send-data="handleReceivedData" />
+        </keep-alive>
+        <div style="display: flex; justify-content: flex-end; gap: 10px">
+          <div class="submit">
+            <el-button v-if="activeTab !== 'personInfo'" style="width: 100px" @click="goToPreviousStep">上一步</el-button>
+            <el-button v-if="activeTab !== 'promise'" type="primary" style="width: 100px" @click="goToNextStep">下一步</el-button>
+            <el-button v-if="activeTab === 'promise'" type="primary" style="width: 100px" @click="handleSyncSubmit">提交</el-button>
+            <submitVerify ref="submitVerifyRef" :task-variables="taskVariables" @submit-callback="submitCallback" />
+          </div>
         </div>
       </div>
     </div>
-  </div>
 </template>
 
 <script setup lang="ts">
@@ -56,7 +56,7 @@ const route = useRoute();
 
 const packageList = ref<TenantPkgVO[]>([]);
 const buttonLoading = ref(false);
-const loading = ref(true);
+const loading = ref(false);
 const showSearch = ref(true);
 const ids = ref<Array<string | number>>([]);
 const single = ref(true);
@@ -104,11 +104,7 @@ import Tab2 from './teaching.vue';
 import promise from './promise.vue';
 import selfAppraise from './selfAppraise.vue';
 import defaultvue from './empty.vue';
-import {
-  addAppointmentTableData,
-  getAppointmentTableDetail,
-  updateAppointmentTableData
-} from "@/api/appointmentRequest";
+import { addAppointmentTableData, getAppointmentTableDetail, updateAppointmentTableData } from '@/api/appointmentRequest';
 import { Reading } from '@element-plus/icons-vue';
 import { AxiosResponse } from 'axios/index';
 import { AppointmentFlowForm, AppointmentFlowQuery, AppointmentFlowVO } from '@/api/workflow/appointmentFlow/types';
@@ -189,12 +185,26 @@ onMounted(() => {
 });
 
 const handleSyncSubmit = async () => {
-  const res = await addAppointmentTableData(form.value);
-  const res2 = await getAppointmentTableDetail(res.data);
-  form.value = res2.data;
-  submitFlowForm('submit', res.data);
-  dialog.visible = false;
-  // 是否要跳转到列表页
+  const loadingInstance = ElLoading.service({
+    lock: true,
+    text: '正在处理，请稍候...',
+    background: 'rgba(0, 0, 0, 0.7)'
+  });
+  try {
+    await proxy?.$modal.confirm('是否确认提交？');
+    // 执行所有异步操作
+    const res = await addAppointmentTableData(form.value);
+    const res2 = await getAppointmentTableDetail(res.data);
+    form.value = res2.data;
+    await submitFlowForm('submit', res.data);
+    dialog.visible = false;
+
+    // 隐藏加载状态
+    loadingInstance.close();
+  } catch (error) {
+    console.error('提交失败:', error);
+    loadingInstance?.close();
+  }
 };
 
 const appointmentFlowTime = ref<Array<string>>([]);
@@ -248,7 +258,7 @@ const submitFlowForm = async (status: string, appointmentId: number) => {
   } finally {
     buttonLoading.value = false;
   }
-  proxy?.$modal.msgSuccess('操作成功');
+  // proxy?.$modal.msgSuccess('操作成功');
 };
 const submitFormData = ref<StartProcessBo>({
   businessId: '',

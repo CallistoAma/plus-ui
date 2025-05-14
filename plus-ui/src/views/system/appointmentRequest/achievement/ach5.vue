@@ -245,7 +245,8 @@ const handleDelete = async (row?: AwardVO) => {
 };
 
 onMounted(() => {
-  getList();
+  // getList();
+  loading.value = false;
 });
 
 //多选框选中数据

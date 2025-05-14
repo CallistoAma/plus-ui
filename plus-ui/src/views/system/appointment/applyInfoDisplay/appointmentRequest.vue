@@ -55,6 +55,7 @@
       <el-card>
 <!--        <el-input v-model="form.positionName" type="textarea" placeholder="请输入评审意见" :rows="4" />-->
         <el-button v-if="approvalButtonShow" :loading="buttonLoading" type="primary" @click="approvalVerifyOpen">审批</el-button>
+        <el-button v-if="form" type="primary" @click="handleApprovalRecord">全部流程</el-button>
         <submitVerify ref="submitVerifyRef" :task-variables="taskVariables" @submit-callback="submitCallback" />
         <approvalRecord ref="approvalRecordRef" />
       </el-card>
@@ -216,7 +217,7 @@ onMounted(() => {
     loading.value = false;
     init(routeParams.value.id);
     if (routeParams.value.type === 'update' || routeParams.value.type === 'view' || routeParams.value.type === 'approval') {
-      getAuditInfo();
+      // getAuditInfo();
     }
   });
 });
@@ -309,6 +310,10 @@ const checkInfoItemState = (list) => {
       }
     }
   });
+};
+const approvalRecordRef = ref<InstanceType<typeof ApprovalRecord>>();
+const handleApprovalRecord = () => {
+  approvalRecordRef.value.init(routeParams.value.id);
 };
 const getInfoItemState = (list) => {
   if (!list) {

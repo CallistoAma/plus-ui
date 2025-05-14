@@ -19,7 +19,7 @@ export function applyInfo(appointmentId: string | number): AxiosPromise<any> {
 
 export function listAppointmentTableByPostionId(id: string | number): AxiosPromise<any> {
   return request({
-    url: `/appointment/appointmentTable/listByPostionId?postionId=` + id,
+    url: `/appointment/appointmentTable/listByPostionId?positionId=` + id,
     method: 'get'
   });
 }
@@ -51,6 +51,13 @@ export function delAppointmentTableData(ids: any): AxiosPromise<any> {
   return request({
     url: '/appointment/appointmentTable/delete',
     data: ids,
+    method: 'delete'
+  });
+}
+
+export function delAppointmentTableDataById(id: number): Promise<any> {
+  return request({
+    url: `/appointment/appointmentTable/delete?appointmentId=` + id,
     method: 'delete'
   });
 }

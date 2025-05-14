@@ -219,7 +219,8 @@ const handleSyncPaperOriginData = async (row: PaperOriginDataVO) => {
 };
 
 onMounted(() => {
-  getList();
+  // getList();
+  loading.value = false;
 });
 
 const emits = defineEmits(['sendData']);

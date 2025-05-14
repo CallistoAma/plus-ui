@@ -96,7 +96,7 @@ import { AppointmentForm, AppointmentQuery, AppointmentVO } from '@/api/system/a
 
 import router from '@/router/index.js';
 import { useRoute } from 'vue-router';
-import { getAppointment, listAppointment } from '@/api/system/appointment';
+import { checkAppointment, getAppointment, listAppointment } from "@/api/system/appointment";
 
 const route = useRoute();
 
@@ -116,15 +116,30 @@ const initFormData = reactive<AppointmentVO>({
 });
 
 const handleSyncAppointment = async () => {
-  router.push({
-    path: `/system/appointmentRequest/appointmentRequest/index/${route.params.positionId}`,
-    query: {
-      positionId: initFormData.positionId,
-      // postionName: initFormData.positionName,
-      param1: 'value1',
-      param2: 'value2'
-    }
-  });
+  // 首先请求后端判断是否能申请
+
+  // 将字符串类型的 positionId 转换为数字
+  const positionId = Number(route.params.positionId);
+
+  // 请求后端判断是否能申请
+  const res = await checkAppointment(positionId);
+
+  // 检查响应状态和数据（假设 R<Boolean> 结构包含 success 和 data 字段）
+  if (res && res.data === true) {
+    // 处理可以申请的逻辑
+    router.push({
+      path: `/system/appointmentRequest/appointmentRequest/index/${route.params.positionId}`,
+      query: {
+        positionId: initFormData.positionId,
+        // postionName: initFormData.positionName,
+        param1: 'value1',
+        param2: 'value2'
+      }
+    });
+  } else {
+    // 处理不能申请的情况
+    // ElMessage.warning(res.message || '申请条件不满足');
+  }
 };
 const positionMap = {
   1: '教授',

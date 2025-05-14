@@ -79,7 +79,7 @@
                     <el-button type="primary" size="small" icon="View" @click="handleOpen(scope.row, 'view')">查看</el-button>
                   </el-col>
                   <el-col v-if="scope.row.flowStatus === 'waiting'" :span="1.5">
-                    <el-button type="primary" size="small" icon="Notification" @click="handleCancelProcessApply(scope.row.businessId)"
+                    <el-button type="primary" size="small" icon="Notification" @click="handleCancelProcessApply(scope.row)"
                       >撤销</el-button
                     >
                   </el-col>
@@ -111,6 +111,7 @@ import workflowCommon from '@/api/workflow/workflowCommon';
 import { RouterJumpVo, RouterJumpVo2 } from "@/api/workflow/workflowCommon/types";
 import { getTask } from "@/api/workflow/task";
 import { getAppointmentFlow } from "@/api/workflow/appointmentFlow";
+import { delAppointmentTableData, delAppointmentTableDataById } from "@/api/appointmentRequest";
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 const { wf_business_status } = toRefs<any>(proxy?.useDict('wf_business_status'));
 const queryFormRef = ref<ElFormInstance>();
@@ -220,16 +221,23 @@ const handleDelete = async (row: FlowInstanceVO) => {
 };
 
 /** 撤销按钮操作 */
-const handleCancelProcessApply = async (businessId: string) => {
+const handleCancelProcessApply = async (row) => {
   await proxy?.$modal.confirm('是否确认撤销当前单据？');
   loading.value = true;
   if ('running' === tab.value) {
     let data = {
-      businessId: businessId,
+      businessId: row.businessId,
       message: '申请人撤销流程！'
     };
     await cancelProcessApply(data).finally(() => (loading.value = false));
     getList();
+  }
+
+  if (row.flowCode === 'appointment') {
+    // 删除对应的
+    const res2 = await getAppointmentFlow(row.businessId);
+    const appointmentId = res2.data.appointmentFlowType;
+    await delAppointmentTableDataById(Number(appointmentId));
   }
   proxy?.$modal.msgSuccess('撤销成功');
 };

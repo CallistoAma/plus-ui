@@ -32,6 +32,13 @@ export function addAppointment(data: AppointmentForm) {
   });
 }
 
+export function checkAppointment(data: number) {
+  return request({
+    url: '/appointment/appointmentTable/saveCheck?positionId=' + data,
+    method: 'get'
+  });
+}
+
 // 修改租户
 export function updateAppointment(data: AppointmentForm) {
   return request({

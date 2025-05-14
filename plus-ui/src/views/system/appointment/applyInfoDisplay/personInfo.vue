@@ -158,14 +158,13 @@
             <el-radio :label="false">否</el-radio>
           </el-radio-group>
         </el-form-item>
-        <template v-if="form.hasTeachingTitle">
           <el-form-item label="现教学职称" prop="teachingTitle" label-position="top" style="padding: 0px 50px 10px">
             <el-input v-model="form.teachingTitle" placeholder="请输入现教学职称" />
           </el-form-item>
           <el-form-item label="现教学职称取得时间及学校" prop="titleObtainedInfo" label-position="top" style="padding: 0px 50px 10px">
             <el-input v-model="form.titleObtainedInfo" placeholder="请输入现教学职称取得时间及学校" />
           </el-form-item>
-        </template>
+
       </el-form>
       <el-collapse v-model="activeNames">
         <el-collapse-item name="2">

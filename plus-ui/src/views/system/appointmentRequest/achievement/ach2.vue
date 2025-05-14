@@ -240,7 +240,8 @@ const handleSyncAward = async (row: AwardVO) => {
 };
 
 onMounted(() => {
-  getList();
+  // getList();
+  loading.value = false;
 });
 
 const emits = defineEmits(['sendData']);
