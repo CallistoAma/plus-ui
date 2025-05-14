@@ -148,9 +148,6 @@ const submitAssess = async () => {
 const getInfo = async () => {
   const res = await getDetail(detailId.value);
   detail.value = res.data;
-  console.log(detail.value);
-  const userRes = await getUserProfile();
-  console.log(userRes.data);
 };
 
 onMounted(() => {

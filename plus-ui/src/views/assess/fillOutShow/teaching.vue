@@ -157,12 +157,6 @@ const getComponent = (tab) => {
 };
 const { queryParams, form, rules } = toRefs(data);
 
-/** 查询所有租户套餐 */
-const getTenantPackage = async () => {
-  const res = await selectTenantPackage();
-  packageList.value = res.data;
-};
-
 /** 查询租户列表 */
 const getList = async () => {
   loading.value = true;
@@ -177,17 +171,6 @@ const getPlaceholder = () => {
     return '请选择/输入数据源名称';
   }
   return positionMap[selectedValue] || '未知职位';
-};
-// 租户套餐状态修改
-const handleStatusChange = async (row: AppointmentVO) => {
-  // let text = row.status === '0' ? '启用' : '停用';
-  // try {
-  //   await proxy?.$modal.confirm('确认要"' + text + '""' + row.companyName + '"租户吗？');
-  //   await changeTenantStatus(row.id, row.tenantId, row.status);
-  //   proxy?.$modal.msgSuccess(text + '成功');
-  // } catch {
-  //   row.status = row.status === '0' ? '1' : '0';
-  // }
 };
 
 // 取消按钮
@@ -265,10 +248,6 @@ watch(
       tch1Data.value = tch.value.curriculum;
       tch2Data.value = tch.value.extra;
       tch3Data.value = tch.value.other;
-      console.log(tch.value);
-      console.log(tch1Data.value);
-      console.log(tch2Data.value);
-      console.log(tch3Data.value);
     }
   },
   { immediate: true }

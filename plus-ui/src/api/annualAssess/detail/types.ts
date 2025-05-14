@@ -1,4 +1,5 @@
 import { CurriculumVO } from '@/api/achievement/curriculum/types';
+import { AchievementVO, ResumeInfoVO, SelfEvaluationVO, TeachingVO } from '@/api/assess/detail/types';
 
 export interface AssessUserVO {
   id: string | number;
@@ -313,4 +314,84 @@ export interface InternalService extends Workload {
 export interface ServiceAbsence extends Workload {
   refusedServiceContent: string;
   responsibleDept: string;
+}
+
+export interface teachingVO {
+  id: string | number;
+  assessId: string | number;
+  userId: string | number;
+  teaching: Classroom[];
+  clinical: {
+    clinical1: Clinical1[];
+    clinical2: Clinical2[];
+  };
+  mentorship: Supervision[];
+  lectureAudit: CourseAudit[];
+  otherTeaching: OtherTeaching[];
+}
+
+export interface teachingAchVO {
+  id: string | number;
+  assessId: string | number;
+  userId: string | number;
+  teachProject: {
+    project: TeachingProject[];
+    eliteCourse: EliteCourse[];
+    teachingGrant: TeachingGrant[];
+    teachingPaper: TeachingPaper[];
+    teachingAchievement: TeachingAchievement[];
+    teachingCompetition: TeachingCompetition[];
+  };
+  contestGuide: {
+    academicContest: AcademicContest[];
+    innovationTraining: InnovationTraining[];
+    competitionGuidance: CompetitionGuidance[];
+    graduateAward: GraduateAward[];
+  };
+  honorAward: Honors[];
+  textbook: TextbookWriting[];
+}
+
+export interface researchVO {
+  id: string | number;
+  assessId: string | number;
+  userId: string | number;
+  researchFund: ResearchProject[];
+  researchOutput: {
+    researchPaper: ResearchPaper[];
+    intellectualProperty: IntellectualProperty[];
+    achievementTransfer: AchievementTransfer[];
+    publication: Publication[];
+    researchAward: ResearchAward[];
+    academicActivity: AcademicActivity[];
+  };
+}
+
+export interface platformVO {
+  id: string | number;
+  assessId: string | number;
+  userId: string | number;
+  platformBase: ResearchPlatform[];
+  talentEntry: TalentProgram[];
+}
+
+export interface serviceVO {
+  id: string | number;
+  assessId: string | number;
+  userId: string | number;
+  adminDuty: AdministrativeDuty[];
+  schoolService: PublicService[];
+  deptService: InternalService[];
+  serviceMiss: ServiceAbsence[];
+}
+
+export interface AnnualAssessmentVO {
+  id: string | number;
+  assessId: string | number;
+  userId: string | number;
+  teaching: teachingVO;
+  teachingAch: teachingAchVO;
+  research: researchVO;
+  platform: platformVO;
+  service: serviceVO;
 }

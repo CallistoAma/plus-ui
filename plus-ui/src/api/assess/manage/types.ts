@@ -44,6 +44,11 @@ export interface ManageVO {
    * 考核状态
    */
   assessState: number;
+
+  /**
+   * 填写状态
+   */
+  detailStatus: number;
 }
 
 export interface ManageForm extends BaseEntity {

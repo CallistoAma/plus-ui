@@ -6,7 +6,7 @@
           <template #title>
             <div :class="{ 'active-title': activeName.includes('1') }">（一）课堂教学</div>
           </template>
-          <classroom></classroom>
+          <classroom ref="itemRef1"></classroom>
         </el-collapse-item>
         <el-collapse-item title="（二）临床实习带教及临床工作" name="2">
           <el-collapse>
@@ -14,21 +14,21 @@
               <template #title>
                 <div :class="{ 'active-title': activeName.includes('1') }">1.临床实习带教</div>
               </template>
-              <clinical1></clinical1>
+              <clinical1 ref="itemRef2"></clinical1>
             </el-collapse-item>
             <el-collapse-item title="2.临床工作" name="2">
-              <clinical2></clinical2>
+              <clinical2 ref="itemRef3"></clinical2>
             </el-collapse-item>
           </el-collapse>
         </el-collapse-item>
         <el-collapse-item title="（三）本科生导师及毕业论文指导" name="3">
-          <supervision></supervision>
+          <supervision ref="itemRef4"></supervision>
         </el-collapse-item>
         <el-collapse-item title="（四）听课工作" name="4">
-          <course-audit></course-audit>
+          <course-audit ref="itemRef5"></course-audit>
         </el-collapse-item>
         <el-collapse-item title="（五）其他教学相关工作" name="5">
-          <other-teaching></other-teaching>
+          <other-teaching ref="itemRef6"></other-teaching>
         </el-collapse-item>
       </el-collapse>
     </div>
@@ -47,6 +47,28 @@ import clinical2 from '@/views/annualAssess/fillOut/teach/Clinical2.vue';
 const { proxy } = getCurrentInstance() as any;
 
 const activeName = ref(['1']);
+
+const itemRef1 = ref();
+const itemRef2 = ref();
+const itemRef3 = ref();
+const itemRef4 = ref();
+const itemRef5 = ref();
+const itemRef6 = ref();
+
+const collectData = () => ({
+  teaching: JSON.stringify(toRaw(itemRef1.value.collectData())),
+  clinical: JSON.stringify({
+    clinical1: toRaw(itemRef2.value.realData),
+    clinical2: toRaw(itemRef3.value.realData)
+  }),
+  mentorship: JSON.stringify(toRaw(itemRef4.value.realData)),
+  lectureAudit: JSON.stringify(toRaw(itemRef5.value.realData)),
+  otherTeaching: JSON.stringify(toRaw(itemRef6.value.realData))
+});
+
+defineExpose({
+  collectData
+});
 </script>
 
 <style scoped>

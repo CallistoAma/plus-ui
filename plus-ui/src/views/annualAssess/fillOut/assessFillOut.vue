@@ -27,13 +27,13 @@
     <el-divider style="margin-top: 0px; margin-bottom: 0px"></el-divider>
     <div v-if="true" class="tab-content">
       <keep-alive>
-        <component :is="getComponent(activeTab)" />
+        <component :is="getComponent(tab)" v-for="tab in Object.keys(componentRefs)" v-show="activeTab === tab" :key="tab" :ref="setRefs(tab)" />
       </keep-alive>
       <div style="display: flex; justify-content: flex-end; gap: 10px">
         <div class="submit">
           <el-button v-if="activeTab !== 'teach'" style="width: 100px" @click="goToPreviousStep">上一步</el-button>
           <el-button v-if="activeTab !== 'publicService'" type="primary" style="width: 100px" @click="goToNextStep">下一步</el-button>
-          <el-button v-if="activeTab === 'publicService'" type="primary" style="width: 100px" @click="submitForm">提交</el-button>
+          <el-button v-if="activeTab === 'publicService'" type="primary" style="width: 100px" @click="submitAssess">提交</el-button>
         </div>
       </div>
     </div>
@@ -41,16 +41,45 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
+import { reactive, ref } from 'vue';
 import teach from './teach.vue';
 import teachingAch from './teachingAch.vue';
 import research from './research.vue';
 import platformAndProgram from './platformAndProgram.vue';
 import publicService from './publicService.vue';
 import { Connection, DocumentChecked, Reading } from '@element-plus/icons-vue';
+import { TenureAssessmentVO } from '@/api/assess/detail/types';
+import { fillOutAssess } from '@/api/annualAssess/detail';
+import { getDetail } from '@/api/annualAssess/detail';
+import { useRouter } from 'vue-router';
 
+const router = useRouter();
+const route = useRoute();
+const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 // 定义当前激活的标签页
 const activeTab = ref('teach');
+const teachRef = ref();
+const teachingAchRef = ref();
+const researchRef = ref();
+const platformAndProgramRef = ref();
+const publicServiceRef = ref();
+
+const detailId = ref<string | number>();
+const detail = ref<TenureAssessmentVO>();
+
+const componentRefs = reactive<Record<string, any>>({
+  'teach': teachRef,
+  'teachingAch': teachingAchRef,
+  'research': researchRef,
+  'platformAndProgram': platformAndProgramRef,
+  'publicService': publicServiceRef
+});
+
+const setRefs = (name: string) => (el: any) => {
+  if (el) {
+    componentRefs[name] = el;
+  }
+};
 
 // 根据激活的标签页返回对应的组件
 const getComponent = (tab) => {
@@ -107,6 +136,42 @@ const goToNextStep = () => {
       return teach;
   }
 };
+
+const submitAssess = async () => {
+  const data = {
+    id: detailId.value,
+    assessId: detail.value.assessId,
+    userId: detail.value.userId,
+    teaching: toRaw(teachRef.value?.collectData()),
+    teachingAch: toRaw(teachingAchRef.value?.collectData()),
+    research: toRaw(researchRef.value?.collectData()),
+    platform: toRaw(platformAndProgramRef.value?.collectData()),
+    service: toRaw(publicServiceRef.value?.collectData())
+  };
+  console.log(data);
+  await fillOutAssess(data)
+    .then(() => {
+      // 只有成功时才跳转
+      router.push('/annualAssess/myAssessment');
+      proxy?.$modal.msgSuccess('操作成功');
+    })
+    .catch((error) => {
+      // 失败时提示错误或处理其他逻辑
+      console.log(error);
+      proxy?.$modal.msgError('操作失败，请稍后重试');
+      console.error(error);
+    });
+};
+
+const getInfo = async () => {
+  const res = await getDetail(detailId.value);
+  detail.value = res.data;
+};
+
+onMounted(() => {
+  detailId.value = route.query.detailId;
+  getInfo();
+});
 </script>
 
 <style scoped>

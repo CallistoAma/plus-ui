@@ -6,25 +6,25 @@
           <template #title>
             <div :class="{ 'active-title': activeName.includes('1') }">（一）兼任行政管理服务</div>
           </template>
-          <administrative-duty></administrative-duty>
+          <administrative-duty ref="itemRef1"></administrative-duty>
         </el-collapse-item>
         <el-collapse-item name="2">
           <template #title>
             <div :class="{ 'active-title': activeName.includes('2') }">（二）参加学校、学部及学院相关公共服务工作</div>
           </template>
-          <public-service></public-service>
+          <public-service ref="itemRef2"></public-service>
         </el-collapse-item>
         <el-collapse-item name="3">
           <template #title>
             <div :class="{ 'active-title': activeName.includes('3') }">（三）参加系部中心内部公共服务工作</div>
           </template>
-          <internal-service></internal-service>
+          <internal-service ref="itemRef3"></internal-service>
         </el-collapse-item>
         <el-collapse-item name="4">
           <template #title>
             <div :class="{ 'active-title': activeName.includes('4') }">（四）无故缺席、推脱学院指定公共服务情况（由归口部门填写）</div>
           </template>
-          <service-absence></service-absence>
+          <service-absence ref="itemRef4"></service-absence>
         </el-collapse-item>
       </el-collapse>
     </div>
@@ -40,6 +40,22 @@ import serviceAbsence from '@/views/annualAssess/fillOut/publicService/ServiceAb
 
 const { proxy } = getCurrentInstance() as any;
 const activeName = ref(['1']);
+
+const itemRef1 = ref();
+const itemRef2 = ref();
+const itemRef3 = ref();
+const itemRef4 = ref();
+
+const collectData = () => ({
+  adminDuty: JSON.stringify(toRaw(itemRef1.value.realData)),
+  schoolService: JSON.stringify(toRaw(itemRef2.value.realData)),
+  deptService: JSON.stringify(toRaw(itemRef3.value.realData)),
+  serviceMiss: JSON.stringify(toRaw(itemRef4.value.realData))
+});
+
+defineExpose({
+  collectData
+});
 </script>
 
 <style scoped>

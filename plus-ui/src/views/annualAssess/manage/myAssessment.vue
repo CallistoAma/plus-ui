@@ -17,7 +17,7 @@
     </transition>
 
     <el-card shadow="never">
-      <el-table v-loading="loading" :data="publishedAssess" @selection-change="handleSelectionChange">
+      <el-table v-loading="loading" :data="assessList" @selection-change="handleSelectionChange">
         <el-table-column label="考核名称" align="center" prop="assessName" />
         <el-table-column label="考核描述" min-width="250" align="left" prop="assessDescription">
           <template #default="{ row }">
@@ -39,19 +39,22 @@
         </el-table-column>
         <el-table-column label="考核状态" align="center" prop="assessType">
           <template #default="scope">
-            <dict-tag :options="assess_state" :value="scope.row.assessState" />
+            <dict-tag :options="assess_detail_status" :value="scope.row.detailStatus" />
           </template>
         </el-table-column>
         <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip content="填写" placement="top">
+            <el-tooltip v-if="scope.row.detailStatus === 0" content="填写" placement="top">
               <el-button
-                v-hasPermi="['assess:Assess:remove']"
+                v-hasPermi="['assess:manage:remove']"
                 link
                 type="primary"
                 icon="document-checked"
                 @click="handleSyncAssessment(scope.row)"
               ></el-button>
+            </el-tooltip>
+            <el-tooltip v-else content="查看" placement="top">
+              <el-button v-hasPermi="['assess:manage:remove']" link type="primary" icon="View" @click="ViewAssessment(scope.row)"></el-button>
             </el-tooltip>
           </template>
         </el-table-column>
@@ -68,10 +71,11 @@ import { AssessVO, AssessQuery, AssessForm, assessDetailVO } from '@/api/annualA
 import router from '@/router';
 import { listMyAssess } from '@/api/annualAssess/detail';
 import { getUserProfile } from '@/api/system/user';
+import { ManageVO } from '@/api/assess/manage/types';
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 const { assess_type } = toRefs<any>(proxy?.useDict('assess_type'));
-const { assess_state } = toRefs<any>(proxy?.useDict('assess_state'));
+const { assess_detail_status } = toRefs<any>(proxy?.useDict('assess_detail_status'));
 
 const assessList = ref<AssessVO[]>([]);
 const buttonLoading = ref(false);
@@ -89,8 +93,6 @@ const dialog = reactive<DialogOption>({
   visible: false,
   title: ''
 });
-
-const assessIds = ref<string | number | (string | number)[]>([]);
 
 const issueDialog = reactive<DialogOption>({
   visible: false,
@@ -128,7 +130,7 @@ const getList = async () => {
   const userRes = await getUserProfile();
   const { user } = userRes.data;
   const res = await listMyAssess(user.userId, queryParams.value);
-  assessList.value = res.rows;
+  assessList.value = res.rows.sort((a, b) => a.detailStatus - b.detailStatus);
   total.value = res.total;
   loading.value = false;
 };
@@ -176,39 +178,22 @@ const handleSyncAssessment = async (row: AssessVO) => {
   proxy.$router.push({
     path: `/annualAssess/fillOut/index`,
     query: {
-      id: row.id,
+      detailId: row.detailId,
       type: 'view'
     }
   });
 };
 
-const publishedAssess = computed(() => {
-  return assessList.value.filter((row) => row.assessState === 1);
-});
-
-// /** 查看按钮操作 */
-// const handleView = (row?: AssessVO) => {
-//   proxy.$tab.closePage(proxy.$route);
-//   proxy.$router.push({
-//     path: `/assess/users/index`,
-//     query: {
-//       id: row.id,
-//       type: 'view'
-//     }
-//   });
-// };
-
-// /** 查看按钮操作 */
-// const handleView = (row?: AssessVO) => {
-//   proxy.$tab.closePage(proxy.$route);
-//   proxy.$router.push({
-//     path: `/assess/users/index`,
-//     query: {
-//       id: row.id,
-//       type: 'view'
-//     }
-//   });
-// };
+const ViewAssessment = async (row: ManageVO) => {
+  proxy.$tab.closePage(proxy.$route);
+  proxy.$router.push({
+    path: `/myAssessment/assess/fillOutShow/index`,
+    query: {
+      detailId: row.detailId,
+      type: 'view'
+    }
+  });
+};
 
 onMounted(() => {
   getList();

@@ -169,7 +169,7 @@
           <!-- 第五行 -->
           <el-col :span="5">
             <el-form-item label="课堂教学工作量T1" prop="selfWorkload" label-position="top" style="width: 75%">
-              <el-input v-model="formData.selfWorkload" placeholder="请输入工作量" />
+              <el-input v-model="formData.selfWorkload" :disabled="true" />
             </el-form-item>
           </el-col>
         </el-row>
@@ -399,7 +399,6 @@ const goBack = () => {
 const save = () => {
   classFormRef.value?.validate(async (valid: boolean) => {
     if (valid) {
-      console.log(formData.value);
       if (formData.value._editIndex !== undefined) {
         realData.value[formData.value._editIndex] = JSON.parse(JSON.stringify(formData.value));
         delete realData.value[formData.value._editIndex]._editIndex; // 保存完删掉这个临时字段
@@ -410,10 +409,6 @@ const save = () => {
       reset();
     }
   });
-};
-
-const saveAccidentData = () => {
-  console.log(accidentData);
 };
 
 const calculateValues = () => {
@@ -464,11 +459,18 @@ const calculateValues = () => {
   // 更新到表单
   formData.value.R1 = R1;
   formData.value.R2 = R2;
-  formData.value.R3 = R3;
+  formData.value.R3 = R3.toFixed(1);
   formData.value.R4 = R4;
   formData.value.courseQuality = courseQuality;
   formData.value.selfWorkload = T1.toFixed(1); // 保留1位小数
 };
+
+const collectData = () => ({
+  part1: JSON.parse(JSON.stringify(realData.value)),
+  part2: JSON.parse(JSON.stringify(accidentData))
+});
+
+defineExpose({ collectData });
 
 watch(
   [

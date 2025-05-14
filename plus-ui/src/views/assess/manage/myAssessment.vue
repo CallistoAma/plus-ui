@@ -38,12 +38,12 @@
         </el-table-column>
         <el-table-column label="考核状态" align="center" prop="assessType">
           <template #default="scope">
-            <dict-tag :options="assess_state" :value="scope.row.assessState" />
+            <dict-tag :options="assess_detail_status" :value="scope.row.detailStatus" />
           </template>
         </el-table-column>
         <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip content="填写" placement="top">
+            <el-tooltip v-if="scope.row.detailStatus === 0" content="填写" placement="top">
               <el-button
                 v-hasPermi="['assess:manage:remove']"
                 link
@@ -51,6 +51,9 @@
                 icon="document-checked"
                 @click="handleSyncAssessment(scope.row)"
               ></el-button>
+            </el-tooltip>
+            <el-tooltip v-else content="查看" placement="top">
+              <el-button v-hasPermi="['assess:manage:remove']" link type="primary" icon="View" @click="ViewAssessment(scope.row)"></el-button>
             </el-tooltip>
           </template>
         </el-table-column>
@@ -69,7 +72,7 @@ import { UserInfoVO } from '@/api/system/user/types';
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 const { assess_type } = toRefs<any>(proxy?.useDict('assess_type'));
-const { assess_state } = toRefs<any>(proxy?.useDict('assess_state'));
+const { assess_detail_status } = toRefs<any>(proxy?.useDict('assess_detail_status'));
 
 const assessList = ref<ManageVO[]>([]);
 const buttonLoading = ref(false);
@@ -127,7 +130,7 @@ const getList = async () => {
   const userRes = await getUserProfile();
   const { user } = userRes.data;
   const res = await listMyAssess(user.userId, queryParams.value);
-  assessList.value = res.rows;
+  assessList.value = res.rows.sort((a, b) => a.detailStatus - b.detailStatus);
   total.value = res.total;
   loading.value = false;
 };
@@ -181,33 +184,16 @@ const handleSyncAssessment = async (row: ManageVO) => {
   });
 };
 
-const publishedAssess = computed(() => {
-  return assessList.value.filter((row) => row.assessState === 1);
-});
-
-// /** 查看按钮操作 */
-// const handleView = (row?: ManageVO) => {
-//   proxy.$tab.closePage(proxy.$route);
-//   proxy.$router.push({
-//     path: `/assess/users/index`,
-//     query: {
-//       id: row.id,
-//       type: 'view'
-//     }
-//   });
-// };
-
-// /** 查看按钮操作 */
-// const handleView = (row?: ManageVO) => {
-//   proxy.$tab.closePage(proxy.$route);
-//   proxy.$router.push({
-//     path: `/assess/users/index`,
-//     query: {
-//       id: row.id,
-//       type: 'view'
-//     }
-//   });
-// };
+const ViewAssessment = async (row: ManageVO) => {
+  proxy.$tab.closePage(proxy.$route);
+  proxy.$router.push({
+    path: `/myAssessment/assess/fillOutShow/index`,
+    query: {
+      detailId: row.detailId,
+      type: 'view'
+    }
+  });
+};
 
 onMounted(() => {
   getList();

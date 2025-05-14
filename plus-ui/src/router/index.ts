@@ -385,6 +385,20 @@ export const dynamicRoutes: RouteRecordRaw[] = [
     ]
   },
   {
+    path: '/myAssessment/assess/fillOutShow',
+    component: Layout,
+    hidden: true,
+    permissions: ['workflow:leave:edit'],
+    children: [
+      {
+        path: 'index',
+        component: () => import('@/views/assess/fillOutShow/assessFillOut.vue'),
+        name: 'myAssessmentShow',
+        meta: { title: '考核审核情况', activeMenu: '/assess/myAssessment', icon: '' }
+      }
+    ]
+  },
+  {
     path: '/assess/fillOutShow',
     component: Layout,
     hidden: true,
@@ -398,21 +412,6 @@ export const dynamicRoutes: RouteRecordRaw[] = [
       }
     ]
   }
-
-  // {
-  //   path: '/assess/fillout',
-  //   component: Layout,
-  //   hidden: true,
-  //   permissions: ['workflow:leave:edit'],
-  //   children: [
-  //     {
-  //       path: 'index',
-  //       component: () => import('@/views/assess/fillOut/resumeInfo.vue'),
-  //       name: 'fillOut',
-  //       meta: { title: '考核详情', activeMenu: '/assess/manage', noCache: true }
-  //     }
-  //   ]
-  // }
 ];
 
 /**

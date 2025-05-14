@@ -6,13 +6,13 @@
           <template #title>
             <div :class="{ 'active-title': activeName.includes('1') }">（一）平台、基地类</div>
           </template>
-          <research-platform></research-platform>
+          <research-platform ref="itemRef1"></research-platform>
         </el-collapse-item>
         <el-collapse-item name="2">
           <template #title>
             <div :class="{ 'active-title': activeName.includes('2') }">（二）在职教师入选人才计划</div>
           </template>
-          <talent-program></talent-program>
+          <talent-program ref="itemRef2"></talent-program>
         </el-collapse-item>
       </el-collapse>
     </div>
@@ -26,6 +26,18 @@ import talentProgram from '@/views/annualAssess/fillOut/platformAndProgram/Talen
 
 const { proxy } = getCurrentInstance() as any;
 const activeName = ref(['1']);
+
+const itemRef1 = ref();
+const itemRef2 = ref();
+
+const collectData = () => ({
+  platformBase: JSON.stringify(toRaw(itemRef1.value.realData)),
+  talentEntry: JSON.stringify(toRaw(itemRef2.value.realData))
+});
+
+defineExpose({
+  collectData
+});
 </script>
 
 <style scoped>

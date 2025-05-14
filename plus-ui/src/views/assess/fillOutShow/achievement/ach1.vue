@@ -3,30 +3,7 @@
     <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave"> </transition>
 
     <el-card shadow="hover">
-      <template v-if="!isAllView" #header>
-        <el-row :gutter="10" class="mb8">
-          <el-col :span="1.5">
-            <el-button v-hasPermi="['system:tenant:add']" type="primary" plain icon="Plus" @click="handleAdd">选择</el-button>
-          </el-col>
-          <!--          <el-col :span="1.5" >-->
-          <!--            <el-button v-hasPermi="['system:tenant:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()"-->
-          <!--            >选择</el-button-->
-          <!--            >-->
-          <!--                    </el-col>-->
-          <el-col :span="1.5">
-            <el-button v-hasPermi="['system:tenant:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">
-              删除
-            </el-button>
-          </el-col>
-          <!--          <el-col :span="1.5">-->
-          <!--            <el-button v-hasPermi="['system:tenant:export']" type="warning" plain icon="Download" @click="handleExport">导出</el-button>-->
-          <!--          </el-col>-->
-          <right-toolbar v-model:showSearch="showSearch" @query-table="getList"> </right-toolbar>
-        </el-row>
-      </template>
-
       <el-table v-loading="loading" :data="paperAllList" @selection-change="handleSelectionChange">
-        <el-table-column v-if="!isAllView" type="selection" width="55" align="center" />
         <el-table-column v-if="true" label="序号" align="center" prop="positionId" />
         <el-table-column label="论文题目" align="center" prop="paperTitle" />
         <el-table-column label="发表期刊" align="center" prop="sourceTitle" />
