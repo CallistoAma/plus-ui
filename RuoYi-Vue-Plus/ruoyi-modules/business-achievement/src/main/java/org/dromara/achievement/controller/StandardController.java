@@ -6,8 +6,8 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.dromara.achievement.domain.dto.ListStandardDto;
-import org.dromara.achievement.domain.dto.PaperHandleDataDto;
 import org.dromara.achievement.domain.dto.StandardDto;
+import org.dromara.achievement.domain.importdto.StandardImportDto;
 import org.dromara.achievement.domain.po.StandardPo;
 import org.dromara.achievement.domain.vo.StandardVo;
 import org.dromara.achievement.listener.StandardImportListener;
@@ -107,7 +107,7 @@ public class StandardController {
     @SaCheckPermission("achievement:standard:delete")
     @DeleteMapping("/delete")
     public R deletePatents(@RequestBody List<Long> ids) {
-        this.standardService.removeByIds(ids);
+        this.standardService.removeAllData(ids);
         return R.ok();
     }
 
@@ -117,7 +117,7 @@ public class StandardController {
     @SaCheckPermission("achievement:standard:downloadTemplate")
     @PostMapping("/importTemplate")
     public void importTemplate(HttpServletResponse response) {
-        ExcelUtil.exportExcel(new ArrayList<>(), "标准数据", StandardDto.class, response);
+        ExcelUtil.exportExcel(new ArrayList<>(), "标准数据", StandardImportDto.class, response);
     }
 
     /**
@@ -127,7 +127,7 @@ public class StandardController {
     @PostMapping("/import")
     public R<Void> importStandard(@RequestPart("standardImportFile") MultipartFile file,boolean isReview) throws IOException {
         // 使用监听器解析 Excel 数据
-        ExcelResult<StandardDto> result = ExcelUtil.importExcel(file.getInputStream(), StandardDto.class, new StandardImportListener(isReview));
+        ExcelResult<StandardImportDto> result = ExcelUtil.importExcel(file.getInputStream(), StandardImportDto.class, new StandardImportListener(isReview));
         // 返回解析结果
         return R.ok(result.getAnalysis());
     }
@@ -138,4 +138,11 @@ public class StandardController {
         List<StandardDto> list = standardService.exportList(dto);
         ExcelUtil.exportExcel(list, "标准数据", StandardDto.class, response);
     }
+
+    @GetMapping("/checkCodeUnique")
+    public R<Boolean> checkCodeUnique(@RequestParam String code,@RequestParam(required = false) Long id) {
+        boolean exists = standardService.existsByCode(code,id);
+        return R.ok(exists);
+    }
+
 }

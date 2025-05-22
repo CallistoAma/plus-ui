@@ -125,7 +125,8 @@
                 ${ew.customSqlSegment}
     </select>
 
-    <insert id="insert" parameterType="org.dromara.appointment.domain.AppointmentTable">
+    <insert id="insert" parameterType="org.dromara.appointment.domain.AppointmentTable"
+            useGeneratedKeys="true" keyProperty="appointmentId">
         INSERT INTO appointment_table (
             position_id,
             position_name,
@@ -228,32 +229,32 @@
         </foreach>
     </insert>
 
-    <update id="updateById" parameterType="org.dromara.appointment.domain.AppointmentTable">
-        UPDATE appointment_table
-        SET
-            position_id = #{positionId},
-            position_name = #{positionName},
-            appointment_type = #{appointmentType},
-            positionment_type = #{positionmentType},
-            user_id = #{userId},
-            user_name = #{userName},
-            teaching_workload_id = #{teachingWorkloadId},
-            achievement_id = #{achievementId},
-            self_evaluation_id = #{selfEvaluationId},
-            applicant_commitment_id = #{applicantCommitmentId},
-            hospital_qualification_review_id = #{hospitalQualificationReviewId},
-            teaching_affairs_review_id = #{teachingAffairsReviewId},
-            hospital_recommendation_id = #{hospitalRecommendationId},
-            status = #{status},
-            standby1 = #{standby1},
-            standby2 = #{standby2},
-            reserved_field = #{reservedField},
-            update_by = #{updateBy},
-            update_time = NOW(),
-            del_flag = #{delFlag}
-        WHERE
-            appointment_id = #{appointmentId}
-    </update>
+<!--    <update id="updateById" parameterType="org.dromara.appointment.domain.AppointmentTable">-->
+<!--        UPDATE appointment_table-->
+<!--        SET-->
+<!--            position_id = #{positionId},-->
+<!--            position_name = #{positionName},-->
+<!--            appointment_type = #{appointmentType},-->
+<!--            positionment_type = #{positionmentType},-->
+<!--            user_id = #{userId},-->
+<!--            user_name = #{userName},-->
+<!--            teaching_workload_id = #{teachingWorkloadId},-->
+<!--            achievement_id = #{achievementId},-->
+<!--            self_evaluation_id = #{selfEvaluationId},-->
+<!--            applicant_commitment_id = #{applicantCommitmentId},-->
+<!--            hospital_qualification_review_id = #{hospitalQualificationReviewId},-->
+<!--            teaching_affairs_review_id = #{teachingAffairsReviewId},-->
+<!--            hospital_recommendation_id = #{hospitalRecommendationId},-->
+<!--            status = #{status},-->
+<!--            standby1 = #{standby1},-->
+<!--            standby2 = #{standby2},-->
+<!--            reserved_field = #{reservedField},-->
+<!--            update_by = #{updateBy},-->
+<!--            update_time = NOW(),-->
+<!--            del_flag = #{delFlag}-->
+<!--        WHERE-->
+<!--            appointment_id = #{appointmentId}-->
+<!--    </update>-->
 
     <delete id="deleteByIds" parameterType="java.util.Collection">
         DELETE FROM appointment_table

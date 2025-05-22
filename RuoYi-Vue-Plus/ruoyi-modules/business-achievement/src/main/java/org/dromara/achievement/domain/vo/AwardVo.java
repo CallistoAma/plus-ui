@@ -47,6 +47,9 @@ public class AwardVo {
      */
     private String recommendOrganization;
 
+    private String applyYear;
+
+
 
     private Integer claimState;
 

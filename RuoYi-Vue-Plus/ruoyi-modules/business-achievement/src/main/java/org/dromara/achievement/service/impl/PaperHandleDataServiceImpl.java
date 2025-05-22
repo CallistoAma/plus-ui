@@ -20,9 +20,11 @@ import org.dromara.achievement.domain.vo.AuthorVo;
 import org.dromara.achievement.domain.vo.PaperHandleDataVo;
 import org.dromara.achievement.domain.vo.PaperOriginDataVo;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import org.dromara.achievement.enums.AchievementTypeEnum;
 import org.dromara.achievement.mapper.AchClaimMapper;
 import org.dromara.achievement.mapper.PaperHandleDataMapper;
 import org.dromara.achievement.mapper.PaperOriginDataMapper;
+import org.dromara.achievement.service.IAchDataScopeService;
 import org.dromara.achievement.service.IPaperHandleDataService;
 import org.dromara.achievement.util.PaperConverterUtil;
 import org.dromara.common.core.domain.event.ProcessEvent;
@@ -32,13 +34,13 @@ import org.dromara.common.core.utils.MapstructUtils;
 import org.dromara.common.json.utils.JsonUtils;
 import org.dromara.common.mybatis.core.page.PageQuery;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
+import org.dromara.common.mybatis.helper.DataPermissionHelper;
+import org.dromara.system.domain.SysUser;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.Arrays;
-import java.util.Iterator;
-import java.util.List;
+import java.util.*;
 
 
 @Service
@@ -52,7 +54,7 @@ public class PaperHandleDataServiceImpl extends ServiceImpl<PaperHandleDataMappe
 
     private final AchClaimMapper paperClaimDataMapper;
 
-    private final ProcessHandlerService processHandlerService;
+    private final IAchDataScopeService achDataScopeService;
 
     /**
      * 主要是根据原始论文ID 处理数据 保存到处理数据表中 之后返回这个处理数据
@@ -63,6 +65,8 @@ public class PaperHandleDataServiceImpl extends ServiceImpl<PaperHandleDataMappe
     @Override
     @Transactional
     public PaperHandleDataVo queryHandleById(Long id) {
+        DataPermissionHelper.setVariable("achType", AchievementTypeEnum.PAPER.getCode());
+
         // 根据原始论文ID，查询存在处理后的数据
         PaperHandleDataVo existingHandleData = paperHandleDataMapper.selectVoOne(
             new LambdaQueryWrapper<PaperHandleDataPo>()
@@ -108,40 +112,15 @@ public class PaperHandleDataServiceImpl extends ServiceImpl<PaperHandleDataMappe
         // 查询处理后的论文数据 需要根据条件查询 需要根据论文认领状态表中的状态字段查询 过滤出认领完成的论文
         // 查询出认领完成的论文
         LambdaQueryWrapper<AchClaimPo> lqw = new LambdaQueryWrapper<>();
-        lqw.eq(AchClaimPo::getStatus, BusinessStatusEnum.FINISH.getStatus());
+        lqw.eq(AchClaimPo::getStatus, BusinessStatusEnum.FINISH.getStatus())
+            .eq(AchClaimPo::getAchType,AchievementTypeEnum.PAPER);
         List<AchClaimPo> paperClaimDataPos = paperClaimDataMapper.selectList(lqw);
         if(paperClaimDataPos.isEmpty()){
             return TableDataInfo.build(new Page<>());
         }
-        paperClaimDataPos.add(new AchClaimPo().setOriginDataId(-1L)); // 为了查询出管理员导入的数据
         // 根据认领完成的论文查询处理后的论文数据
         LambdaQueryWrapper<PaperHandleDataPo> handleDataPoLambdaQueryWrapper = buildQueryWrapper(dto);
         handleDataPoLambdaQueryWrapper.in(PaperHandleDataPo::getPaperId, paperClaimDataPos.stream().map(AchClaimPo::getOriginDataId).toArray());
-        // 使用 Jackson ObjectMapper 序列化数据
-        ObjectMapper objectMapper = new ObjectMapper();
-
-        try {
-            if (StringUtils.isNotBlank(dto.getAuthorName()) && dto.getAuthorCategory() != null) {
-                // 将 authorCategory 序列化为 JSON 格式
-                String categoryJson = objectMapper.writeValueAsString(dto.getAuthorCategory());
-
-                handleDataPoLambdaQueryWrapper.apply(
-                    "EXISTS (" +
-                        "SELECT 1 " +
-                        "FROM JSON_TABLE(authors_json, '$[*]' COLUMNS (" +
-                        "    name VARCHAR(255) PATH '$.name', " +
-                        "    authorCategory JSON PATH '$.authorCategory'" +
-                        ")) AS jt " +
-                        "WHERE jt.name = {0} " +
-                        "AND JSON_CONTAINS(jt.authorCategory, {1}))",
-                    dto.getAuthorName(),
-                    categoryJson
-                );
-            }
-        } catch (JsonProcessingException e) {
-            throw new RuntimeException("Failed to serialize authorCategory to JSON", e);
-        }
-
         Page<PaperHandleDataVo> paperHandleDataVoPage = paperHandleDataMapper.selectVoPage(pageQuery.build(), handleDataPoLambdaQueryWrapper);
         return TableDataInfo.build(paperHandleDataVoPage);
     }
@@ -157,17 +136,8 @@ public class PaperHandleDataServiceImpl extends ServiceImpl<PaperHandleDataMappe
         return MapstructUtils.convert(paperHandleDataPos, PaperHandleDataDto.class);
     }
 
-    /**
-     * 流程监听器 监听论文认领流程 需要改变当前认领表信息的认领状态
-     *
-     */
-    @Transactional
-    @EventListener(condition = "#processEvent.key.startsWith('paper_')")
-    public void paperProcessHandler(ProcessEvent processEvent) {
-        processHandlerService.handleProcess(processEvent, Long.valueOf(processEvent.getBusinessKey()),  PaperOriginDataPo.class);
-    }
-
     private LambdaQueryWrapper<PaperHandleDataPo> buildQueryWrapper(PaperHandleDataDto dto) {
+        List<Long> ids = achDataScopeService.getUserAchievementIds(AchievementTypeEnum.PAPER);
         LambdaQueryWrapper<PaperHandleDataPo> handleDataPoLambdaQueryWrapper = new LambdaQueryWrapper<>();
         handleDataPoLambdaQueryWrapper.like(dto.getPaperTitle() != null, PaperHandleDataPo::getPaperTitle, dto.getPaperTitle())
             .like(dto.getUnit()!=null,PaperHandleDataPo::getUnit,dto.getUnit())
@@ -180,7 +150,9 @@ public class PaperHandleDataServiceImpl extends ServiceImpl<PaperHandleDataMappe
             .eq(dto.getIsFirstUnitXmuMedical()!=null,PaperHandleDataPo::getIsFirstUnitXmuMedical,dto.getIsFirstUnitXmuMedical())
             .eq(dto.getIsXmuOnlyCorrespondingUnit()!=null,PaperHandleDataPo::getIsXmuOnlyCorrespondingUnit,dto.getIsXmuOnlyCorrespondingUnit())
             .eq(dto.getIsInternationalCollaboration()!=null,PaperHandleDataPo::getIsInternationalCollaboration,dto.getIsInternationalCollaboration())
-            .between(dto.getImpactFactorMin()!=null && dto.getImpactFactorMax()!=null,PaperHandleDataPo::getImpactFactor,dto.getImpactFactorMin(),dto.getImpactFactorMax());
+            .between(dto.getImpactFactorMin()!=null && dto.getImpactFactorMax()!=null,PaperHandleDataPo::getImpactFactor,dto.getImpactFactorMin(),dto.getImpactFactorMax())
+            .in(ids!=null&&!ids.isEmpty(),PaperHandleDataPo::getPaperId, ids)
+            .orderByDesc(PaperHandleDataPo::getId);
         return handleDataPoLambdaQueryWrapper;
     }
 

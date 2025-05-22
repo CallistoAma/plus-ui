@@ -14,6 +14,8 @@ public class AuthorVo {
     private String sysUserId;
     private String sysUserNickName;
     private String[] authorCategory;
-    private Integer location; //作者第一单位是否是厦大 1是 0否
+    private Integer location; //作者第一单位是否是本单位 1是 0否
     private String address;
+    private String category;
+    private Integer personalWords;
 }

@@ -38,6 +38,8 @@ public class ListGuidelineDto {
      */
     private String organization;
 
+    private String type;
+
 
     private Integer claimState;
 }

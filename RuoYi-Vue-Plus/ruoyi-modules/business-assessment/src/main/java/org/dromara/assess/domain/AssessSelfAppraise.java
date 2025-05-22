@@ -16,9 +16,8 @@ import java.io.Serial;
  * @date 2025-03-03
  */
 @Data
-@EqualsAndHashCode(callSuper = true)
 @TableName("assess_self_appraise")
-public class AssessSelfAppraise extends BaseEntity {
+public class AssessSelfAppraise {
 
     @Serial
     private static final long serialVersionUID = 1L;
@@ -58,13 +57,6 @@ public class AssessSelfAppraise extends BaseEntity {
      * 电子签名文件id
      */
     private Long signatureOssId;
-
-
-    /**
-     * 删除标志
-     */
-    @TableLogic
-    private Long delFlag;
 
 
 }

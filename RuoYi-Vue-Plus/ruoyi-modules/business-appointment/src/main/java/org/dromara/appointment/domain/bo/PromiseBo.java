@@ -1,5 +1,6 @@
 package org.dromara.appointment.domain.bo;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import io.github.linpeilie.annotations.AutoMapper;
 import org.dromara.appointment.domain.Promise;
 import org.dromara.common.mybatis.core.domain.BaseEntity;
@@ -62,6 +63,7 @@ public class PromiseBo extends BaseEntity {
     /**
      * 申请日期，使用日期类型存储
      */
+    @JsonFormat(pattern = "yyyy-MM-dd")
     private Date applicationDate;
 
     /**

@@ -1,5 +1,6 @@
 package org.dromara.achievement.domain.vo;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 import org.dromara.achievement.domain.Curriculum;
@@ -55,6 +56,30 @@ public class CurriculumVo implements Serializable {
      */
     @ExcelProperty(value = "课程类型")
     private String courseType;
+
+    /**
+     * 课程性质
+     */
+    @ExcelProperty(value = "课程性质")
+    private String courseNature;
+
+    /**
+     * 授课人数
+     */
+    @ExcelProperty(value = "授课人数")
+    private Integer courseEnrollment;
+
+    /**
+     * 课程质量
+     */
+    @ExcelProperty(value = "课程质量")
+    private BigDecimal courseQuality;
+
+    /**
+     * 备注
+     */
+    @ExcelProperty(value = "备注")
+    private String courseRemark;
 
     /**
      * 授课学期

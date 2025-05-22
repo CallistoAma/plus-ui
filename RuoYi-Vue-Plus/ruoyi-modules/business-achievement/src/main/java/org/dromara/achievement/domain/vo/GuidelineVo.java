@@ -75,6 +75,9 @@ public class GuidelineVo {
      */
     private String replacedYear;
 
+    private String type;
+
+
     private Integer claimState;
 
 

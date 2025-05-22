@@ -42,6 +42,7 @@ export interface AppointmentForm {
   jobName: string;
   deptId: number;
   positionName: number;
+  // positionNameStr: string;
   talentProgram: string;
   discipline: string;
   contactPerson: string;

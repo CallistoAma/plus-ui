@@ -6,25 +6,28 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.dromara.achievement.domain.dto.PaperOriginDataDto;
-import org.dromara.achievement.domain.po.AchUserPo;
-import org.dromara.achievement.domain.po.PaperOriginDataPo;
+import org.dromara.achievement.domain.po.*;
 import org.dromara.achievement.domain.vo.PaperOriginDataVo;
 import org.dromara.achievement.enums.AchievementTypeEnum;
-import org.dromara.achievement.enums.ClaimTypeEnum;
+import org.dromara.achievement.annotation.AutoClaim;
+import org.dromara.achievement.mapper.AchClaimMapper;
 import org.dromara.achievement.mapper.AchUserMapper;
+import org.dromara.achievement.mapper.PaperHandleDataMapper;
 import org.dromara.achievement.mapper.PaperOriginDataMapper;
+import org.dromara.achievement.service.IAchDataScopeService;
 import org.dromara.achievement.service.IPaperOriginDataService;
 import org.dromara.common.core.exception.ServiceException;
 import org.dromara.common.core.utils.MapstructUtils;
 import org.dromara.common.mybatis.core.page.PageQuery;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
 import org.dromara.common.mybatis.helper.DataPermissionHelper;
-import org.dromara.common.satoken.utils.LoginHelper;
-import org.dromara.system.mapper.SysUserMapper;
+import org.dromara.output.service.IOutputService;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 
 @Service
@@ -34,15 +37,20 @@ public class PaperOriginDataServiceImpl extends ServiceImpl<PaperOriginDataMappe
 
     private final PaperOriginDataMapper paperOriginDataMapper;
 
-    private final SysUserMapper userMapper;
-
     private final AchUserMapper achUserMapper;
+
+    private final PaperHandleDataMapper paperHandleDataMapper;
+
+    private final AchClaimMapper achClaimMapper;
+
+    private final IOutputService iOutputService;
+
+    private final IAchDataScopeService achDataScopeService;
+
 
 
     @Override
     public TableDataInfo<PaperOriginDataVo> queryPageList(PaperOriginDataDto dto, PageQuery pageQuery) {
-        DataPermissionHelper.setVariable("achType", AchievementTypeEnum.PAPER.getCode());
-//        dto.setClaimState(ClaimTypeEnum.UNCLAIMED.getCode());  // 设置过滤条件为“未认领”
         LambdaQueryWrapper<PaperOriginDataPo> lqw = buildQueryWrapper(dto);
         Page<PaperOriginDataVo> result = paperOriginDataMapper.selectVoPage(pageQuery.build(), lqw);
         return TableDataInfo.build(result);
@@ -54,7 +62,9 @@ public class PaperOriginDataServiceImpl extends ServiceImpl<PaperOriginDataMappe
     }
 
     @Override
-    public boolean save(PaperOriginDataDto dto) {
+    @Transactional(rollbackFor = Exception.class)
+    @AutoClaim(AchievementTypeEnum.PAPER)
+    public Map<String, Long> save(PaperOriginDataDto dto) {
         AchUserPo achUserPo = new AchUserPo();
         PaperOriginDataPo dataPo = MapstructUtils.convert(dto, PaperOriginDataPo.class);
         PaperOriginDataPo paperOriginDataPo = paperOriginDataMapper.selectOne(new LambdaQueryWrapper<PaperOriginDataPo>().eq(PaperOriginDataPo::getDoi, dataPo.getDoi())
@@ -62,33 +72,35 @@ public class PaperOriginDataServiceImpl extends ServiceImpl<PaperOriginDataMappe
         if(paperOriginDataPo != null){
             throw new ServiceException("该论文已存在");
         }
-        boolean flag = paperOriginDataMapper.insert(dataPo) > 0;
-        if(flag){
-            List<Long> userIds = new ArrayList<>();
-            List<Long> deptIds = new ArrayList<>();
-            userIds.add(LoginHelper.getUserId());
-            deptIds.add(LoginHelper.getDeptId());
-            assert dataPo != null;
-            achUserPo.setAchType(AchievementTypeEnum.PAPER.getCode())
-                .setOriginDataId(dataPo.getId())
-            .setUserIds(userIds)
-            .setDeptIds(deptIds).setAchTitle(dataPo.getPaperTitle()).setAllAuthors(dataPo.getAuthors());
-            achUserMapper.insert(achUserPo);
-            return true;
-        }
-        return false;
+        paperOriginDataMapper.insert(dataPo);
+        return Map.of("id",dataPo.getId());
+    }
+
+    @Override
+    @Transactional
+    public boolean removeAllData(Long id) {
+        paperOriginDataMapper.deleteById(id);
+        achUserMapper.delete(new LambdaQueryWrapper<AchUserPo>().eq(id!=null,AchUserPo::getOriginDataId,id));
+        paperHandleDataMapper.delete(new LambdaQueryWrapper<PaperHandleDataPo>().eq(id!=null,PaperHandleDataPo::getPaperId,id));
+        achClaimMapper.delete(new LambdaQueryWrapper<AchClaimPo>().eq(id!=null,AchClaimPo::getOriginDataId,id));
+        ArrayList<Long> ids = new ArrayList<>();
+        ids.add(id);
+        iOutputService.delete(AchievementTypeEnum.PAPER.getCode(),ids);
+        return true;
     }
 
     private LambdaQueryWrapper<PaperOriginDataPo> buildQueryWrapper(PaperOriginDataDto bo) {
+        List<Long> ids = achDataScopeService.getUserAchievementIds(AchievementTypeEnum.PAPER);
         LambdaQueryWrapper<PaperOriginDataPo> lqw = new LambdaQueryWrapper<>();
-        lqw.eq(bo.getClaimState() != null, PaperOriginDataPo::getClaimState, bo.getClaimState());
-        lqw.eq(bo.getId() != null, PaperOriginDataPo::getId, bo.getId());
-        lqw.like(bo.getDoi()!=null, PaperOriginDataPo::getDoi, bo.getDoi());
-        lqw.like(bo.getPaperTitle() != null, PaperOriginDataPo::getPaperTitle, bo.getPaperTitle());
-        lqw.like(bo.getPublicationType() != null, PaperOriginDataPo::getPublicationType, bo.getPublicationType());
-        lqw.like(bo.getAuthors() != null, PaperOriginDataPo::getAuthors, bo.getAuthors())
+        lqw.eq(bo.getClaimState() != null, PaperOriginDataPo::getClaimState, bo.getClaimState())
+            .eq(bo.getId() != null, PaperOriginDataPo::getId, bo.getId())
+            .like(bo.getDoi()!=null, PaperOriginDataPo::getDoi, bo.getDoi())
+            .like(bo.getPaperTitle() != null, PaperOriginDataPo::getPaperTitle, bo.getPaperTitle())
+            .like(bo.getPublicationType() != null, PaperOriginDataPo::getPublicationType, bo.getPublicationType())
+            .like(bo.getAuthors() != null, PaperOriginDataPo::getAuthors, bo.getAuthors())
             .like(bo.getUnit() != null, PaperOriginDataPo::getUnit, bo.getUnit())
             .like(bo.getDepartmentCenter()!= null,PaperOriginDataPo::getDepartmentCenter, bo.getDepartmentCenter())
+            .in(ids!=null&&!ids.isEmpty(), PaperOriginDataPo::getId, ids)
             .orderByDesc(PaperOriginDataPo::getId);
         return lqw;
     }

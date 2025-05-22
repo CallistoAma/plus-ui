@@ -17,4 +17,6 @@ public class DictTopJournalVo {
 
     private String issn;
 
+    private String year;
+
 }

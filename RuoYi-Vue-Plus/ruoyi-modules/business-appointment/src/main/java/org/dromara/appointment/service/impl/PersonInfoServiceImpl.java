@@ -1,5 +1,6 @@
 package org.dromara.appointment.service.impl;
 
+import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -91,6 +92,9 @@ public class PersonInfoServiceImpl implements IPersonInfoService {
     public Integer insertByBo(PersonInfoBo bo) {
         PersonInfo add = MapstructUtils.convert(bo, PersonInfo.class);
         validEntityBeforeSave(add);
+        add.setEduExperience(JSONObject.toJSONString(bo.getEduExperienceList()));
+        add.setClinicalExperience(JSONObject.toJSONString(bo.getClinicalExperienceList()));
+        add.setWorkExperience(JSONObject.toJSONString(bo.getWorkExperienceList()));
         boolean flag = baseMapper.insert(add) > 0;
         if (flag) {
             bo.setId(add.getId());
@@ -102,6 +106,9 @@ public class PersonInfoServiceImpl implements IPersonInfoService {
     public Boolean updateByBo(PersonInfoBo bo) {
         PersonInfo update = MapstructUtils.convert(bo, PersonInfo.class);
         validEntityBeforeSave(update);
+        update.setEduExperience(JSONObject.toJSONString(bo.getEduExperienceList()));
+        update.setClinicalExperience(JSONObject.toJSONString(bo.getClinicalExperienceList()));
+        update.setWorkExperience(JSONObject.toJSONString(bo.getWorkExperienceList()));
         return baseMapper.updateById(update) > 0;
     }
 

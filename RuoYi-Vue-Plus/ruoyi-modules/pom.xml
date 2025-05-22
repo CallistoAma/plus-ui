@@ -20,6 +20,8 @@
         <module>business-assessment</module>
         <module>business-appointment</module>
         <module>business-resume</module>
+        <module>business-output</module>
+<!--        <module>ruoyi-job</module>-->
     </modules>
 
     <artifactId>ruoyi-modules</artifactId>

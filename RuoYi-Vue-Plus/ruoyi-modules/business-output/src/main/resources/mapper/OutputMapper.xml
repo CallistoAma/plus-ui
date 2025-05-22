@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+
+<mapper namespace="org.dromara.output.mapper.OutputMapper">
+
+    <select id="listAch" resultType="org.dromara.output.vo.AchVo">
+        SELECT
+        a.`origin_data_id` AS `id`,
+        a.`ach_type`,
+        a.`ach_title`,
+        b.`id` as `output_id`
+        FROM
+        `ach_claim` as a
+        LEFT JOIN `ach_output` as b ON a.`origin_data_id` = b.`original_id`
+        AND a.`user_id` = b.`user_id`
+        AND b.`business_module` = #{dto.businessModule}
+        AND b.`business_id` = #{dto.businessId}
+        WHERE
+        a.`user_id` = #{dto.userId}
+        AND a.`status` = 'finish'
+        AND a.`ach_type` = #{dto.achType}
+        <if test="dto.achTitle != null and dto.achTitle != ''">
+            AND a.`ach_title` LIKE CONCAT('%', #{dto.achTitle}, '%')
+        </if>
+    </select>
+
+    <select id="listBusiness" resultType="org.dromara.output.vo.AchBusinessVo">
+        SELECT
+        a.`business_id`,
+        a.`business_module`,
+        <choose>
+            <when test="businessModule == 0">
+                p.`name` as `name`
+            </when>
+            <when test="businessModule == 1">
+                p.`project_name` as `name`
+            </when>
+        </choose>
+        FROM `ach_output` AS a
+        <choose>
+            <when test="businessModule == 0">
+                RIGHT JOIN `project` AS p ON a.`business_id` = p.`id`
+            </when>
+            <when test="businessModule == 1">
+                RIGHT JOIN `pr_info` AS p ON a.`business_id` = p.`id`
+            </when>
+        </choose>
+        <where>
+            <if test="achType != null">
+                AND a.ach_type = #{achType}
+            </if>
+            <if test="originalId != null">
+                AND a.original_id = #{originalId}
+            </if>
+        </where>
+    </select>
+
+    <select id="getOutputCountMapByUserId" resultType="org.dromara.output.vo.AchCountVo">
+        SELECT count(`id`) as `count`,
+               `ach_type`
+        FROM `ach_output`
+        WHERE `user_id` = #{userId}
+          AND `business_module` = #{businessModule}
+          AND `business_id` = #{businessId}
+        GROUP BY `ach_type`
+    </select>
+
+    <select id="listBusinessAchPaper" resultType="com.alibaba.fastjson.JSONObject">
+        SELECT a.*
+        FROM `ach_paper_handle` AS a
+                 LEFT JOIN `ach_output` AS b ON a.`paper_id` = b.`original_id`
+        WHERE b.user_id = #{dto.userId}
+          AND b.`business_module` = #{dto.businessModule}
+          AND b.`business_id` = #{dto.businessId}
+          AND b.`ach_type` = #{dto.achType}
+    </select>
+
+    <select id="listBusinessAch" resultType="com.alibaba.fastjson.JSONObject">
+        SELECT a.*
+        FROM ${tableName} AS a
+                 LEFT JOIN `ach_output` AS b ON a.`id` = b.`original_id`
+        WHERE b.user_id = #{dto.userId}
+          AND b.`business_module` = #{dto.businessModule}
+          AND b.`business_id` = #{dto.businessId}
+          AND b.`ach_type` = #{dto.achType}
+    </select>
+
+</mapper>

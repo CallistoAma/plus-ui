@@ -4,6 +4,8 @@ import io.github.linpeilie.annotations.AutoMapper;
 import lombok.Data;
 import org.dromara.achievement.domain.po.PrRegistrationPo;
 
+import java.math.BigDecimal;
+
 
 /**
  * @Author : Randy Yan
@@ -12,7 +14,7 @@ import org.dromara.achievement.domain.po.PrRegistrationPo;
  */
 @Data
 @AutoMapper(target = PrRegistrationPo.class, reverseConvertGenerate = false)
-public class PrRegistrationDto {
+public class PrRegistrationDto implements IClaimableDto{
 
     private Long id;
 
@@ -42,5 +44,19 @@ public class PrRegistrationDto {
 
     private String projectStatus;
 
+    private BigDecimal externalFund;
+
+    private Integer claimState;
+
     private String remarks;
+
+    @Override
+    public String getAchTitle() {
+        return projectName;
+    }
+
+    @Override
+    public String getAllAuthors() {
+        return leader;
+    }
 }

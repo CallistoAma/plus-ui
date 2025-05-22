@@ -21,4 +21,6 @@ public interface IBookInfoService extends IService<BookInfoPo> {
     Map<String, Long> add(BookInfoDto bookInfoDto);
 
     List<BookInfoDto> exportList(BookInfoDto dto);
+
+    void removeAllData(List<Long> ids);
 }

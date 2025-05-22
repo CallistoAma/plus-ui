@@ -5,8 +5,11 @@ import com.alibaba.excel.annotation.ExcelProperty;
 import io.github.linpeilie.annotations.AutoMapper;
 import lombok.Data;
 import org.dromara.achievement.domain.po.SocialPositionPo;
+import org.dromara.common.excel.annotation.ExcelDictFormat;
+import org.dromara.common.excel.convert.ExcelDictConvert;
 
 import java.util.Date;
+import java.util.List;
 
 /**
  * @Author : Randy Yan
@@ -62,12 +65,6 @@ public class SocialPositionVo {
     @ExcelProperty("eISSN")
     private String eissn;
 
-    @ExcelProperty("专家姓名（中文）")
-    private String expertNameCn;
-
-    @ExcelProperty("专家姓名（英文）")
-    private String expertNameEn;
-
     @ExcelProperty("职位（英文）")
     private String positionEn;
 
@@ -77,10 +74,18 @@ public class SocialPositionVo {
     @ExcelProperty("期刊官网编委会任职链接")
     private String officialLink;
 
-    @ExcelProperty("任职时间")
-    private String termTime;
+    @ExcelProperty("任职开始时间")
+    private String termStartTime;
+
+    @ExcelProperty("任职结束时间")
+    private String termEndTime;
 
     @ExcelProperty("备注")
     private String remarks;
+
+    @ExcelProperty(value="认领状态", converter = ExcelDictConvert.class)
+    @ExcelDictFormat(dictType = "ach_claim_status")
+    private Integer claimState;
+
 }
 

@@ -60,7 +60,6 @@ public class AssessTableVo implements Serializable {
     @ExcelProperty(value = "考核描述")
     private String assessDescription;
 
-
     /**
      * 开始日期
      */

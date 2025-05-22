@@ -23,4 +23,7 @@ public class DictTopJournalDto {
     @ExcelProperty("ISSN")
     private String issn;
 
+    @ExcelProperty("年份")
+    private String year;
+
 }

@@ -44,41 +44,41 @@ public class AssessAchievementInfoVo implements Serializable {
      * 获奖成果
      */
     @ExcelProperty(value = "获奖成果")
-    private JSON awardAchievements;
+    private String awardAchievements;
 
     /**
      * 项目课题
      */
     @ExcelProperty(value = "项目课题")
-    private JSON projectTopics;
+    private String projectTopics;
 
     /**
      * 论文著作
      */
     @ExcelProperty(value = "论文著作")
-    private JSON papersWorks;
+    private String papersWorks;
 
     /**
      * 平台建设
      */
     @ExcelProperty(value = "平台建设")
-    private JSON platformConstruction;
+    private String platformConstruction;
 
     /**
      * 知识产权
      */
     @ExcelProperty(value = "知识产权")
-    private JSON intellectualProperty;
+    private String intellectualProperty;
 
     /**
      * 学会任职
      */
     @ExcelProperty(value = "学会任职")
-    private JSON societyPositions;
+    private String societyPositions;
 
     /**
      * 重要科研成果
      */
     @ExcelProperty(value = "重要科研成果")
-    private JSON importantScientificAchievements;
+    private String importantScientificAchievements;
 }

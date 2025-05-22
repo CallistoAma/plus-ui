@@ -5,6 +5,7 @@ import io.github.linpeilie.annotations.AutoMapper;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import org.dromara.achievement.domain.vo.AwardVo;
 import org.dromara.assess.domain.AssessAchievementInfo;
 import org.dromara.assess.domain.AssessTable;
 import org.dromara.common.core.validate.AddGroup;
@@ -12,6 +13,7 @@ import org.dromara.common.core.validate.EditGroup;
 import org.dromara.common.mybatis.core.domain.BaseEntity;
 
 import java.util.Date;
+import java.util.List;
 
 /**
  * 考核成果填写单业务对象 assess_achievement_info
@@ -20,9 +22,8 @@ import java.util.Date;
  * @date 2025-03-03
  */
 @Data
-@EqualsAndHashCode(callSuper = true)
 @AutoMapper(target = AssessAchievementInfo.class, reverseConvertGenerate = false)
-public class AssessAchievementInfoBo extends BaseEntity {
+public class AssessAchievementInfoBo {
 
     /**
      * 序号
@@ -45,35 +46,35 @@ public class AssessAchievementInfoBo extends BaseEntity {
     /**
      * 获奖成果
      */
-    private JSON awardAchievements;
+    private String awardAchievements;
 
     /**
      * 项目课题
      */
-    private JSON projectTopics;
+    private String projectTopics;
 
     /**
      * 论文著作
      */
-    private JSON papersWorks;
+    private String papersWorks;
 
     /**
      * 平台建设
      */
-   private JSON platformConstruction;
+   private String platformConstruction;
 
     /**
      * 知识产权
      */
-    private JSON intellectualProperty;
+    private String intellectualProperty;
 
     /**
      * 学会任职
      */
-    private JSON societyPositions;
+    private String societyPositions;
 
     /**
      * 重要科研成果
      */
-    private JSON importantScientificAchievements;
+    private String importantScientificAchievements;
 }

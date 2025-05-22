@@ -1,0 +1,134 @@
+ package org.dromara.assess.service.impl;
+
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import lombok.RequiredArgsConstructor;
+import org.dromara.assess.domain.*;
+import org.dromara.assess.domain.bo.*;
+import org.dromara.assess.domain.vo.*;
+import org.dromara.assess.mapper.*;
+import org.dromara.assess.service.IAnnualAssessDetailService;
+import org.dromara.assess.service.IAssessDetailService;
+import org.dromara.common.core.utils.MapstructUtils;
+import org.dromara.common.mybatis.core.page.PageQuery;
+import org.dromara.common.mybatis.core.page.TableDataInfo;
+import org.springframework.stereotype.Service;
+
+import java.util.Optional;
+
+/*
+   考核填写
+ */
+@RequiredArgsConstructor
+@Service
+public class AnnualAssessDetailServiceImpl implements IAnnualAssessDetailService {
+
+    private final AssessAchievementInfoMapper achievementInfoMapper;
+    private final AssessPersonInfoMapper personInfoMapper;
+    private final AssessTeachInfoMapper teachInfoMapper;
+    private final AssessSelfAppraiseMapper appraiseMapper;
+    private final AnnualAssessDetailMapper detailMapper;
+
+    @Override
+    public Boolean insertDetailByBo(AnnualAssessDetailBo bo) {
+        Long userId = bo.getUserId();
+        Long assessId = bo.getAssessId();
+        AnnualAssessDetail detail = MapstructUtils.convert(bo, AnnualAssessDetail.class);
+        AssessPersonInfoBo personInfoBo = bo.getPersonInfoBo();
+        personInfoBo.setAssessId(assessId);
+        personInfoBo.setUserId(userId);
+        AssessPersonInfo personInfo = MapstructUtils.convert(bo, AssessPersonInfo.class);
+        boolean flag1  = personInfoMapper.insert(personInfo) > 0;
+//        if (flag1)
+//            detail.setPersonInfoId(personInfo.getId());
+
+        AssessAchievementInfoBo assessAchievementInfoBo = bo.getAchievementBo();
+        assessAchievementInfoBo.setAssessId(assessId);
+        assessAchievementInfoBo.setUserId(userId);
+        AssessAchievementInfo achievementInfo = MapstructUtils.convert(bo, AssessAchievementInfo.class);
+        boolean flag2  = achievementInfoMapper.insert(achievementInfo) > 0;
+//        if (flag2)
+//            detail.setAchievementId(achievementInfo.getId());
+
+        AssessTeachInfoBo teachInfoBo = bo.getTeachBo();
+        teachInfoBo.setAssessId(assessId);
+        teachInfoBo.setUserId(userId);
+        AssessTeachInfo teachInfo = MapstructUtils.convert(bo, AssessTeachInfo.class);
+        boolean flag3 = teachInfoMapper.insert(teachInfo) > 0;
+//        if (flag3)
+//            detail.setTeachId(teachInfo.getId());
+
+        AssessSelfAppraiseBo selfAppraiseBo = bo.getAssessSelfAppraiseBo();
+        selfAppraiseBo.setAssessId(assessId);
+        selfAppraiseBo.setUserId(userId);
+        AssessSelfAppraise selfAppraise = MapstructUtils.convert(bo, AssessSelfAppraise.class);
+        boolean flag4 = appraiseMapper.insert(selfAppraise) > 0;
+//        if (flag4)
+//            detail.setAssessSelfAppraiseId(selfAppraise.getId());
+
+        boolean flag = detailMapper.updateById(detail) > 0;
+        return flag;
+    }
+
+//    //返回插入之后生成的对应id
+//    public <B, E, V> E insertOneDetail(B bo, Long assessId, Long userId, BaseMapperPlus<E,V> mapper, Class<E> entityClass) {
+//        if (bo == null) {
+//            return  null;
+//        }
+//        // 反射方式设置 assessId 和 userId
+//        try {
+//            Method setAssessId = bo.getClass().getMethod("setAssessId", Long.class);
+//            Method setUserId = bo.getClass().getMethod("setUserId", Long.class);
+//            setAssessId.invoke(bo, assessId);
+//            setUserId.invoke(bo, userId);
+//        } catch (Exception e) {
+//            throw new ServiceException("设置 assessId 或 userId 失败", e);
+//        }
+//
+//        // 进行转换
+//        E entity = MapstructUtils.convert(bo, entityClass);
+//
+//        // 插入数据库
+//        boolean flag = mapper.insert(entity) > 0;
+//        if(flag){
+//            return entityClass;
+//        }
+//        return -1;
+//    }
+
+
+    @Override
+    public AnnualAssessDetailVo queryDetailById(Long id) {
+        AnnualAssessDetail detail =  detailMapper.selectById(id);
+
+        AnnualAssessDetailVo result = MapstructUtils.convert(detail, AnnualAssessDetailVo.class);
+//        result.setPersonInfo(personInfo);
+//        result.setAchievement(achievementInfo);
+//        result.setAssessSelfAppraise(selfAppraise);
+//        result.setTeach(teachInfo);
+        return result;
+    }
+
+    /**
+     * 查看用户的所有考核
+     *
+     * @param userId     当前用户
+     * @return 考核列表
+     */
+    @Override
+    public TableDataInfo<AnnualAssessTableVo> queryListByUserId(Long userId, PageQuery pageQuery){
+        IPage<AnnualAssessTableVo> result = detailMapper.selectDetailWithUserId(pageQuery.build(), userId);
+        return TableDataInfo.build(result);
+    }
+
+    /**
+     * 查看该考核的所有用户
+     *
+     * @param assessId     当前考核
+     * @return 考核列表
+     */
+    @Override
+    public TableDataInfo<AssessUserInfoVo> queryListByAssessId(Long assessId, PageQuery pageQuery) {
+        IPage<AssessUserInfoVo> result = detailMapper.selectDetailWithAssessId(pageQuery.build(), assessId);
+        return TableDataInfo.build(result);
+    }
+}

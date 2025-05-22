@@ -5,7 +5,10 @@ import com.alibaba.excel.annotation.ExcelProperty;
 import io.github.linpeilie.annotations.AutoMapper;
 import lombok.Data;
 import org.dromara.achievement.domain.po.PrRegistrationPo;
+import org.dromara.common.excel.annotation.ExcelDictFormat;
+import org.dromara.common.excel.convert.ExcelDictConvert;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -58,6 +61,14 @@ public class PrRegistrationVo {
     @ExcelProperty("项目状态")
     private String projectStatus;
 
+    @ExcelProperty("外拨经费")
+    private BigDecimal externalFund;
+
     @ExcelProperty("备注")
     private String remarks;
+
+    @ExcelProperty(value="认领状态", converter = ExcelDictConvert.class)
+    @ExcelDictFormat(dictType = "ach_claim_status")
+    private Integer claimState;
+
 }

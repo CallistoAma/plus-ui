@@ -57,19 +57,19 @@ public class PaperHandleDataDto {
     @ExcelProperty(value = "是否研究生发表", converter = ExcelDictConvert.class)
     @ExcelDictFormat(dictType = "ach_is_graduate_published")
     private Boolean isGraduatePublished;
-    // 论文的第一单位是否为厦门大学
-    @ExcelProperty(value = "第一单位是否厦大", converter = ExcelDictConvert.class)
+    // 论文的第一单位是否为本单位
+    @ExcelProperty(value = "第一单位是否厦门大学", converter = ExcelDictConvert.class)
     @ExcelDictFormat(dictType = "ach_is_xmu_first_unit")
     private Boolean isFirstUnitXmu;
-    // 第一单位是否包含厦门大学医学院
-    @ExcelProperty(value = "第一单位是否包含厦大医学院", converter = ExcelDictConvert.class)
+    // 第一单位是否包含本单位医学院
+    @ExcelProperty(value = "第一单位是否包含厦门大学医学院", converter = ExcelDictConvert.class)
     @ExcelDictFormat(dictType = "ach_is_xmu_medical_first_unit")
     private Boolean isFirstUnitXmuMedical;
     // 论文的第一单位内有几个校内共同通讯单位
     @ExcelProperty("第一单位内校内共同通讯单位数")
     private Integer firstUnitInternalCorrespondingCount;
-    // 是否厦门大学为唯一通讯单位
-    @ExcelProperty(value = "是否厦大唯一通讯单位", converter = ExcelDictConvert.class)
+    // 是否本单位为唯一通讯单位
+    @ExcelProperty(value = "是否厦门大学唯一通讯单位", converter = ExcelDictConvert.class)
     @ExcelDictFormat(dictType = "ach_is_xmu_only_corresponding_unit")
     private Boolean isXmuOnlyCorrespondingUnit;
 
@@ -77,6 +77,11 @@ public class PaperHandleDataDto {
     @ExcelProperty(value = "是否国际合作", converter = ExcelDictConvert.class)
     @ExcelDictFormat(dictType = "ach_is_international_collaboration")
     private Boolean isInternationalCollaboration;
+
+    @ExcelProperty(value = "是否企业合作", converter = ExcelDictConvert.class)
+    @ExcelDictFormat(dictType = "ach_is_enterprise_collaboration")
+    private Boolean isEnterpriseCooperation;//是否企业合作
+
     // 论文的第一作者，多个作者用斜线分隔
     @ExcelProperty("第一作者")
     private String firstAuthors;
@@ -121,12 +126,14 @@ public class PaperHandleDataDto {
     private String issn;
 
     // 其他备注信息
-    @ExcelIgnore
+    @ExcelProperty("备注")
     private String remarks;
 
     @ExcelIgnore
     private String authorsJson;
 
+    @ExcelIgnore
+    private Long file;
 
 
     //查询条件

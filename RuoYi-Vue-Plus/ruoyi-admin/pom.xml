@@ -70,6 +70,11 @@
             <artifactId>ruoyi-system</artifactId>
         </dependency>
 
+<!--        <dependency>-->
+<!--            <groupId>org.dromara</groupId>-->
+<!--            <artifactId>ruoyi-job</artifactId>-->
+<!--        </dependency>-->
+
         <!-- 代码生成-->
         <dependency>
             <groupId>org.dromara</groupId>
@@ -88,40 +93,31 @@
             <artifactId>ruoyi-workflow</artifactId>
         </dependency>
 
-        <!--  todolist模块  -->
-        <dependency>
-            <groupId>org.dromara</groupId>
-            <artifactId>business-todolist</artifactId>
-        </dependency>
-
-        <!--  staff模块  -->
-        <dependency>
-            <groupId>org.dromara</groupId>
-            <artifactId>business-staff</artifactId>
-        </dependency>
-
-        <!-- 业绩模块 -->
         <dependency>
             <groupId>org.dromara</groupId>
             <artifactId>business-achievement</artifactId>
         </dependency>
-
-        <!-- 考核管理 -->
+        <dependency>
+            <groupId>org.dromara</groupId>
+            <artifactId>business-appointment</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.dromara</groupId>
+            <artifactId>business-todolist</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.dromara</groupId>
+            <artifactId>business-staff</artifactId>
+        </dependency>
         <dependency>
             <groupId>org.dromara</groupId>
             <artifactId>business-assessment</artifactId>
         </dependency>
 
-        <dependency>
-            <groupId>org.dromara</groupId>
-            <artifactId>business-appointment</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>org.dromara</groupId>
-            <artifactId>business-resume</artifactId>
-            <version>${revision}</version>
-        </dependency>
+<!--        <dependency>-->
+<!--            <groupId>de.codecentric</groupId>-->
+<!--            <artifactId>spring-boot-admin-starter-client</artifactId>-->
+<!--        </dependency>-->
 
         <dependency>
             <groupId>org.springframework.boot</groupId>

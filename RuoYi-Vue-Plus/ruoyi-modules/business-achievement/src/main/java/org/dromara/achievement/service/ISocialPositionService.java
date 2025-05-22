@@ -8,6 +8,7 @@ import org.dromara.common.mybatis.core.page.PageQuery;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * 社会任职服务接口
@@ -49,7 +50,10 @@ public interface ISocialPositionService extends IService<SocialPositionPo> {
      * @param dto 新增的数据
      * @return 数据ID
      */
-    Long add(SocialPositionDto dto);
+    Map<String, Long> add(SocialPositionDto dto);
 
     List<SocialPositionVo> queryList(SocialPositionDto dto);
+
+    boolean deleteByIds(List<Long> ids);
+
 }

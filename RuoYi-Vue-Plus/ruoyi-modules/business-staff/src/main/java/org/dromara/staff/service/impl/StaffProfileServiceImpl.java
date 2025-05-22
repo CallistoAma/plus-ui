@@ -71,6 +71,11 @@ public class StaffProfileServiceImpl implements IStaffProfileService {
     private LambdaQueryWrapper<StaffProfile> buildQueryWrapper(StaffProfileBo bo) {
         Map<String, Object> params = bo.getParams();
         LambdaQueryWrapper<StaffProfile> lqw = Wrappers.lambdaQuery();
+        lqw.eq(StringUtils.isNotBlank(bo.getName()), StaffProfile::getName, bo.getName());
+        lqw.eq(StringUtils.isNotBlank(bo.getPhone()), StaffProfile::getPhone, bo.getPhone());
+        lqw.eq(StringUtils.isNotBlank(bo.getEmail()), StaffProfile::getEmail, bo.getEmail());
+        lqw.eq(StringUtils.isNotBlank(bo.getDepartment()), StaffProfile::getDepartment, bo.getDepartment());
+        lqw.eq(StringUtils.isNotBlank(bo.getStaffNumber()), StaffProfile::getStaffNumber, bo.getStaffNumber());
         return lqw;
     }
 

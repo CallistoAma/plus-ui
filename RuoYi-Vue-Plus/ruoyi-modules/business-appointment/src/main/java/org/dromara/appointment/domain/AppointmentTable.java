@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
+import lombok.Getter;
 
 import java.util.Date;
 
@@ -16,9 +17,19 @@ import java.util.Date;
 @Data
 @TableName("appointment_table")
 public class AppointmentTable {
+
+    public void setAppointmentId(Integer appointmentId) {
+        this.appointmentId = appointmentId;
+    }
+
+    public void setPositionId(Integer positionId) {
+        this.positionId = positionId;
+    }
+
     /**
      * 聘任表id，主键，自增
      */
+    @Getter
     @TableId(type = IdType.AUTO)
     private Integer appointmentId;
     /**

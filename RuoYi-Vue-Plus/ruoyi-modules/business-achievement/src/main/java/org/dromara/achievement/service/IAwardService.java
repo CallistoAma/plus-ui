@@ -38,5 +38,7 @@ public interface IAwardService extends IService<AwardPo> {
 
     List<AwardDto> exportList(AwardDto dto);
 
+    void removeAllData(List<Long> ids);
+
     List<AwardVo> listDataByids(List<Long> ids);
 }

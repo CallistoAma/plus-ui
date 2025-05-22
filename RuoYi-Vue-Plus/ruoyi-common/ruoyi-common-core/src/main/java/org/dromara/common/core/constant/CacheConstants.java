@@ -27,4 +27,11 @@ public interface CacheConstants {
      */
     String PWD_ERR_CNT_KEY = "pwd_err_cnt:";
 
+    /**
+     * 系统用户名拼音变形缓存 主要用于成果匹配 key
+     */
+    String ACH_USER_MAP_KEY = "ach_user_map";
+    String ACH_USER_MAP_USERIDS = "userIds";
+    String ACH_USER_MAP_DEPTIDS = "deptIds";
+
 }

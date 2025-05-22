@@ -4,7 +4,7 @@ import cn.dev33.satoken.annotation.SaCheckPermission;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
-import org.dromara.achievement.domain.dto.BookInfoDto;
+import org.dromara.achievement.domain.importdto.GuidelineImportDto;
 import org.dromara.achievement.listener.GuidelineImportListener;
 import org.dromara.common.core.domain.R;
 import org.dromara.common.core.validate.AddGroup;
@@ -99,7 +99,7 @@ public class GuidelineController {
     @SaCheckPermission("achievement:guideline:delete")
     @DeleteMapping("/delete")
     public R delete(@RequestBody List<Long> ids) {
-        this.guidelineService.removeByIds(ids);
+        this.guidelineService.removeAllData(ids);
         return R.ok();
     }
 
@@ -109,7 +109,7 @@ public class GuidelineController {
     @SaCheckPermission("achievement:guideline:downloadTemplate")
     @PostMapping("/importTemplate")
     public void importTemplate(HttpServletResponse response) {
-        ExcelUtil.exportExcel(new ArrayList<>(), "指南数据", GuidelineDto.class, response);
+        ExcelUtil.exportExcel(new ArrayList<>(), "指南数据", GuidelineImportDto.class, response);
     }
 
     /**
@@ -119,7 +119,7 @@ public class GuidelineController {
     @PostMapping("/import")
     public R<Void> importAward(@RequestPart("guidelineImportFile") MultipartFile file,boolean isReview) throws IOException {
         // 使用监听器解析 Excel 数据
-        ExcelResult<GuidelineDto> result = ExcelUtil.importExcel(file.getInputStream(), GuidelineDto.class,new GuidelineImportListener(isReview));
+        ExcelResult<GuidelineImportDto> result = ExcelUtil.importExcel(file.getInputStream(), GuidelineImportDto.class,new GuidelineImportListener(isReview));
         // 返回解析结果
         return R.ok(result.getAnalysis());
     }

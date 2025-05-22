@@ -51,6 +51,8 @@ public class AwardPo {
      */
     private String recommendOrganization;
 
+    private String applyYear;
+
     private Integer claimState;
 
 

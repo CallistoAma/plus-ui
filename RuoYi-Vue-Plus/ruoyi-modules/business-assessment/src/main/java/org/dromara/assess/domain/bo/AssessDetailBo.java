@@ -59,14 +59,12 @@ public class AssessDetailBo extends BaseEntity {
      * 教学工作量表
      */
     @Valid
-    @NotNull(message = "教学工作量表不能为空", groups = {AddGroup.class, EditGroup.class})
     private AssessTeachInfoBo teachBo;
 
     /**
      * 成果表
      */
     @Valid
-    @NotNull(message = "成果表不能为空", groups = {AddGroup.class, EditGroup.class})
     private AssessAchievementInfoBo achievementBo;
 
     /**

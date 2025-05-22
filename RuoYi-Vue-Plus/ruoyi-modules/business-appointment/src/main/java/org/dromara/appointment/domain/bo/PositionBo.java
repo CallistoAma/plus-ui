@@ -40,7 +40,7 @@ public class PositionBo extends BaseEntity {
     private String jobName;
 
     /**
-     * 职位名称名称，最大长度 255，不允许为空
+     * 系（所、平台、流动站）
      */
     private Integer positionName;
 
@@ -50,12 +50,12 @@ public class PositionBo extends BaseEntity {
     private Long deptId;
 
     /**
-     * 依托的人才计划，最大长度 255
+     * 岗位编码，最大长度 255
      */
     private String talentProgram;
 
     /**
-     * 设岗学科，最大长度 255
+     * 研究方向，最大长度 255
      */
     private String discipline;
 
@@ -83,4 +83,53 @@ public class PositionBo extends BaseEntity {
      * 岗位要求，使用 TEXT 类型存储较长的文本内容
      */
     private String jobRequirements;
+
+    /**
+     * 学历要求，最大长度 255
+     */
+    private String educationalRequirements;
+
+    /**
+     * 学位要求，最大长度 255
+     */
+    private String degreeRequirements;
+
+    /**
+     * 应聘方式，最大长度 255
+     */
+    private String applyWay;
+
+    /**
+     * 备注，最大长度 255
+     */
+    private String other;
+
+    /**
+     * 创建者
+     */
+    private Long createBy;
+
+    /**
+     * 创建时间
+     */
+    private Date createTime;
+
+    /**
+     * 更新者
+     */
+    private Long updateBy;
+
+    /**
+     * 更新时间
+     */
+    private Date updateTime;
+
+    /**
+     * 删除标志
+     */
+    private Integer delFlag;
+
+    private String ext1;
+
+    private String ext2;
 }

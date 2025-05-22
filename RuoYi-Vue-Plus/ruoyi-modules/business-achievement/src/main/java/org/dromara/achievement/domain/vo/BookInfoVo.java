@@ -14,9 +14,7 @@ public class BookInfoVo {
     private String author; // 作者
     private String authorJson; // 作者
     private String authorAffiliation; // 作者署名单位
-    private String category; // 类别（主编、副主编、编委、编写等）
     private Integer totalWords; // 著作总字数（千字）
-    private Integer personalWords; // 本人撰写字数（千字）
     private String bookType; // 著作类别（专著、教科书、编著）
     private String publisher; // 出版社
     private String publishLocation; // 出版地

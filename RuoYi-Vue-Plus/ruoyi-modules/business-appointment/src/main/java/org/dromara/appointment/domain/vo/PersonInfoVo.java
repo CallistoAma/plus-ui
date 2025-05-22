@@ -2,10 +2,13 @@ package org.dromara.appointment.domain.vo;
 
 import com.alibaba.excel.annotation.ExcelIgnoreUnannotated;
 import io.github.linpeilie.annotations.AutoMapper;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotEmpty;
 import lombok.Data;
 import org.dromara.appointment.domain.PersonInfo;
 
 import java.util.Date;
+import java.util.List;
 
 /**
  * 人员信息值对象
@@ -22,6 +25,11 @@ public class PersonInfoVo {
      * 自增主键，用于唯一标识每条记录
      */
     private Integer id;
+
+    /**
+     * 用户id
+     */
+    private Long userId;
 
     /**
      * 姓名，最长 255 个字符
@@ -42,6 +50,11 @@ public class PersonInfoVo {
      * 出生日期
      */
     private Date birthDate;
+
+    /**
+     * 出生年月
+     */
+    private String birth;
 
     /**
      * 籍贯，最长 255 个字符
@@ -89,6 +102,11 @@ public class PersonInfoVo {
     private String contactPhone;
 
     /**
+     * 联系电话（新增）
+     */
+    private String telephone;
+
+    /**
      * 邮箱，最长 255 个字符
      */
     private String email;
@@ -99,9 +117,24 @@ public class PersonInfoVo {
     private String department;
 
     /**
+     * 所在单位
+     */
+    private String organization;
+
+    /**
+     * 所在科室
+     */
+    private String departmentNew;
+
+    /**
      * 地址，最长 255 个字符
      */
     private String address;
+
+    /**
+     * 邮编
+     */
+    private String postcode;
 
     /**
      * 行政职务，最长 255 个字符
@@ -112,6 +145,11 @@ public class PersonInfoVo {
      * 专业技术职务，最长 255 个字符
      */
     private String professionalPosition;
+
+    /**
+     * 专业技术职务（新增）
+     */
+    private String position;
 
     /**
      * 入职日期
@@ -129,6 +167,11 @@ public class PersonInfoVo {
     private String teachingTitle;
 
     /**
+     * 职称（新增）
+     */
+    private String title;
+
+    /**
      * 职称获取信息，最长 255 个字符
      */
     private String titleObtainedInfo;
@@ -144,6 +187,21 @@ public class PersonInfoVo {
     private Boolean hasTrainingCertificate;
 
     /**
+     * 状态
+     */
+    private Integer status;
+
+    /**
+     * 扩展 JSON 信息
+     */
+    private String extJson;
+
+    /**
+     * 备用字段 1
+     */
+    private String standby1;
+
+    /**
      * 创建者
      */
     private Long createBy;
@@ -152,6 +210,11 @@ public class PersonInfoVo {
      * 创建时间
      */
     private Date createTime;
+
+    /**
+     * 创建用户
+     */
+    private String createUser;
 
     /**
      * 更新者
@@ -164,7 +227,71 @@ public class PersonInfoVo {
     private Date updateTime;
 
     /**
+     * 修改时间
+     */
+    private Date modifyTime;
+
+    /**
+     * 修改用户
+     */
+    private String modifyUser;
+
+    /**
      * 删除标志
      */
     private Integer delFlag;
+
+    /**
+     * 电子签名文件id
+     */
+    private Long signatureOssId;
+
+    /**
+     * 是否获取GCP证书
+     */
+    private Integer isGcp;
+
+    /**
+     * GCP证书文件id
+     */
+    private Long gcpOssId;
+
+    /**
+     * 参加GCP知识培训
+     */
+    private Integer isGcpTrain;
+
+    /**
+     * gcp培训情况
+     */
+    private Integer gcpTrainType;
+
+    /**
+     * 研究方向
+     */
+    private String researchDirection;
+
+    /**
+     * 教育经历
+     */
+    @NotEmpty
+    @Valid
+    private List<EduExperienceVo> eduExperienceList;
+
+    /**
+     * 工作经历
+     */
+    @NotEmpty
+    @Valid
+    private List<WorkExperienceVo> workExperienceList;
+
+    /**
+     * 临床研究经历
+     */
+    private List<ClinicalExperienceVo> clinicalExperienceList;
+
+    /**
+     * 获奖
+     */
+    private List<ResumeAwardVo> awardList;
 }

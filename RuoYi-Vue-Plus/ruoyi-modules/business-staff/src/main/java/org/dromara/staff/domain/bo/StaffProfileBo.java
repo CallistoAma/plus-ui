@@ -79,8 +79,8 @@ public class StaffProfileBo extends BaseEntity {
      * 联系电话
      */
     @Pattern(
-        regexp="^(1[3-9]\\d{9})|((\\(\\d{3,4}\\)|\\d{3,4}-)?\\d{7,8})$",
-        message="电话格式有误，请重新输入"
+        regexp="^((1[3-9]\\d{9})|((\\d{3,4}-)?\\d{7,8}))$",
+        message="请输入正确的手机号或座机号"
     )
     private String phone;
 

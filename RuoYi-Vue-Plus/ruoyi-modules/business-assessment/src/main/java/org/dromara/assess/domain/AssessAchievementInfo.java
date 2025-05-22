@@ -8,6 +8,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 import java.io.Serial;
+import java.util.List;
 
 /**
  * 考核成果填写单 assess_achievement_info
@@ -16,9 +17,8 @@ import java.io.Serial;
  * @date 2025-03-03
  */
 @Data
-@EqualsAndHashCode(callSuper = true)
 @TableName("assess_achievement_info")
-public class AssessAchievementInfo extends BaseEntity {
+public class AssessAchievementInfo {
 
     @Serial
     private static final long serialVersionUID = 1L;
@@ -42,44 +42,43 @@ public class AssessAchievementInfo extends BaseEntity {
     /**
      * 获奖成果
      */
-    private JSON awardAchievements;
+    private String awardAchievements;
 
     /**
      * 项目课题
      */
-    private JSON projectTopics;
+    private String projectTopics;
 
     /**
      * 论文著作
      */
-    private JSON papersWorks;
+    private String papersWorks;
 
     /**
      * 平台建设
      */
-    private JSON platformConstruction;
+    private String platformConstruction;
 
     /**
      * 知识产权
      */
-    private JSON intellectualProperty;
+    private String intellectualProperty;
 
     /**
      * 学会任职
      */
-    private JSON societyPositions;
+    private String societyPositions;
 
     /**
      * 重要科研成果
      */
-    private JSON importantScientificAchievements;
+    private String importantScientificAchievements;
 
 
 
     /**
      * 删除标志
      */
-    @TableLogic
     private Long delFlag;
 
 

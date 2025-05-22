@@ -1,138 +1,195 @@
 package org.dromara.achievement.listener;
 
-import com.alibaba.excel.annotation.ExcelProperty;
-import com.alibaba.excel.context.AnalysisContext;
-import com.alibaba.excel.event.AnalysisEventListener;
+import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import lombok.extern.slf4j.Slf4j;
 import org.dromara.achievement.domain.dto.PaperHandleDataDto;
+import org.dromara.achievement.domain.po.AchClaimPo;
 import org.dromara.achievement.domain.po.PaperHandleDataPo;
+import org.dromara.achievement.domain.po.PaperOriginDataPo;
+import org.dromara.achievement.domain.vo.AuthorVo;
+import org.dromara.achievement.enums.AchievementTypeEnum;
+import org.dromara.achievement.enums.ClaimStateEnum;
+import org.dromara.achievement.enums.ClaimTypeEnum;
+import org.dromara.achievement.enums.PaperAuthorType;
+import org.dromara.achievement.service.IAchClaimService;
 import org.dromara.achievement.service.IPaperHandleDataService;
+import org.dromara.achievement.service.IPaperOriginDataService;
+import org.dromara.common.core.constant.CacheConstants;
 import org.dromara.common.core.utils.MapstructUtils;
 import org.dromara.common.core.utils.SpringUtils;
-import org.dromara.common.core.utils.ValidatorUtils;
-import org.dromara.common.excel.core.ExcelListener;
-import org.dromara.common.excel.core.ExcelResult;
+import org.dromara.common.redis.utils.RedisUtils;
+import org.dromara.common.satoken.utils.LoginHelper;
 
-import java.lang.reflect.Field;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 @Slf4j
-public class PaperHandleImportListener extends AnalysisEventListener<PaperHandleDataDto> implements ExcelListener<PaperHandleDataDto> {
-
+public class PaperHandleImportListener extends AbstractAchImportListener<PaperHandleDataDto>{
     private final IPaperHandleDataService paperHandleDataService;
+    private final IPaperOriginDataService paperOriginDataService;
+    private final IAchClaimService achClaimService;
 
+    protected final Map<String, Map<String, List<Long>>> cacheMap = RedisUtils.getCacheMap(CacheConstants.ACH_USER_MAP_KEY);
 
-    private int successNum = 0;
-    private int failureNum = 0;
-    private final StringBuilder successMsg = new StringBuilder();
-    private final StringBuilder failureMsg = new StringBuilder();
 
     // 构造函数注入需要的服务
     public PaperHandleImportListener() {
         this.paperHandleDataService = SpringUtils.getBean(IPaperHandleDataService.class);
-    }
-
-    /**
-     * 获取 DTO 类中所有使用了 @ExcelProperty 注解的字段名
-     */
-    private List<String> getExcelHeaders(Class<?> clazz) {
-        List<String> headers = new ArrayList<>();
-        for (Field field : clazz.getDeclaredFields()) {
-            ExcelProperty excelProperty = field.getAnnotation(ExcelProperty.class);
-            if (excelProperty != null && excelProperty.value().length > 0) {
-                headers.add(excelProperty.value()[0]); // 获取注解中的表头名称
-            }
-        }
-        return headers;
+        this.paperOriginDataService = SpringUtils.getBean(IPaperOriginDataService.class);
+        this.achClaimService = SpringUtils.getBean(IAchClaimService.class);
     }
 
     @Override
-    public void invokeHeadMap(Map<Integer, String> headMap, AnalysisContext context) {
-        // 获取 DTO 类中的动态表头
-        List<String> expectedHeaders = getExcelHeaders(PaperHandleDataDto.class);
-        log.info("预期表头: {}", expectedHeaders);
-        // 获取实际表头
-        List<String> actualHeaders = new ArrayList<>(headMap.values());
-        log.info("实际表头: {}", actualHeaders);
-
-        // 校验表头
-        if (!isValidHeader(expectedHeaders, actualHeaders)) {
-            String errMsg = "Excel 表头格式不正确，请使用正确的模板！";
-            log.error(errMsg);
-            failureMsg.append(errMsg);
-            throw new RuntimeException(errMsg); // 抛出异常终止解析
+    protected void doExtraProcessing(Object domain, PaperHandleDataDto dto) {
+        PaperHandleDataPo paperHandleDataPo = (PaperHandleDataPo) domain;
+        PaperOriginDataPo originOne = paperOriginDataService
+            .getOne(new LambdaQueryWrapper<PaperOriginDataPo>()
+                .eq(PaperOriginDataPo::getPaperTitle, dto.getPaperTitle())
+                .eq(PaperOriginDataPo::getDoi, dto.getDoi()));
+        if(originOne != null){
+            throw new RuntimeException("论文已存在");
         }
-        log.debug("表头校验通过: {}", actualHeaders);
-    }
-
-    // 验证表头是否与预期表头一致
-    private boolean isValidHeader(List<String> expectedHeaders, List<String> actualHeaders) {
-        if (actualHeaders.size() != expectedHeaders.size()) {
-            return false; // 列数不一致
+        PaperHandleDataPo handleOne = paperHandleDataService.getOne(new LambdaQueryWrapper<PaperHandleDataPo>()
+            .eq(PaperHandleDataPo::getPaperTitle, dto.getPaperTitle())
+            .eq(PaperHandleDataPo::getDoi, dto.getDoi()));
+        if(handleOne != null){
+            throw new RuntimeException("论文已存在");
         }
-        for (int i = 0; i < expectedHeaders.size(); i++) {
-            if (!expectedHeaders.get(i).equals(actualHeaders.get(i))) {
-                return false; // 列名不一致
-            }
-        }
-        return true; // 所有列名和顺序都一致
-    }
-
-    @Override
-    public void invoke(PaperHandleDataDto paperData, AnalysisContext context) {
-        try {
-            // 数据校验
-            ValidatorUtils.validate(paperData);
-            PaperHandleDataPo dataPo = MapstructUtils.convert(paperData, PaperHandleDataPo.class);
-            PaperHandleDataPo one = paperHandleDataService.getOne(new LambdaQueryWrapper<PaperHandleDataPo>().eq(PaperHandleDataPo::getPaperTitle, paperData.getPaperTitle())
-                .eq(PaperHandleDataPo::getDoi, paperData.getDoi()));
-            if(one != null){
-                throw new RuntimeException("论文已存在");
-            }
-            assert dataPo != null;
-            dataPo.setPaperId(-1L); // 设置论文原始数据ID -1表示是管理员直接导入的 无需认领 也没有原始论文数据
-            paperHandleDataService.save(dataPo);
-            successNum++;
-            successMsg.append("<br/>").append(successNum).append("、论文 ").append(paperData.getPaperTitle()).append(" 导入成功");
-        } catch (Exception e) {
-            failureNum++;
-            String msg = "<br/>" + failureNum + "、论文 " + paperData.getPaperTitle() + " 导入失败：";
-            failureMsg.append(msg).append(e.getMessage());
-            log.error(msg, e);
-        }
+        // 设置论文原始数据ID
+        // 获取当前时间戳
+        long currentTimeMillis = System.currentTimeMillis();
+        long uniqueId = currentTimeMillis * 1000000 + successNum;  // 使用递增计数器避免冲突
+        paperHandleDataPo.setPaperId(uniqueId);
+        paperHandleDataPo.setAuthorsJson(getHandleAfterAuthorsList(paperHandleDataPo.getAllAuthors(),
+            paperHandleDataPo.getFirstAuthors(),paperHandleDataPo.getFirstAuthorsUnits(),
+            paperHandleDataPo.getCorrespondingAuthors(),paperHandleDataPo.getCorrespondingAuthorsUnits()));
+        AchClaimPo achClaimPo = new AchClaimPo();
+        achClaimPo.setAchTitle(dto.getPaperTitle()).setAchType(AchievementTypeEnum.PAPER.getCode())
+            .setOriginDataId(uniqueId).setClaimType(ClaimTypeEnum.UNIT_CLAIM.getCode()).setStatus(ClaimStateEnum.FINISH.getDescription())
+                .setUnitId(LoginHelper.getDeptId());
+        achClaimService.save(achClaimPo);
     }
 
     @Override
-    public void doAfterAllAnalysed(AnalysisContext context) {
-        log.info("所有数据解析完成，共 {} 条成功，{} 条失败。", successNum, failureNum);
+    protected Class<PaperHandleDataDto> getImportDtoClass() {
+        return PaperHandleDataDto.class;
     }
 
     @Override
-    public ExcelResult<PaperHandleDataDto> getExcelResult() {
-        return new ExcelResult<>() {
-            @Override
-            public String getAnalysis() {
-                if (failureNum > 0) {
-                    failureMsg.insert(0, "很抱歉，导入失败！共 " + failureNum + " 条数据格式不正确，错误如下：");
-                    throw new RuntimeException(failureMsg.toString());
-                } else {
-                    successMsg.insert(0, "恭喜您，数据已全部导入成功！共 " + successNum + " 条，数据如下：");
+    protected Object convertToDomain(PaperHandleDataDto dto) {
+        return MapstructUtils.convert(dto, PaperHandleDataPo.class);
+    }
+
+    @Override
+    protected void saveDomain(Object domain) {
+        paperHandleDataService.save((PaperHandleDataPo) domain);
+    }
+
+    @Override
+    protected Long getDomainId(Object domain) {
+        return ((PaperHandleDataPo) domain).getPaperId();
+    }
+
+    @Override
+    protected String getAllAuthors(PaperHandleDataDto dto) {
+        return dto.getAllAuthors();
+    }
+
+    @Override
+    protected List<String> getRelationAuthors(PaperHandleDataDto dto) {
+        return getAllAuthorName(dto.getFirstAuthors(),dto.getCorrespondingAuthors());
+    }
+
+    @Override
+    protected String getTitle(PaperHandleDataDto dto) {
+        return dto.getPaperTitle();
+    }
+
+    @Override
+    protected int getAchType() {
+        return AchievementTypeEnum.PAPER.getCode();
+    }
+
+
+    // 只需要第一作者和通讯作者关联
+    private List<String> getAllAuthorName(String firstAuthors, String correspondingAuthors) {
+        Set<String> authorSet = new LinkedHashSet<>();
+        String delimiterRegex = "[、/,，]+";
+        if (firstAuthors != null && !firstAuthors.trim().isEmpty()) {
+            String[] firstArray = firstAuthors.split(delimiterRegex);
+            for (String author : firstArray) {
+                if (!author.trim().isEmpty()) {
+                    authorSet.add(author.trim());
                 }
-                return successMsg.toString();
             }
-
-            @Override
-            public List<PaperHandleDataDto> getList() {
-                return null; // 此处返回实际处理的论文数据列表
+        }
+        if (correspondingAuthors != null && !correspondingAuthors.trim().isEmpty()) {
+            String[] corrArray = correspondingAuthors.split(delimiterRegex);
+            for (String author : corrArray) {
+                if (!author.trim().isEmpty()) {
+                    authorSet.add(author.trim());
+                }
             }
-
-            @Override
-            public List<String> getErrorList() {
-                return null; // 返回错误信息列表
-            }
-        };
+        }
+        return new ArrayList<>(authorSet);
     }
+
+
+    private String getHandleAfterAuthorsList(String allAuthors, String firstAuthors, String firstAuthorsUnits,
+                                             String correspondingAuthors, String correspondingAuthorsUnits) {
+        List<String> allAuthorNames = splitAuthors(allAuthors);
+        List<String> firstAuthorNames = splitAuthors(firstAuthors);
+        List<String> firstAuthorUnitsList = splitAuthors(firstAuthorsUnits);
+        List<String> correspondingAuthorNames = splitAuthors(correspondingAuthors);
+        List<String> correspondingAuthorUnitsList = splitAuthors(correspondingAuthorsUnits);
+        List<AuthorVo> authorVoList = new ArrayList<>();
+
+        for (String author : allAuthorNames) {
+            AuthorVo vo = new AuthorVo();
+            vo.setName(author);
+            vo.setLocation(0);
+
+            Map<String, List<Long>> userInfo = cacheMap.get(author);
+            if (userInfo != null && !userInfo.isEmpty()) {
+                List<Long> orDefault = userInfo.getOrDefault(CacheConstants.ACH_USER_MAP_USERIDS, Collections.emptyList());
+                if (!orDefault.isEmpty()) {
+                    vo.setSysUserId(orDefault.get(0).toString());
+                }
+            }
+
+            if (firstAuthorNames.contains(author)) {
+                vo.setAuthorCategory(new String[]{PaperAuthorType.FIRST_AUTHOR.getDisplayName()});
+                int idx = firstAuthorNames.indexOf(author);
+                if (idx >= 0 && idx < firstAuthorUnitsList.size()) {
+                    vo.setAddress(firstAuthorUnitsList.get(idx));
+                    if (vo.getAddress().contains("厦门大学")) {
+                        vo.setLocation(1);
+                    }
+                }
+            } else if (correspondingAuthorNames.contains(author)) {
+                vo.setAuthorCategory(new String[]{PaperAuthorType.CORRESPONDING_AUTHOR.getDisplayName()});
+                int idx = correspondingAuthorNames.indexOf(author);
+                if (idx >= 0 && idx < correspondingAuthorUnitsList.size()) {
+                    vo.setAddress(correspondingAuthorUnitsList.get(idx));
+                    if (vo.getAddress().contains("厦门大学")) {
+                        vo.setLocation(1);
+                    }
+                }
+            } else {
+                vo.setAuthorCategory(new String[]{PaperAuthorType.PARTICIPATING_AUTHOR.getDisplayName()});
+            }
+
+            authorVoList.add(vo);
+        }
+        return JSONObject.toJSONString(authorVoList);
+    }
+    // 通用安全拆分方法
+    private List<String> splitAuthors(String raw) {
+        if (raw == null || raw.trim().isEmpty()) return Collections.emptyList();
+        return Arrays.stream(raw.split("[、/,;；,，\\s]+"))
+            .map(String::trim)
+            .filter(s -> !s.isEmpty())
+            .toList();
+    }
+
 }

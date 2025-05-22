@@ -1,9 +1,12 @@
 package org.dromara.achievement.domain;
 
+import io.swagger.v3.oas.models.security.SecurityScheme;
 import org.dromara.common.mybatis.core.domain.BaseEntity;
 import com.baomidou.mybatisplus.annotation.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+
+import java.math.BigDecimal;
 import java.util.Date;
 
 import java.io.Serial;
@@ -33,6 +36,7 @@ public class Curriculum extends BaseEntity {
      */
     private String courseName;
 
+
     /**
      * 授课对象
      */
@@ -49,6 +53,26 @@ public class Curriculum extends BaseEntity {
     private String courseType;
 
     /**
+     * 课程性质
+     */
+    private String courseNature;
+
+    /**
+     * 授课人数
+     */
+    private Long courseEnrollment;
+
+    /**
+     * 课程质量
+     */
+    private BigDecimal courseQuality;
+
+    /**
+     * 备注
+     */
+    private String courseRemark;
+
+    /**
      * 授课学期
      */
     private String courseSemester;
@@ -61,7 +85,7 @@ public class Curriculum extends BaseEntity {
     /**
      * 授课学时
      */
-    private Long courseHour;
+    private Integer courseHour;
 
     /**
      * 附件

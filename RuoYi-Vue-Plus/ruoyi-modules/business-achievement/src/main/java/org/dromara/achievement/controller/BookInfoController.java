@@ -5,15 +5,14 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.dromara.achievement.domain.dto.AwardDto;
 import org.dromara.achievement.domain.dto.BookInfoDto;
+import org.dromara.achievement.domain.importdto.BookInfoImportDto;
 import org.dromara.achievement.domain.vo.BookInfoVo;
-import org.dromara.achievement.listener.BoookInfomportListener;
+import org.dromara.achievement.listener.BookInfoImportListener;
 import org.dromara.achievement.service.IBookInfoService;
 import org.dromara.common.core.domain.R;
 import org.dromara.common.core.validate.AddGroup;
 import org.dromara.common.core.validate.EditGroup;
-import org.dromara.common.excel.core.DefaultExcelListener;
 import org.dromara.common.excel.core.ExcelResult;
 import org.dromara.common.excel.utils.ExcelUtil;
 import org.dromara.common.mybatis.core.page.PageQuery;
@@ -72,7 +71,7 @@ public class BookInfoController {
     @SaCheckPermission("achievement:book:delete")
     @DeleteMapping("/delete")
     public R<Void> deleteBooks(@RequestBody List<Long> ids) {
-        bookInfoService.removeByIds(ids);
+        bookInfoService.removeAllData(ids);
         return R.ok();
     }
 
@@ -91,13 +90,13 @@ public class BookInfoController {
     @SaCheckPermission("achievement:book:downloadTemplate")
     @PostMapping("/importTemplate")
     public void importTemplate(HttpServletResponse response) {
-        ExcelUtil.exportExcel(new ArrayList<>(), "书籍信息", BookInfoDto.class, response);
+        ExcelUtil.exportExcel(new ArrayList<>(), "专著信息", BookInfoImportDto.class, response);
     }
 
     @SaCheckPermission("achievement:book:import")
     @PostMapping("/import")
     public R<Void> importBook(@RequestPart("bookImportFile") MultipartFile file,boolean isReview) throws IOException {
-        ExcelResult<BookInfoDto> bookInfoDtoExcelResult = ExcelUtil.importExcel(file.getInputStream(), BookInfoDto.class, new BoookInfomportListener(isReview));
+        ExcelResult<BookInfoImportDto> bookInfoDtoExcelResult = ExcelUtil.importExcel(file.getInputStream(), BookInfoImportDto.class, new BookInfoImportListener(isReview));
         return R.ok(bookInfoDtoExcelResult.getAnalysis());
     }
 

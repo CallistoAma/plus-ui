@@ -6,7 +6,7 @@ import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
 import lombok.experimental.Accessors;
-import org.dromara.achievement.typehandler.StringToLongListTypeHandler;
+import org.dromara.achievement.handler.StringToLongListTypeHandler;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -24,7 +24,6 @@ public class AchUserPo implements Serializable {
     private Long Id;  // 认领唯一标识
 
     private Long originDataId;
-
     private Integer achType;
 
     @TableField(value = "user_ids",typeHandler = StringToLongListTypeHandler.class) // 数据库中 user_ids 字段为逗号分隔的字符串

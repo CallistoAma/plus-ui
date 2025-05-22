@@ -1,5 +1,7 @@
 package org.dromara.todolist.service.impl;
 
+import cn.hutool.core.bean.BeanUtil;
+import com.baomidou.mybatisplus.core.toolkit.BeanUtils;
 import org.dromara.common.core.utils.MapstructUtils;
 import org.dromara.common.core.utils.StringUtils;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
@@ -8,6 +10,8 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import lombok.RequiredArgsConstructor;
+import org.dromara.todolist.domain.TodolistProfessorRecruit;
+import org.dromara.todolist.mapper.TodolistProfessorRecruitMapper;
 import org.springframework.stereotype.Service;
 import org.dromara.todolist.domain.bo.TodolistProfessorDetailBo;
 import org.dromara.todolist.domain.vo.TodolistProfessorDetailVo;
@@ -29,7 +33,8 @@ import java.util.Collection;
 @Service
 public class TodolistProfessorDetailServiceImpl implements ITodolistProfessorDetailService {
 
-    private final TodolistProfessorDetailMapper baseMapper;
+    private final TodolistProfessorDetailMapper professorDetailMapper;
+    private final TodolistProfessorRecruitMapper professorRecruitMapper;
 
     /**
      * 查询教授聘任详细信息
@@ -39,7 +44,7 @@ public class TodolistProfessorDetailServiceImpl implements ITodolistProfessorDet
      */
     @Override
     public TodolistProfessorDetailVo queryById(Long id){
-        return baseMapper.selectVoById(id);
+        return professorDetailMapper.selectVoById(id);
     }
 
     /**
@@ -52,7 +57,7 @@ public class TodolistProfessorDetailServiceImpl implements ITodolistProfessorDet
     @Override
     public TableDataInfo<TodolistProfessorDetailVo> queryPageList(TodolistProfessorDetailBo bo, PageQuery pageQuery) {
         LambdaQueryWrapper<TodolistProfessorDetail> lqw = buildQueryWrapper(bo);
-        Page<TodolistProfessorDetailVo> result = baseMapper.selectVoPage(pageQuery.build(), lqw);
+        Page<TodolistProfessorDetailVo> result = professorDetailMapper.selectVoPage(pageQuery.build(), lqw);
         return TableDataInfo.build(result);
     }
 
@@ -65,7 +70,7 @@ public class TodolistProfessorDetailServiceImpl implements ITodolistProfessorDet
     @Override
     public List<TodolistProfessorDetailVo> queryList(TodolistProfessorDetailBo bo) {
         LambdaQueryWrapper<TodolistProfessorDetail> lqw = buildQueryWrapper(bo);
-        return baseMapper.selectVoList(lqw);
+        return professorDetailMapper.selectVoList(lqw);
     }
 
     private LambdaQueryWrapper<TodolistProfessorDetail> buildQueryWrapper(TodolistProfessorDetailBo bo) {
@@ -127,7 +132,7 @@ public class TodolistProfessorDetailServiceImpl implements ITodolistProfessorDet
     public Boolean insertByBo(TodolistProfessorDetailBo bo) {
         TodolistProfessorDetail add = MapstructUtils.convert(bo, TodolistProfessorDetail.class);
         validEntityBeforeSave(add);
-        boolean flag = baseMapper.insert(add) > 0;
+        boolean flag = professorDetailMapper.insert(add) > 0;
         if (flag) {
             bo.setId(add.getId());
         }
@@ -143,8 +148,13 @@ public class TodolistProfessorDetailServiceImpl implements ITodolistProfessorDet
     @Override
     public Boolean updateByBo(TodolistProfessorDetailBo bo) {
         TodolistProfessorDetail update = MapstructUtils.convert(bo, TodolistProfessorDetail.class);
+        TodolistProfessorRecruit professorRecruit = new TodolistProfessorRecruit();
+        BeanUtil.copyProperties(update,professorRecruit);
+
         validEntityBeforeSave(update);
-        return baseMapper.updateById(update) > 0;
+        int res1=professorDetailMapper.updateById(update);
+        int res2=professorRecruitMapper.updateById(professorRecruit);
+        return  res1 > 0 && res2 > 0;
     }
 
     /**
@@ -166,6 +176,6 @@ public class TodolistProfessorDetailServiceImpl implements ITodolistProfessorDet
         if(isValid){
             //TODO 做一些业务上的校验,判断是否需要校验
         }
-        return baseMapper.deleteByIds(ids) > 0;
+        return professorDetailMapper.deleteByIds(ids) > 0;
     }
 }

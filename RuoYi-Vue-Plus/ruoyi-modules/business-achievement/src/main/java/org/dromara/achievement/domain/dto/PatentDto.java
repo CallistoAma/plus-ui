@@ -3,11 +3,10 @@ package org.dromara.achievement.domain.dto;
 import com.alibaba.excel.annotation.ExcelIgnore;
 import com.alibaba.excel.annotation.ExcelProperty;
 import io.github.linpeilie.annotations.AutoMapper;
-import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import org.dromara.achievement.domain.po.PatentPo;
-import org.dromara.common.core.validate.AddGroup;
+import org.dromara.achievement.enums.PatentType;
 import org.dromara.common.core.validate.EditGroup;
 import org.dromara.common.excel.annotation.ExcelDictFormat;
 import org.dromara.common.excel.convert.ExcelDictConvert;
@@ -19,216 +18,65 @@ import org.dromara.common.excel.convert.ExcelDictConvert;
  */
 @Data
 @AutoMapper(target = PatentPo.class, reverseConvertGenerate = false)
-public class PatentDto {
+public class PatentDto implements IClaimableDto{
 
     @ExcelIgnore
     @NotNull(message = "id不能为空", groups = {EditGroup.class})
     private Long id;
 
-    /**
-     * 专利号
-     */
-    @ExcelProperty("专利号")
-    @NotBlank(message = "专利号不能为空", groups = {AddGroup.class, EditGroup.class})
-    private String publishId;
 
     /**
      * 专利标题
      */
-    @ExcelProperty("专利标题")
-    @NotBlank(message = "专利标题不能为空", groups = {AddGroup.class, EditGroup.class})
+    @ExcelProperty("专利名称")
     private String title;
 
     /**
      * 申请日期
      */
     @ExcelProperty("申请日期")
-    @NotBlank(message = "申请日期不能为空", groups = {AddGroup.class, EditGroup.class})
     private String applicationDate;
-
-    /**
-     * 公布日期
-     */
-    @ExcelProperty("公布日期")
-    @NotBlank(message = "公布日期不能为空", groups = {AddGroup.class, EditGroup.class})
-    private String pubDate;
-
-    /**
-     * 当前申请人
-     */
-    @ExcelProperty("当前申请人")
-    private String tCurrentProposer;
-
-    /**
-     * 原申请人
-     */
-    @ExcelProperty("原申请人")
-    private String origProposer;
-
-    /**
-     * 发明人
-     */
-    @ExcelProperty("发明人")
-    @NotBlank(message = "发明人不能为空", groups = {AddGroup.class, EditGroup.class})
-    private String authorFullNames;
-
-    @ExcelIgnore
-    private String authorFullNamesJson;
-
-    /**
-     * 首次公开日期
-     */
-    @ExcelProperty("首次公开日期")
-    @NotBlank(message = "首次公开日期不能为空", groups = {AddGroup.class, EditGroup.class})
-    private String firstPubDate;
-
-    /**
-     * 申请号
-     */
-    @ExcelProperty("申请号")
-    @NotBlank(message = "申请号不能为空", groups = {AddGroup.class, EditGroup.class})
-    private String applicationId;
-
-    /**
-     * 专利摘要
-     */
-    @ExcelProperty("专利摘要")
-    @NotBlank(message = "专利摘要不能为空", groups = {AddGroup.class, EditGroup.class})
-    private String summary;
-
-    /**
-     * 专利码
-     */
-    @ExcelProperty("专利码")
-    @NotBlank(message = "专利码不能为空", groups = {AddGroup.class, EditGroup.class})
-    private String code;
 
     /**
      * 专利类型
      */
     @ExcelProperty("专利类型")
-    @NotBlank(message = "专利类型不能为空", groups = {AddGroup.class, EditGroup.class})
     private String type;
 
+    @ExcelProperty("专利授权日期")
+    private String applyDate;
     /**
-     * 专利说明书
+     * 专利号
      */
-    @ExcelProperty("专利说明书")
-    private String tutorial;
+    @ExcelProperty("专利号")
+    private String publishId;
 
     /**
-     * 当前第一申请人
+     * 发明人
      */
-    @ExcelProperty("当前第一申请人")
-    private String curFirstProposer;
+    @ExcelProperty("发明人")
+    private String authorFullNames;
 
-    /**
-     * 当前第一申请人地址
-     */
-    @ExcelProperty("当前第一申请人地址")
-    private String curFirstProposerAddress;
+    @ExcelIgnore
+    private String authorFullNamesJson;
 
-    /**
-     * IPC
-     */
-    @ExcelProperty("IPC")
-    private String ipc;
-
-    /**
-     * 非专利引用文献
-     */
-    @ExcelProperty("非专利引用文献")
-    private String nonPatentReference;
-
-    /**
-     * 非专利引用文献数量
-     */
-    @ExcelProperty("非专利引用文献数量")
-    private Integer nNonPatentReference;
-
-    /**
-     * 被引用的专利列表
-     */
-    @ExcelProperty("被引用的专利列表")
-    private String patentCited;
-
-    /**
-     * 被引用的专利数量
-     */
-    @ExcelProperty("被引用的专利数量")
-    private Integer nPatentCited;
-
-    /**
-     * 引用的专利列表
-     */
-    @ExcelProperty("引用专利")
-    private String patentCite;
-
-    /**
-     * 引用的专利数量
-     */
-    @ExcelProperty("引用的专利数量")
-    private Integer nPatentCite;
-
-    /**
-     * 3年内被引用数量
-     */
-    @ExcelProperty("3年内被引用数量")
-    private Integer nCited3year;
-
-    /**
-     * 5年内被引用数量
-     */
-    @ExcelProperty("5年内被引用数量")
-    private Integer nCited5year;
-
-    /**
-     * 法律状态
-     */
-    @ExcelProperty("法律状态")
-    private String legalStatus;
-
-    /**
-     * 价值估算
-     */
-    @ExcelProperty("价值估算")
-    private String worth;
-
-    /**
-     * 原申请人的文本描述
-     */
-    @ExcelProperty("原申请人的文本描述")
-    private String tOrigProposer;
-
-    /**
-     * 原申请人所属国家
-     */
-    @ExcelProperty("原申请人所属国家")
-    private String origProposerNation;
-
-    /**
-     * 当前申请人所属国家
-     */
-    @ExcelProperty("当前申请人所属国家")
-    private String currentProposerNation;
-
-    /**
-     * 受理机构
-     */
-    @ExcelProperty("受理机构")
-    @NotBlank(message = "受理机构不能为空", groups = {AddGroup.class, EditGroup.class})
-    private String office;
 
     @ExcelProperty("专利权人")
     private String patentOwner; // 专利权人
 
-    @ExcelProperty("授予国家或地区")
-    private String grantCountryOrRegion; // 授予国家或地区
 
+
+    @ExcelProperty("申请单位")
+    private String applyUnit;
+
+
+    @ExcelProperty("统计单位")
+    private String staUnit;
     /**
      * 认领状态
      */
-    @ExcelIgnore
+    @ExcelProperty(value="认领状态", converter = ExcelDictConvert.class)
+    @ExcelDictFormat(dictType = "ach_claim_status")
     private Integer claimState;
 
     @ExcelProperty(value ="是否转化", converter = ExcelDictConvert.class)
@@ -245,7 +93,7 @@ public class PatentDto {
     private String projectLeader; // 项目负责人
 
     @ExcelProperty("签订时间")
-    private String signingDate; // 签订时间
+    private String  signingDate; // 签订时间
 
     @ExcelProperty("转化方式")
     private String transformationMethod; // 转化方式
@@ -268,8 +116,97 @@ public class PatentDto {
     @ExcelProperty("备注")
     private String remarks; // 备注
 
-
     @ExcelIgnore
     private Long file;
 
+    /** ========== 新增授权信息字段 ========== */
+
+    @ExcelProperty("国别")
+    private String country;
+
+    @ExcelProperty("授权日期")
+    private String authorizationDate;
+
+    @ExcelProperty("公开号")
+    private String publicationNumber;
+
+    @ExcelProperty("申请号")
+    private String applicationNumber;
+
+    /** ========== 新增软著字段 ========== */
+
+    @ExcelProperty("著作权名称")
+    private String copyrightName;
+
+    @ExcelProperty("著作权名称（预申请）")
+    private String preCopyrightName;
+
+    @ExcelProperty("软件简称")
+    private String softwareAbbreviation;
+
+    @ExcelProperty("著作权状态")
+    private String copyrightStatus;
+
+    @ExcelProperty("预申请时间")
+    private String preApplyDate;
+
+    @ExcelProperty("著作权人")
+    private String copyrightOwner;
+
+    @ExcelProperty("是否代理")
+    private Boolean hasProxy;
+
+    @ExcelProperty("代理机构")
+    private String proxyAgency;
+
+    @ExcelProperty("代理联系人")
+    private String proxyContact;
+
+    @ExcelProperty("代理联系电话")
+    private String proxyPhone;
+
+    @ExcelProperty("版本号")
+    private String versionNumber;
+
+    @ExcelProperty("登记号")
+    private String registerCode;
+
+    @ExcelProperty("登记日期")
+    private String registerDate;
+
+    @ExcelProperty("学科门类")
+    private String disciplineCategory;
+
+    @ExcelProperty("一级学科")
+    private String firstLevelSubject;
+
+    @ExcelProperty("所属单位")
+    private String softwareUnit;
+
+    @ExcelProperty("证书号")
+    private String certificateNumber;
+
+    @ExcelProperty("学校署名")
+    private String isFirstUnit;
+
+    @ExcelProperty("开发形式")
+    private String developmentForm;
+
+    @ExcelProperty("课题组负责人")
+    private String courseLeader;
+
+    @ExcelProperty("联系人")
+    private String contactName;
+
+    @ExcelProperty("联系人电话")
+    private String contactPhone;
+
+    @Override
+    public String getAllAuthors() {
+        return authorFullNames;
+    }
+    @Override
+    public String getAchTitle(){
+        return PatentType.SOFTWARE_COPYRIGHT.getDescription().equals(type)?copyrightName:title;
+    }
 }

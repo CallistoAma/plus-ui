@@ -106,6 +106,16 @@ public class TodolistProfessorDetailBo extends BaseEntity {
     private String insider;
 
     /**
+     * 聘任类型
+     */
+    private String recruitType;
+
+    /**
+     * 聘任部门
+     */
+    private String recruitDept;
+
+    /**
      * 应聘学科
      */
     private String subject;

@@ -6,11 +6,9 @@ package org.dromara.achievement.domain.vo;
  * @Description:
  */
 
-import com.baomidou.mybatisplus.annotation.TableField;
 import io.github.linpeilie.annotations.AutoMapper;
 import lombok.Data;
 import org.dromara.achievement.domain.po.AchUserPo;
-import org.dromara.achievement.typehandler.StringToLongListTypeHandler;
 
 import java.util.List;
 

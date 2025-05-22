@@ -37,4 +37,6 @@ public interface IGuidelineService extends IService<GuidelinePo> {
     IPage<GuidelineVo> listData(ListGuidelineDto listGuidelineDto, PageQuery pageQuery);
 
     List<GuidelineDto> exportList(GuidelineDto dto);
+
+    void removeAllData(List<Long> ids);
 }

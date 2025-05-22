@@ -9,39 +9,24 @@ import lombok.Data;
 import org.dromara.achievement.domain.po.AwardPo;
 import org.dromara.common.core.validate.AddGroup;
 import org.dromara.common.core.validate.EditGroup;
+import org.dromara.common.excel.annotation.ExcelDictFormat;
+import org.dromara.common.excel.convert.ExcelDictConvert;
 
 /**
  * @author Xing
  */
 @Data
 @AutoMapper(target = AwardPo.class, reverseConvertGenerate = false)
-public class AwardDto {
+public class AwardDto implements IClaimableDto{
 
     @ExcelIgnore
     @NotNull(message = "id不能为空", groups = {EditGroup.class})
     private Long id;
-
     /**
-     * 年份
+     * 项目名称
      */
-    @ExcelProperty("年份")
-    @NotBlank(message = "年份不能为空", groups = {AddGroup.class, EditGroup.class})
-    private String awardDate;
-
-    /**
-     * 奖项等级
-     */
-    @ExcelProperty("奖项等级")
-    @NotBlank(message = "奖项等级不能为空", groups = {AddGroup.class, EditGroup.class})
-    private String level;
-
-    /**
-     * 奖项类型
-     */
-    @ExcelProperty("奖项类型")
-    @NotBlank(message = "奖项类型不能为空", groups = {AddGroup.class, EditGroup.class})
-    private String type;
-
+    @ExcelProperty("项目名称")
+    private String projectName;
     /**
      * 项目编号
      */
@@ -49,33 +34,38 @@ public class AwardDto {
     private String projectCode;
 
     /**
-     * 项目名称
+     * 年份
      */
-    @ExcelProperty("项目名称")
-    private String projectName;
+    @ExcelProperty("颁奖日期")
+    private String awardDate;
 
+    /**
+     * 奖项类型
+     */
+    @ExcelProperty("奖项类型")
+    private String type;
+
+
+    @ExcelProperty ("奖项类别")
+    private String category;
+    /**
+     * 奖项等级
+     */
+    @ExcelProperty("奖项等级")
+    private String level;
     /**
      * 主要完成人
      */
     @ExcelProperty("所有完成人")
-    @NotBlank(message = "所有完成人不能为空", groups = {AddGroup.class, EditGroup.class})
     private String primaryContributors;
-
 
     @ExcelIgnore
     private String primaryContributorsJson;
-
     /**
      * 推荐单位
      */
     @ExcelProperty ("推荐单位")
     private String recommendOrganization;
-
-    @ExcelIgnore
-    private Integer claimState;
-
-    @ExcelIgnore
-    private Long file;
 
     @ExcelProperty ("颁奖机构")
     private String organization;
@@ -83,7 +73,26 @@ public class AwardDto {
     @ExcelProperty ("完成单位")
     private String completionUnit;
 
-    @ExcelProperty ("类别")
-    private String category;
 
+    @ExcelProperty ("申请年度")
+    private String applyYear;
+
+
+    @ExcelProperty(value="认领状态", converter = ExcelDictConvert.class)
+    @ExcelDictFormat(dictType = "ach_claim_status")
+    private Integer claimState;
+
+    @ExcelIgnore
+    private Long file;
+
+
+    @Override
+    public String getAchTitle() {
+        return projectName;
+    }
+
+    @Override
+    public String getAllAuthors() {
+        return primaryContributors;
+    }
 }

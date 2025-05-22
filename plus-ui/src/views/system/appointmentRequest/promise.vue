@@ -6,10 +6,19 @@
           <el-input v-model="form.applicant" placeholder="请输入申请人姓名" />
         </el-form-item>
         <el-form-item label="应聘职称" prop="appliedTitle" label-position="top" class="labelTab">
-          <el-input v-model="form.appliedTitle" placeholder="请输入应聘职称" />
+          <el-select v-model="form.appliedTitle" placeholder="请选择应聘职称">
+            <el-option
+              v-for="title in titleOptions"
+              :key="title"
+              :label="title"
+              :value="title"
+            />
+          </el-select>
         </el-form-item>
         <el-form-item label="应聘学科" prop="appliedSubject" label-position="top" class="labelTab">
-          <el-input v-model="form.appliedSubject" placeholder="请输入应聘学科" />
+          <el-select v-model="form.appliedSubject" placeholder="请选择应聘学科">
+            <el-option v-for="subject in subjectOptions" :key="subject" :label="subject" :value="subject" />
+          </el-select>
         </el-form-item>
         <el-form-item label="如无法符合应聘职称的要求，能否接受职称低聘" prop="canAcceptLowerTitle" label-position="top" class="labelTab">
           <el-radio-group v-model="form.canAcceptLowerTitle">
@@ -41,6 +50,7 @@ import { ref } from 'vue';
 import { addPromiseData, listPromise } from '@/api/appointmentRequest/promise';
 import moment from 'moment';
 import { PromiseVO, PromiseQuery, PromiseForm } from '@/api/appointmentRequest/promise/types';
+import { getAppointment } from '@/api/system/appointment';
 const personalInfoFormRef = ref(null);
 
 const rulestetst = ref({
@@ -107,8 +117,11 @@ const reset = () => {
   form.value = { ...initFormData };
   tenantFormRef.value?.resetFields();
 };
-
+const commitmentFormRef = ref<ElFormInstance>();
 const handleSyncPromise = async (row: PromiseVO) => {
+  await commitmentFormRef.value.validate();
+  // // 验证通过，执行保存逻辑
+  buttonLoading.value = true;
   const res = await addPromiseData(form.value);
   const id = res.data;
   proxy?.$modal.msgSuccess('操作成功');
@@ -117,8 +130,55 @@ const handleSyncPromise = async (row: PromiseVO) => {
   console.log('id : ' + id);
   sendDataToParent(id);
 };
-onMounted(() => {
-  // getList();
+const props = defineProps({
+  achievementData: {
+    type: Number,
+    default: ''
+  }
+});
+const subjectStr = ref(''); // 使用ref使其变为响应式数据
+
+const subjectOptions = computed(() => {
+  return subjectStr.value.split('、').filter(Boolean);
+});
+const titleStr = ref('');
+
+const titleOptions = computed(() => {
+  return titleStr.value.split('、').filter(Boolean);
+});
+
+const convertTitleIdsToString = (idStr) => {
+  if (!idStr) return '';
+
+  const titleMap = {
+    '1': '教授',
+    '2': '副教授',
+    '3': '助理教授'
+  };
+
+  return idStr
+    .split(',')
+    .map((id) => titleMap[id] || id)
+    .join('、');
+};
+
+onMounted(async () => {
+  try {
+    const id = props.achievementData;
+    if (!id) return; // 没有ID时不执行请求
+
+    const res = await getAppointment(id);
+    if (res.code === 200) {
+      // 假设成功状态码为200
+      subjectStr.value = res.data.discipline || ''; // 更新响应式数据
+      const str = convertTitleIdsToString(res.data.jobName);
+      titleStr.value = str;
+    } else {
+      console.error('获取数据失败');
+    }
+  } catch (error) {
+    console.error('请求出错:', error);
+  }
 });
 const emits = defineEmits(['sendData']);
 

@@ -53,7 +53,7 @@ public class AchUserAllController {
      * @return
      */
     @PostMapping("/paper/list")
-    public R<IPage<PaperOriginDataVo>> queryPaperListByUser(@RequestBody AchUserQueryDto achUserQueryDto, PageQuery pageQuery) {
+    public R<IPage<PaperHandleDataVo>> queryPaperListByUser(@RequestBody AchUserQueryDto achUserQueryDto, PageQuery pageQuery) {
         return R.ok(achUserAllService.queryPaperListByUser(achUserQueryDto, pageQuery));
     }
     /**

@@ -7,17 +7,26 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.dromara.achievement.domain.dto.SocialPositionDto;
+import org.dromara.achievement.domain.po.AchClaimPo;
+import org.dromara.achievement.domain.po.AchUserPo;
 import org.dromara.achievement.domain.po.SocialPositionPo;
 import org.dromara.achievement.domain.vo.SocialPositionVo;
+import org.dromara.achievement.enums.AchievementTypeEnum;
+import org.dromara.achievement.annotation.AutoClaim;
+import org.dromara.achievement.mapper.AchClaimMapper;
+import org.dromara.achievement.mapper.AchUserMapper;
 import org.dromara.achievement.mapper.SocialPositionMapper;
+import org.dromara.achievement.service.IAchDataScopeService;
 import org.dromara.achievement.service.ISocialPositionService;
 import org.dromara.common.core.exception.ServiceException;
 import org.dromara.common.core.utils.MapstructUtils;
 import org.dromara.common.mybatis.core.page.PageQuery;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Map;
 
 
 /**
@@ -32,6 +41,12 @@ import java.util.List;
 public class SocialPositionServiceImpl extends ServiceImpl<SocialPositionMapper, SocialPositionPo> implements ISocialPositionService {
 
     private final SocialPositionMapper socialPositionMapper;
+
+    private final AchUserMapper achUserMapper;
+
+    private final IAchDataScopeService achDataScopeService;
+
+    private final AchClaimMapper achClaimMapper;
 
     @Override
     public TableDataInfo<SocialPositionVo> queryPageList(SocialPositionDto dto, PageQuery pageQuery) {
@@ -60,29 +75,35 @@ public class SocialPositionServiceImpl extends ServiceImpl<SocialPositionMapper,
     }
 
     @Override
-    public Long add(SocialPositionDto dto) {
+    @Transactional(rollbackFor = Exception.class)
+    @AutoClaim(AchievementTypeEnum.SOCIAL_POSITION)
+    public Map<String, Long> add(SocialPositionDto dto) {
         // 校验是否存在重复数据（例如，单位 + 姓名 或其他关键字段）
         LambdaQueryWrapper<SocialPositionPo> queryWrapper = Wrappers.<SocialPositionPo>lambdaQuery()
-                .eq(SocialPositionPo::getUnit, dto.getUnit())
-                .eq(SocialPositionPo::getNameCn, dto.getNameCn())
-                .eq(SocialPositionPo::getType, dto.getType());
+            .eq(SocialPositionPo::getUnit, dto.getUnit())
+            .eq(SocialPositionPo::getNameCn, dto.getNameCn())
+            .eq(SocialPositionPo::getType, dto.getType());
         if (socialPositionMapper.selectOne(queryWrapper) != null) {
             throw new ServiceException("当前社会任职数据已存在");
         }
-
         // 插入数据
         SocialPositionPo po = MapstructUtils.convert(dto, SocialPositionPo.class);
-        if (socialPositionMapper.insert(po) > 0) {
-            assert po != null;
-            return po.getId();
-        }
-        throw new ServiceException("新增社会任职数据失败");
+        socialPositionMapper.insert(po);
+        return Map.of("id", po.getId());
     }
 
     @Override
     public List<SocialPositionVo> queryList(SocialPositionDto dto) {
         LambdaQueryWrapper<SocialPositionPo> lqw = buildQueryWrapper(dto);
         return baseMapper.selectVoList(lqw);
+    }
+
+    @Override
+    @Transactional
+    public boolean deleteByIds(List<Long> ids) {
+        achClaimMapper.delete(Wrappers.<AchClaimPo>lambdaQuery().in(AchClaimPo::getOriginDataId, ids));
+        achUserMapper.delete(Wrappers.<AchUserPo>lambdaQuery().in(AchUserPo::getOriginDataId, ids));
+        return baseMapper.deleteByIds(ids)>0;
     }
 
     /**
@@ -92,12 +113,16 @@ public class SocialPositionServiceImpl extends ServiceImpl<SocialPositionMapper,
      * @return LambdaQueryWrapper
      */
     private LambdaQueryWrapper<SocialPositionPo> buildQueryWrapper(SocialPositionDto dto) {
+        List<Long> ids = achDataScopeService.getUserAchievementIds(AchievementTypeEnum.SOCIAL_POSITION);
         LambdaQueryWrapper<SocialPositionPo> wrapper = Wrappers.lambdaQuery();
         wrapper.like(dto.getUnit() != null, SocialPositionPo::getUnit, dto.getUnit())
                 .like(dto.getNameCn() != null, SocialPositionPo::getNameCn, dto.getNameCn())
                 .like(dto.getNameEn() != null, SocialPositionPo::getNameEn, dto.getNameEn())
                 .like(dto.getPrimarySociety() != null, SocialPositionPo::getPrimarySociety, dto.getPrimarySociety())
-                .eq(dto.getType() != null, SocialPositionPo::getType, dto.getType());
+                .eq(dto.getType() != null, SocialPositionPo::getType, dto.getType())
+                .in(ids!=null&&!ids.isEmpty(), SocialPositionPo::getId, ids)
+                .orderByDesc(SocialPositionPo::getId);
         return wrapper;
     }
+
 }

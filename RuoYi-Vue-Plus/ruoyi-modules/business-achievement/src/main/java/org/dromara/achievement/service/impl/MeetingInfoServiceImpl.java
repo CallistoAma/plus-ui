@@ -7,17 +7,28 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.dromara.achievement.domain.dto.MeetingInfoDto;
+import org.dromara.achievement.domain.po.AchClaimPo;
+import org.dromara.achievement.domain.po.AchUserPo;
+import org.dromara.achievement.domain.po.BookInfoPo;
 import org.dromara.achievement.domain.po.MeetingInfoPo;
 import org.dromara.achievement.domain.vo.MeetingInfoVo;
+import org.dromara.achievement.enums.AchievementTypeEnum;
+import org.dromara.achievement.annotation.AutoClaim;
+import org.dromara.achievement.mapper.AchClaimMapper;
+import org.dromara.achievement.mapper.AchUserMapper;
 import org.dromara.achievement.mapper.MeetingInfoMapper;
+import org.dromara.achievement.service.IAchDataScopeService;
 import org.dromara.achievement.service.IMeetingInfoService;
 import org.dromara.common.core.exception.ServiceException;
 import org.dromara.common.core.utils.MapstructUtils;
 import org.dromara.common.mybatis.core.page.PageQuery;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
+import org.dromara.common.mybatis.helper.DataPermissionHelper;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Map;
 
 @Slf4j
 @Service
@@ -25,6 +36,9 @@ import java.util.List;
 public class MeetingInfoServiceImpl extends ServiceImpl<MeetingInfoMapper, MeetingInfoPo> implements IMeetingInfoService {
 
     private final MeetingInfoMapper meetingInfoMapper;
+    private final AchUserMapper achUserMapper;
+    private final AchClaimMapper achClaimMapper;
+    private final IAchDataScopeService achDataScopeService;
 
     @Override
     public TableDataInfo<MeetingInfoVo> queryPageList(MeetingInfoDto dto, PageQuery pageQuery) {
@@ -54,8 +68,11 @@ public class MeetingInfoServiceImpl extends ServiceImpl<MeetingInfoMapper, Meeti
 
 
     @Override
-    public boolean deleteMeetingInfo(Long id) {
-        return meetingInfoMapper.deleteById(id) > 0;
+    @Transactional
+    public boolean deleteMeetingInfo(List<Long> ids) {
+        achClaimMapper.delete(Wrappers.<AchClaimPo>lambdaQuery().in(AchClaimPo::getOriginDataId, ids));
+        achUserMapper.delete(Wrappers.<AchUserPo>lambdaQuery().in(AchUserPo::getOriginDataId, ids));
+        return meetingInfoMapper.deleteByIds(ids) > 0;
     }
 
     @Override
@@ -65,7 +82,9 @@ public class MeetingInfoServiceImpl extends ServiceImpl<MeetingInfoMapper, Meeti
     }
 
     @Override
-    public Long addMeetingInfo(MeetingInfoDto dto) {
+    @Transactional(rollbackFor = Exception.class)
+    @AutoClaim(AchievementTypeEnum.MEETING_INFO)
+    public Map<String, Long> addMeetingInfo(MeetingInfoDto dto) {
         // 校验重复数据逻辑 (例如：会议名称 + 时间)
         LambdaQueryWrapper<MeetingInfoPo> queryWrapper = Wrappers.<MeetingInfoPo>lambdaQuery()
                 .eq(MeetingInfoPo::getMeetingName, dto.getMeetingName())
@@ -73,13 +92,10 @@ public class MeetingInfoServiceImpl extends ServiceImpl<MeetingInfoMapper, Meeti
         if (meetingInfoMapper.selectOne(queryWrapper) != null) {
             throw new ServiceException("当前会议信息已存在");
         }
-
         MeetingInfoPo po = MapstructUtils.convert(dto, MeetingInfoPo.class);
-        if (meetingInfoMapper.insert(po) > 0) {
-            assert po != null;
-            return po.getId();
-        }
-        throw new ServiceException("新增会议信息失败");
+        AchUserPo achUserPo = new AchUserPo();
+        meetingInfoMapper.insert(po);
+        return Map.of("id",po.getId());
     }
 
     /**
@@ -89,13 +105,17 @@ public class MeetingInfoServiceImpl extends ServiceImpl<MeetingInfoMapper, Meeti
      * @return LambdaQueryWrapper
      */
     private LambdaQueryWrapper<MeetingInfoPo> buildQueryWrapper(MeetingInfoDto dto) {
+        List<Long> ids = achDataScopeService.getUserAchievementIds(AchievementTypeEnum.MEETING_INFO);
         LambdaQueryWrapper<MeetingInfoPo> wrapper = Wrappers.lambdaQuery();
         wrapper.like(dto.getMeetingName() != null, MeetingInfoPo::getMeetingName, dto.getMeetingName())
                 .like(dto.getLocationCountry() != null, MeetingInfoPo::getLocationCountry, dto.getLocationCountry())
                 .like(dto.getLocationCity() != null, MeetingInfoPo::getLocationCity, dto.getLocationCity())
                 .eq(dto.getIsInternational() != null, MeetingInfoPo::getIsInternational, dto.getIsInternational())
                 .eq(dto.getMeetingType() != null, MeetingInfoPo::getMeetingType, dto.getMeetingType())
-                .eq(dto.getMeetingMode() != null, MeetingInfoPo::getMeetingMode, dto.getMeetingMode());
+                .eq(dto.getMeetingMode() != null, MeetingInfoPo::getMeetingMode, dto.getMeetingMode())
+                .in(ids!=null&&!ids.isEmpty(), MeetingInfoPo::getId, ids)
+                .orderByDesc(MeetingInfoPo::getId);
         return wrapper;
     }
+
 }

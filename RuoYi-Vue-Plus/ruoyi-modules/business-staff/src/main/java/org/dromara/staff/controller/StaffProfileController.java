@@ -90,6 +90,9 @@ public class StaffProfileController extends BaseController {
     @RepeatSubmit()
     @PutMapping()
     public R<Void> edit(@Validated(EditGroup.class) @RequestBody @Valid StaffProfileBo bo) {
+        System.out.println(bo);
+        System.out.println("申请人userId："+bo.getUserId());
+        System.out.println("申请人名称："+bo.getName());
         return toAjax(staffProfileService.updateByBo(bo));
     }
 

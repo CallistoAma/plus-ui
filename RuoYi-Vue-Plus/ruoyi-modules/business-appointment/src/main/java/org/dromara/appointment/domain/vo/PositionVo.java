@@ -24,22 +24,22 @@ public class PositionVo {
     private Integer positionId;
 
     /**
-     * 单位名称，最大长度 255，不允许为空
+     * 单位名称，最大长度 255
      */
     private String unitName;
 
     /**
-     * 岗位类别，最大长度 255
+     * 岗位类别，最大长度 255，如专任教师
      */
     private String jobCategory;
 
     /**
-     * 岗位名称，最大长度 255，不允许为空
+     * 岗位名称，最大长度 255，如教授/副教授/助理教授 (0|1|2)
      */
     private String jobName;
 
     /**
-     * 职位名称
+     * 系（所、平台、流动站）
      */
     private Integer positionName;
 
@@ -49,12 +49,12 @@ public class PositionVo {
     private Long deptId;
 
     /**
-     * 依托的人才计划，最大长度 255
+     * 岗位编码，最大长度 255
      */
     private String talentProgram;
 
     /**
-     * 设岗学科，最大长度 255
+     * 研究方向，最大长度 255
      */
     private String discipline;
 
@@ -82,6 +82,30 @@ public class PositionVo {
      * 岗位要求，使用 TEXT 类型存储较长的文本内容
      */
     private String jobRequirements;
+
+    /**
+     * 学历要求，最大长度 255
+     */
+    private String educationalRequirements;
+
+    /**
+     * 学位要求，最大长度 255
+     */
+    private String degreeRequirements;
+
+    /**
+     * 应聘方式，最大长度 255
+     */
+    private String applyWay;
+
+    /**
+     * 备注，最大长度 255
+     */
+    private String other;
+
+    private String ext1;
+
+    private String ext2;
 
     /**
      * 创建者

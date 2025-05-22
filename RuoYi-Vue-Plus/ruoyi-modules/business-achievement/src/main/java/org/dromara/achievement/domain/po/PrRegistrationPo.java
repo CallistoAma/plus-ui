@@ -5,6 +5,8 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
 
+import java.math.BigDecimal;
+
 /**
  * @Author : Randy Yan
  * @create 2024/11/16 13:22
@@ -29,5 +31,7 @@ public class PrRegistrationPo {
     private String leadingUnit;
     private String cooperatingUnit;
     private String projectStatus;
+    private BigDecimal externalFund;
+    private Integer claimState;
     private String remarks;
 }

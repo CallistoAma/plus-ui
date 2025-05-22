@@ -8,6 +8,7 @@ import org.dromara.common.mybatis.core.page.PageQuery;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
 
 import java.util.List;
+import java.util.Map;
 
 
 public interface IPaperOriginDataService extends IService<PaperOriginDataPo> {
@@ -15,5 +16,7 @@ public interface IPaperOriginDataService extends IService<PaperOriginDataPo> {
 
     PaperOriginDataVo queryById(Long id);
 
-    boolean save(PaperOriginDataDto dto);
+    Map<String, Long> save(PaperOriginDataDto dto);
+
+    boolean removeAllData(Long id);
 }

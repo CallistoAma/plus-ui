@@ -24,6 +24,7 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /**
  * @author Randy
@@ -64,19 +65,17 @@ public class PaperController {
      */
     @SaCheckPermission("achievement:paper_origin:save")
     @PostMapping("/origin")
-    public R<Void> save(@RequestBody PaperOriginDataDto dto) {
-        if(paperOriginDataService.save(dto))
-            return R.ok("新增成功！");
-        return R.fail("新增失败！");
+    public R<Map<String, Long>> save(@RequestBody PaperOriginDataDto dto) {
+        return R.ok(paperOriginDataService.save(dto));
     }
 
      /**
-     * 新增原始数据
+     * 删除原始数据
      */
     @SaCheckPermission("achievement:paper_origin:remove")
     @DeleteMapping("/origin/{id}")
     public R<Void> remove(@PathVariable Long id) {
-        if(paperOriginDataService.removeById(id))
+        if(paperOriginDataService.removeAllData(id))
             return R.ok("删除成功！");
         return R.fail("删除失败！");
     }

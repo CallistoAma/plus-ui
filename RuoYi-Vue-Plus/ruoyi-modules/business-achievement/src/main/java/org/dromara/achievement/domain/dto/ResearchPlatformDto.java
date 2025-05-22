@@ -11,7 +11,7 @@ import org.dromara.achievement.domain.po.ResearchPlatformPo;
  */
 @Data
 @AutoMapper(target = ResearchPlatformPo.class, reverseConvertGenerate = false)
-public class ResearchPlatformDto {
+public class ResearchPlatformDto implements IClaimableDto{
 
     private Long id; // 主键
 
@@ -35,5 +35,17 @@ public class ResearchPlatformDto {
 
     private String assessment; // 考核情况
 
+    private Integer claimState;
+
     private String remarks; // 备注
+
+    @Override
+    public String getAchTitle() {
+        return name;
+    }
+
+    @Override
+    public String getAllAuthors() {
+        return leader;
+    }
 }

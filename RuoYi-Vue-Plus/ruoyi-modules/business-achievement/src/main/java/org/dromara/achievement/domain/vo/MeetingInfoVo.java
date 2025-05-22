@@ -43,10 +43,16 @@ public class MeetingInfoVo {
     @ExcelProperty("承办单位")
     private String undertaker;
 
+    @ExcelProperty("填写人")
+    private String filler; // 填写人
+
+    @ExcelProperty("协办单位")
+    private String coOrganizer; // 协办单位
+
     @ExcelProperty("参会人数")
     private Integer participantsNumber;
 
-    @ExcelProperty("姓名")
+    @ExcelProperty("参会人")
     private String attendeeName;
 
     @ExcelProperty("报告题目")
@@ -54,4 +60,9 @@ public class MeetingInfoVo {
 
     @ExcelProperty("备注")
     private String remarks;
+
+    @ExcelProperty(value="认领状态", converter = ExcelDictConvert.class)
+    @ExcelDictFormat(dictType = "ach_claim_status")
+    private Integer claimState;
+
 }

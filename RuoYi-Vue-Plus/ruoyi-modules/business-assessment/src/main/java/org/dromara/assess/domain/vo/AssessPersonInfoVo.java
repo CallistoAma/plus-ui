@@ -40,6 +40,12 @@ public class AssessPersonInfoVo implements Serializable {
     private Long userId;
 
     /**
+     * 教工号
+     */
+    @ExcelProperty(value = "教工号")
+    private String staffId;
+
+    /**
      * 单位
      */
     @ExcelProperty(value = "单位")
@@ -92,4 +98,17 @@ public class AssessPersonInfoVo implements Serializable {
      */
     @ExcelProperty(value = "合同期限")
     private String contractTerm ;
+
+    /**
+     * 本聘期内是否受过各级各类处分
+     */
+    @ExcelProperty(value = "本聘期内是否受过各级各类处分")
+    private String ifDisciplinaryAction ;
+
+    /**
+     * 出境或外派挂职等（六个月）
+     */
+    @ExcelProperty(value = "出境或外派挂职等（六个月）")
+    private String overseasOrExternalSecondment ;
+
 }

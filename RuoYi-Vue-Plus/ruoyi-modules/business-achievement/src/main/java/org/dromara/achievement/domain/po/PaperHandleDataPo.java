@@ -133,4 +133,10 @@ public class PaperHandleDataPo extends BaseEntity{
     @ExcelIgnore
     private String authorsJson;
 
+    @ExcelIgnore
+    private Long file;
+
+    @ExcelProperty("是否企业合作")
+    private Boolean isEnterpriseCooperation;//是否企业合作
+
 }

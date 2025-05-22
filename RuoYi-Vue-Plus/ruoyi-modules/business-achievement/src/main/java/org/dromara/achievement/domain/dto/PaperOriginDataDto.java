@@ -16,7 +16,7 @@ import org.dromara.achievement.domain.po.PaperOriginDataPo;
  */
 @Data
 @AutoMapper(target = PaperOriginDataPo.class, reverseConvertGenerate = false)
-public class PaperOriginDataDto {
+public class PaperOriginDataDto implements IClaimableDto{
 
     @ExcelIgnore
     private Long id;
@@ -127,8 +127,21 @@ public class PaperOriginDataDto {
     private Long file;
 
     @ExcelIgnore
+    private Boolean isEnterpriseCooperation;//是否企业合作
+
+    @ExcelIgnore
     private String authorsJson;
 
     @ExcelIgnore
     private Integer claimState;
+
+    @Override
+    public String getAchTitle() {
+        return paperTitle;
+    }
+
+    @Override
+    public String getAllAuthors() {
+        return authors;
+    }
 }

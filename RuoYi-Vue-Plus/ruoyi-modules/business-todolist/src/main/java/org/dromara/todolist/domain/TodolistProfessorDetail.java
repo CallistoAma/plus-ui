@@ -90,6 +90,16 @@ public class TodolistProfessorDetail extends BaseEntity {
     private String insider;
 
     /**
+     * 聘任类型
+     */
+    private String recruitType;
+
+    /**
+     * 聘任部门
+     */
+    private String recruitDept;
+
+    /**
      * 应聘学科
      */
     private String subject;
@@ -125,7 +135,8 @@ public class TodolistProfessorDetail extends BaseEntity {
     private String researchPerformance2;
 
     /**
-     * 校内担任社会工作及服务工作情况
+     * 校内担任社会工作及服务工作情况
+
      */
     private String socialPerformance1;
 
@@ -160,7 +171,7 @@ public class TodolistProfessorDetail extends BaseEntity {
     private String selfIntroduction3;
 
     /**
-     * 教学科研（专任教师）/技术支撑（实验技术人员）等工作计划 
+     * 教学科研（专任教师）/技术支撑（实验技术人员）等工作计划
      */
     private String selfIntroduction4;
 
@@ -175,7 +186,8 @@ public class TodolistProfessorDetail extends BaseEntity {
     private String educationBackgroundWorkExperience1;
 
     /**
-     * 工作简历 
+     *
+工作简历
      */
     private String educationBackgroundWorkExperience2;
 
@@ -220,7 +232,8 @@ public class TodolistProfessorDetail extends BaseEntity {
     private String researchSituation5;
 
     /**
-     * 咨询报告及采纳类成果
+     *
+咨询报告及采纳类成果
      */
     private String researchSituation6;
 

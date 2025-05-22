@@ -85,4 +85,24 @@ public class PositionImportVo {
      */
     @ExcelProperty("岗位要求")
     private String jobRequirements;
+
+    /**
+     * 学历要求
+     */
+    private String educational_requirements;
+
+    /**
+     * 学位要求
+     */
+    private String degree_requirements;
+
+    /**
+     * 应聘方式
+     */
+    private String apply_way;
+
+    /**
+     * 备注
+     */
+    private String other;
 }

@@ -79,6 +79,11 @@ public class GuidelinePo {
      */
     private String replacedYear;
 
+    /**
+     * 类型（指南或共识）
+     */
+    private String type;
+
     private Integer claimState;
 
 

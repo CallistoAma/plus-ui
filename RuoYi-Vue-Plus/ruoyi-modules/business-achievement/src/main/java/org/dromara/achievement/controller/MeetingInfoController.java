@@ -5,10 +5,9 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import org.dromara.achievement.domain.dto.MeetingInfoDto;
+import org.dromara.achievement.domain.importdto.MeetingInfoImportDto;
 import org.dromara.achievement.domain.vo.MeetingInfoVo;
-import org.dromara.achievement.domain.vo.ResearchPlatformVo;
 import org.dromara.achievement.listener.MeetingInfoImportListener;
-import org.dromara.achievement.listener.ResearchPlatformImportListener;
 import org.dromara.achievement.service.IMeetingInfoService;
 import org.dromara.common.core.domain.R;
 import org.dromara.common.core.validate.AddGroup;
@@ -24,6 +23,7 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /**
  * 会议信息 Controller
@@ -72,7 +72,7 @@ public class MeetingInfoController {
      */
     @SaCheckPermission("achievement:meeting:add")
     @PostMapping("/add")
-    public R<Long> add(@Validated(AddGroup.class) @RequestBody MeetingInfoDto dto) {
+    public R<Map<String, Long>> add(@Validated(AddGroup.class) @RequestBody MeetingInfoDto dto) {
         return R.ok(meetingInfoService.addMeetingInfo(dto));
     }
 
@@ -97,7 +97,7 @@ public class MeetingInfoController {
     @SaCheckPermission("achievement:meeting:remove")
     @DeleteMapping("/delete")
     public R<Void> delete(@RequestBody List<Long> ids) {
-        return meetingInfoService.removeByIds(ids) ? R.ok() : R.fail("删除失败");
+        return meetingInfoService.deleteMeetingInfo(ids) ? R.ok() : R.fail("删除失败");
     }
 
     /**
@@ -114,13 +114,13 @@ public class MeetingInfoController {
     @SaCheckPermission("achievement:meeting:downloadTemplate")
     @PostMapping("/importTemplate")
     public void importTemplate(HttpServletResponse response) {
-        ExcelUtil.exportExcel(new ArrayList<>(), "会议信息", MeetingInfoVo.class, response);
+        ExcelUtil.exportExcel(new ArrayList<>(), "会议信息", MeetingInfoImportDto.class, response);
     }
 
     @SaCheckPermission("achievement:meeting:import")
     @PostMapping("/import")
     public R<Void> importBook(@RequestPart("importFile") MultipartFile file, boolean isReview) throws IOException {
-        ExcelResult<MeetingInfoVo> result = ExcelUtil.importExcel(file.getInputStream(), MeetingInfoVo.class, new MeetingInfoImportListener(isReview));
+        ExcelResult<MeetingInfoImportDto> result = ExcelUtil.importExcel(file.getInputStream(), MeetingInfoImportDto.class, new MeetingInfoImportListener(isReview));
         return R.ok(result.getAnalysis());
     }
 }

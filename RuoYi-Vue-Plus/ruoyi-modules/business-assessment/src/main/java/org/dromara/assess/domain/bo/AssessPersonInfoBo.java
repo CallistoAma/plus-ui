@@ -19,9 +19,8 @@ import java.util.Date;
  * @date 2025-03-03
  */
 @Data
-@EqualsAndHashCode(callSuper = true)
 @AutoMapper(target = AssessPersonInfo.class, reverseConvertGenerate = false)
-public class AssessPersonInfoBo extends BaseEntity {
+public class AssessPersonInfoBo  {
 
     /**
      * 序号
@@ -100,4 +99,16 @@ public class AssessPersonInfoBo extends BaseEntity {
      */
     @NotNull(message = "合同期限不能为空", groups = { AddGroup.class, EditGroup.class })
     private String contractTerm ;
+
+    /**
+     * 本聘期内是否受过各级各类处分
+     */
+    @NotNull(message = "本聘期内是否受过各级各类处分不能为空", groups = { AddGroup.class, EditGroup.class })
+    private String ifDisciplinaryAction ;
+
+    /**
+     * 出境或外派挂职等（六个月）
+     */
+    @NotNull(message = "出境或外派挂职等（六个月）不能为空", groups = { AddGroup.class, EditGroup.class })
+    private String overseasOrExternalSecondment ;
 }

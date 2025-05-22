@@ -4,27 +4,44 @@
     "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="org.dromara.appointment.mapper.PositionMapper">
 
-    <select id="customPageList" resultType="org.dromara.demo.domain.vo.TestDemoVo">
-        SELECT * FROM test_demo ${ew.customSqlSegment}
-    </select>
-
-    <select id="selectPositionList" resultType="org.dromara.appointment.domain.Position">
-        SELECT
+    <!-- 通用查询结果列（包含新增字段） -->
+    <sql id="Base_Column_List">
         position_id,
         unit_name,
         job_category,
         job_name,
+        position_name,
+        dept_id,
         talent_program,
         discipline,
         contact_person,
         contact_info,
         creation_time,
         deadline,
-        job_requirements
-        FROM
-        appointment_positions
-        WHERE
-        1 = 1
+        job_requirements,
+        educational_requirements,
+        degree_requirements,
+        apply_way,
+        other,
+        ext1,
+        ext2,
+        create_by,
+        create_time,
+        update_by,
+        update_time,
+        del_flag
+    </sql>
+
+    <select id="customPageList" resultType="org.dromara.appointment.domain.vo.PositionVo">
+        SELECT <include refid="Base_Column_List"/>
+        FROM appointment_positions
+        ${ew.customSqlSegment}
+    </select>
+
+    <select id="selectPositionList" resultType="org.dromara.appointment.domain.Position">
+        SELECT <include refid="Base_Column_List"/>
+        FROM appointment_positions
+        WHERE 1 = 1
         <if test="param.jobName != null and param.jobName != ''">
             AND job_name LIKE CONCAT('%', #{param.jobName}, '%')
         </if>
@@ -37,50 +54,54 @@
         <if test="param.startDate != null">
             AND creation_time >= #{param.startDate}
         </if>
-<!--        <if test="param.endDate != null">-->
-<!--            AND creation_time <= #{param.endDate}-->
-<!--        </if>-->
+        <if test="param.endDate != null">
+            AND creation_time &lt;= #{param.endDate}
+        </if>
     </select>
 
     <select id="selectPositionById" resultType="org.dromara.appointment.domain.Position">
-        SELECT
-            position_id,
-            unit_name,
-            job_category,
-            job_name,
-            talent_program,
-            discipline,
-            contact_person,
-            contact_info,
-            creation_time,
-            deadline,
-            job_requirements
-        FROM
-            position
-        WHERE
-            position_id = #{positionId}
+        SELECT <include refid="Base_Column_List"/>
+        FROM appointment_positions
+        WHERE position_id = #{positionId}
     </select>
 
     <insert id="insertPosition" parameterType="org.dromara.appointment.domain.Position">
-        INSERT INTO position (unit_name, job_category, job_name, talent_program, discipline, contact_person, contact_info, creation_time, deadline, job_requirements)
-        VALUES (#{unitName}, #{jobCategory}, #{jobName}, #{talentProgram}, #{discipline}, #{contactPerson}, #{contactInfo}, NOW(), #{deadline}, #{jobRequirements})
+        INSERT INTO appointment_positions
+        (unit_name, job_category, job_name, position_name, dept_id,
+         talent_program, discipline, contact_person, contact_info, creation_time,
+         deadline, job_requirements, educational_requirements,
+         degree_requirements, apply_way, other, create_by, create_time)
+        VALUES
+            (#{unitName}, #{jobCategory}, #{jobName}, #{positionName}, #{deptId},
+             #{talentProgram}, #{discipline}, #{contactPerson}, #{contactInfo}, NOW(),
+             #{deadline}, #{jobRequirements}, #{educationalRequirements},
+             #{degreeRequirements}, #{applyWay}, #{other}, #{createBy}, NOW())
     </insert>
 
     <update id="updatePosition" parameterType="org.dromara.appointment.domain.Position">
-        UPDATE position
+        UPDATE appointment_positions
         SET unit_name = #{unitName},
             job_category = #{jobCategory},
             job_name = #{jobName},
+            position_name = #{positionName},
+            dept_id = #{deptId},
             talent_program = #{talentProgram},
             discipline = #{discipline},
             contact_person = #{contactPerson},
             contact_info = #{contactInfo},
             deadline = #{deadline},
-            job_requirements = #{jobRequirements}
+            job_requirements = #{jobRequirements},
+            educational_requirements = #{educationalRequirements},
+            degree_requirements = #{degree_requirements},
+            apply_way = #{applyWay},
+            other = #{other},
+            update_by = #{updateBy},
+            update_time = NOW()
         WHERE position_id = #{positionId}
     </update>
 
     <delete id="deletePositionById" parameterType="java.lang.Integer">
-        DELETE FROM position WHERE position_id = #{positionId}
+        DELETE FROM appointment_positions
+        WHERE position_id = #{positionId}
     </delete>
 </mapper>

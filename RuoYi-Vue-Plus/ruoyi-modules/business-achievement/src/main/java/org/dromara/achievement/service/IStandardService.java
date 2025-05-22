@@ -41,4 +41,8 @@ public interface IStandardService extends IService<StandardPo> {
     IPage<StandardVo> listData(ListStandardDto listStandardDto, PageQuery pageQuery);
 
     List<StandardDto> exportList(StandardDto dto);
+
+    void removeAllData(List<Long> ids);
+
+    boolean existsByCode(String code,Long id);
 }

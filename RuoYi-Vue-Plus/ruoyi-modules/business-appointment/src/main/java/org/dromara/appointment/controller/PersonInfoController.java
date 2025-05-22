@@ -1,6 +1,7 @@
 package org.dromara.appointment.controller;
 
 import cn.dev33.satoken.annotation.SaCheckPermission;
+import org.dromara.appointment.domain.PersonInfoDto;
 import org.dromara.common.core.domain.R;
 import org.dromara.common.core.domain.model.LoginUser;
 import org.dromara.common.core.utils.MapstructUtils;
@@ -98,6 +99,7 @@ public class PersonInfoController extends BaseController {
     @RepeatSubmit(interval = 2, timeUnit = TimeUnit.SECONDS, message = "{repeat.submit.message}")
     @PostMapping("/save")
     public R<Integer> add(@RequestBody PersonInfoBo bo) {
+        System.out.println(bo);
         ValidatorUtils.validate(bo, AddGroup.class);
         return R.ok(personInfoService.insertByBo(bo));
     }

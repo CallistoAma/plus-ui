@@ -1,19 +1,26 @@
 -- CREATE DATABASE IF NOT EXISTS ruoyi;
-
+use ruoyi;
+drop table `appointment_positions`;
 CREATE TABLE `appointment_positions` (
                                          `position_id` INT AUTO_INCREMENT PRIMARY KEY,  -- 职位 id，自增主键
-                                         `unit_name` VARCHAR(255),  -- 单位名称，最大长度 255，不允许为空
-                                         `job_category` VARCHAR(255),  -- 岗位类别，人才徐昂那样岗位
-                                         `job_name` VARCHAR(255) ,  -- 南强青年拔尖人才
-                                         position_name INT , -- 教授，副教授等，枚举类型
+                                         `unit_name` VARCHAR(255),  -- 单位名称
+                                         `job_category` VARCHAR(255),  -- 岗位类别，专任教师
+                                         `job_name` VARCHAR(255) ,  -- 岗位名称： 教授/副教授/助理教授 (0|1|2)
+                                         position_name INT , -- 系（所、平台、流动站）
                                          dept_id     bigint(0)    NULL DEFAULT NULL COMMENT '部门id',
-                                         `talent_program` VARCHAR(255),  -- 依托的人才计划，最大长度 255
-                                         `discipline` VARCHAR(255),  -- 设岗学科，最大长度 255
+                                         `talent_program` VARCHAR(255), -- 岗位编码
+                                         `discipline` VARCHAR(255),  -- 研究方向
                                          `contact_person` VARCHAR(255),  -- 联系人，最大长度 255
                                          `contact_info` VARCHAR(255),  -- 联系方式，最大长度 255
                                          `creation_time` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,  -- 创建时间，默认为当前时间戳
                                          `deadline` TIMESTAMP,  -- 截止时间
                                          `job_requirements` TEXT,  -- 岗位要求，使用 TEXT 类型存储较长的文本内容
+                                         `educational_requirements` VARCHAR(255), -- 学历要求
+                                         `degree_requirements` VARCHAR(255), -- 学位要求
+                                         `apply_way` VARCHAR(255), -- 应聘方式
+                                         `other` VARCHAR(255), -- 备注
+                                         `ext1` VARCHAR(255), -- 额外
+                                         `ext2` VARCHAR(255), -- 额外
                                          create_by         bigint(20)      default null               comment '创建者',
                                          create_time       datetime                                   comment '创建时间',
                                          update_by         bigint(20)      default null               comment '更新者',
@@ -44,6 +51,7 @@ CREATE TABLE appointment_table (
                                    appointment_id INT AUTO_INCREMENT PRIMARY KEY,
     -- 申请的职位id
                                    position_id INT,
+--   申请的岗位名称
                                    position_name VARCHAR(255),
     -- 聘任类型（新聘等）
                                    appointment_type VARCHAR(255),
@@ -85,6 +93,7 @@ CREATE INDEX idx_position_id ON appointment_table (position_id);
 CREATE INDEX idx_user_id ON appointment_table (user_id);
 
 -- 创建 person_info 的表
+drop table person_info;
 CREATE TABLE person_info (
     -- 自增主键，用于唯一标识每条记录
                              id INT AUTO_INCREMENT PRIMARY KEY,
@@ -148,7 +157,30 @@ CREATE TABLE person_info (
                              createTime       datetime                                   comment '创建时间',
                              updateBy         bigint(20)      default null               comment '更新者',
                              updateTime       datetime                                   comment '更新时间',
-                             delFlag    int(0)       NULL DEFAULT 0 COMMENT '删除标志'
+                             delFlag    int(0)       NULL DEFAULT 0 COMMENT '删除标志',
+
+    -- 新增字段
+                             `user_id`             bigint(0) NULL DEFAULT NULL COMMENT '用户id',
+                             `birth`               varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '出生年月',
+                             `organization`        varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '所在单位',
+                             `position`            varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '专业技术职务',
+                             `title`               varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '职称',
+                             `telephone`           varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '联系电话',
+                             `signature_oss_id`    bigint(0) NULL DEFAULT NULL COMMENT '电子签名文件id',
+                             `is_gcp`              int(0) UNSIGNED NULL DEFAULT NULL COMMENT '是否获取GCP证书\r\n0-否\r\n1-是',
+                             `gcp_oss_id`          bigint(0) NULL DEFAULT NULL COMMENT 'GCP证书文件id',
+                             `is_gcp_train`        int(0) UNSIGNED NULL DEFAULT NULL COMMENT '参加GCP知识培训\r\n0-否\r\n1-是',
+                             `gcp_train_type`      int(0) UNSIGNED NULL DEFAULT NULL COMMENT 'gcp培训情况\r\n0-NMPA培训\r\n1-院内培训\r\n2-其他',
+                             `postcode`            varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '邮编',
+                             `research_direction`  varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '研究方向',
+                             `edu_experience`      json NULL COMMENT '教育经历',
+                             `work_experience`     json NULL COMMENT '工作经历',
+                             `clinical_experience` json NULL COMMENT '临床研究经历',
+                             `award`               json NULL COMMENT '获奖',
+                             `academic_position`   json NULL COMMENT '学术任职',
+                             createUser   varchar(16) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '创建用户',
+                             modifyTime   datetime(0) NULL DEFAULT NULL COMMENT '修改时间',
+                             modifyUser   varchar(16) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '修改用户'
 );
 
 
@@ -264,25 +296,85 @@ CREATE TABLE teach_info (
 /**
   简历（个人信息）表
  */
+drop table resume;
 CREATE TABLE `resume`
 (
-    `id`                  bigint(0)  AUTO_INCREMENT,
+    -- 自增主键，用于唯一标识每条记录
+    id INT,
+    -- 用户id
+    userid INT,
+    -- 职位id
+    positionid INT,
+    -- 姓名，最长 255 个字符
+    name VARCHAR(255)  DEFAULT '',
+    -- 性别，最长 10 个字符
+    gender VARCHAR(10)  DEFAULT '',
+    -- 国籍，最长 255 个字符
+    nationality VARCHAR(255)  DEFAULT '',
+    -- 出生日期，可以为空
+    birthDate DATE,
+    -- 籍贯，最长 255 个字符
+    nativePlace VARCHAR(255)  DEFAULT '',
+    -- 身份证号，最长 255 个字符
+    idNumber VARCHAR(255)  DEFAULT '',
+    -- 民族，最长 255 个字符
+    ethnicity VARCHAR(255)  DEFAULT '',
+    -- 政治面貌，最长 255 个字符
+    politicalStatus VARCHAR(255)  DEFAULT '',
+    -- 毕业院校，最长 255 个字符
+    graduatedSchool VARCHAR(255)  DEFAULT '',
+    -- 最高学历，最长 255 个字符
+    highestEducation VARCHAR(255)  DEFAULT '',
+    -- 最高学位，最长 255 个字符
+    highestDegree VARCHAR(255)  DEFAULT '',
+    -- 专业，最长 255 个字符
+    major VARCHAR(255)  DEFAULT '',
+    -- 联系电话，最长 20 个字符
+    contactPhone VARCHAR(20)  DEFAULT '',
+    -- 邮箱，最长 255 个字符
+    email VARCHAR(255)  DEFAULT '',
+    -- 部门，最长 255 个字符
+    department VARCHAR(255)  DEFAULT '',
+    -- 地址，最长 255 个字符
+    address VARCHAR(255)  DEFAULT '',
+    -- 行政职务，最长 255 个字符
+    administrativePosition VARCHAR(255)  DEFAULT '',
+    -- 专业技术职务，最长 255 个字符
+    professionalPosition VARCHAR(255)  DEFAULT '',
+    -- 入职日期，可以为空
+    startDate DATE,
+    -- 是否有职称，默认为 false
+    hasTeachingTitle BOOLEAN  DEFAULT false,
+    -- 职称，最长 255 个字符
+    teachingTitle VARCHAR(255)  DEFAULT '',
+    -- 职称获取信息，最长 255 个字符
+    titleObtainedInfo VARCHAR(255)  DEFAULT '',
+    -- 是否有教师资格证，默认为 false
+    hasTeacherCertificate BOOLEAN  DEFAULT false,
+    -- 是否有培训证书，默认为 false
+    hasTrainingCertificate BOOLEAN  DEFAULT false,
+    -- 状态
+    status INT,
+    extJson JSON,
+    standby1 VARCHAR(255),
+    createBy         bigint(20)      default null               comment '创建者',
+    createTime       datetime                                   comment '创建时间',
+    updateBy         bigint(20)      default null               comment '更新者',
+    updateTime       datetime                                   comment '更新时间',
+    delFlag    int(0)       NULL DEFAULT 0 COMMENT '删除标志',
+
+    -- 新增字段
     `user_id`             bigint(0) NULL DEFAULT NULL COMMENT '用户id',
-    `name`                varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '姓名',
     `birth`               varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '出生年月',
-    `gender`              int(0) UNSIGNED NULL DEFAULT NULL COMMENT '性别\r\n0-女\r\n1-男',
     `organization`        varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '所在单位',
-    `department`          varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '所在科室',
     `position`            varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '专业技术职务',
     `title`               varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '职称',
     `telephone`           varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '联系电话',
-    `email`               varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '邮箱',
     `signature_oss_id`    bigint(0) NULL DEFAULT NULL COMMENT '电子签名文件id',
     `is_gcp`              int(0) UNSIGNED NULL DEFAULT NULL COMMENT '是否获取GCP证书\r\n0-否\r\n1-是',
     `gcp_oss_id`          bigint(0) NULL DEFAULT NULL COMMENT 'GCP证书文件id',
     `is_gcp_train`        int(0) UNSIGNED NULL DEFAULT NULL COMMENT '参加GCP知识培训\r\n0-否\r\n1-是',
     `gcp_train_type`      int(0) UNSIGNED NULL DEFAULT NULL COMMENT 'gcp培训情况\r\n0-NMPA培训\r\n1-院内培训\r\n2-其他',
-    `address`             varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '地址',
     `postcode`            varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '邮编',
     `research_direction`  varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '研究方向',
     `edu_experience`      json NULL COMMENT '教育经历',
@@ -290,9 +382,45 @@ CREATE TABLE `resume`
     `clinical_experience` json NULL COMMENT '临床研究经历',
     `award`               json NULL COMMENT '获奖',
     `academic_position`   json NULL COMMENT '学术任职',
-    `create_time`   datetime(0) NULL DEFAULT NULL COMMENT '创建时间',
-    `create_user`   varchar(16) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '创建用户',
-    `modify_time`   datetime(0) NULL DEFAULT NULL COMMENT '修改时间',
-    `modify_user`   varchar(16) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '修改用户',
+    createUser   varchar(16) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '创建用户',
+    modifyTime   datetime(0) NULL DEFAULT NULL COMMENT '修改时间',
+    modifyUser   varchar(16) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '修改用户',
+    create_dept        bigint(20)                       comment '创建部门',
     PRIMARY KEY (`id`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci ROW_FORMAT = Dynamic;
+
+
+CREATE TABLE `ach_edit_history` (
+                                    `id` bigint NOT NULL AUTO_INCREMENT,
+                                    `table_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
+                                    `row_id` bigint DEFAULT NULL,
+                                    `editor_id` bigint DEFAULT NULL,
+                                    `editor_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
+                                    `operation` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
+                                    `record_status` tinyint(1) DEFAULT NULL,
+                                    `changed_data` json DEFAULT NULL,
+                                    `edit_time` datetime DEFAULT NULL,
+                                    `cost_ms` bigint DEFAULT NULL,
+                                    PRIMARY KEY (`id`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=1915310009157619714 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC
+
+CREATE TABLE `ach_guideline` (
+                                 `id` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+                                 `type` varchar(255) COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '类型',
+                                 `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
+                                 `author` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
+                                 `author_json` json DEFAULT NULL,
+                                 `organization` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
+                                 `periodical` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
+                                 `year` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
+                                 `named_author` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
+                                 `primary_society` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
+                                 `secondary_society` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
+                                 `research_group` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
+                                 `url` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
+                                 `replaced_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
+                                 `replaced_year` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
+                                 `claim_state` int DEFAULT '0',
+                                 `file` bigint DEFAULT NULL,
+                                 PRIMARY KEY (`id`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC

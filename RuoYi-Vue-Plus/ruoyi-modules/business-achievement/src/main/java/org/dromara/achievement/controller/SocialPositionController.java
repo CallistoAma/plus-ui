@@ -6,6 +6,7 @@ import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import org.dromara.achievement.domain.dto.PrRegistrationDto;
 import org.dromara.achievement.domain.dto.SocialPositionDto;
+import org.dromara.achievement.domain.importdto.SocialPositionImportDto;
 import org.dromara.achievement.domain.vo.SocialPositionVo;
 import org.dromara.achievement.listener.PrRegistrationImportListener;
 import org.dromara.achievement.listener.SocialPositionImportListener;
@@ -24,6 +25,7 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /**
  * 社会任职（学会任职和期刊任职） Controller
@@ -72,7 +74,7 @@ public class SocialPositionController {
      */
     @SaCheckPermission("achievement:position:add")
     @PostMapping("/add")
-    public R<Long> add(@Validated(AddGroup.class) @RequestBody SocialPositionDto dto) {
+    public R<Map<String, Long>> add(@Validated(AddGroup.class) @RequestBody SocialPositionDto dto) {
         return R.ok(socialPositionService.add(dto));
     }
 
@@ -97,7 +99,7 @@ public class SocialPositionController {
     @SaCheckPermission("achievement:position:remove")
     @DeleteMapping("/delete")
     public R<Void> delete(@RequestBody List<Long> ids) {
-        return socialPositionService.removeByIds(ids) ? R.ok() : R.fail("删除失败");
+        return socialPositionService.deleteByIds(ids) ? R.ok() : R.fail("删除失败");
     }
 
     /**
@@ -107,20 +109,19 @@ public class SocialPositionController {
     @PostMapping("/export")
     public void export(SocialPositionDto dto, HttpServletResponse response) {
         List<SocialPositionVo> list = socialPositionService.queryList(dto);
-        //TODO:根据不同类型分别导出不同的字段
         ExcelUtil.exportExcel(list, "社会任职", SocialPositionVo.class, response);
     }
 
     @SaCheckPermission("achievement:position:downloadTemplate")
     @PostMapping("/importTemplate")
     public void importTemplate(HttpServletResponse response) {
-        ExcelUtil.exportExcel(new ArrayList<>(), "社会任职", SocialPositionVo.class, response);
+        ExcelUtil.exportExcel(new ArrayList<>(), "社会任职", SocialPositionImportDto.class, response);
     }
 
     @SaCheckPermission("achievement:position:import")
     @PostMapping("/import")
     public R<Void> importBook(@RequestPart("importFile") MultipartFile file, boolean isReview) throws IOException {
-        ExcelResult<SocialPositionVo> result = ExcelUtil.importExcel(file.getInputStream(), SocialPositionVo.class, new SocialPositionImportListener(isReview));
+        ExcelResult<SocialPositionImportDto> result = ExcelUtil.importExcel(file.getInputStream(), SocialPositionImportDto.class, new SocialPositionImportListener(isReview));
         return R.ok(result.getAnalysis());
     }
 }

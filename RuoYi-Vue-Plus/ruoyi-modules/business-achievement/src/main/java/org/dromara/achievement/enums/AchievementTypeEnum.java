@@ -17,7 +17,11 @@ public enum AchievementTypeEnum {
     PATENT(2, "专利"),
     AWARD(3, "获奖"),
     GUIDELINE(4, "指南"),
-    BOOK(5, "著作");
+    BOOK(5, "著作"),
+    PR_REGISTRATION(6, "项目登记"),
+    SOCIAL_POSITION(7, "社会任职"),
+    RESEARCH_PLATFORM(8, "科研平台"),
+    MEETING_INFO(9, "会议信息");
 
     private final int code;
     private final String description;

@@ -9,6 +9,7 @@ import org.dromara.common.core.validate.AddGroup;
 import org.dromara.common.core.validate.EditGroup;
 
 import java.util.Date;
+import java.util.List;
 
 /**
  * @Author : Randy Yan
@@ -17,14 +18,14 @@ import java.util.Date;
  */
 @Data
 @AutoMapper(target = SocialPositionPo.class, reverseConvertGenerate = false)
-public class SocialPositionDto {
+public class SocialPositionDto implements IClaimableDto{
 
     private Long id;
 
-    @NotBlank(message = "单位不能为空", groups = {AddGroup.class, EditGroup.class})
+//    @NotBlank(message = "单位不能为空", groups = {AddGroup.class, EditGroup.class})
     private String unit;
 
-    @NotBlank(message = "任职类型不能为空", groups = {AddGroup.class, EditGroup.class})
+//    @NotBlank(message = "任职类型不能为空", groups = {AddGroup.class, EditGroup.class})
     private String type;
 
     private String nameCn;
@@ -51,18 +52,28 @@ public class SocialPositionDto {
 
     private String eissn;
 
-    private String expertNameCn;
-
-    private String expertNameEn;
-
     private String positionEn;
 
     private String researchDirection;
 
     private String officialLink;
 
-    private String termTime;
+    private String termStartTime;
+
+    private String termEndTime;
+
+    private Integer claimState;
 
     private String remarks;
+
+    @Override
+    public String getAchTitle() {
+        return nameCn;
+    }
+
+    @Override
+    public String getAllAuthors() {
+        return nameCn;
+    }
 }
 

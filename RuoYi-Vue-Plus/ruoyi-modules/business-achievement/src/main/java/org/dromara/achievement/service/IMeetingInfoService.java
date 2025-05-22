@@ -8,6 +8,7 @@ import org.dromara.common.mybatis.core.page.PageQuery;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
 
 import java.util.List;
+import java.util.Map;
 
 public interface IMeetingInfoService extends IService<MeetingInfoPo> {
     TableDataInfo<MeetingInfoVo> queryPageList(MeetingInfoDto dto, PageQuery pageQuery);
@@ -16,9 +17,9 @@ public interface IMeetingInfoService extends IService<MeetingInfoPo> {
 
     boolean updateMeetingInfo(MeetingInfoDto dto);
 
-    Long addMeetingInfo(MeetingInfoDto dto);
+    Map<String, Long> addMeetingInfo(MeetingInfoDto dto);
 
-    boolean deleteMeetingInfo(Long id);
+    boolean deleteMeetingInfo(List<Long> ids);
 
     List<MeetingInfoVo> queryList(MeetingInfoDto dto);
 }

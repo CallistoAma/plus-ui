@@ -5,6 +5,9 @@ import io.github.linpeilie.annotations.AutoMapper;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import org.dromara.achievement.domain.Curriculum;
+import org.dromara.achievement.domain.Extra;
+import org.dromara.achievement.domain.Other;
 import org.dromara.assess.domain.AssessTable;
 import org.dromara.assess.domain.AssessTeachInfo;
 import org.dromara.common.core.validate.AddGroup;
@@ -12,6 +15,7 @@ import org.dromara.common.core.validate.EditGroup;
 import org.dromara.common.mybatis.core.domain.BaseEntity;
 
 import java.util.Date;
+import java.util.List;
 
 /**
  * 教学工作量填写单业务对象 assess_teach_info
@@ -20,9 +24,7 @@ import java.util.Date;
  * @date 2025-03-03
  */
 @Data
-@EqualsAndHashCode(callSuper = true)
-@AutoMapper(target = AssessTeachInfo.class, reverseConvertGenerate = false)
-public class AssessTeachInfoBo extends BaseEntity {
+public class AssessTeachInfoBo {
 
     /**
      * 序号
@@ -45,15 +47,15 @@ public class AssessTeachInfoBo extends BaseEntity {
     /**
      * 课堂教学
      */
-    private JSON curriculum;
+    private List<Curriculum> curriculum;
 
     /**
      * 课外教学
      */
-    private JSON extra;
+    private List<Extra> extra;
 
     /**
      * 其他教学
      */
-    private JSON other;
+    private List<Other> other;
 }

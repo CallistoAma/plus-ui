@@ -58,7 +58,9 @@ public interface IAppointmentTableService {
      * @param bo 聘任表新增业务对象
      * @return 是否插入成功
      */
-    Boolean insertByBo(AppointmentTableBo bo);
+    Integer insertByBo(AppointmentTableBo bo);
+
+    boolean checkInsertByBo(Integer positionId, Integer userid);
 
     /**
      * 根据编辑业务对象修改聘任表信息
@@ -76,6 +78,8 @@ public interface IAppointmentTableService {
      * @return 是否删除成功
      */
     Boolean deleteWithValidByIds(Collection<Integer> ids, Boolean isValid);
+
+    Boolean deleteById(Integer id);
 
     /**
      * 批量保存聘任表信息

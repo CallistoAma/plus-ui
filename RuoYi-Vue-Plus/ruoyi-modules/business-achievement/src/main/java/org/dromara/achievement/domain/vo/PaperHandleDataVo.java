@@ -82,4 +82,10 @@ public class PaperHandleDataVo {
 
     private String authorsJson;
 
+    private Long file;
+
+    private Boolean isEnterpriseCooperation;//是否企业合作
+
+
+
 }

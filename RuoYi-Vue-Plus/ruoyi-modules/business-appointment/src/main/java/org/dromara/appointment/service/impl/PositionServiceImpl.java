@@ -1,49 +1,4 @@
-//package org.dromara.appointment.service.impl;
-//
-//
-//import org.dromara.appointment.domain.Position;
-//import org.dromara.appointment.domain.PositionQueryParam;
-//import org.dromara.appointment.mapper.PositionMapper;
-//import org.springframework.beans.factory.annotation.Autowired;
-//import org.springframework.stereotype.Service;
-//import org.dromara.appointment.service.IPositionService;
-//import com.baomidou.mybatisplus.core.metadata.IPage;
-//import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-//
-//import org.springframework.beans.factory.annotation.Autowired;
-//import org.springframework.stereotype.Service;
-//
-//@Service
-//public class PositionServiceImpl implements IPositionService {
-//
-//    @Autowired
-//    private PositionMapper positionMapper;
-//
-//    @Override
-//    public IPage<Position> selectPositionList(Page<Position> page, PositionQueryParam param) {
-//        return positionMapper.selectPositionList(page, param);
-//    }
-//
-//    @Override
-//    public Position selectPositionById(Integer positionId) {
-//        return positionMapper.selectPositionById(positionId);
-//    }
-//
-//    @Override
-//    public int insertPosition(Position position) {
-//        return positionMapper.insertPosition(position);
-//    }
-//
-//    @Override
-//    public int updatePosition(Position position) {
-//        return positionMapper.updatePosition(position);
-//    }
-//
-//    @Override
-//    public int deletePositionById(Integer positionId) {
-//        return positionMapper.deletePositionById(positionId);
-//    }
-//}
+
 package org.dromara.appointment.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
@@ -110,7 +65,9 @@ public class PositionServiceImpl implements IPositionService {
         LambdaQueryWrapper<Position> lqw = Wrappers.lambdaQuery();
         lqw.like(StringUtils.isNotBlank(bo.getUnitName()), Position::getUnitName, bo.getUnitName());
         lqw.like(StringUtils.isNotBlank(bo.getJobCategory()), Position::getJobCategory, bo.getJobCategory());
-        lqw.like(StringUtils.isNotBlank(bo.getJobName()), Position::getJobName, bo.getJobName());
+        lqw.like(StringUtils.isNotBlank(bo.getJobName()),
+            Position::getJobName,
+            "%" + bo.getJobName() + "%");
         lqw.like(StringUtils.isNotBlank(bo.getTalentProgram()), Position::getTalentProgram, bo.getTalentProgram());
         lqw.like(StringUtils.isNotBlank(bo.getDiscipline()), Position::getDiscipline, bo.getDiscipline());
         lqw.like(StringUtils.isNotBlank(bo.getContactPerson()), Position::getContactPerson, bo.getContactPerson());

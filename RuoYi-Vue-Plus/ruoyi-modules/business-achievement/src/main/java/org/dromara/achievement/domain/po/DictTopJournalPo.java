@@ -35,4 +35,5 @@ public class DictTopJournalPo implements Serializable {
 
     private String issn;
 
+    private String year;
 }

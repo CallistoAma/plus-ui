@@ -10,13 +10,13 @@
         <result property="originDataId" column="origin_data_id"/>
         <result property="achTitle" column="ach_title"/>
         <result property="userIds" column="user_ids"
-                typeHandler="org.dromara.achievement.typehandler.StringToLongListTypeHandler"/>
+                typeHandler="org.dromara.achievement.handler.StringToLongListTypeHandler"/>
         <result property="userNames" column="user_names"
-                typeHandler="org.dromara.achievement.typehandler.StringToListTypeHandler"/>
+                typeHandler="org.dromara.achievement.handler.StringToListTypeHandler"/>
         <result property="deptIds" column="dept_ids"
-                typeHandler="org.dromara.achievement.typehandler.StringToLongListTypeHandler"/>
+                typeHandler="org.dromara.achievement.handler.StringToLongListTypeHandler"/>
         <result property="deptNames" column="dept_names"
-                typeHandler="org.dromara.achievement.typehandler.StringToListTypeHandler"/>
+                typeHandler="org.dromara.achievement.handler.StringToListTypeHandler"/>
         <result property="allAuthors" column="all_authors"/>
         <result property="achType" column="ach_type"/>
         <result property="tempId" column="temp_id"/>
@@ -54,7 +54,7 @@
                 AND au.ach_title LIKE CONCAT('%', #{dto.achTitle}, '%') COLLATE utf8mb4_general_ci
             </if>
         </where>
-
+        order by id desc
     </select>
 
     <select id="getAchUserByDataIdAndAchType" resultMap="AchUserVoResultMap">
@@ -199,6 +199,69 @@
         </foreach>
     </select>
 
+    <select id="queryStandardListByUserId" resultType="org.dromara.achievement.domain.vo.StandardVo">
+        SELECT a.*
+        FROM `ach_standard` AS a
+                 LEFT JOIN `ach_user` AS b ON a.`id` = b.`origin_data_id`
+        WHERE a.`claim_state` = 2
+          AND FIND_IN_SET(#{userId}, b.user_ids) > 0
+    </select>
+
+    <select id="queryGuidelineListByUserId" resultType="org.dromara.achievement.domain.vo.GuidelineVo">
+        SELECT a.*
+        FROM `ach_guideline` AS a
+                 LEFT JOIN `ach_user` AS b ON a.`id` = b.`origin_data_id`
+        WHERE a.`claim_state` = 2
+          AND FIND_IN_SET(#{userId}, b.user_ids) > 0
+    </select>
+
+    <select id="queryPaperListByUserId" resultType="org.dromara.achievement.domain.vo.PaperHandleDataVo">
+        SELECT h.*
+        FROM `ach_paper_handle` AS h
+                 LEFT JOIN `ach_paper_origin` AS a ON a.`id` = h.`paper_id`
+                 LEFT JOIN `ach_user` AS b ON a.`id` = b.`origin_data_id`
+        WHERE a.`claim_state` = 2
+          AND FIND_IN_SET(#{userId}, b.user_ids) > 0
+    </select>
+
+    <select id="queryAwardListByUserId" resultType="org.dromara.achievement.domain.vo.AwardVo">
+        SELECT a.*
+        FROM `ach_award` AS a
+                 LEFT JOIN `ach_user` AS b ON a.`id` = b.`origin_data_id`
+        WHERE a.`claim_state` = 2
+          AND FIND_IN_SET(#{userId}, b.user_ids) > 0
+    </select>
+
+    <select id="queryPatentListByUserId" resultType="org.dromara.achievement.domain.vo.PatentVo">
+        SELECT a.*
+        FROM `ach_patent` AS a
+                 LEFT JOIN `ach_user` AS b ON a.`id` = b.`origin_data_id`
+        WHERE a.`claim_state` = 2
+          AND FIND_IN_SET(#{userId}, b.user_ids) > 0
+    </select>
+
+    <select id="queryBookListByUserId" resultType="org.dromara.achievement.domain.vo.BookInfoVo">
+        SELECT a.*
+        FROM `ach_book_info` AS a
+                 LEFT JOIN `ach_user` AS b ON a.`id` = b.`origin_data_id`
+        WHERE a.`claim_state` = 2
+          AND FIND_IN_SET(#{userId}, b.user_ids) > 0
+    </select>
+
+    <select id="getSysAchTypeDict" resultType="java.util.Map">
+        SELECT dict_label, dict_value
+        FROM sys_dict_data
+        WHERE (dict_type = 'sys_ach_type')
+        ORDER BY dict_sort ASC LIMIT 20
+    </select>
+
+    <select id="getAchCountMapByUserId" resultType="java.lang.Integer">
+        SELECT COUNT(1)
+        FROM ${tableName} AS a
+                 LEFT JOIN `ach_user` AS b ON a.`id` = b.`origin_data_id`
+        WHERE a.`claim_state` = 2
+          AND FIND_IN_SET(#{userId}, b.user_ids) > 0
+    </select>
 
 </mapper>
 

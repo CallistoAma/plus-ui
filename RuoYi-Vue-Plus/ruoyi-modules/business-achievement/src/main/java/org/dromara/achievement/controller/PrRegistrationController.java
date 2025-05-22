@@ -6,6 +6,7 @@ import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import org.dromara.achievement.domain.dto.BookInfoDto;
 import org.dromara.achievement.domain.dto.PrRegistrationDto;
+import org.dromara.achievement.domain.importdto.PrRegistrationImportDto;
 import org.dromara.achievement.domain.vo.PrRegistrationVo;
 import org.dromara.achievement.listener.PrRegistrationImportListener;
 import org.dromara.achievement.service.IPrRegistrationService;
@@ -23,6 +24,7 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /**
  * 项目登记Controller
@@ -73,8 +75,8 @@ public class PrRegistrationController {
     @SaCheckPermission("achievement:pr_registration:add")
     @Log(title = "项目登记", businessType = BusinessType.INSERT)
     @PostMapping
-    public R<Void> add(@Validated @RequestBody PrRegistrationDto dto) {
-        return toAjax(prRegistrationService.insertByDto(dto));
+    public R<Map<String, Long>> add(@Validated @RequestBody PrRegistrationDto dto) {
+        return R.ok(prRegistrationService.insertByDto(dto));
     }
 
     /**
@@ -100,13 +102,13 @@ public class PrRegistrationController {
     @SaCheckPermission("achievement:pr_registration:downloadTemplate")
     @PostMapping("/importTemplate")
     public void importTemplate(HttpServletResponse response) {
-        ExcelUtil.exportExcel(new ArrayList<>(), "项目登记信息", PrRegistrationVo.class, response);
+        ExcelUtil.exportExcel(new ArrayList<>(), "项目登记信息", PrRegistrationImportDto.class, response);
     }
 
     @SaCheckPermission("achievement:pr_registration:import")
     @PostMapping("/import")
     public R<Void> importBook(@RequestPart("importFile") MultipartFile file, boolean isReview) throws IOException {
-        ExcelResult<PrRegistrationVo> result = ExcelUtil.importExcel(file.getInputStream(), PrRegistrationVo.class, new PrRegistrationImportListener(isReview));
+        ExcelResult<PrRegistrationImportDto> result = ExcelUtil.importExcel(file.getInputStream(), PrRegistrationImportDto.class, new PrRegistrationImportListener(isReview));
         return R.ok(result.getAnalysis());
     }
 

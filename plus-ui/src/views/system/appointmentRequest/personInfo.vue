@@ -242,7 +242,7 @@
                 </el-col>
                 <el-col :span="1">
                   <el-form-item>
-                    <el-button type="primary" icon="el-icon-plus" @click="addEduExperienceAtIndex(index)"></el-button>
+                    <el-button type="primary" icon="el-icon-plus" @click="addEduExperienceAtIndex(index)">+</el-button>
                   </el-form-item>
                 </el-col>
                 <el-col :span="1">
@@ -253,7 +253,7 @@
                       icon="el-icon-delete"
                       :disabled="userInfoAuthStatusMap[edu.uid]?.disable"
                       @click="removeEduExperience(index)"
-                    ></el-button>
+                    >-</el-button>
                   </el-form-item>
                 </el-col>
                 <resumeInfoAuthStatus v-if="userInfoAuthStatusMap[edu.uid]" :is-auth="isAuth" :data="userInfoAuthStatusMap[edu.uid]" />
@@ -331,7 +331,7 @@
                 </el-col>
                 <el-col :span="1">
                   <el-form-item>
-                    <el-button type="primary" icon="el-icon-plus" @click="addWorkExperienceAtIndex(index)"></el-button>
+                    <el-button type="primary" icon="el-icon-plus" @click="addWorkExperienceAtIndex(index)">+</el-button>
                   </el-form-item>
                 </el-col>
                 <el-col :span="1">
@@ -342,7 +342,7 @@
                       icon="el-icon-delete"
                       :disabled="userInfoAuthStatusMap[work.uid]?.disable"
                       @click="removeWorkExperience(index)"
-                    ></el-button>
+                    >-</el-button>
                   </el-form-item>
                 </el-col>
                 <!-- 显示认证信息 -->
@@ -416,7 +416,7 @@
                 </el-col>
                 <el-col :span="1">
                   <el-form-item>
-                    <el-button type="primary" icon="el-icon-plus" @click="addClinicalAtIndex(index)"></el-button>
+                    <el-button type="primary" icon="el-icon-plus" @click="addClinicalAtIndex(index)">+</el-button>
                   </el-form-item>
                 </el-col>
                 <el-col :span="1">
@@ -427,7 +427,7 @@
                       icon="el-icon-delete"
                       :disabled="userInfoAuthStatusMap[clinical.uid]?.disable"
                       @click="removeClinical(index)"
-                    ></el-button>
+                    >-</el-button>
                   </el-form-item>
                 </el-col>
                 <!-- 显示认证信息 -->
@@ -764,24 +764,7 @@ const handleUpdate = async (row?: PersonInfoVO) => {
 };
 
 /** 提交按钮 */
-const submitForm = () => {
-  tenantFormRef.value?.validate(async (valid: boolean) => {
-    if (valid) {
-      buttonLoading.value = true;
-      if (form.value.positionId) {
-        await updatePersonInfo(form.value).finally(() => (buttonLoading.value = false));
-      } else {
-        await addPersonInfo(form.value).finally(() => (buttonLoading.value = false));
-      }
-      proxy?.$modal.msgSuccess('操作成功');
-      dialog.visible = false;
-      await getList();
-    }
-  });
-};
 
-/** 删除按钮操作 */
-/** 导出按钮操作 */
 const handleExport = () => {
   proxy?.download(
     'system/tenant/export',

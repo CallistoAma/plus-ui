@@ -49,6 +49,7 @@ public class AssessDetailController extends BaseController {
     @RepeatSubmit()
     @PostMapping()
     public R<Void> add(@Validated(AddGroup.class) @RequestBody AssessDetailBo bo) {
+
         return toAjax(assessDetailService.insertDetailByBo(bo));
     }
 
@@ -70,8 +71,7 @@ public class AssessDetailController extends BaseController {
     @SaCheckPermission("assess:detail:user:list")
 
     @GetMapping("/list/assessments/{userId}")
-    public TableDataInfo<AssessTableVo> listMyAssessmentById(@NotEmpty(message = "主键不能为空")
-                                                             @PathVariable Long userId,PageQuery pageQuery) {
+    public TableDataInfo<AssessTableVo> listMyAssessmentById(@PathVariable Long userId,PageQuery pageQuery) {
         return assessDetailService.queryListByUserId(userId,pageQuery);
     }
 
@@ -81,8 +81,7 @@ public class AssessDetailController extends BaseController {
     @SaCheckPermission("assess:detail:assess:list")
 
     @GetMapping("/list/users/{assessId}")
-    public TableDataInfo<AssessUserInfoVo> listUsersByAssessId(@NotNull(message = "主键不能为空")
-                                                               @PathVariable Long assessId, PageQuery pageQuery) {
+    public TableDataInfo<AssessUserInfoVo> listUsersByAssessId(@PathVariable Long assessId, PageQuery pageQuery) {
         return assessDetailService.queryListByAssessId(assessId,pageQuery);
     }
 

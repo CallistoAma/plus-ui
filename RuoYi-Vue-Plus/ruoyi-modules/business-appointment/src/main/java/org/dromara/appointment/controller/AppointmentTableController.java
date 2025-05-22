@@ -58,14 +58,6 @@ public class AppointmentTableController extends BaseController {
         return appointmentTableService.queryPageList(bo, pageQuery);
     }
 
-    /**
-     * 查询申请信息
-     */
-    @GetMapping("/apply-info")
-    public R applyInfo(String appointmentId) {
-        return appointmentTableService.applyInfo(appointmentId);
-    }
-
     @GetMapping("/listByPostionId")
     public TableDataInfo<AppointmentTableVo> listByPostionId(
             @RequestParam(required = false) Integer positionId,
@@ -115,7 +107,7 @@ public class AppointmentTableController extends BaseController {
     @Log(title = "聘任表", businessType = BusinessType.INSERT)
     @RepeatSubmit(interval = 2, timeUnit = TimeUnit.SECONDS, message = "{repeat.submit.message}")
     @PostMapping("/save")
-    public R<Void> add(@RequestBody AppointmentTableBo bo) {
+    public R<Integer> add(@RequestBody AppointmentTableBo bo) {
         // 获取当前登录用户信息
         LoginUser loginUser = LoginHelper.getLoginUser();
         assert loginUser != null;
@@ -124,7 +116,20 @@ public class AppointmentTableController extends BaseController {
         // 设置到业务对象
         bo.setUserId(userId);
         ValidatorUtils.validate(bo, AddGroup.class);
-        return toAjax(appointmentTableService.insertByBo(bo));
+
+        return R.ok(appointmentTableService.insertByBo(bo));
+    }
+
+    @SaCheckPermission("appointment:appointmentTable:add")
+    @RepeatSubmit(interval = 2, timeUnit = TimeUnit.SECONDS, message = "{repeat.submit.message}")
+    @GetMapping("/saveCheck")
+    public R<Boolean> addCheck(@RequestParam(required = false) Integer positionId) {
+        // 获取当前登录用户信息
+        LoginUser loginUser = LoginHelper.getLoginUser();
+        assert loginUser != null;
+        Long userId = loginUser.getUserId();
+
+        return R.ok(appointmentTableService.checkInsertByBo(positionId, Math.toIntExact(userId)));
     }
 
     /**
@@ -133,7 +138,7 @@ public class AppointmentTableController extends BaseController {
     @SaCheckPermission("appointment:appointmentTable:edit")
     @Log(title = "聘任表", businessType = BusinessType.UPDATE)
     @RepeatSubmit
-    @PutMapping()
+    @PutMapping("/update")
     public R<Void> edit(@Validated(EditGroup.class) @RequestBody AppointmentTableBo bo) {
         return toAjax(appointmentTableService.updateByBo(bo));
     }
@@ -151,6 +156,12 @@ public class AppointmentTableController extends BaseController {
         return toAjax(appointmentTableService.deleteWithValidByIds(Arrays.asList(appointmentIds), true));
     }
 
+    @SaCheckPermission("appointment:appointmentTable:remove")
+    @DeleteMapping("/delete")
+    public R<Void> deleteById(@RequestParam(required = true) Integer appointmentId) {
+        return toAjax(appointmentTableService.deleteById(appointmentId));
+    }
+
     /**
      * 批量保存聘任表信息
      */
@@ -161,5 +172,13 @@ public class AppointmentTableController extends BaseController {
     public R<Void> saveBatch(@RequestBody List<AppointmentTableBo> boList) {
         List<AppointmentTable> entityList = MapstructUtils.convert(boList, AppointmentTable.class);
         return toAjax(appointmentTableService.saveBatch(entityList));
+    }
+
+    /**
+     * 查询申请信息
+     */
+    @GetMapping("/apply-info")
+    public R applyInfo(String appointmentId) {
+        return appointmentTableService.applyInfo(appointmentId);
     }
 }

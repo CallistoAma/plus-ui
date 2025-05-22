@@ -19,9 +19,8 @@ import java.util.Date;
  * @date 2025-03-03
  */
 @Data
-@EqualsAndHashCode(callSuper = true)
 @AutoMapper(target = AssessSelfAppraise.class, reverseConvertGenerate = false)
-public class AssessSelfAppraiseBo extends BaseEntity {
+public class AssessSelfAppraiseBo {
 
     /**
      * 序号

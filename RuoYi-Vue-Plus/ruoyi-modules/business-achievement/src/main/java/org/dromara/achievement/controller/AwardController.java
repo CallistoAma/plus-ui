@@ -6,6 +6,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.dromara.achievement.domain.dto.PatentDto;
 import org.dromara.achievement.domain.dto.StandardDto;
+import org.dromara.achievement.domain.importdto.AwardImportDto;
 import org.dromara.achievement.listener.AwardImportListener;
 import org.dromara.achievement.listener.StandardImportListener;
 import org.dromara.common.core.domain.R;
@@ -95,26 +96,20 @@ public class AwardController {
         return R.ok(awardService.listData(ListAwardDto, pageQuery));
     }
 
-    /**
-     * 批量
-     * @param ids
-     * @return
-     */
     @SaCheckPermission("achievement:award:listByIds")
     @PostMapping("/listByIds")
     public R<List<AwardVo>> listByIds(@RequestBody List<Long> ids) {
         return R.ok(awardService.listDataByids(ids));
     }
-
     /**
-     * 批量查询
+     * 批量删除
      * @param ids
      * @return
      */
     @SaCheckPermission("achievement:award:delete")
     @DeleteMapping("/delete")
     public R delete(@RequestBody List<Long> ids) {
-        this.awardService.removeByIds(ids);
+        awardService.removeAllData(ids);
         return R.ok();
     }
 
@@ -124,7 +119,7 @@ public class AwardController {
     @SaCheckPermission("achievement:award:downloadTemplate")
     @PostMapping("/importTemplate")
     public void importTemplate(HttpServletResponse response) {
-        ExcelUtil.exportExcel(new ArrayList<>(), "获奖数据", AwardDto.class, response);
+        ExcelUtil.exportExcel(new ArrayList<>(), "获奖数据", AwardImportDto.class, response);
     }
 
     /**
@@ -134,7 +129,7 @@ public class AwardController {
     @PostMapping("/import")
     public R<Void> importAward(@RequestPart("awardImportFile") MultipartFile file,boolean isReview) throws IOException {
         // 使用监听器解析 Excel 数据
-        ExcelResult<AwardDto> result = ExcelUtil.importExcel(file.getInputStream(), AwardDto.class,new AwardImportListener(isReview));
+        ExcelResult<AwardImportDto> result = ExcelUtil.importExcel(file.getInputStream(), AwardImportDto.class,new AwardImportListener(isReview));
         // 返回解析结果
         return R.ok(result.getAnalysis());
     }

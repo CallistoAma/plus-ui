@@ -212,4 +212,7 @@ public class PaperOriginDataPo extends BaseEntity{
 
 
     private String authorsJson;
+
+    private Boolean isEnterpriseCooperation;//是否企业合作
+
 }

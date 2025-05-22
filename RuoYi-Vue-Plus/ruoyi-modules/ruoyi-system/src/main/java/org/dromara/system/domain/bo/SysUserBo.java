@@ -8,7 +8,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import org.dromara.common.core.constant.UserConstants;
+import org.dromara.common.core.constant.SystemConstants;
 import org.dromara.common.core.xss.Xss;
 import org.dromara.common.mybatis.core.domain.BaseEntity;
 import org.dromara.system.domain.SysUser;
@@ -107,6 +107,11 @@ public class SysUserBo extends BaseEntity {
     private Long roleId;
 
     /**
+     * 用户ID
+     */
+    private String userIds;
+
+    /**
      * 排除不查询的用户(工作流用)
      */
     private String excludeUserIds;
@@ -126,7 +131,7 @@ public class SysUserBo extends BaseEntity {
     }
 
     public boolean isSuperAdmin() {
-        return UserConstants.SUPER_ADMIN_ID.equals(this.userId);
+        return SystemConstants.SUPER_ADMIN_ID.equals(this.userId);
     }
 
 }

@@ -9,6 +9,7 @@ import org.dromara.common.mybatis.core.page.TableDataInfo;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * @Author : Randy Yan
@@ -23,7 +24,7 @@ public interface IPrRegistrationService extends IService<PrRegistrationPo> {
 
     PrRegistrationVo queryById(Long id);
 
-    int insertByDto(PrRegistrationDto dto);
+    Map<String, Long> insertByDto(PrRegistrationDto dto);
 
     int updateByDto(PrRegistrationDto dto);
 

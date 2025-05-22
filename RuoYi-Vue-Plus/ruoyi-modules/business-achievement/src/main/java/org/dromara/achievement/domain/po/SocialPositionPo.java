@@ -8,6 +8,7 @@ import lombok.experimental.Accessors;
 
 import java.io.Serializable;
 import java.util.Date;
+import java.util.List;
 
 /**
  * @Author : Randy Yan
@@ -53,18 +54,17 @@ public class SocialPositionPo implements Serializable {
 
     private String eissn;
 
-    private String expertNameCn;
-
-    private String expertNameEn;
-
     private String positionEn;
 
     private String researchDirection;
 
     private String officialLink;
 
-    private String termTime;
+    private String termStartTime;
 
+    private String termEndTime;
+
+    private Integer claimState;
 
     private String remarks;
 }

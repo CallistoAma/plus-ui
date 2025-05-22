@@ -1,49 +1,39 @@
 package org.dromara.achievement.service.impl;
 
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
-import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.dromara.achievement.cache.UserCacheInitializer;
 import org.dromara.achievement.domain.dto.AchUserDto;
 import org.dromara.achievement.domain.po.AchUserPo;
 import org.dromara.achievement.domain.vo.AchUserVo;
 import org.dromara.achievement.mapper.AchUserMapper;
 import org.dromara.achievement.service.IAchUserService;
 import org.dromara.achievement.util.NameUtil;
+import org.dromara.common.core.domain.event.SysUserEvent;
 import org.dromara.common.core.utils.MapstructUtils;
 import org.dromara.common.mybatis.core.page.PageQuery;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
+import org.dromara.system.domain.SysUser;
 import org.dromara.system.domain.bo.SysUserBo;
-import org.dromara.system.domain.vo.SysUserVo;
-import org.dromara.system.service.ISysUserService;
+import org.dromara.system.mapper.SysUserMapper;
 import org.springframework.beans.BeanUtils;
 import org.springframework.context.event.EventListener;
-import org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.*;
-import java.util.concurrent.ScheduledFuture;
 
 
-/**
- * 成就用户管理服务实现
- */
 @Service
 @Slf4j
 @RequiredArgsConstructor
 public class AchUserServiceImpl implements IAchUserService {
 
     private final AchUserMapper achUserMapper;
+    private final SysUserMapper sysUserMapper;
 
-    private final ISysUserService userService;
-
-    private final ThreadPoolTaskScheduler taskScheduler = new ThreadPoolTaskScheduler();
-    private ScheduledFuture<?> scheduledTask;
-
+    private final UserCacheInitializer userCacheInitializer;
     @Override
     public TableDataInfo<AchUserVo> queryPageList(AchUserDto achUserDto, PageQuery pageQuery) {
         IPage<AchUserVo> page = achUserMapper.selectAchUserVoPage(pageQuery.build(), achUserDto);
@@ -63,12 +53,13 @@ public class AchUserServiceImpl implements IAchUserService {
     }
 
     @Override
+    @Transactional
     public List<AchUserVo> analyseAchUsers(List<SysUserBo> users) {
         users.forEach(user -> {
             String nickName = user.getNickName();
             if (nickName.matches("[\\u4e00-\\u9fa5]+")) {
                 Set<String> pinyinNames = NameUtil.nameToEN(nickName); //增加了拼音的多种变形 便于详细的检索论文的信息
-                user.setPinyinName(pinyinNames);
+//                user.setPinyinName(pinyinNames);
             }
         });
         List<AchUserVo> achUserVos = achUserMapper.selectAchUserVoByUser(users);
@@ -131,7 +122,6 @@ public class AchUserServiceImpl implements IAchUserService {
         // 返回合并后的成果信息
         return new ArrayList<>(mergedResults.values());
     }
-
     public boolean addAchUsers(List<AchUserDto> achUserDtos) {
         // 将 DTO 转换为 PO
         List<AchUserPo> achUserPos = MapstructUtils.convert(achUserDtos, AchUserPo.class);
@@ -184,11 +174,17 @@ public class AchUserServiceImpl implements IAchUserService {
         return result;
     }
 
-    @EventListener
-    public void handleUserCreationEvent(SysUserBo user) {
-        log.info("新增用户为: {}", user.getUserName());
-        List<SysUserBo> sysUserBos = new ArrayList<>();
-        sysUserBos.add(user);
+    @EventListener(condition = "#user.userEventType == 'add_user'")
+    @Transactional
+    public void handleUserCreationEvent(SysUserEvent user) {
+        log.info("新增用户为: {}", user.getNickName());
+
+        // 更新拼音缓存
+        userCacheInitializer.addUserToCache(user);
+        SysUser sysUser = sysUserMapper.selectById(user.getUserId());
+        SysUserBo userBo = new SysUserBo();
+        BeanUtils.copyProperties(sysUser, userBo);
+        List<SysUserBo> sysUserBos = List.of(userBo);
         List<AchUserVo> achUserVos = analyseAchUsers(sysUserBos);
         List<AchUserDto> dtos = new ArrayList<>();
         achUserVos.forEach(achUserVo -> {
@@ -201,6 +197,12 @@ public class AchUserServiceImpl implements IAchUserService {
         }else {
             log.error("为新用户: {} 添加成果匹配信息失败！", user.getNickName());
         }
+    }
+
+    @EventListener(condition = "#user.userEventType == 'del_user'")
+    public void handleUserDeleteEvent(SysUserEvent user) {
+        log.info("删除用户为: {}", user.getNickName());
+        userCacheInitializer.removeUserFromCache(user);
     }
 
 

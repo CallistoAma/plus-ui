@@ -1,8 +1,13 @@
 package org.dromara.assess.service.impl;
 
+import com.alibaba.fastjson.JSON;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.dromara.achievement.domain.Curriculum;
+import org.dromara.achievement.domain.Extra;
+import org.dromara.achievement.domain.Other;
 import org.dromara.assess.domain.*;
 import org.dromara.assess.domain.bo.*;
 import org.dromara.assess.domain.vo.*;
@@ -16,11 +21,13 @@ import org.dromara.common.mybatis.core.page.TableDataInfo;
 import org.springframework.stereotype.Service;
 
 import java.lang.reflect.Method;
+import java.util.List;
 import java.util.Optional;
 
 /*
    考核填写
  */
+@Slf4j
 @RequiredArgsConstructor
 @Service
 public class AssessDetailServiceImpl implements IAssessDetailService {
@@ -39,23 +46,28 @@ public class AssessDetailServiceImpl implements IAssessDetailService {
         AssessPersonInfoBo personInfoBo = bo.getPersonInfoBo();
         personInfoBo.setAssessId(assessId);
         personInfoBo.setUserId(userId);
-        AssessPersonInfo personInfo = MapstructUtils.convert(bo, AssessPersonInfo.class);
+        AssessPersonInfo personInfo = MapstructUtils.convert(personInfoBo, AssessPersonInfo.class);
         boolean flag1  = personInfoMapper.insert(personInfo) > 0;
         if (flag1)
             detail.setPersonInfoId(personInfo.getId());
 
         AssessAchievementInfoBo assessAchievementInfoBo = bo.getAchievementBo();
-        assessAchievementInfoBo.setAssessId(assessId);
-        assessAchievementInfoBo.setUserId(userId);
-        AssessAchievementInfo achievementInfo = MapstructUtils.convert(bo, AssessAchievementInfo.class);
-        boolean flag2  = achievementInfoMapper.insert(achievementInfo) > 0;
-        if (flag2)
-            detail.setAchievementId(achievementInfo.getId());
+        if (assessAchievementInfoBo != null) {
+            assessAchievementInfoBo.setAssessId(assessId);
+            assessAchievementInfoBo.setUserId(userId);
+            AssessAchievementInfo achievementInfo = MapstructUtils.convert(assessAchievementInfoBo, AssessAchievementInfo.class);
+            boolean flag2  = achievementInfoMapper.insert(achievementInfo) > 0;
+            if (flag2) {
+                detail.setAchievementId(achievementInfo.getId());
+            }
+        }
 
         AssessTeachInfoBo teachInfoBo = bo.getTeachBo();
         teachInfoBo.setAssessId(assessId);
         teachInfoBo.setUserId(userId);
-        AssessTeachInfo teachInfo = MapstructUtils.convert(bo, AssessTeachInfo.class);
+        AssessTeachInfo teachInfo = this.convertFromTeachBo(teachInfoBo);
+        log.info("接收bo对象为:{}",teachInfoBo);
+        log.info("存入实体对象为:{}",teachInfo);
         boolean flag3 = teachInfoMapper.insert(teachInfo) > 0;
         if (flag3)
             detail.setTeachId(teachInfo.getId());
@@ -63,7 +75,7 @@ public class AssessDetailServiceImpl implements IAssessDetailService {
         AssessSelfAppraiseBo selfAppraiseBo = bo.getAssessSelfAppraiseBo();
         selfAppraiseBo.setAssessId(assessId);
         selfAppraiseBo.setUserId(userId);
-        AssessSelfAppraise selfAppraise = MapstructUtils.convert(bo, AssessSelfAppraise.class);
+        AssessSelfAppraise selfAppraise = MapstructUtils.convert(selfAppraiseBo, AssessSelfAppraise.class);
         boolean flag4 = appraiseMapper.insert(selfAppraise) > 0;
         if (flag4)
             detail.setAssessSelfAppraiseId(selfAppraise.getId());
@@ -72,6 +84,26 @@ public class AssessDetailServiceImpl implements IAssessDetailService {
         return flag;
     }
 
+    private AssessTeachInfo convertFromTeachBo(AssessTeachInfoBo bo){
+        AssessTeachInfo entity = new AssessTeachInfo();
+        entity.setAssessId(bo.getAssessId());
+        entity.setUserId(bo.getUserId());
+        entity.setCurriculum(JSON.toJSONString(bo.getCurriculum()));
+        entity.setExtra(JSON.toJSONString(bo.getExtra()));
+        entity.setOther(JSON.toJSONString(bo.getOther()));
+        return  entity;
+    }
+
+    private AssessTeachInfoVo convertToTeachVo(AssessTeachInfo entity){
+        AssessTeachInfoVo vo = new AssessTeachInfoVo();
+        vo.setId(entity.getId());
+        vo.setAssessId(entity.getAssessId());
+        vo.setUserId(entity.getUserId());
+        vo.setCurriculum(JSON.parseArray(entity.getCurriculum(),Curriculum.class));
+        vo.setExtra(JSON.parseArray(entity.getExtra(), Extra.class));
+        vo.setOther(JSON.parseArray(entity.getOther(), Other.class));
+        return  vo;
+    }
 //    //返回插入之后生成的对应id
 //    public <B, E, V> E insertOneDetail(B bo, Long assessId, Long userId, BaseMapperPlus<E,V> mapper, Class<E> entityClass) {
 //        if (bo == null) {
@@ -106,23 +138,35 @@ public class AssessDetailServiceImpl implements IAssessDetailService {
             Optional.ofNullable(detail.getPersonInfoId())
                 .map(personInfoMapper::selectById)
                 .orElse(new AssessPersonInfo());
+        AssessPersonInfoVo personInfoVo = MapstructUtils.convert(personInfo,AssessPersonInfoVo.class);
+
         AssessAchievementInfo achievementInfo =
             Optional.ofNullable(detail.getAchievementId())
                 .map(achievementInfoMapper::selectById)
                 .orElse(new AssessAchievementInfo());
+        AssessAchievementInfoVo achievementInfoVo = MapstructUtils.convert(achievementInfo,AssessAchievementInfoVo.class);
+
         AssessTeachInfo teachInfo =
             Optional.ofNullable(detail.getTeachId())
                 .map(teachInfoMapper::selectById)
                 .orElse(new AssessTeachInfo());
+        AssessTeachInfoVo teachInfoVo = this.convertToTeachVo(teachInfo);
+
+        log.info("后端取出数据为：{}",teachInfoMapper.selectById(detail.getTeachId()));
+        log.info("教学模块数据为：{}",teachInfo);
+        log.info("课堂教学数据为：{}",teachInfo.getCurriculum());
         AssessSelfAppraise selfAppraise =
             Optional.ofNullable(detail.getAssessSelfAppraiseId())
                 .map(appraiseMapper::selectById)
                 .orElse(new AssessSelfAppraise());
+        AssessSelfAppraiseVo selfAppraiseVo = MapstructUtils.convert(selfAppraise,AssessSelfAppraiseVo.class);
+
         AssessDetailVo result = MapstructUtils.convert(detail, AssessDetailVo.class);
-        result.setPersonInfo(personInfo);
-        result.setAchievement(achievementInfo);
-        result.setAssessSelfAppraise(selfAppraise);
-        result.setTeach(teachInfo);
+        result.setPersonInfo(personInfoVo);
+        result.setAchievement(achievementInfoVo);
+        result.setAssessSelfAppraise(selfAppraiseVo);
+        result.setTeach(teachInfoVo);
+        log.info("返回详情单为：{}",result);
         return result;
     }
 

@@ -3,11 +3,15 @@ package org.dromara.achievement.domain.dto;
 import com.alibaba.excel.annotation.ExcelIgnore;
 import lombok.Data;
 
+import java.util.List;
+
 /**
  * @author Xing
  */
 @Data
 public class ListStandardDto {
+
+    private List<Long> ids;
 
     /**
      * 类型

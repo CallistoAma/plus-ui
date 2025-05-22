@@ -23,5 +23,11 @@ public class MeetingInfoPo {
     private Integer participantsNumber; // 参会人数
     private String attendeeName; // 姓名
     private String reportTitle; // 报告题目
+
+    private String filler; // 填写人
+    private String coOrganizer; // 协办单位
+    private Integer ClaimState;
+
+
     private String remarks; // 备注
 }

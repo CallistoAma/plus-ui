@@ -74,6 +74,19 @@ public class ExcelUtil {
     }
 
     /**
+     * 使用自定义监听器 异步导入 自定义返回（支持指定 sheetIndex）
+     *
+     * @param is         输入流
+     * @param clazz      对象类型
+     * @param listener   自定义监听器
+     * @param sheetIndex 指定读取的 sheet 索引
+     * @return 转换后集合
+     */
+    public static <T> ExcelResult<T> importExcel(InputStream is, Class<T> clazz, ExcelListener<T> listener, int sheetIndex) {
+        EasyExcel.read(is, clazz, listener).sheet(sheetIndex).doRead();
+        return listener.getExcelResult();
+    }
+    /**
      * 导出excel
      *
      * @param list      导出数据集合

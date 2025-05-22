@@ -49,24 +49,24 @@ public class AssessDetailVo implements Serializable {
      * 个人信息表
      */
     @ExcelProperty(value = "个人信息表")
-    private AssessPersonInfo personInfo;
+    private AssessPersonInfoVo personInfo;
 
     /**
      * 教学工作量表
      */
     @ExcelProperty(value = "教学工作量表")
-    private AssessTeachInfo teach;
+    private AssessTeachInfoVo teach;
 
     /**
      * 成果表
      */
     @ExcelProperty(value = "成果表")
-    private AssessAchievementInfo achievement;
+    private AssessAchievementInfoVo achievement;
 
     /**
      * 自我评价表
      */
     @ExcelProperty(value = "自我评价表")
-    private AssessSelfAppraise assessSelfAppraise;
+    private AssessSelfAppraiseVo assessSelfAppraise;
 
 }

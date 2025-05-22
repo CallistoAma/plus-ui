@@ -2,11 +2,16 @@ package org.dromara.achievement.controller;
 
 
 import cn.dev33.satoken.annotation.SaCheckPermission;
+import com.alibaba.excel.EasyExcel;
+import com.alibaba.excel.ExcelWriter;
+import com.alibaba.excel.write.metadata.WriteSheet;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import org.dromara.achievement.domain.dto.PatentDto;
 import org.dromara.achievement.domain.dto.StandardDto;
+import org.dromara.achievement.domain.importdto.PatentImportDto;
+import org.dromara.achievement.domain.importdto.SoftwareCopyrightImportDto;
 import org.dromara.achievement.domain.vo.PatentVo;
 import org.dromara.achievement.listener.PatentImportListener;
 import org.dromara.achievement.service.IPatentService;
@@ -22,7 +27,11 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -79,7 +88,7 @@ public class PatentController {
     @SaCheckPermission("achievement:patent:delete")
     @DeleteMapping("/delete")
     public R<Void> deletePatents(@RequestBody List<Long> ids) {
-        patentService.removeByIds(ids);
+        patentService.removeAllData(ids);
         return R.ok();
     }
 
@@ -99,7 +108,7 @@ public class PatentController {
     @SaCheckPermission("achievement:patent:downloadTemplate")
     @PostMapping("/importTemplate")
     public void importTemplate(HttpServletResponse response) {
-        ExcelUtil.exportExcel(new ArrayList<>(), "专利数据", PatentDto.class, response);
+        patentService.exportImportTemplate(response);
     }
 
     /**
@@ -108,10 +117,8 @@ public class PatentController {
     @SaCheckPermission("achievement:patent:import")
     @PostMapping("/import")
     public R<Void> importPatent(@RequestPart("patentImportFile") MultipartFile file,boolean isReview) throws IOException {
-        // 使用监听器解析 Excel 数据
-        ExcelResult<PatentDto> result = ExcelUtil.importExcel(file.getInputStream(), PatentDto.class,new PatentImportListener(isReview));
-        // 返回解析结果
-        return R.ok(result.getAnalysis());
+        String result = patentService.importPatent(file, isReview);
+        return R.ok(result);
     }
 
     @SaCheckPermission("achievement:patent:export")

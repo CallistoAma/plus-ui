@@ -16,20 +16,36 @@ import java.util.List;
 public interface ISysUserService {
 
 
+    /**
+     * 根据条件分页查询用户列表
+     *
+     * @param user      用户信息
+     * @param pageQuery 发呢也
+     * @return 用户信息
+     */
     TableDataInfo<SysUserVo> selectPageUserList(SysUserBo user, PageQuery pageQuery);
 
     /**
-     * 根据条件分页查询用户列表
+     * 导出用户列表
      *
      * @param user 用户信息
      * @return 用户信息集合信息
      */
     List<SysUserExportVo> selectUserExportList(SysUserBo user);
 
+//    /**
+//     * 根据条件分页查询用户列表
+//     *
+//     * @param user 用户信息
+//     * @return 用户信息集合信息
+//     */
+//    List<SysUserVo> selectUserList(SysUserBo user);
+
     /**
      * 根据条件分页查询已分配用户角色列表
      *
-     * @param user 用户信息
+     * @param user      用户信息
+     * @param pageQuery 分页
      * @return 用户信息集合信息
      */
     TableDataInfo<SysUserVo> selectAllocatedList(SysUserBo user, PageQuery pageQuery);
@@ -37,7 +53,8 @@ public interface ISysUserService {
     /**
      * 根据条件分页查询未分配用户角色列表
      *
-     * @param user 用户信息
+     * @param user      用户信息
+     * @param pageQuery 分页
      * @return 用户信息集合信息
      */
     TableDataInfo<SysUserVo> selectUnallocatedList(SysUserBo user, PageQuery pageQuery);
@@ -92,6 +109,15 @@ public interface ISysUserService {
     String selectUserPostGroup(Long userId);
 
     /**
+     * 根据部门ID和角色名过滤出同部门包含某个角色的用户ID
+     *
+     * @param deptId 部门ID
+     * @param roleName 角色名
+     * @return 用户ID集合
+     */
+    List<Long> selectUserIdsByDeptAndRole(Long deptId, String roleName);
+
+    /**
      * 校验用户名称是否唯一
      *
      * @param user 用户信息
@@ -114,6 +140,14 @@ public interface ISysUserService {
      * @return 结果
      */
     boolean checkEmailUnique(SysUserBo user);
+
+//    /**
+//     * 校验工号是否唯一
+//     *
+//     * @param user 用户信息
+//     * @return 结果
+//     */
+//    boolean checkEmployeeCodeUnique(SysUserBo user);
 
     /**
      * 校验用户是否允许操作

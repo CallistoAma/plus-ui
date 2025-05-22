@@ -17,7 +17,7 @@ import lombok.experimental.Accessors;
 @Accessors(chain = true)
 @TableName("ach_research_platform")
 public class ResearchPlatformPo {
-    @TableId(type = IdType.AUTO)
+    @TableId
     private Long id; // 主键
 
     private String name; // 机构名称
@@ -33,6 +33,8 @@ public class ResearchPlatformPo {
     private String approvalDate; // 批准时间
 
     private String assessment; // 考核情况
+
+    private Integer claimState;
 
     private String remarks; // 备注
 }

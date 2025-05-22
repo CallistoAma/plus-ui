@@ -8,6 +8,7 @@ import org.dromara.common.mybatis.core.page.PageQuery;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * 科研平台 Service 接口
@@ -20,9 +21,9 @@ public interface IResearchPlatformService extends IService<ResearchPlatformPo> {
 
     boolean updateResearchPlatform(ResearchPlatformDto dto);
 
-    boolean addResearchPlatform(ResearchPlatformDto dto);
+    Map<String, Long> addResearchPlatform(ResearchPlatformDto dto);
 
-    boolean deleteResearchPlatform(Long id);
+    boolean deleteResearchPlatform(List<Long> ids);
 
     List<ResearchPlatformVo> queryList(ResearchPlatformDto dto);
 }

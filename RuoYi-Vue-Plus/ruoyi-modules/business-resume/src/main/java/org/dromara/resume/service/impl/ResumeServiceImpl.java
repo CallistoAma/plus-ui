@@ -163,7 +163,7 @@ public class ResumeServiceImpl extends ServiceImpl<ResumeMapper, ResumePo> imple
         resumePo.setWorkExperience(JSONObject.toJSONString(resumeDTO.getWorkExperienceList()));
         resumePo.setClinicalExperience(JSONObject.toJSONString(resumeDTO.getClinicalExperienceList()));
         resumePo.setAward(JSONObject.toJSONString(resumeDTO.getAwardList()));
-        resumePo.setGcp(JSONObject.toJSONString(resumeDTO.getGcpList()));
+//        resumePo.setGcp(JSONObject.toJSONString(resumeDTO.getGcpList()));
         resumePo.setAcademicPosition(JSONObject.toJSONString(resumeDTO.getAcademicPositionList()));
     }
 
@@ -174,7 +174,7 @@ public class ResumeServiceImpl extends ServiceImpl<ResumeMapper, ResumePo> imple
         vo.setWorkExperienceList(JSONObject.parseArray(resumePo.getWorkExperience(), WorkExperienceVo.class));
         vo.setClinicalExperienceList(JSONObject.parseArray(resumePo.getClinicalExperience(), ClinicalExperienceVo.class));
         vo.setAwardList(JSONObject.parseArray(resumePo.getAward(), ResumeAwardVo.class));
-        vo.setGcpList(JSONObject.parseArray(resumePo.getGcp(), GcpVo.class));
+//        vo.setGcpList(JSONObject.parseArray(resumePo.getGcp(), GcpVo.class));
         vo.setAcademicPositionList(JSONObject.parseArray(resumePo.getAcademicPosition(), AcademicPositionVo.class));
         return vo;
     }

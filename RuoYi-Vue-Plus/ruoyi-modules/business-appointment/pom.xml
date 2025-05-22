@@ -102,10 +102,25 @@
             <groupId>org.dromara</groupId>
             <artifactId>ruoyi-common-websocket</artifactId>
         </dependency>
+
+        <dependency>
+            <groupId>com.alibaba</groupId>
+            <artifactId>fastjson</artifactId>
+        </dependency>
+<!--        <dependency>-->
+<!--            <groupId>org.dromara</groupId>-->
+<!--            <artifactId>business-achievement</artifactId>-->
+<!--            <version>5.2.3</version>-->
+<!--            <scope>compile</scope>-->
+<!--        </dependency>-->
         <dependency>
             <groupId>org.dromara</groupId>
             <artifactId>business-achievement</artifactId>
         </dependency>
+        <!--        <dependency>-->
+<!--            <groupId>org.dromara</groupId>-->
+<!--            <artifactId>business-achievement</artifactId>-->
+<!--        </dependency>-->
 
     </dependencies>
 

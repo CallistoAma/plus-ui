@@ -1,11 +1,13 @@
+use ruoyi;
+
 insert into sys_menu values('7', '聘任管理', '0', '7', 'appointment',             null, '', 1, 0, 'M', '0', '0', '', 'star',     103, 1, sysdate(), null, null, '聘任管理');
 insert into sys_menu values('9', '个人业绩', '0', '9', 'achievent',             null, '', 1, 0, 'M', '0', '0', '', 'star',     103, 1, sysdate(), null, null, '个人业绩');
 insert into sys_menu values('8', '个人信息', '0', '8', 'resume',             null, '', 1, 0, 'M', '0', '0', '', 'star',     103, 1, sysdate(), null, null, '个人业绩');
 
-insert into sys_menu values('202',  '聘任管理',   '7',   '12', 'appointment',           'system/appointment/index',     '', 1, 0, 'C', '0', '0', 'system:tenant:list',          'list',          103, 1, sysdate(), null, null, '聘任管理菜单');
-insert into sys_menu values('203',  '聘任申请',   '7',   '13', 'appointmentRequest',  'system/appointmentRequest/index',     '', 1, 0, 'C', '0', '0', 'system:tenant:list',          'list',          103, 1, sysdate(), null, null, '聘任申请');
-insert into sys_menu values('204',  '聘任请求',   '7',   '14', 'RequestInfo',  'system/requestInfo/index',     '', 1, 0, 'C', '0', '0', 'system:tenant:list',          'list',          103, 1, sysdate(), null, null, '聘任请求');
-insert into sys_menu values('804',  '个人信息',   '8',   '15', 'resumeInfo',  'resume/resumeList/resumeInfo',     '', 1, 0, 'C', '0', '0', 'system:tenant:list',          'list',          103, 1, sysdate(), null, null, '聘任请求');
+insert into sys_menu values('202',  '聘任管理',   '7',   '12', 'appointment',           'system/appointment/index',     '', 1, 0, 'C', '0', '0', 'system:appointment:list',          'list',          103, 1, sysdate(), null, null, '聘任管理菜单');
+insert into sys_menu values('203',  '聘任申请',   '7',   '13', 'appointmentRequest',  'system/appointmentRequest/index',     '', 1, 0, 'C', '0', '0', 'system:appointmentRequest:list',          'list',          103, 1, sysdate(), null, null, '聘任申请');
+insert into sys_menu values('204',  '聘任请求',   '7',   '14', 'RequestInfo',  'system/requestInfo/index',     '', 1, 0, 'C', '0', '0', 'system:requestInfo:list',          'list',          103, 1, sysdate(), null, null, '聘任请求');
+insert into sys_menu values('804',  '个人信息',   '8',   '15', 'resumeInfo',  'resume/resumeList/resumeInfo',     '', 1, 0, 'C', '0', '0', 'system:resumeInfo:list',          'list',          103, 1, sysdate(), null, null, '聘任请求');
 
 
 insert into sys_menu values('905',  '获奖成果',   '9',   '15', 'award',  'achievement/award/index',     '', 1, 0, 'C', '0', '0', 'system:tenant:list',          'list',          103, 1, sysdate(), null, null, '聘任请求');

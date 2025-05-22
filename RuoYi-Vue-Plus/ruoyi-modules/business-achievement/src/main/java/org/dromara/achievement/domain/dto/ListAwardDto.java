@@ -2,6 +2,8 @@ package org.dromara.achievement.domain.dto;
 
 import lombok.Data;
 
+import java.util.List;
+
 /**
  * @author Xing
  */

@@ -109,6 +109,16 @@ public class TodolistProfessorDetailVo implements Serializable {
     private String insider;
 
     /**
+     * 聘任类型
+     */
+    private String recruitType;
+
+    /**
+     * 聘任部门
+     */
+    private String recruitDept;
+
+    /**
      * 应聘学科
      */
     @ExcelProperty(value = "应聘学科")

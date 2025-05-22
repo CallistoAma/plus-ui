@@ -11,7 +11,9 @@ import org.dromara.achievement.enums.PaperAuthorType;
 import org.dromara.achievement.mapper.DictTopJournalMapper;
 import org.dromara.achievement.mapper.DictUniversityMapper;
 import org.dromara.achievement.service.impl.DictJCRServiceImpl;
+import org.dromara.common.core.constant.CacheConstants;
 import org.dromara.common.core.utils.StringUtils;
+import org.dromara.common.redis.utils.RedisUtils;
 import org.dromara.system.domain.SysUser;
 import org.dromara.system.mapper.SysUserMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,6 +36,8 @@ public class PaperConverterUtil {
     private static DictUniversityMapper dictUniversityMapper;
     private static DictTopJournalMapper topJournalMapper;
     private static SysUserMapper sysUserMapper;
+
+    protected static final Map<String, Map<String, List<Long>>> cacheMap = RedisUtils.getCacheMap(CacheConstants.ACH_USER_MAP_KEY);
 
     public static final String UNIVERSITY_MAP_KEY = "university_zh";
 
@@ -166,10 +170,11 @@ public class PaperConverterUtil {
      * @return 作者身份列表信息
      */
     private static String getAuthorsList(String reprintAddresses, String authorName, String authorFullNames, String addressFields) {
+
         String[] correspondingAuthors = getCorrespondingAuthors(reprintAddresses, authorName, authorFullNames).split(";");
         String firstAuthor = getFirstAuthor(authorFullNames);  // 第一作者
-        String[] authors = authorFullNames.split(";");  // 所有作者
-        Map<String,SysUser> authorIdMap = getAuthorIdMap(authorFullNames);// 获取作者名和对应的用户id
+        String[] authors = Optional.ofNullable(authorFullNames).orElse("").split(";");
+//        Map<String,SysUser> authorIdMap = getAuthorIdMap(authorFullNames);// 获取作者名和对应的用户id
         Map<String, String> stringStringMap = extractAuthorsAndAddresses(addressFields);
         List<AuthorVo> authorVoList = new ArrayList<>();
         for (String author : authors) {
@@ -178,9 +183,13 @@ public class PaperConverterUtil {
             AuthorVo authorVo = new AuthorVo();
             authorVo.setName(author);
             authorVo.setLocation(0); // 默认不是厦门大学
-            if(authorIdMap.get(author)!=null){
-                authorVo.setSysUserId(authorIdMap.get(author).getUserId().toString());
-//                authorVo.setSysUserNickName(authorIdMap.get(author).getNickName());
+
+            Map<String, List<Long>> userInfo = cacheMap.get(author);
+            if (userInfo != null && !userInfo.isEmpty()) {
+                List<Long> orDefault = userInfo.getOrDefault(CacheConstants.ACH_USER_MAP_USERIDS, Collections.emptyList());
+                if(!orDefault.isEmpty()){
+                    authorVo.setSysUserId(orDefault.get(0).toString());
+                }
             }
 
             if (firstAuthor.equals(author)) {
@@ -223,32 +232,32 @@ public class PaperConverterUtil {
         return JSONObject.toJSONString(authorVoList);
     }
 
-    /**
-     * 根据所有作者的姓名 匹配 系统对应的用户id 返回每个姓名和对应的用户id
-     */
-    private static Map<String, SysUser> getAuthorIdMap(String authorFullNames) {
-        String[] authors = authorFullNames.split(";");
-        List<SysUser> sysUsers = sysUserMapper.selectList(null); // 获取所有用户信息
-        Map<Set<String>, SysUser> userMap = sysUsers.stream()
-            .filter(sysUser -> sysUser.getNickName() != null && !sysUser.getNickName().isEmpty())
-            .filter(sysUser -> sysUser.getNickName().matches("[\\u4e00-\\u9fa5]+")) // 确保 nickname 是中文字符
-            .collect(Collectors.toMap(
-                sysUser -> NameUtil.nameToEN(sysUser.getNickName()),
-                Function.identity(),
-                (existing, replacement) -> existing
-            ));
-
-        Map<String, SysUser> authorIdMap = new HashMap<>();
-        for (String author : authors) {
-            userMap.forEach((k, v) -> {
-                if (k.contains(author.trim())) {
-                    authorIdMap.put(author.trim(), v);
-                }
-            });
-        }
-        log.info("authorIdMap: {}", authorIdMap);
-        return authorIdMap;
-    }
+//    /**
+//     * 根据所有作者的姓名 匹配 系统对应的用户id 返回每个姓名和对应的用户id
+//     */
+//    public static Map<String, SysUser> getAuthorIdMap(String authorFullNames) {
+//        String[] authors = Optional.ofNullable(authorFullNames).orElse("").split(";");
+//        List<SysUser> sysUsers = sysUserMapper.selectList(null); // 获取所有用户信息
+//        Map<Set<String>, SysUser> userMap = sysUsers.stream()
+//            .filter(sysUser -> sysUser.getNickName() != null && !sysUser.getNickName().isEmpty())
+//            .filter(sysUser -> sysUser.getNickName().matches("[\\u4e00-\\u9fa5]+")) // 确保 nickname 是中文字符
+//            .collect(Collectors.toMap(
+//                sysUser -> NameUtil.nameToEN(sysUser.getNickName()),
+//                Function.identity(),
+//                (existing, replacement) -> existing
+//            ));
+//
+//        Map<String, SysUser> authorIdMap = new HashMap<>();
+//        for (String author : authors) {
+//            userMap.forEach((k, v) -> {
+//                if (k.contains(author.trim())) {
+//                    authorIdMap.put(author.trim(), v);
+//                }
+//            });
+//        }
+//        log.info("authorIdMap: {}", authorIdMap);
+//        return authorIdMap;
+//    }
 
     /**
      * 检查论文是否发表在顶级期刊
@@ -361,7 +370,7 @@ public class PaperConverterUtil {
      * @param fullName         作者全名
      * @return 通讯作者的全名
      */
-    private static String getCorrespondingAuthors(String reprintAddresses, String name, String fullName) {
+    public static String getCorrespondingAuthors(String reprintAddresses, String name, String fullName) {
         if (StringUtils.isEmpty(reprintAddresses)) {
             return "";
         }
@@ -391,13 +400,13 @@ public class PaperConverterUtil {
      * @return 作者名和地址字段的映射
      */
     public static Map<String, String> extractAuthorsAndAddresses(String addressFields) {
-
+        String addressField = Optional.ofNullable(addressFields).orElse("");
         //把地址[]中的内容提取出来 每一个[]算一个数组
         Pattern pattern = Pattern.compile("\\[([^\\]]+)\\]");
         // 创建一个列表用于存储每个匹配的数组
         List<String> result = new ArrayList<>();
         // 使用 Matcher 来匹配输入文本
-        Matcher matcher = pattern.matcher(addressFields);
+        Matcher matcher = pattern.matcher(addressField);
 
         // 找到所有匹配的内容
         while (matcher.find()) {
@@ -406,7 +415,7 @@ public class PaperConverterUtil {
         }
 
         // 提取地址部分，即去掉 [] 中的内容后剩余的部分
-        String cleanedAddress = addressFields.replaceAll("\\[([^\\]]+)\\]", "").trim();
+        String cleanedAddress = addressField.replaceAll("\\[([^\\]]+)\\]", "").trim();
 
         // 按分号拆分地址，得到多个地址部分
         List<String> addresses = Arrays.stream(cleanedAddress.split(";"))

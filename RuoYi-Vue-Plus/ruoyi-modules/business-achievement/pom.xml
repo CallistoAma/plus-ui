@@ -117,6 +117,12 @@
             <groupId>com.alibaba</groupId>
             <artifactId>fastjson</artifactId>
         </dependency>
+        <dependency>
+            <groupId>org.dromara</groupId>
+            <artifactId>business-output</artifactId>
+            <version>${revision}</version>
+            <scope>compile</scope>
+        </dependency>
 
     </dependencies>
 </project>

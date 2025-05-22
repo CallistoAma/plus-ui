@@ -8,6 +8,8 @@ import io.github.linpeilie.annotations.AutoMapper;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import jakarta.validation.constraints.*;
+
+import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -50,6 +52,29 @@ public class CurriculumBo extends BaseEntity {
      */
     @NotBlank(message = "课程类型不能为空", groups = { AddGroup.class, EditGroup.class })
     private String courseType;
+
+    /**
+     * 课程性质
+     */
+    @NotBlank(message = "课程性质不能为空", groups = { AddGroup.class, EditGroup.class })
+    private String courseNature;
+
+    /**
+     * 授课人数
+     */
+    @NotBlank(message = "授课人数不能为空", groups = { AddGroup.class, EditGroup.class })
+    private Integer courseEnrollment;
+
+    /**
+     * 课程质量
+     */
+    @NotBlank(message = "课程质量不能为空", groups = { AddGroup.class, EditGroup.class })
+    private BigDecimal courseQuality;
+
+    /**
+     * 备注
+     */
+    private String courseRemark;
 
     /**
      * 授课学期
