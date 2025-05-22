@@ -6,27 +6,27 @@
           <template #title>
             <div :class="{ 'active-title': activeName.includes('1') }">（一）新增科研项目及在研研究经费补贴工作量</div>
           </template>
-          <research-project></research-project>
+          <research-project ref="itemRef1"></research-project>
         </el-collapse-item>
         <el-collapse-item title="（二）科研成果补贴工作量" name="2">
           <el-collapse>
             <el-collapse-item title="1.研究论文" name="1">
-              <research-paper></research-paper>
+              <research-paper ref="itemRef2"></research-paper>
             </el-collapse-item>
             <el-collapse-item title="2.知识产权" name="2">
-              <intellectual-property></intellectual-property>
+              <intellectual-property ref="itemRef3"></intellectual-property>
             </el-collapse-item>
             <el-collapse-item title="3.科研成果转化" name="3">
-              <achievement-transfer></achievement-transfer>
+              <achievement-transfer ref="itemRef4"></achievement-transfer>
             </el-collapse-item>
             <el-collapse-item title="4.著作" name="4">
-              <publication></publication>
+              <publication ref="itemRef5"></publication>
             </el-collapse-item>
             <el-collapse-item title="5.科研获奖" name="5">
-              <research-award></research-award>
+              <research-award ref="itemRef6"></research-award>
             </el-collapse-item>
             <el-collapse-item title="6.学术活动" name="6">
-              <academic-activity></academic-activity>
+              <academic-activity ref="itemRef7"></academic-activity>
             </el-collapse-item>
           </el-collapse>
         </el-collapse-item>
@@ -46,6 +46,30 @@ import researchPaper from '@/views/annualAssess/fillOut/research/ResearchPaper.v
 import researchProject from '@/views/annualAssess/fillOut/research/ResearchProject.vue';
 const { proxy } = getCurrentInstance() as any;
 const activeName = ref(['1']);
+
+const itemRef1 = ref();
+const itemRef2 = ref();
+const itemRef3 = ref();
+const itemRef4 = ref();
+const itemRef5 = ref();
+const itemRef6 = ref();
+const itemRef7 = ref();
+
+const collectData = () => ({
+  researchFund: JSON.stringify(toRaw(itemRef1.value.realData)),
+  researchOutput: JSON.stringify({
+    researchPaper: toRaw(itemRef2.value.realData),
+    intellectualProperty: toRaw(itemRef3.value.realData),
+    achievementTransfer: toRaw(itemRef4.value.realData),
+    publication: toRaw(itemRef5.value.realData),
+    researchAward: toRaw(itemRef6.value.realData),
+    academicActivity: toRaw(itemRef7.value.realData)
+  })
+});
+
+defineExpose({
+  collectData
+});
 </script>
 
 <style scoped>

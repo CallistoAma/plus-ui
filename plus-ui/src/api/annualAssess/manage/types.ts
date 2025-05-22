@@ -5,6 +5,11 @@ export interface AssessVO {
   id: string | number;
 
   /**
+   * 填写详情序号
+   */
+  detailId: string | number;
+
+  /**
    * 考核名称
    */
   assessName: string;
@@ -28,6 +33,11 @@ export interface AssessVO {
    * 考核状态
    */
   assessState: number;
+
+  /**
+   * 填写状态
+   */
+  detailStatus: number;
 }
 
 export interface AssessForm extends BaseEntity {

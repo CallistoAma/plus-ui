@@ -9,22 +9,22 @@
           <el-collapse>
             <el-collapse>
               <el-collapse-item title="1.教学改革、教学改革研究、课程思政类项目" name="1">
-                <teaching-project></teaching-project>
+                <teaching-project ref="itemRef1"></teaching-project>
               </el-collapse-item>
               <el-collapse-item title="2.一流课程" name="2">
-                <elite-course></elite-course>
+                <elite-course ref="itemRef2"></elite-course>
               </el-collapse-item>
               <el-collapse-item title="3.校级以上教学项目经费" name="3">
-                <teaching-grant></teaching-grant>
+                <teaching-grant ref="itemRef3"></teaching-grant>
               </el-collapse-item>
               <el-collapse-item title="4.教学论文" name="4">
-                <teaching-paper></teaching-paper>
+                <teaching-paper ref="itemRef4"></teaching-paper>
               </el-collapse-item>
               <el-collapse-item title="5.教学成果" name="5">
-                <teaching-achievement></teaching-achievement>
+                <teaching-achievement ref="itemRef5"></teaching-achievement>
               </el-collapse-item>
               <el-collapse-item title="6.参加教学比赛" name="6">
-                <teaching-competition></teaching-competition>
+                <teaching-competition ref="itemRef6"></teaching-competition>
               </el-collapse-item>
             </el-collapse>
           </el-collapse>
@@ -36,16 +36,16 @@
           <el-collapse>
             <el-collapse>
               <el-collapse-item title="1.组织学业竞赛" name="1">
-                <academic-contest></academic-contest>
+                <academic-contest ref="itemRef7"></academic-contest>
               </el-collapse-item>
               <el-collapse-item title="2.指导“大学生创新创业训练计划”项目" name="2">
-                <innovation-training></innovation-training>
+                <innovation-training ref="itemRef8"></innovation-training>
               </el-collapse-item>
               <el-collapse-item title="3.指导学生参加挑战杯、互联网+或其他学业竞赛" name="3">
-                <competition-guidance></competition-guidance>
+                <competition-guidance ref="itemRef9"></competition-guidance>
               </el-collapse-item>
               <el-collapse-item title="4.指导研究生获得优秀论文及其他情况" name="4">
-                <graduate-award></graduate-award>
+                <graduate-award ref="itemRef10"></graduate-award>
               </el-collapse-item>
             </el-collapse>
           </el-collapse>
@@ -54,13 +54,13 @@
           <template #title>
             <div :class="{ 'active-title': activeName.includes('3') }">（三）获得荣誉称号及评优类补贴工作量</div>
           </template>
-          <honors></honors>
+          <honors ref="itemRef11"></honors>
         </el-collapse-item>
         <el-collapse-item name="4">
           <template #title>
             <div :class="{ 'active-title': activeName.includes('4') }">（四）编著出版教材类补贴工作量</div>
           </template>
-          <textbook-writing></textbook-writing>
+          <textbook-writing ref="itemRef12"></textbook-writing>
         </el-collapse-item>
       </el-collapse>
     </div>
@@ -85,6 +85,42 @@ import textbookWriting from '@/views/annualAssess/fillOut/teachingAch/TextbookWr
 const { proxy } = getCurrentInstance() as any;
 
 const activeName = ref(['1']);
+
+const itemRef1 = ref();
+const itemRef2 = ref();
+const itemRef3 = ref();
+const itemRef4 = ref();
+const itemRef5 = ref();
+const itemRef6 = ref();
+const itemRef7 = ref();
+const itemRef8 = ref();
+const itemRef9 = ref();
+const itemRef10 = ref();
+const itemRef11 = ref();
+const itemRef12 = ref();
+
+const collectData = () => ({
+  teachProject: JSON.stringify({
+    project: toRaw(itemRef1.value.realData),
+    eliteCourse: toRaw(itemRef2.value.realData),
+    teachingGrant: toRaw(itemRef3.value.realData),
+    teachingPaper: toRaw(itemRef4.value.realData),
+    teachingAchievement: toRaw(itemRef5.value.realData),
+    teachingCompetition: toRaw(itemRef6.value.realData)
+  }),
+  contestGuide: JSON.stringify({
+    academicContest: toRaw(itemRef7.value.realData),
+    innovationTraining: toRaw(itemRef8.value.realData),
+    competitionGuidance: toRaw(itemRef9.value.realData),
+    graduateAward: toRaw(itemRef10.value.collectData())
+  }),
+  honorAward: JSON.stringify(toRaw(itemRef11.value.realData)),
+  textbook: JSON.stringify(toRaw(itemRef12.value.realData))
+});
+
+defineExpose({
+  collectData
+});
 </script>
 
 <style scoped>

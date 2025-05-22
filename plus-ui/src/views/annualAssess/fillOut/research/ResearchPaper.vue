@@ -225,7 +225,6 @@ const goBack = () => {
 const save = () => {
   classFormRef.value?.validate(async (valid: boolean) => {
     if (valid) {
-      console.log(formData.value);
       if (formData.value._editIndex !== undefined) {
         realData.value[formData.value._editIndex] = JSON.parse(JSON.stringify(formData.value));
         delete realData.value[formData.value._editIndex]._editIndex; // 保存完删掉这个临时字段
@@ -237,6 +236,8 @@ const save = () => {
     }
   });
 };
+
+defineExpose({ realData });
 
 watch([() => formData.value.applicationWorkload, () => formData.value.approvalWorkload], ([newApplication, newApproval]) => {
   formData.value.selfWorkload = (newApplication || 0) + (newApproval || 0);

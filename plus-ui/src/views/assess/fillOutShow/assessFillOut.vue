@@ -169,12 +169,17 @@ const getInfo = async () => {
   achievementData.value = detail.value.achievement;
   teachingData.value = detail.value.teach;
   selfEvaluationData.value = detail.value.assessSelfAppraise;
-  console.log(detail.value);
 };
 
 onMounted(() => {
   detailId.value = route.query.detailId;
   getInfo();
+  console.log(route.query.activeMenu);
+  nextTick(() => {
+    if (route.query.activeMenu) {
+      route.meta.activeMenu = route.query.activeMenu;
+    }
+  });
 });
 </script>
 
