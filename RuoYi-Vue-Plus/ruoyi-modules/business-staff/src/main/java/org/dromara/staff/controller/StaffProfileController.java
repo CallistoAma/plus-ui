@@ -1,7 +1,11 @@
 package org.dromara.staff.controller;
 
+import java.io.IOException;
+import java.io.UnsupportedEncodingException;
+import java.net.URLEncoder;
 import java.util.List;
 
+import com.alibaba.excel.EasyExcel;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import jakarta.servlet.http.HttpServletResponse;
@@ -54,9 +58,19 @@ public class StaffProfileController extends BaseController {
     @SaCheckPermission("staff:staffProfile:export")
     @Log(title = "教工卡信息", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
-    public void export(StaffProfileBo bo, HttpServletResponse response) {
+    public void export(StaffProfileBo bo, HttpServletResponse response) throws IOException {
         List<StaffProfileVo> list = staffProfileService.queryList(bo);
-        ExcelUtil.exportExcel(list, "教工卡信息", StaffProfileVo.class, response);
+
+        // 设置响应头
+        response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+        response.setCharacterEncoding("utf-8");
+
+        // 防止中文乱码
+        String fileName = URLEncoder.encode("教工卡信息", "UTF-8").replaceAll("\\+", "%20");
+        response.setHeader("Content-disposition", "attachment;filename*=utf-8''" + fileName + ".xlsx");
+
+        // 写出数据
+        EasyExcel.write(response.getOutputStream(), StaffProfileVo.class).sheet("教工卡信息列表").doWrite(list);
     }
 
     /**

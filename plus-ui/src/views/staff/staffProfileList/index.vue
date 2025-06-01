@@ -322,7 +322,7 @@ const handleView = async (row?: StaffProfileListVO) => {
 /** 导出按钮操作 */
 const handleExport = () => {
   proxy?.download(
-    'staff/staffProfileList/export',
+    'staff/staffProfile/export',
     {
       ...queryParams.value
     },

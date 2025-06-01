@@ -588,9 +588,10 @@ const submitFlowForm = async (status: string) => {
       //没有进行中的流程，则添加
       res = await addStaffProfileFlow(flowFormData);
     } else {
-      //有进行中的流程，更新
-      flowFormData.id = res.data.id;
-      res = await updateStaffProfileFlow(flowFormData);
+      //有进行中的流程，拒绝更新
+      // flowFormData.id = res.data.id;
+      // res = await updateStaffProfileFlow(flowFormData);
+      throw new Error("流程进行中")
     }
     flowFormData.id = res.data.id;
     if (status === 'draft') {
@@ -606,7 +607,7 @@ const submitFlowForm = async (status: string) => {
     }
   }catch (e) {
     console.error('流程提交失败', e);
-    proxy?.$modal?.msgError('流程提交失败');
+    proxy?.$modal?.msgError('流程进行中');
   } finally {
     buttonLoading.value = false;
   }

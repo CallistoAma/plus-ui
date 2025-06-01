@@ -42,7 +42,11 @@
             <artifactId>ruoyi-common-excel</artifactId>
         </dependency>
 
-
+    <dependency>
+        <groupId>com.alibaba</groupId>
+        <artifactId>easyexcel</artifactId>
+        <version>4.0.3</version>
+    </dependency>
     <!-- 通用工具-->
     <dependency>
         <groupId>org.dromara</groupId>
