@@ -396,13 +396,15 @@ const getUserRoleKey = async () => {    //判断用户权限 发起单位认领 
   const roles = res.data?.user?.roles || [];
   // 默认表名为空
   let tableName = '';
+  // let achName = 'meeting';
+  let achName = 'ach';
   // 如果有多个角色 优先检查 'achunit' 角色 多个情况下会默认走单位认领流程
   if (roles.some(item => item.roleKey === 'superadmin')) {
-    tableName = 'meeting' + roleTableMap['achunit'];
+    tableName = achName + roleTableMap['achunit'];
   } else if (roles.some(item => item.roleKey === 'achunit')) {
-    tableName = 'meeting' + roleTableMap['achunit'];
+    tableName = achName + roleTableMap['achunit'];
   } else if (roles.some(item => item.roleKey === 'achperson')) {
-    tableName = 'meeting' + roleTableMap['achperson'];
+    tableName = achName + roleTableMap['achperson'];
   }
   // 设置表名
   submitFormData.value.flowCode = tableName;

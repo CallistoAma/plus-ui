@@ -1,6 +1,7 @@
 import request from '@/utils/request';
 import { AxiosPromise } from 'axios';
 import { GuidelineVO} from '@/api/achievement/guideline/types';
+import { pageQuery } from "@/api/resume/achList/types";
 
 export function listGuideline(query: pageQuery): AxiosPromise<any> {
   return request({
@@ -38,5 +39,13 @@ export function delGuidelineData(ids: any): AxiosPromise<any> {
     url: '/ach/guideline/delete',
     data: ids,
     method: 'delete'
+  });
+}
+
+export function getGuidelineDatas(ids: any): AxiosPromise<any> {
+  return request({
+    url: '/ach/guideline/listByIds',
+    data: ids,
+    method: 'post'
   });
 }

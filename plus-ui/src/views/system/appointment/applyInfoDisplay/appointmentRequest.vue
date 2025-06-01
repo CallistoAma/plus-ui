@@ -48,6 +48,10 @@
                 <template v-else> <el-tag type="success">无</el-tag></template>
               </p>
               <p>状 态 ：<el-tag :type="getStatusTagType(item.flowStatus)">{{ getStatusText(item.flowStatus) }}</el-tag></p>
+              <p v-if="item.message">
+                评审意见：
+                {{ item.message }}
+              </p>
             </el-card>
           </el-timeline-item>
         </el-timeline>

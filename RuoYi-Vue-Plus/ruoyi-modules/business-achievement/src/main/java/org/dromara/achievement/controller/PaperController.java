@@ -6,6 +6,7 @@ import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import org.dromara.achievement.domain.dto.PaperHandleDataDto;
 import org.dromara.achievement.domain.dto.PaperOriginDataDto;
+import org.dromara.achievement.domain.vo.BookInfoVo;
 import org.dromara.achievement.domain.vo.PaperHandleDataVo;
 import org.dromara.achievement.domain.vo.PaperOriginDataVo;
 import org.dromara.achievement.listener.PaperHandleImportListener;
@@ -67,6 +68,12 @@ public class PaperController {
     @PostMapping("/origin")
     public R<Map<String, Long>> save(@RequestBody PaperOriginDataDto dto) {
         return R.ok(paperOriginDataService.save(dto));
+    }
+
+    @SaCheckPermission("achievement:paper_origin:listByIds")
+    @PostMapping("/listByIds")
+    public R<List<PaperOriginDataVo>> listByIds(@RequestBody List<Long> ids) {
+        return R.ok(paperOriginDataService.listDataByids(ids));
     }
 
      /**

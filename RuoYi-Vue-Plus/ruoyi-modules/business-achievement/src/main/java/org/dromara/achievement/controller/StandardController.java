@@ -9,6 +9,7 @@ import org.dromara.achievement.domain.dto.ListStandardDto;
 import org.dromara.achievement.domain.dto.StandardDto;
 import org.dromara.achievement.domain.importdto.StandardImportDto;
 import org.dromara.achievement.domain.po.StandardPo;
+import org.dromara.achievement.domain.vo.PatentVo;
 import org.dromara.achievement.domain.vo.StandardVo;
 import org.dromara.achievement.listener.StandardImportListener;
 import org.dromara.achievement.service.IStandardService;
@@ -96,6 +97,12 @@ public class StandardController {
     @GetMapping("/list")
     public R<IPage<StandardVo>> listData(@Validated  ListStandardDto listStandardDto, PageQuery pageQuery) {
         return R.ok(standardService.listData(listStandardDto, pageQuery));
+    }
+
+    @SaCheckPermission("achievement:standard:listByIds")
+    @PostMapping("/listByIds")
+    public R<List<StandardVo>> listByIds(@RequestBody List<Long> ids) {
+        return R.ok(standardService.listDataByids(ids));
     }
 
     /**

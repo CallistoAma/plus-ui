@@ -6,6 +6,7 @@ import com.baomidou.mybatisplus.extension.service.IService;
 import org.dromara.achievement.domain.dto.ListStandardDto;
 import org.dromara.achievement.domain.dto.StandardDto;
 import org.dromara.achievement.domain.po.StandardPo;
+import org.dromara.achievement.domain.vo.PatentVo;
 import org.dromara.achievement.domain.vo.StandardVo;
 import org.dromara.common.mybatis.core.page.PageQuery;
 
@@ -45,4 +46,6 @@ public interface IStandardService extends IService<StandardPo> {
     void removeAllData(List<Long> ids);
 
     boolean existsByCode(String code,Long id);
+
+    List<StandardVo> listDataByids(List<Long> ids);
 }

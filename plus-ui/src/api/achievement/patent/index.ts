@@ -1,6 +1,6 @@
 import request from '@/utils/request';
 import { AxiosPromise } from 'axios';
-import {PatentQuery, PatentVO} from "@/api/achievement/patent/types";
+import { PatentQuery, PatentVO} from "@/api/achievement/patent/types";
 
 // 查询专利列表
 export function listPatentData(query: PatentQuery){
@@ -41,5 +41,13 @@ export function delPatentData(ids: number[] | string[]): AxiosPromise<any> {
     url: '/ach/patent/delete',
     data: ids,
     method: 'delete'
+  });
+}
+
+export function getPatentDatas(ids: any): AxiosPromise<any> {
+  return request({
+    url: '/ach/patent/listByIds',
+    data: ids,
+    method: 'post'
   });
 }

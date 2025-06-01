@@ -5,6 +5,7 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.dromara.achievement.domain.importdto.GuidelineImportDto;
+import org.dromara.achievement.domain.vo.BookInfoVo;
 import org.dromara.achievement.listener.GuidelineImportListener;
 import org.dromara.common.core.domain.R;
 import org.dromara.common.core.validate.AddGroup;
@@ -90,7 +91,11 @@ public class GuidelineController {
     public R<IPage<GuidelineVo>> listData(@Validated ListGuidelineDto listGuidelineDto, PageQuery pageQuery) {
         return R.ok(guidelineService.listData(listGuidelineDto, pageQuery));
     }
-
+    @SaCheckPermission("achievement:guideline:listByIds")
+    @PostMapping("/listByIds")
+    public R<List<GuidelineVo>> listByIds(@RequestBody List<Long> ids) {
+        return R.ok(guidelineService.listDataByids(ids));
+    }
     /**
      * 批量删除
      * @param ids

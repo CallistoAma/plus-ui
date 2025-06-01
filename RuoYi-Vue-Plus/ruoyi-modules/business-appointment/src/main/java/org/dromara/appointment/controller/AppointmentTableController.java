@@ -1,6 +1,7 @@
 package org.dromara.appointment.controller;
 
 import cn.dev33.satoken.annotation.SaCheckPermission;
+import org.dromara.appointment.utils.WordUtil;
 import org.dromara.common.core.domain.R;
 import org.dromara.common.core.domain.model.LoginUser;
 import org.dromara.common.core.utils.MapstructUtils;
@@ -22,6 +23,7 @@ import org.dromara.appointment.domain.bo.AppointmentTableBo;
 import org.dromara.appointment.domain.vo.AppointmentTableVo;
 import org.dromara.appointment.service.IAppointmentTableService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -49,6 +51,8 @@ import java.util.concurrent.TimeUnit;
 public class AppointmentTableController extends BaseController {
 
     private final IAppointmentTableService appointmentTableService;
+    @Autowired
+    private WordUtil excelService;
 
     /**
      * 查询聘任表列表
@@ -129,7 +133,7 @@ public class AppointmentTableController extends BaseController {
         assert loginUser != null;
         Long userId = loginUser.getUserId();
 
-        return R.ok(appointmentTableService.checkInsertByBo(positionId, Math.toIntExact(userId)));
+        return R.ok(appointmentTableService.checkInsertByBo(positionId, userId));
     }
 
     /**
@@ -181,4 +185,14 @@ public class AppointmentTableController extends BaseController {
     public R applyInfo(String appointmentId) {
         return appointmentTableService.applyInfo(appointmentId);
     }
+
+
+
+
+    @PostMapping("/export2")
+    public void export(Integer id, HttpServletResponse response) {
+        excelService.export(1, response);
+    }
+
+
 }

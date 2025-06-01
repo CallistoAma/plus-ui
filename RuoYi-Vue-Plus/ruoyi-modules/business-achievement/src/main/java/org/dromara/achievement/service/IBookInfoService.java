@@ -3,6 +3,7 @@ package org.dromara.achievement.service;
 import com.baomidou.mybatisplus.extension.service.IService;
 import org.dromara.achievement.domain.dto.BookInfoDto;
 import org.dromara.achievement.domain.po.BookInfoPo;
+import org.dromara.achievement.domain.vo.AwardVo;
 import org.dromara.achievement.domain.vo.BookInfoVo;
 import org.dromara.common.mybatis.core.page.PageQuery;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
@@ -23,4 +24,6 @@ public interface IBookInfoService extends IService<BookInfoPo> {
     List<BookInfoDto> exportList(BookInfoDto dto);
 
     void removeAllData(List<Long> ids);
+
+    List<BookInfoVo> listDataByids(List<Long> ids);
 }

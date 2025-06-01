@@ -428,7 +428,7 @@ const rules = ref({
   publishDate: [{ required: true, message: '请选择出版日期', trigger: 'change' }],
   isbn: [{ required: true, message: '请输入书号', trigger: 'blur' }],
   totalWords: [{ required: true, message: '请输入总字数', trigger: 'blur' }],
-  bookType: [{ required: true, message: '请选择著作类别', trigger: 'change' }]
+  bookType: [{ required: false, message: '请选择著作类别', trigger: 'change' }]
 });
 
 
@@ -534,13 +534,15 @@ const getUserRoleKey = async () => {    //判断用户权限 发起单位认领 
   const roles = res.data?.user?.roles || [];
   // 默认表名为空
   let tableName = '';
+  // let achName = 'book';
+  let achName = 'ach';
   // 如果有多个角色 优先检查 'achunit' 角色 多个情况下会默认走单位认领流程
   if (roles.some(item => item.roleKey === 'superadmin')) {
-    tableName = 'book' + roleTableMap['achunit'];
+    tableName = achName + roleTableMap['achunit'];
   } else if (roles.some(item => item.roleKey === 'achunit')) {
-    tableName = 'book' + roleTableMap['achunit'];
+    tableName = achName + roleTableMap['achunit'];
   } else if (roles.some(item => item.roleKey === 'achperson')) {
-    tableName = 'book' + roleTableMap['achperson'];
+    tableName = achName + roleTableMap['achperson'];
   }
   // 设置表名
   submitFormData.value.flowCode = tableName;

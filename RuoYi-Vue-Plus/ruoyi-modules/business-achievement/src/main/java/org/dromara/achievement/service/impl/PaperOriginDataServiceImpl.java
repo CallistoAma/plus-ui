@@ -5,8 +5,10 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.compress.utils.Lists;
 import org.dromara.achievement.domain.dto.PaperOriginDataDto;
 import org.dromara.achievement.domain.po.*;
+import org.dromara.achievement.domain.vo.PaperOriginDataVo;
 import org.dromara.achievement.domain.vo.PaperOriginDataVo;
 import org.dromara.achievement.enums.AchievementTypeEnum;
 import org.dromara.achievement.annotation.AutoClaim;
@@ -22,6 +24,7 @@ import org.dromara.common.mybatis.core.page.PageQuery;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
 import org.dromara.common.mybatis.helper.DataPermissionHelper;
 import org.dromara.output.service.IOutputService;
+import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -103,6 +106,20 @@ public class PaperOriginDataServiceImpl extends ServiceImpl<PaperOriginDataMappe
             .in(ids!=null&&!ids.isEmpty(), PaperOriginDataPo::getId, ids)
             .orderByDesc(PaperOriginDataPo::getId);
         return lqw;
+    }
+
+    @Override
+    public List<PaperOriginDataVo> listDataByids(List<Long> ids) {
+        List<PaperOriginDataPo> page = this.listByIds(ids);
+        List<PaperOriginDataVo> resultPage = new ArrayList<>();
+
+        List<PaperOriginDataVo> resultList = Lists.newArrayList();
+        page.forEach(po -> {
+            PaperOriginDataVo vo = new PaperOriginDataVo();
+            BeanUtils.copyProperties(po, vo);
+            resultList.add(vo);
+        });
+        return resultList;
     }
 
 }

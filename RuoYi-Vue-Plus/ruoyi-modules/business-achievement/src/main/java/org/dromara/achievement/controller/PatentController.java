@@ -12,6 +12,7 @@ import org.dromara.achievement.domain.dto.PatentDto;
 import org.dromara.achievement.domain.dto.StandardDto;
 import org.dromara.achievement.domain.importdto.PatentImportDto;
 import org.dromara.achievement.domain.importdto.SoftwareCopyrightImportDto;
+import org.dromara.achievement.domain.vo.GuidelineVo;
 import org.dromara.achievement.domain.vo.PatentVo;
 import org.dromara.achievement.listener.PatentImportListener;
 import org.dromara.achievement.service.IPatentService;
@@ -59,7 +60,11 @@ public class PatentController {
     public TableDataInfo<PatentVo> list(PatentDto dto, PageQuery pageQuery) {
         return patentService.queryPageList(dto, pageQuery);
     }
-
+    @SaCheckPermission("achievement:patent:listByIds")
+    @PostMapping("/listByIds")
+    public R<List<PatentVo>> listByIds(@RequestBody List<Long> ids) {
+        return R.ok(patentService.listDataByids(ids));
+    }
     /**
      * 查询专利数据根据ID
      */

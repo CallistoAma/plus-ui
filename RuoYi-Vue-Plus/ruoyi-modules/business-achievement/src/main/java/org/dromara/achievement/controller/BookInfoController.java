@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.dromara.achievement.domain.dto.BookInfoDto;
 import org.dromara.achievement.domain.importdto.BookInfoImportDto;
+import org.dromara.achievement.domain.vo.AwardVo;
 import org.dromara.achievement.domain.vo.BookInfoVo;
 import org.dromara.achievement.listener.BookInfoImportListener;
 import org.dromara.achievement.service.IBookInfoService;
@@ -42,6 +43,12 @@ public class BookInfoController {
     @GetMapping("/list")
     public TableDataInfo<BookInfoVo> list(BookInfoDto dto, PageQuery pageQuery) {
         return bookInfoService.queryPageList(dto, pageQuery);
+    }
+
+    @SaCheckPermission("achievement:book:listByIds")
+    @PostMapping("/listByIds")
+    public R<List<BookInfoVo>> listByIds(@RequestBody List<Long> ids) {
+        return R.ok(bookInfoService.listDataByids(ids));
     }
 
     /**

@@ -98,6 +98,15 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
+            <el-button type="primary" plain icon="Plus" @click="handleAdd()">新增</el-button>
+          </el-col>
+          <!--          <el-col :span="1.5">-->
+          <!--            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()">修改</el-button>-->
+          <!--          </el-col>-->
+          <el-col :span="1.5">
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">删除</el-button>
+          </el-col>
+          <el-col :span="1.5">
             <el-button type="primary" icon="Download" @click="importTemplate" v-hasPermi="['achievement:paper:downloadTemplate']"
               >下载模板
             </el-button>
@@ -229,11 +238,11 @@
 </template>
 
 <script setup lang="ts">
-import { ElForm } from 'element-plus';
+import { ElCol, ElForm } from "element-plus";
 import { onMounted, reactive, ref } from 'vue';
 
 import { ComponentInternalInstance } from 'vue';
-import { getPaperHandleDataList } from '@/api/achievement/paper';
+import { deletePaperOriginData, getPaperHandleDataList } from "@/api/achievement/paper";
 import HandlePaperDataForm from '@/views/achievement/paper/components/HandlePaperDataForm.vue';
 import { PaperHandleDataVO, PaperHandleQuery } from '@/api/achievement/paper/type';
 import { globalHeaders } from '@/utils/request';
@@ -336,7 +345,23 @@ const handleForm = ref<PaperHandleDataVO>({
   wos: '',
   authorsJson: ''
 });
+const handleAdd = () => {
+  proxy.$tab.closePage(proxy.$route);
+  proxy.$router.push({
+    path: `/workflow/achievement/paper/claim`,
+    query: {
+      type: 'add'
+    }
+  });
+};
 
+const handleDelete = async (row?: PaperHandleDataVO) => {
+  const _ids = row?.id !== undefined ? [row.id] : Array.isArray(ids.value) ? ids.value : [];
+  await proxy?.$modal.confirm('是否确认删除记录编号为"' + _ids + '"的数据项？');
+  await deletePaperOriginData(_ids);
+  proxy?.$modal.msgSuccess('删除成功');
+  await getList();
+};
 const getList = async () => {
   loading.value = true;
   const res = await getPaperHandleDataList(queryParams);
@@ -436,6 +461,9 @@ const selectedAch = reactive<{ id: string }>({ id: '' });
 
 import { nextTick } from 'vue';
 import AchBusinessList from '@/views/achievement/ach_project/AchBusinessList.vue';
+import { StandardVO } from "@/api/achievement/standard/types";
+import { delStandardData } from "@/api/achievement/standard";
+import { delPatentData } from "@/api/achievement/patent";
 
 const handleShowBusiness = async (row: any) => {
   selectedAch.id = row.id;

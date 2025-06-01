@@ -52,3 +52,12 @@ export function checkStandardCodeUnique(code: string,id:any): AxiosPromise<any> 
     method: 'get'
   });
 }
+
+export function getStandardDatas(ids: any): AxiosPromise<any> {
+  return request({
+    url: '/ach/standard/listByIds',
+    data: ids,
+    method: 'post'
+  });
+}
+

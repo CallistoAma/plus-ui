@@ -20,6 +20,8 @@ import org.dromara.achievement.domain.importdto.SoftwareCopyrightImportDto;
 import org.dromara.achievement.domain.po.AchClaimPo;
 import org.dromara.achievement.domain.po.AchUserPo;
 import org.dromara.achievement.domain.po.PatentPo;
+import org.dromara.achievement.domain.po.PatentPo;
+import org.dromara.achievement.domain.vo.PatentVo;
 import org.dromara.achievement.domain.vo.PatentVo;
 import org.dromara.achievement.enums.AchievementTypeEnum;
 import org.dromara.achievement.annotation.AutoClaim;
@@ -214,6 +216,20 @@ public class PatentServiceImpl extends ServiceImpl<PatentMapper, PatentPo> imple
             log.error("专利/软著导入异常", e);
             throw new RuntimeException("导入失败，请检查文件格式或内容是否正确！");
         }
+    }
+
+    @Override
+    public List<PatentVo> listDataByids(List<Long> ids) {
+        List<PatentPo> page = this.listByIds(ids);
+        List<PatentVo> resultPage = new ArrayList<>();
+
+        List<PatentVo> resultList = Lists.newArrayList();
+        page.forEach(po -> {
+            PatentVo vo = new PatentVo();
+            BeanUtils.copyProperties(po, vo);
+            resultList.add(vo);
+        });
+        return resultList;
     }
 
 }

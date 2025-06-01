@@ -6,11 +6,13 @@ import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.compress.utils.Lists;
 import org.dromara.achievement.domain.dto.BookInfoDto;
 import org.dromara.achievement.domain.po.AchClaimPo;
 import org.dromara.achievement.domain.po.AchUserPo;
 import org.dromara.achievement.domain.po.AwardPo;
 import org.dromara.achievement.domain.po.BookInfoPo;
+import org.dromara.achievement.domain.vo.AwardVo;
 import org.dromara.achievement.domain.vo.BookInfoVo;
 import org.dromara.achievement.enums.AchievementTypeEnum;
 import org.dromara.achievement.annotation.AutoClaim;
@@ -114,5 +116,19 @@ public class BookInfoServiceImpl extends ServiceImpl<BookInfoMapper, BookInfoPo>
         achClaimMapper.delete(Wrappers.<AchClaimPo>lambdaQuery().in(AchClaimPo::getOriginDataId, ids));
         achUserMapper.delete(Wrappers.<AchUserPo>lambdaQuery().in(AchUserPo::getOriginDataId, ids));
         iOutputService.delete(AchievementTypeEnum.BOOK.getCode(),ids);
+    }
+
+    @Override
+    public List<BookInfoVo> listDataByids(List<Long> ids) {
+        List<BookInfoPo> page = this.listByIds(ids);
+        List<BookInfoVo> resultPage = new ArrayList<>();
+
+        List<BookInfoVo> resultList = Lists.newArrayList();
+        page.forEach(po -> {
+            BookInfoVo vo = new BookInfoVo();
+            BeanUtils.copyProperties(po, vo);
+            resultList.add(vo);
+        });
+        return resultList;
     }
 }

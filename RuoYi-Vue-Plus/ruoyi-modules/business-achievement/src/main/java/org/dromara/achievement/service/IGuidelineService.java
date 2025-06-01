@@ -2,6 +2,7 @@ package org.dromara.achievement.service;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.IService;
+import org.dromara.achievement.domain.vo.BookInfoVo;
 import org.dromara.common.mybatis.core.page.PageQuery;
 import org.dromara.achievement.domain.dto.GuidelineDto;
 import org.dromara.achievement.domain.dto.ListGuidelineDto;
@@ -39,4 +40,6 @@ public interface IGuidelineService extends IService<GuidelinePo> {
     List<GuidelineDto> exportList(GuidelineDto dto);
 
     void removeAllData(List<Long> ids);
+
+    List<GuidelineVo> listDataByids(List<Long> ids);
 }

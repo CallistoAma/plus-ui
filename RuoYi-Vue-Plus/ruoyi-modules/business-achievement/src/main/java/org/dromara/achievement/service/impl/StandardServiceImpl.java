@@ -16,6 +16,8 @@ import org.dromara.achievement.domain.dto.StandardDto;
 import org.dromara.achievement.domain.po.AchClaimPo;
 import org.dromara.achievement.domain.po.AchUserPo;
 import org.dromara.achievement.domain.po.StandardPo;
+import org.dromara.achievement.domain.po.StandardPo;
+import org.dromara.achievement.domain.vo.StandardVo;
 import org.dromara.achievement.domain.vo.StandardVo;
 import org.dromara.achievement.enums.AchievementTypeEnum;
 import org.dromara.achievement.annotation.AutoClaim;
@@ -34,6 +36,7 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -157,5 +160,18 @@ public class StandardServiceImpl extends ServiceImpl<StandardMapper, StandardPo>
         return this.count(wrapper) > 0;
     }
 
+    @Override
+    public List<StandardVo> listDataByids(List<Long> ids) {
+        List<StandardPo> page = this.listByIds(ids);
+        List<StandardVo> resultPage = new ArrayList<>();
+
+        List<StandardVo> resultList = Lists.newArrayList();
+        page.forEach(po -> {
+            StandardVo vo = new StandardVo();
+            BeanUtils.copyProperties(po, vo);
+            resultList.add(vo);
+        });
+        return resultList;
+    }
 
 }

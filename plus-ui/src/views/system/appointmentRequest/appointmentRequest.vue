@@ -34,6 +34,7 @@
           <el-button v-if="activeTab !== 'personInfo'" style="width: 100px" @click="goToPreviousStep">上一步</el-button>
           <el-button v-if="activeTab !== 'promise'" type="primary" style="width: 100px" @click="goToNextStep">下一步</el-button>
           <el-button v-if="activeTab === 'promise'" type="primary" style="width: 100px" @click="handleSyncSubmit">提交</el-button>
+<!--          <el-button v-if="activeTab === 'promise'" type="primary" style="width: 100px" @click="testExport">测试</el-button>-->
           <submitVerify ref="submitVerifyRef" :task-variables="taskVariables" @submit-callback="submitCallback" />
         </div>
       </div>
@@ -104,7 +105,12 @@ import Tab2 from './teaching.vue';
 import promise from './promise.vue';
 import selfAppraise from './selfAppraise.vue';
 import defaultvue from './empty.vue';
-import { addAppointmentTableData, getAppointmentTableDetail, updateAppointmentTableData } from '@/api/appointmentRequest';
+import {
+  addAppointmentTableData,
+  getAppointmentTableDetail,
+  testAppointmentExport,
+  updateAppointmentTableData
+} from "@/api/appointmentRequest";
 import { Reading } from '@element-plus/icons-vue';
 import { AxiosResponse } from 'axios/index';
 import { AppointmentFlowForm, AppointmentFlowQuery, AppointmentFlowVO } from '@/api/workflow/appointmentFlow/types';
@@ -184,6 +190,13 @@ onMounted(() => {
   console.log(route.query.param2); // "value2"
 });
 
+const testExport = async () => {
+  proxy?.download(
+    '/appointment/appointmentTable/export2', // 接口路径
+    {}, // 请求参数（根据实际情况调整）
+    `商品出库单_${new Date().getTime()}.xlsx` // 文件名（使用docx扩展名）
+  );
+};
 const handleSyncSubmit = async () => {
   const loadingInstance = ElLoading.service({
     lock: true,

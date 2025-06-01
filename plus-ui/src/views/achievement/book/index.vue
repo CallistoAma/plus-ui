@@ -433,7 +433,7 @@ const rules = ref({
   publishDate: [{ required: true, message: '请选择出版日期', trigger: 'change' }],
   isbn: [{ required: true, message: '请输入书号', trigger: 'blur' }],
   totalWords: [{ required: true, message: '请输入总字数', trigger: 'blur' }],
-  bookType: [{ required: true, message: '请选择著作类别', trigger: 'change' }]
+  bookType: [{ required: false, message: '请选择著作类别', trigger: 'change' }]
 });
 
 const bookDialog = reactive<DialogOption>({

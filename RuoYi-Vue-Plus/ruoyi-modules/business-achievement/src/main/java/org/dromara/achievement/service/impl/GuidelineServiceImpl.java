@@ -12,7 +12,8 @@ import org.apache.commons.compress.utils.Lists;
 import org.apache.commons.lang3.StringUtils;
 import org.dromara.achievement.domain.po.AchClaimPo;
 import org.dromara.achievement.domain.po.AchUserPo;
-import org.dromara.achievement.domain.po.BookInfoPo;
+import org.dromara.achievement.domain.po.GuidelinePo;
+import org.dromara.achievement.domain.vo.GuidelineVo;
 import org.dromara.achievement.enums.AchievementTypeEnum;
 import org.dromara.achievement.annotation.AutoClaim;
 import org.dromara.achievement.mapper.AchClaimMapper;
@@ -33,6 +34,7 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -133,5 +135,19 @@ public class GuidelineServiceImpl extends ServiceImpl<GuidelineMapper, Guideline
         achClaimMapper.delete(Wrappers.<AchClaimPo>lambdaQuery().in(AchClaimPo::getOriginDataId, ids));
         achUserMapper.delete(Wrappers.<AchUserPo>lambdaQuery().in(AchUserPo::getOriginDataId, ids));
         iOutputService.delete(AchievementTypeEnum.GUIDELINE.getCode(),ids);
+    }
+
+    @Override
+    public List<GuidelineVo> listDataByids(List<Long> ids) {
+        List<GuidelinePo> page = this.listByIds(ids);
+        List<GuidelineVo> resultPage = new ArrayList<>();
+
+        List<GuidelineVo> resultList = Lists.newArrayList();
+        page.forEach(po -> {
+            GuidelineVo vo = new GuidelineVo();
+            BeanUtils.copyProperties(po, vo);
+            resultList.add(vo);
+        });
+        return resultList;
     }
 }

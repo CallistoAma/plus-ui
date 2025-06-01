@@ -9,11 +9,8 @@ import lombok.RequiredArgsConstructor;
 import org.dromara.achievement.domain.Curriculum;
 import org.dromara.achievement.domain.Extra;
 import org.dromara.achievement.domain.Other;
-import org.dromara.achievement.domain.po.AwardPo;
-import org.dromara.achievement.mapper.AwardMapper;
-import org.dromara.achievement.mapper.CurriculumMapper;
-import org.dromara.achievement.mapper.ExtraMapper;
-import org.dromara.achievement.mapper.OtherMapper;
+import org.dromara.achievement.domain.po.*;
+import org.dromara.achievement.mapper.*;
 import org.dromara.appointment.domain.*;
 import org.dromara.appointment.domain.vo.*;
 import org.dromara.appointment.mapper.*;
@@ -50,6 +47,11 @@ public class AppointmentTableServiceImpl implements IAppointmentTableService {
     private final AchievementInfoMapper achievementInfoMapper;
 
     private final AwardMapper awardMapper;
+    private final PaperOriginDataMapper paperMapper;
+    private final StandardMapper standardMapper;
+    private final PatentMapper patentMapper;
+    private final GuidelineMapper guidelineMapper;
+    private final BookInfoMapper  bookInfoMapper;
 
     private final TeachInfoMapper teachInfoMapper;
 
@@ -148,7 +150,7 @@ public class AppointmentTableServiceImpl implements IAppointmentTableService {
         return add.getAppointmentId();
     }
     @Override
-    public boolean checkInsertByBo(Integer positionId, Integer userid){
+    public boolean checkInsertByBo(Integer positionId, Long userid){
         // 判断该用户是不是已经投递过该岗位
         LambdaQueryWrapper<AppointmentTable> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.eq(AppointmentTable::getPositionId, positionId)
@@ -239,6 +241,58 @@ public class AppointmentTableServiceImpl implements IAppointmentTableService {
                     System.out.println("awardPoList:"+awardPoList.toString());
                     map.put("awardPoList",awardPoList);
                 }
+
+                // 论文数据
+                String papersWorks = achievementInfo.getPapersWorks();
+                System.out.println("papersWorks:"+papersWorks);
+                if (StringUtils.isNotBlank(papersWorks)) {
+                    JSONArray jsonArray = new JSONArray(papersWorks);
+                    List<PaperOriginDataPo> awardPoList = paperMapper.selectByIds(jsonArray.toList(String.class));
+                    System.out.println("paperPoList:"+awardPoList.toString());
+                    map.put("paperPoList",awardPoList);
+                }
+
+                //指南数据
+                String projectTopics = achievementInfo.getProjectTopics();
+                System.out.println("projectTopics :"+projectTopics );
+                if (StringUtils.isNotBlank(projectTopics)) {
+                    JSONArray jsonArray = new JSONArray(projectTopics);
+                    List<GuidelinePo> guidelinePoList = guidelineMapper.selectByIds(jsonArray.toList(String.class));
+                    System.out.println("GuidelinePo:"+guidelinePoList.toString());
+                    map.put("guidelinePoList",guidelinePoList);
+                }
+
+                // 著作
+                String platformConstruction = achievementInfo.getPlatformConstruction();
+                System.out.println("platformConstruction  :"+platformConstruction  );
+                if (StringUtils.isNotBlank(platformConstruction )) {
+                    JSONArray jsonArray = new JSONArray(platformConstruction );
+                    List<BookInfoPo> bookInfoPList = bookInfoMapper.selectByIds(jsonArray.toList(String.class));
+                    System.out.println("bookInfoPList:"+bookInfoPList.toString());
+                    map.put("bookInfoPoList",bookInfoPList);
+                }
+
+                // 专利
+                String intellectualProperty = achievementInfo.getIntellectualProperty();
+                System.out.println("intellectualProperty :"+ intellectualProperty);
+                if (StringUtils.isNotBlank(intellectualProperty )) {
+                    JSONArray jsonArray = new JSONArray(intellectualProperty);
+                    List<PatentPo> patentList = patentMapper.selectByIds(jsonArray.toList(String.class));
+                    System.out.println("patentList:"+ patentList.toString());
+                    map.put("patentList", patentList);
+                }
+
+                // 标准成果
+                String societyPositions = achievementInfo.getSocietyPositions();
+                System.out.println("societyPositions :"+ societyPositions );
+                if (StringUtils.isNotBlank(societyPositions )) {
+                    JSONArray jsonArray = new JSONArray(societyPositions);
+                    List<StandardPo> standardPoList = standardMapper.selectByIds(jsonArray.toList(String.class));
+                    System.out.println("standardPoList:"+ standardPoList.toString());
+                    map.put("standardPoList",standardPoList);
+                }
+
+
             }
         }
 

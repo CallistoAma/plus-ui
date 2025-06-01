@@ -1,5 +1,6 @@
 import request from '@/utils/request';
 import { AxiosPromise } from 'axios';
+import { pageQuery } from "@/api/resume/achList/types";
 
 // 查询数据列表
 export function getPaperOriginDataList(query?:any): any {
@@ -9,6 +10,7 @@ export function getPaperOriginDataList(query?:any): any {
     params: query
   });
 }
+
 // 查询论文根据论文标题模糊
 export function getPaperOriginDataByPaperTitle(paperTitle: string): AxiosPromise<any> {
   return request({
@@ -63,4 +65,10 @@ export function getPaperHandleDataList(query?:any): AxiosPromise<any> {
     params: query
   });
 }
-
+export function getPaperOriginDatas(ids: any): AxiosPromise<any> {
+  return request({
+    url: '/ach/paper/listByIds',
+    data: ids,
+    method: 'post'
+  });
+}

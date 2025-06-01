@@ -35,11 +35,16 @@ public class PositionServiceImpl implements IPositionService {
 
     @Override
     public PositionVo queryById(Integer positionId) {
-        return baseMapper.selectVoById(positionId);
+        PositionVo result = baseMapper.selectVoById(positionId);
+        if(result.getDelFlag() != 0){
+            return null;
+        }
+        return result;
     }
 
     @Override
     public TableDataInfo<PositionVo> queryPageList(PositionBo bo, PageQuery pageQuery) {
+        bo.setDelFlag(0);
         LambdaQueryWrapper<Position> lqw = buildQueryWrapper(bo);
         Page<PositionVo> result = baseMapper.selectVoPage(pageQuery.build(), lqw);
         return TableDataInfo.build(result);
@@ -50,6 +55,7 @@ public class PositionServiceImpl implements IPositionService {
      */
     @Override
     public TableDataInfo<PositionVo> customPageList(PositionBo bo, PageQuery pageQuery) {
+        bo.setDelFlag(0);
         LambdaQueryWrapper<Position> lqw = buildQueryWrapper(bo);
         Page<PositionVo> result = baseMapper.customPageList(pageQuery.build(), lqw);
         return TableDataInfo.build(result);
@@ -115,7 +121,12 @@ public class PositionServiceImpl implements IPositionService {
             if (list.size() != positionIds.size()) {
                 throw new ServiceException("您没有删除权限!");
             }
+            for (Position pos : list) {
+                pos.setDelFlag(1);
+                baseMapper.updateById(pos);
+            }
         }
+        // 这里标记del_flag
         return baseMapper.deleteByIds(positionIds) > 0;
     }
 

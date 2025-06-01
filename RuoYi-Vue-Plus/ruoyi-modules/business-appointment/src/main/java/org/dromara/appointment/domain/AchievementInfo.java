@@ -49,27 +49,50 @@ public class AchievementInfo {
     /**
      * 项目课题，使用 JSON 类型存储相关数据
      */
+    @TableField("project_topics")
     private String project_topics;
+
+    @TableField("project_topics")
+    private String projectTopics;
 
     /**
      * 论文著作，使用 JSON 类型存储相关数据
      */
+    @TableField("papers_works")
     private String papers_works;
+
+    @TableField("papers_works")
+    private String papersWorks;
 
     /**
      * 平台建设，使用 JSON 类型存储相关数据
      */
+    @TableField("platform_construction")
     private String platform_construction;
+
+    @TableField("platform_construction")
+    private String platformConstruction;
 
     /**
      * 知识产权，使用 JSON 类型存储相关数据
      */
+    @TableField("intellectual_property")
     private String intellectual_property;
+
+    /**
+     * 知识产权，使用 JSON 类型存储相关数据
+     */
+    @TableField("intellectual_property")
+    private String intellectualProperty;
 
     /**
      * 学会任职，使用 JSON 类型存储相关数据
      */
+    @TableField("society_positions")
     private String society_positions;
+
+    @TableField("society_positions")
+    private String societyPositions;
 
     /**
      * 重要科研成果，使用 JSON 类型存储相关数据

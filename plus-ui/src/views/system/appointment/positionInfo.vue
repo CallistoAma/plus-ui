@@ -16,21 +16,21 @@
             <el-form-item label="状态" prop="jobCategory">
               <el-input v-model="queryParams.jobCategory" placeholder="请输入状态" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-<!--            <el-form-item label="" prop="jobName">-->
-<!--              <el-input v-model="queryParams.jobName" placeholder="请输入岗位名称" clearable @keyup.enter="handleQuery" />-->
-<!--            </el-form-item>-->
-<!--            <el-form-item label="职位类型" prop="positionName">-->
-<!--              <el-select v-model="queryParams.positionName" filterable clearable :placeholder="getPlaceholder()">-->
-<!--                <el-option key="" label="全部" value="" />-->
-<!--                <el-option v-for="(label, value) in positionMap" :key="value" :label="label" :value="value"></el-option>-->
-<!--              </el-select>-->
-<!--            </el-form-item>-->
-<!--            <el-form-item label="人才计划" prop="talentProgram">-->
-<!--              <el-input v-model="queryParams.talentProgram" placeholder="请输入人才计划" clearable @keyup.enter="handleQuery" />-->
-<!--            </el-form-item>-->
-<!--            <el-form-item label="设岗学科" prop="discipline">-->
-<!--              <el-input v-model="queryParams.discipline" placeholder="请输入设岗学科" clearable @keyup.enter="handleQuery" />-->
-<!--            </el-form-item>-->
+            <!--            <el-form-item label="" prop="jobName">-->
+            <!--              <el-input v-model="queryParams.jobName" placeholder="请输入岗位名称" clearable @keyup.enter="handleQuery" />-->
+            <!--            </el-form-item>-->
+            <!--            <el-form-item label="职位类型" prop="positionName">-->
+            <!--              <el-select v-model="queryParams.positionName" filterable clearable :placeholder="getPlaceholder()">-->
+            <!--                <el-option key="" label="全部" value="" />-->
+            <!--                <el-option v-for="(label, value) in positionMap" :key="value" :label="label" :value="value"></el-option>-->
+            <!--              </el-select>-->
+            <!--            </el-form-item>-->
+            <!--            <el-form-item label="人才计划" prop="talentProgram">-->
+            <!--              <el-input v-model="queryParams.talentProgram" placeholder="请输入人才计划" clearable @keyup.enter="handleQuery" />-->
+            <!--            </el-form-item>-->
+            <!--            <el-form-item label="设岗学科" prop="discipline">-->
+            <!--              <el-input v-model="queryParams.discipline" placeholder="请输入设岗学科" clearable @keyup.enter="handleQuery" />-->
+            <!--            </el-form-item>-->
             <el-form-item>
               <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
               <el-button icon="Refresh" @click="resetQuery">重置</el-button>
@@ -48,7 +48,7 @@
           </el-col>
           <el-col :span="1.5">
             <el-button v-hasPermi="['system:tenant:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()"
-            >修改</el-button
+              >修改</el-button
             >
           </el-col>
           <el-col :span="1.5">
@@ -70,12 +70,12 @@
         <el-table-column label="申请人职位" align="center" prop="jobCategory" />
         <el-table-column label="申请时间" align="center" prop="jobName" />
         <el-table-column label="当前状态" align="center" prop="talentProgram" />
-<!--        <el-table-column label="设岗学科" align="center" prop="discipline" />-->
-<!--        <el-table-column label="职位类型" align="center" width="180">-->
-<!--          <template #default="scope">-->
-<!--            {{ getPositionLabel(scope.row.positionName) }}-->
-<!--          </template>-->
-<!--        </el-table-column>-->
+        <!--        <el-table-column label="设岗学科" align="center" prop="discipline" />-->
+        <!--        <el-table-column label="职位类型" align="center" width="180">-->
+        <!--          <template #default="scope">-->
+        <!--            {{ getPositionLabel(scope.row.positionName) }}-->
+        <!--          </template>-->
+        <!--        </el-table-column>-->
         <!--        <el-table-column label="租户状态" align="center" prop="status">-->
         <!--          <template #default="scope">-->
         <!--            <span>{{ parseTime(scope.row.expireTime, '{y}-{m}-{d}') }}</span>-->
@@ -166,7 +166,7 @@ import {
   addAppointment,
   updateAppointment,
   changeAppointmentStatus,
-  syncAppointmentPackage,
+  syncAppointmentPackage
 } from '@/api/system/appointment';
 import { selectTenantPackage } from '@/api/system/tenantPackage';
 import { AppointmentForm, AppointmentQuery, AppointmentVO } from '@/api/system/appointment/types';
@@ -194,8 +194,8 @@ const dialog = reactive<DialogOption>({
 
 const initFormData: AppointmentForm = {
   positionId: undefined,
-  unitName : undefined,
-  jobCategory : undefined,
+  unitName: undefined,
+  jobCategory: undefined,
   jobName: undefined,
   deptId: undefined,
   positionName: undefined,
@@ -205,7 +205,7 @@ const initFormData: AppointmentForm = {
   contactInfo: undefined,
   creationTime: undefined,
   deadline: undefined,
-  jobRequirements: undefined,
+  jobRequirements: undefined
 };
 // 定义本地数据源映射
 const positionMap = {
@@ -224,31 +224,29 @@ const data = reactive<PageData<AppointmentForm, AppointmentQuery>>({
     jobName: undefined,
     discipline: undefined,
     positionName: undefined,
-    talentProgram: undefined,
+    talentProgram: undefined
   },
   rules: {
     appointmentId: [{ required: false, true: '租户编号不能为空', trigger: 'blur' }],
     unitName: [{ required: true, message: '联系人不能为空', trigger: 'blur' }],
     jobCategory: [{ required: true, message: '联系电话不能为空', trigger: 'blur' }],
     jobName: [{ required: true, message: '企业名称不能为空', trigger: 'blur' }],
-    discipline:[
+    discipline: [
       { required: true, message: '用户名不能为空', trigger: 'blur' },
       { min: 2, max: 20, message: '用户名称长度必须介于 2 和 20 之间', trigger: 'blur' }
-    ],
-
+    ]
   }
 });
 // 临时存储多选值的数组，通过计算属性与 form.jobName 同步
 const selectedJobNames = computed({
   get() {
-    return form.value.jobName ? form.value.jobName.split(',') : []
+    return form.value.jobName ? form.value.jobName.split(',') : [];
   },
   set(val) {
-    form.value.jobName = val.join(',') // 提交时拼接为字符串
+    form.value.jobName = val.join(','); // 提交时拼接为字符串
   }
-})
+});
 const { queryParams, form, rules } = toRefs(data);
-
 
 /** 查询租户列表 */
 const getList = async () => {
@@ -258,7 +256,7 @@ const getList = async () => {
   total.value = null;
   loading.value = false;
 };
-const testList =  ref<AppointmentVO[]>([]);
+const testList = ref<AppointmentVO[]>([]);
 const getPlaceholder = () => {
   const selectedValue = queryParams.value.positionName;
   if (selectedValue === 0) {
@@ -371,17 +369,17 @@ const handleSyncTenantPackage = async (row: AppointmentVO) => {
 /** 导出按钮操作 */
 const handleExport = () => {
   proxy?.download(
-      'system/tenant/export',
-      {
-        ...queryParams.value
-      },
-      `tenant_${new Date().getTime()}.xlsx`
+    'system/tenant/export',
+    {
+      ...queryParams.value
+    },
+    `tenant_${new Date().getTime()}.xlsx`
   );
 };
 const getPositionLabel = (positionValue) => {
   return positionMap[positionValue] || '未知职位';
 };
 onMounted(() => {
-   getList();
+  getList();
 });
 </script>

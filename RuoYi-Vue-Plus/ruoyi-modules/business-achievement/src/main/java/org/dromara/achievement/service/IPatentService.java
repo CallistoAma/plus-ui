@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.extension.service.IService;
 import jakarta.servlet.http.HttpServletResponse;
 import org.dromara.achievement.domain.dto.PatentDto;
 import org.dromara.achievement.domain.po.PatentPo;
+import org.dromara.achievement.domain.vo.PaperOriginDataVo;
 import org.dromara.achievement.domain.vo.PatentVo;
 import org.dromara.common.mybatis.core.page.PageQuery;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
@@ -34,4 +35,6 @@ public interface IPatentService extends IService<PatentPo> {
     void exportImportTemplate(HttpServletResponse response);
 
     String importPatent(MultipartFile file, boolean isReview);
+
+    List<PatentVo> listDataByids(List<Long> ids);
 }

@@ -25,7 +25,7 @@
         </el-row>
       </template>
 
-      <el-table v-loading="loading" :data="paperAllList" @selection-change="handleSelectionChange">
+      <el-table v-loading="loading" :data="paperListids" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
         <el-table-column v-if="true" label="序号" align="center" prop="positionId" />
         <el-table-column label="论文题目" align="center" prop="paperTitle" />
@@ -60,10 +60,13 @@
 </template>
 
 <script setup name="Tenant" lang="ts">
-import { PaperOriginDataVO } from '@/api/achievement/paper/type';
 import router from '@/router';
-import { getPaperOriginDataList } from '@/api/achievement/paper';
-import { AwardVO } from '@/api/achievement/award/types';
+import { ref } from 'vue';
+import { AwardForm, AwardQuery, AwardVO } from '@/api/achievement/award/types';
+import { getAwardDatas, listAward } from '@/api/achievement/award';
+import { PaperOriginDataVO } from "@/api/achievement/paper/type";
+import { getPaperOriginDataList, getPaperOriginDatas } from "@/api/achievement/paper";
+
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 
@@ -76,7 +79,7 @@ const single = ref(true);
 const multiple = ref(true);
 const total = ref(0);
 const paperList = ref<PaperOriginDataVO[]>([]);
-
+const paperListids = ref<AwardVO[]>([]);
 const queryFormRef = ref<ElFormInstance>();
 const tenantFormRef = ref<ElFormInstance>();
 
@@ -127,7 +130,7 @@ const handlePaperOriginDataSelectionChange = (selection: PaperOriginDataVO[]) =>
 const handleConfirmSelect = async (row?: PaperOriginDataVO) => {
   const _ids = row?.id !== undefined ? [row.id] : Array.isArray(ids.value) ? ids.value : [];
   // await proxy?.$modal.confirm('是否确认删除记录编号为"' + _ids + '"的数据项？');
-  await getPaperOriginDataDatas(_ids);
+  await getPaperOriginDatas(_ids);
   proxy?.$modal.msgSuccess('添加成功');
   dialog.visible = false;
   await getListByids();
@@ -135,7 +138,7 @@ const handleConfirmSelect = async (row?: PaperOriginDataVO) => {
 /** 查询租户列表 */
 const getList = async () => {
   loading.value = true;
-  const res = await listPaperOriginData(queryParams.value);
+  const res = await getPaperOriginDataList(queryParams.value);
   paperList.value = res.data.records;
   total.value = res.data.total;
   loading.value = false;
@@ -143,7 +146,7 @@ const getList = async () => {
 const getAllList = async (row?: PaperOriginDataVO) => {
   const _ids = row?.id !== undefined ? [row.id] : Array.isArray(ids.value) ? ids.value : [];
   loading.value = true;
-  const res = await getPaperOriginDataDatas(_ids);
+  const res = await getPaperOriginDatas(_ids);
   // paperListids.value = res.data.records;
   // total.value = res.data.total;
   loading.value = false;
@@ -152,7 +155,7 @@ const getAllList = async (row?: PaperOriginDataVO) => {
 const getListByids = async (row?: PaperOriginDataVO) => {
   const _ids = row?.id !== undefined ? [row.id] : Array.isArray(ids.value) ? ids.value : [];
   loading.value = true;
-  const res = await getPaperOriginDataDatas(_ids);
+  const res = await getPaperOriginDatas(_ids);
   paperListids.value = res.data;
   // total2.value = res.data.total;
   loading.value = false;
@@ -228,7 +231,7 @@ const emits = defineEmits(['sendData']);
 // 触发自定义事件并传递数据
 const sendDataToParent = (_ids: (string | number)[]) => {
   const data = {
-    index: 4,
+    index: 1,
     ids: _ids
   };
   console.log('发送子组件的数据:', data);

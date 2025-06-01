@@ -24,3 +24,24 @@ export interface BookVO {
   claimState: number;
   file:string|number;
 }
+
+
+export interface BookForm {
+  id?: number;
+  unit: string;
+  bookName: string;
+  author: string;
+  authorJson: string;
+  authorAffiliation: string;
+  category: string;
+  totalWords: number;
+  personalWords: number;
+  bookType: string;
+  publisher: string;
+  publishLocation: string;
+  isbn: string;
+  publishDate: string;
+  remarks: string;
+  claimState: number;
+  file:string|number;
+}

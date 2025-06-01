@@ -60,7 +60,7 @@ public interface IAppointmentTableService {
      */
     Integer insertByBo(AppointmentTableBo bo);
 
-    boolean checkInsertByBo(Integer positionId, Integer userid);
+    boolean checkInsertByBo(Integer positionId, Long userid);
 
     /**
      * 根据编辑业务对象修改聘任表信息

@@ -67,12 +67,11 @@
         <el-table-column label="首次公开日期" align="center" width="150" prop="firstPubDate" />
         <el-table-column label="专利码" align="center" prop="code" />
         <el-table-column label="专利类型" align="center" prop="type" />
-        <el-table-column label="认领状态" align="center" width="100" prop="claimState" />
       </el-table>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
-          <el-button @click="cancel">取 消</el-button>
+<!--          <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>-->
+<!--          <el-button @click="cancel">取 消</el-button>-->
         </div>
       </template>
     </el-dialog>
@@ -82,6 +81,7 @@
 <script setup name="Tenant" lang="ts">
 import router from '@/router';
 import { PatentVO } from '@/api/achievement/patent/types';
+import { AppointmentForm, AppointmentQuery, AppointmentVO } from "@/api/system/appointment/types";
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 
@@ -150,46 +150,46 @@ const data = reactive<PageData<AppointmentForm, AppointmentQuery>>({
 
 const { form, rules, queryParams } = toRefs(data);
 
-const handleAwardSelectionChange = (selection: AwardVO[]) => {
-  ids.value = selection.map((item) => item.id);
-  single.value = selection.length != 1;
-  multiple.value = !selection.length;
+const handleAwardSelectionChange = (selection: PatentVO[]) => {
+  // ids.value = selection.map((item) => item.id);
+  // single.value = selection.length != 1;
+  // multiple.value = !selection.length;
 };
 
-const handleConfirmSelect = async (row?: AwardVO) => {
-  const _ids = row?.id !== undefined ? [row.id] : Array.isArray(ids.value) ? ids.value : [];
-  // await proxy?.$modal.confirm('是否确认删除记录编号为"' + _ids + '"的数据项？');
-  await getAwardDatas(_ids);
-  proxy?.$modal.msgSuccess('添加成功');
-  dialog.visible = false;
-  await getListByids();
+const handleConfirmSelect = async (row?: PatentVO) => {
+  // const _ids = row?.id !== undefined ? [row.id] : Array.isArray(ids.value) ? ids.value : [];
+  // // await proxy?.$modal.confirm('是否确认删除记录编号为"' + _ids + '"的数据项？');
+  // await getAwardDatas(_ids);
+  // proxy?.$modal.msgSuccess('添加成功');
+  // dialog.visible = false;
+  // await getListByids();
 };
 /** 查询租户列表 */
 const getList = async () => {
-  loading.value = true;
-  const res = await listAward(queryParams.value);
-  awardList.value = res.data.records;
-  total.value = res.data.total;
-  loading.value = false;
-};
-const getAllList = async (row?: AwardVO) => {
-  const _ids = row?.id !== undefined ? [row.id] : Array.isArray(ids.value) ? ids.value : [];
-  loading.value = true;
-  const res = await getAwardDatas(_ids);
-  // awardListids.value = res.data.records;
+  // loading.value = true;
+  // const res = await listAward(queryParams.value);
+  // awardList.value = res.data.records;
   // total.value = res.data.total;
   loading.value = false;
 };
+const getAllList = async (row?: PatentVO) => {
+  // const _ids = row?.id !== undefined ? [row.id] : Array.isArray(ids.value) ? ids.value : [];
+  // loading.value = true;
+  // const res = await getAwardDatas(_ids);
+  // // awardListids.value = res.data.records;
+  // // total.value = res.data.total;
+  // loading.value = false;
+};
 
-const getListByids = async (row?: AwardVO) => {
-  const _ids = row?.id !== undefined ? [row.id] : Array.isArray(ids.value) ? ids.value : [];
-  loading.value = true;
-  const res = await getAwardDatas(_ids);
-  awardListids.value = res.data;
-  // total2.value = res.data.total;
-  loading.value = false;
-
-  sendDataToParent(_ids);
+const getListByids = async (row?: PatentVO) => {
+  // const _ids = row?.id !== undefined ? [row.id] : Array.isArray(ids.value) ? ids.value : [];
+  // loading.value = true;
+  // const res = await getAwardDatas(_ids);
+  // awardListids.value = res.data;
+  // // total2.value = res.data.total;
+  // loading.value = false;
+  //
+  // sendDataToParent(_ids);
 };
 
 // 取消按钮
@@ -216,13 +216,6 @@ const resetQuery = () => {
   handleQuery();
 };
 
-// 多选框选中数据
-const handleSelectionChange = (selection: AwardVO[]) => {
-  ids.value = selection.map((item) => item.id);
-  single.value = selection.length != 1;
-  multiple.value = !selection.length;
-};
-
 /** 新增按钮操作 */
 const handleAdd = () => {
   reset();
@@ -231,28 +224,32 @@ const handleAdd = () => {
 };
 
 /** 删除按钮操作 */
-const handleDelete = async (row?: AwardVO) => {
-  // 处理从表格中删除
-  const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm('是否确认删除岗位id为"' + _ids + '"的数据项？');
-  // loading.value = true;
-  // await delAward(_ids).finally(() => (loading.value = false));
-  ids.value = ids.value.filter((id) => id !== _ids);
-  await getListByids();
-  proxy?.$modal.msgSuccess('删除成功');
+const handleDelete = async (row?: PatentVO) => {
+  // // 处理从表格中删除
+  // const _ids = row?.id || ids.value;
+  // await proxy?.$modal.confirm('是否确认删除岗位id为"' + _ids + '"的数据项？');
+  // // loading.value = true;
+  // // await delAward(_ids).finally(() => (loading.value = false));
+  // ids.value = ids.value.filter((id) => id !== _ids);
+  // await getListByids();
+  // proxy?.$modal.msgSuccess('删除成功');
 };
-
+const props = defineProps({
+  applyData: {
+    type: Object,
+    required: false
+  }
+});
 onMounted(() => {
-  // console.log('tab4' + props.applyData.awardPoList);
-  // if (props.applyData && props.applyData.awardPoList) {
-  //   awardListids.value = props.applyData.awardPoList;
-  //   total.value = props.applyData.awardPoList.length;
-  //   console.info(awardList.value);
-  //   loading.value = false;
-  // } else {
-  //   getList();
-  // }
-  loading.value = false;
+  console.log('tab5' + props.applyData.patentList);
+  if (props.applyData && props.applyData.patentList) {
+    patentList.value = props.applyData.patentList;
+    total.value = props.applyData.patentList.length;
+    console.info(patentList.value);
+    loading.value = false;
+  } else {
+    // getList();
+  }
 });
 
 //多选框选中数据

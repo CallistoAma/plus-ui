@@ -3,10 +3,11 @@
     <div v-if="true" shadow="hover">
       <div class="tab-nav">
         <button :class="{ active: activeTab === 'personInfo' }" @click="activeTab = 'personInfo'">论文成果</button>
-        <button :class="{ active: activeTab === 'tab1' }" @click="activeTab = 'tab1'">项目课题</button>
+        <button :class="{ active: activeTab === 'tab1' }" @click="activeTab = 'tab1'">指南成果</button>
         <button :class="{ active: activeTab === 'tab2' }" @click="activeTab = 'tab2'">著作成果</button>
         <button :class="{ active: activeTab === 'tab3' }" @click="activeTab = 'tab3'">获奖成果</button>
-        <button :class="{ active: activeTab === 'promise' }" @click="activeTab = 'promise'">知识产权</button>
+        <button :class="{ active: activeTab === 'promise' }" @click="activeTab = 'promise'">指南成果</button>
+        <button :class="{ active: activeTab === 'ach6' }" @click="activeTab = 'ach6'">标准成果</button>
       </div>
       <div class="container">
         <div class="component-wrapper">
@@ -69,6 +70,7 @@ import Tab1 from './achievement/ach2.vue';
 import Tab2 from './achievement/ach3.vue';
 import Tab3 from './achievement/ach4.vue';
 import promise from './achievement/ach5.vue';
+import ach6 from './achievement/ach6.vue';
 
 // 定义当前激活的标签页
 const activeTab = ref('psersonInfo');
@@ -86,6 +88,8 @@ const getComponent = (tab) => {
       return Tab3;
     case 'promise':
       return promise;
+    case 'ach6':
+      return ach6;
     default:
       return personInfo;
   }

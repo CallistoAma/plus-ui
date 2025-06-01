@@ -45,3 +45,11 @@ export function delBookData(ids: number[] | string[]): AxiosPromise<any> {
     data: ids
   });
 }
+
+export function getBookDatas(ids: any): AxiosPromise<any> {
+  return request({
+    url: '/ach/book/listByIds',
+    data: ids,
+    method: 'post'
+  });
+}

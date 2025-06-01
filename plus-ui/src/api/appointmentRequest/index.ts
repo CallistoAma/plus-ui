@@ -39,6 +39,37 @@ export const addAppointmentTableData = (data: AppointmentTableVO) => {
   });
 };
 
+export const testAppointmentExport = () => {
+  return request({
+    url: '/appointment/appointmentTable/export',
+    method: 'get',
+    responseType: 'blob' // 关键：指定响应类型为二进制流
+  }).then((response) => {
+    // 创建Blob对象
+    const blob = new Blob([response.data], {
+      type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+      // 若导出Excel，改为：'application/vnd.ms-excel'
+    });
+
+    // 从响应头获取文件名（如果后端设置了Content-Disposition）
+    const contentDisposition = response.headers['content-disposition'];
+    let fileName = 'export.docx';
+    if (contentDisposition) {
+      const fileNameMatch = contentDisposition.match(/filename="?([^"]+)"?/);
+      if (fileNameMatch && fileNameMatch[1]) {
+        fileName = decodeURIComponent(fileNameMatch[1]);
+      }
+    }
+
+    // 创建下载链接并触发下载
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.setAttribute('download', fileName);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  });
+};
 export const updateAppointmentTableData = (data: AppointmentTableVO) => {
   return request({
     url: '/appointment/appointmentTable/update',

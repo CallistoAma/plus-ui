@@ -3,10 +3,11 @@
     <div v-if="true" shadow="hover">
       <div class="tab-nav">
         <button :class="{ active: activeTab === 'ach1' }" @click="activeTab = 'ach1'">论文成果</button>
-        <button :class="{ active: activeTab === 'ach2' }" @click="activeTab = 'ach2'">项目课题</button>
+        <button :class="{ active: activeTab === 'ach2' }" @click="activeTab = 'ach2'">指南成果</button>
         <button :class="{ active: activeTab === 'ach3' }" @click="activeTab = 'ach3'">著作成果</button>
         <button :class="{ active: activeTab === 'ach4' }" @click="activeTab = 'ach4'">获奖成果</button>
-        <button :class="{ active: activeTab === 'ach5' }" @click="activeTab = 'ach5'">知识产权</button>
+        <button :class="{ active: activeTab === 'ach5' }" @click="activeTab = 'ach5'">专利成果</button>
+        <button :class="{ active: activeTab === 'ach6' }" @click="activeTab = 'ach6'">标准成果</button>
       </div>
       <div class="container">
         <div class="component-wrapper">
@@ -70,6 +71,7 @@ import ach2 from './achievement/ach2.vue';
 import ach3 from './achievement/ach3.vue';
 import ach4 from './achievement/ach4.vue';
 import ach5 from './achievement/ach5.vue';
+import ach6 from './achievement/ach6.vue';
 
 // 定义当前激活的标签页
 const activeTab = ref('psersonInfo');
@@ -87,6 +89,8 @@ const getComponent = (tab) => {
       return ach4;
     case 'ach5':
       return ach5;
+    case 'ach6':
+      return ach6;
     default:
       return ach1;
   }
@@ -314,16 +318,18 @@ onMounted(() => {
 const handleReceivedData = (data) => {
   console.log('接收到子组件的数据:', data);
   if (data.index === 1) {
-    form.value.award_achievements = JSON.stringify(data.ids);
+    form.value.papers_works = JSON.stringify(data.ids);
   } else if (data.index === 2) {
-    form.value.award_achievements = JSON.stringify(data.ids);
+    form.value.project_topics = JSON.stringify(data.ids);
   } else if (data.index === 3) {
-    form.value.award_achievements = JSON.stringify(data.ids);
+    form.value.platform_construction = JSON.stringify(data.ids);
   } else if (data.index === 4) {
     console.log('123213据:', data);
     form.value.award_achievements = JSON.stringify(data.ids);
   } else if (data.index === 5) {
-    form.value.award_achievements = JSON.stringify(data.ids);
+    form.value.intellectual_property = JSON.stringify(data.ids);
+  } else if (data.index === 6) {
+    form.value.society_positions = JSON.stringify(data.ids);
   }
 };
 
