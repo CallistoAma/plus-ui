@@ -1,11 +1,10 @@
 package org.dromara.assess.mapper;
 
-import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
-import org.dromara.assess.domain.AssessDetail;
+import org.dromara.assess.domain.entity.AssessDetail;
 import org.dromara.assess.domain.vo.AssessDetailVo;
 import org.dromara.assess.domain.vo.AssessTableVo;
 import org.dromara.assess.domain.vo.AssessUserInfoVo;
@@ -19,7 +18,7 @@ import org.dromara.common.mybatis.core.mapper.BaseMapperPlus;
  */
 public interface AssessDetailMapper  extends BaseMapperPlus<AssessDetail, AssessDetailVo> {
     @Select("""
-    SELECT a.*, b.user_id, b.id AS detail_id
+    SELECT a.*, b.user_id, b.id AS detail_id, b.assess_status AS detail_status
     FROM assess_table a
     JOIN assess_detail b ON a.id = b.assess_id
     WHERE b.user_id = #{userId}

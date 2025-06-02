@@ -1,19 +1,14 @@
 package org.dromara.assess.domain.vo;
 
 
-import com.alibaba.fastjson.JSON;
-import org.dromara.assess.domain.*;
-
 import com.alibaba.excel.annotation.ExcelIgnoreUnannotated;
 import com.alibaba.excel.annotation.ExcelProperty;
-
 import io.github.linpeilie.annotations.AutoMapper;
 import lombok.Data;
+import org.dromara.assess.domain.entity.AssessDetail;
 
 import java.io.Serial;
 import java.io.Serializable;
-import java.util.Date;
-
 
 
 @Data

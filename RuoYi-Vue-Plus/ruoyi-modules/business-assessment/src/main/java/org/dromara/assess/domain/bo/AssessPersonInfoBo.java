@@ -3,12 +3,9 @@ package org.dromara.assess.domain.bo;
 import io.github.linpeilie.annotations.AutoMapper;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
-import lombok.EqualsAndHashCode;
-import org.dromara.assess.domain.AssessPersonInfo;
-import org.dromara.assess.domain.AssessTable;
+import org.dromara.assess.domain.entity.AssessPersonInfo;
 import org.dromara.common.core.validate.AddGroup;
 import org.dromara.common.core.validate.EditGroup;
-import org.dromara.common.mybatis.core.domain.BaseEntity;
 
 import java.util.Date;
 

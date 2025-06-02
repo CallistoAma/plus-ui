@@ -385,6 +385,15 @@ const handleView = (row) => {
       formPath: row.formPath
     });
     workflowCommon.routerJump3(routerJumpVo3, proxy);
+  } else if (row.flowCode === 'tenureAssess') {
+    const routerJumpVo = reactive<RouterJumpVo4>({
+      businessId: row.businessId,
+      taskId: row.id,
+      type: 'view',
+      formCustom: row.formCustom,
+      formPath: row.formPath
+    });
+    workflowCommon.routerJump5(routerJumpVo, proxy);
   }
 };
 

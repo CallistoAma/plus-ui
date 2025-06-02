@@ -2,37 +2,31 @@ package org.dromara.assess.service.impl;
 
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.lang.tree.Tree;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
-import com.baomidou.mybatisplus.core.metadata.IPage;
-import org.dromara.assess.domain.AssessDetail;
-import org.dromara.assess.domain.vo.AssessUserInfoVo;
+import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import lombok.RequiredArgsConstructor;
+import org.dromara.assess.domain.bo.AssessTableBo;
+import org.dromara.assess.domain.entity.AssessDetail;
+import org.dromara.assess.domain.entity.AssessTable;
+import org.dromara.assess.domain.vo.AssessTableVo;
 import org.dromara.assess.enums.AssessFormStatus;
 import org.dromara.assess.mapper.AssessDetailMapper;
-import org.dromara.common.core.constant.UserConstants;
+import org.dromara.assess.mapper.AssessTableMapper;
+import org.dromara.assess.service.IAssessTableService;
 import org.dromara.common.core.exception.ServiceException;
 import org.dromara.common.core.utils.MapstructUtils;
 import org.dromara.common.core.utils.StringUtils;
 import org.dromara.common.core.utils.TreeBuildUtils;
-import org.dromara.common.mybatis.core.page.TableDataInfo;
 import org.dromara.common.mybatis.core.page.PageQuery;
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.core.toolkit.Wrappers;
-import lombok.RequiredArgsConstructor;
-import org.dromara.system.domain.SysDept;
-import org.dromara.system.domain.bo.SysDeptBo;
-import org.dromara.system.domain.vo.SysDeptVo;
+import org.dromara.common.mybatis.core.page.TableDataInfo;
 import org.springframework.stereotype.Service;
-import org.dromara.assess.domain.bo.AssessTableBo;
-import org.dromara.assess.domain.vo.AssessTableVo;
-import org.dromara.assess.domain.AssessTable;
-import org.dromara.assess.mapper.AssessTableMapper;
-import org.dromara.assess.service.IAssessTableService;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.Map;
-import java.util.Collection;
 
 /**
  * 考核Service业务层处理
@@ -172,8 +166,6 @@ public class AssessTableServiceImpl implements IAssessTableService {
      */
     @Override
     public Boolean issueAssessByIds(Collection<Long> userIds, Long assessId, Boolean isValid) {
-        if(isValid){
-        }
         //每个考核发布多个用户
         List<AssessDetail> adds = new ArrayList<>();
         for(Long userId : userIds){

@@ -1,14 +1,13 @@
 package org.dromara.assess.controller;
 
 import cn.dev33.satoken.annotation.SaCheckPermission;
-import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import org.dromara.assess.domain.bo.AnnualAssessDetailBo;
-import org.dromara.assess.domain.bo.AssessDetailBo;
-import org.dromara.assess.domain.vo.*;
+import org.dromara.assess.domain.vo.AnnualAssessDetailVo;
+import org.dromara.assess.domain.vo.AnnualAssessTableVo;
+import org.dromara.assess.domain.vo.AssessUserInfoVo;
 import org.dromara.assess.service.IAnnualAssessDetailService;
-import org.dromara.assess.service.IAssessDetailService;
 import org.dromara.common.core.domain.R;
 import org.dromara.common.core.validate.AddGroup;
 import org.dromara.common.idempotent.annotation.RepeatSubmit;

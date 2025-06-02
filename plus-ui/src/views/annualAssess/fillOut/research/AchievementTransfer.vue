@@ -34,7 +34,7 @@
       <template #empty><div style="height: 0; padding: 0; margin: 0"></div></template>
     </el-table>
     <div style="display: flex; justify-content: flex-start; gap: 10px">
-      <el-button v-if="!isEdited" type="primary" style="margin: 10px 10px; width: 200px" @click="addRow">
+      <el-button v-if="!isEdited && submitButtonShow" type="primary" style="margin: 10px 10px; width: 200px" @click="addRow">
         <el-icon><CirclePlus /></el-icon> 新增
       </el-button>
     </div>
@@ -103,7 +103,7 @@
 
 <script setup lang="ts">
 import { ref, computed } from 'vue';
-import { AchievementTransfer } from '@/api/annualAssess/detail/types';
+import { AchievementTransfer, ResearchPaper } from "@/api/annualAssess/detail/types";
 
 const classFormRef = ref<ElFormInstance>();
 const isEdited = ref(false);
@@ -122,8 +122,13 @@ const exampleData = ref<AchievementTransfer[]>([
 
 const realData = ref<AchievementTransfer[]>([]);
 // 拼接在一起显示的完整数据（computed 也可以，这里简单处理）
-const fullTableData = computed(() => [...exampleData.value, ...realData.value]);
-
+const fullTableData = computed(() => {
+  if (props.submitButtonShow) {
+    return [...exampleData.value, ...realData.value];
+  } else {
+    return [...realData.value];
+  }
+});
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 
 const initFormData: AchievementTransfer = {
@@ -157,7 +162,7 @@ const rules = {
 
 const tableRowClassName = ({ row, rowIndex }) => {
   // 前两行加上类名
-  if (rowIndex < 1) {
+  if (rowIndex < 1 && props.submitButtonShow) {
     return 'example-row'; // 自定义的类名
   }
   return '';
@@ -225,6 +230,20 @@ watch([() => formData.value.applicationWorkload, () => formData.value.approvalWo
   formData.value.selfWorkload = (newApplication || 0) + (newApproval || 0);
 });
 onMounted(() => {});
+const props = defineProps<{
+  submitButtonShow: string;
+  data: AchievementTransfer[];
+}>();
+
+watch(
+  () => props.data,
+  (newData) => {
+    if (newData) {
+      realData.value = [...newData];
+    }
+  },
+  { immediate: true, deep: true }
+);
 </script>
 
 <style scoped>

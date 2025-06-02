@@ -28,3 +28,13 @@ export interface StartProcessBo {
   flowCode: string;
   variables: any;
 }
+
+//聘期
+export interface RouterJumpVo4 {
+  businessId: string;
+  taskId: string | number;
+  type: string;
+  formCustom: string;
+  formPath: string;
+  detailId: string;
+}

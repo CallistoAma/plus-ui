@@ -213,11 +213,11 @@ const submitForm = (status: string) => {
         buttonLoading.value = true;
         let res: AxiosResponse<LeaveVO>;
         if (form.value.id) {
-          console.log("update")
+          console.log("update");
           res = await updateLeave(form.value);
         } else {
           res = await addLeave(form.value);
-          console.log(res.data)
+          console.log(res.data);
         }
         form.value = res.data;
         if (status === 'draft') {

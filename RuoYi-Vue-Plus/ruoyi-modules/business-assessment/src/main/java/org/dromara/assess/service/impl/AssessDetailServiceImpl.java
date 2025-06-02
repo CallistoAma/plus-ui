@@ -1,27 +1,24 @@
 package org.dromara.assess.service.impl;
 
 import com.alibaba.fastjson.JSON;
-import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.dromara.achievement.domain.Curriculum;
 import org.dromara.achievement.domain.Extra;
 import org.dromara.achievement.domain.Other;
-import org.dromara.assess.domain.*;
 import org.dromara.assess.domain.bo.*;
+import org.dromara.assess.domain.entity.*;
 import org.dromara.assess.domain.vo.*;
 import org.dromara.assess.mapper.*;
 import org.dromara.assess.service.IAssessDetailService;
 import org.dromara.common.core.exception.ServiceException;
 import org.dromara.common.core.utils.MapstructUtils;
-import org.dromara.common.mybatis.core.mapper.BaseMapperPlus;
 import org.dromara.common.mybatis.core.page.PageQuery;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
-import java.lang.reflect.Method;
-import java.util.List;
 import java.util.Optional;
 
 /*
@@ -39,6 +36,7 @@ public class AssessDetailServiceImpl implements IAssessDetailService {
     private final AssessDetailMapper detailMapper;
 
     @Override
+    @Transactional
     public Boolean insertDetailByBo(AssessDetailBo bo) {
         Long userId = bo.getUserId();
         Long assessId = bo.getAssessId();
@@ -50,6 +48,7 @@ public class AssessDetailServiceImpl implements IAssessDetailService {
         boolean flag1  = personInfoMapper.insert(personInfo) > 0;
         if (flag1)
             detail.setPersonInfoId(personInfo.getId());
+        else throw new ServiceException("个人信息有误");
 
         AssessAchievementInfoBo assessAchievementInfoBo = bo.getAchievementBo();
         if (assessAchievementInfoBo != null) {
@@ -60,17 +59,17 @@ public class AssessDetailServiceImpl implements IAssessDetailService {
             if (flag2) {
                 detail.setAchievementId(achievementInfo.getId());
             }
+            else throw new ServiceException("科研成果有误");
         }
 
         AssessTeachInfoBo teachInfoBo = bo.getTeachBo();
         teachInfoBo.setAssessId(assessId);
         teachInfoBo.setUserId(userId);
         AssessTeachInfo teachInfo = this.convertFromTeachBo(teachInfoBo);
-        log.info("接收bo对象为:{}",teachInfoBo);
-        log.info("存入实体对象为:{}",teachInfo);
         boolean flag3 = teachInfoMapper.insert(teachInfo) > 0;
         if (flag3)
             detail.setTeachId(teachInfo.getId());
+        else throw new ServiceException("教学工作量有误");
 
         AssessSelfAppraiseBo selfAppraiseBo = bo.getAssessSelfAppraiseBo();
         selfAppraiseBo.setAssessId(assessId);
@@ -79,7 +78,8 @@ public class AssessDetailServiceImpl implements IAssessDetailService {
         boolean flag4 = appraiseMapper.insert(selfAppraise) > 0;
         if (flag4)
             detail.setAssessSelfAppraiseId(selfAppraise.getId());
-
+        else throw new ServiceException("自我评价有误");
+        detail.setAssessStatus(1L);
         boolean flag = detailMapper.updateById(detail) > 0;
         return flag;
     }

@@ -1,15 +1,12 @@
 package org.dromara.assess.domain.vo;
 
-import com.fasterxml.jackson.annotation.JsonFormat;
-import jakarta.validation.constraints.NotNull;
-import org.dromara.assess.domain.AssessTable;
 import com.alibaba.excel.annotation.ExcelIgnoreUnannotated;
 import com.alibaba.excel.annotation.ExcelProperty;
-import org.dromara.common.core.validate.EditGroup;
-import org.dromara.common.excel.annotation.ExcelDictFormat;
-import org.dromara.common.excel.convert.ExcelDictConvert;
 import io.github.linpeilie.annotations.AutoMapper;
 import lombok.Data;
+import org.dromara.assess.domain.entity.AssessTable;
+import org.dromara.common.excel.annotation.ExcelDictFormat;
+import org.dromara.common.excel.convert.ExcelDictConvert;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -78,4 +75,7 @@ public class AssessTableVo implements Serializable {
     @ExcelProperty(value = "考核状态", converter = ExcelDictConvert.class)
     @ExcelDictFormat(dictType = "assess_state")
     private Long assessState;
+
+    @ExcelDictFormat(dictType = "assess_detail_status")
+    private Long detailStatus;
 }

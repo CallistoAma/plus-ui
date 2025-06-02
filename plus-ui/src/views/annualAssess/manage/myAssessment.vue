@@ -179,7 +179,7 @@ const handleSyncAssessment = async (row: AssessVO) => {
     path: `/annualAssess/fillOut/index`,
     query: {
       detailId: row.detailId,
-      type: 'view'
+      type: 'add'
     }
   });
 };
@@ -187,7 +187,7 @@ const handleSyncAssessment = async (row: AssessVO) => {
 const ViewAssessment = async (row: ManageVO) => {
   proxy.$tab.closePage(proxy.$route);
   proxy.$router.push({
-    path: `/myAssessment/assess/fillOutShow/index`,
+    path: `/annualAssess/fillOut/index`,
     query: {
       detailId: row.detailId,
       type: 'view'

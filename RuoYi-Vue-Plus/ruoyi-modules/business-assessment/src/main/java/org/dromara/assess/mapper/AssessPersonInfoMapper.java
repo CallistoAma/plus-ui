@@ -1,6 +1,6 @@
 package org.dromara.assess.mapper;
 
-import org.dromara.assess.domain.AssessPersonInfo;
+import org.dromara.assess.domain.entity.AssessPersonInfo;
 import org.dromara.assess.domain.vo.AssessPersonInfoVo;
 import org.dromara.common.mybatis.core.mapper.BaseMapperPlus;
 

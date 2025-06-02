@@ -9,22 +9,22 @@
           <el-collapse>
             <el-collapse>
               <el-collapse-item title="1.教学改革、教学改革研究、课程思政类项目" name="1">
-                <teaching-project ref="itemRef1"></teaching-project>
+                <teaching-project v-if="ready" ref="itemRef1" :submit-button-show="submitButtonShow" :data="tch1Data"></teaching-project>
               </el-collapse-item>
               <el-collapse-item title="2.一流课程" name="2">
-                <elite-course ref="itemRef2"></elite-course>
+                <elite-course v-if="ready" ref="itemRef2" :submit-button-show="submitButtonShow" :data="tch2Data"></elite-course>
               </el-collapse-item>
               <el-collapse-item title="3.校级以上教学项目经费" name="3">
-                <teaching-grant ref="itemRef3"></teaching-grant>
+                <teaching-grant v-if="ready" ref="itemRef3" :submit-button-show="submitButtonShow" :data="tch3Data"></teaching-grant>
               </el-collapse-item>
               <el-collapse-item title="4.教学论文" name="4">
-                <teaching-paper ref="itemRef4"></teaching-paper>
+                <teaching-paper v-if="ready" ref="itemRef4" :submit-button-show="submitButtonShow" :data="tch4Data"></teaching-paper>
               </el-collapse-item>
               <el-collapse-item title="5.教学成果" name="5">
-                <teaching-achievement ref="itemRef5"></teaching-achievement>
+                <teaching-achievement v-if="ready" ref="itemRef5" :submit-button-show="submitButtonShow" :data="tch5Data"></teaching-achievement>
               </el-collapse-item>
               <el-collapse-item title="6.参加教学比赛" name="6">
-                <teaching-competition ref="itemRef6"></teaching-competition>
+                <teaching-competition v-if="ready" ref="itemRef6" :submit-button-show="submitButtonShow" :data="tch6Data"></teaching-competition>
               </el-collapse-item>
             </el-collapse>
           </el-collapse>
@@ -36,16 +36,16 @@
           <el-collapse>
             <el-collapse>
               <el-collapse-item title="1.组织学业竞赛" name="1">
-                <academic-contest ref="itemRef7"></academic-contest>
+                <academic-contest v-if="ready" ref="itemRef7" :submit-button-show="submitButtonShow" :data="tch7Data"></academic-contest>
               </el-collapse-item>
               <el-collapse-item title="2.指导“大学生创新创业训练计划”项目" name="2">
-                <innovation-training ref="itemRef8"></innovation-training>
+                <innovation-training v-if="ready" ref="itemRef8" :submit-button-show="submitButtonShow" :data="tch8Data"></innovation-training>
               </el-collapse-item>
               <el-collapse-item title="3.指导学生参加挑战杯、互联网+或其他学业竞赛" name="3">
-                <competition-guidance ref="itemRef9"></competition-guidance>
+                <competition-guidance v-if="ready" ref="itemRef9" :submit-button-show="submitButtonShow" :data="tch9Data"></competition-guidance>
               </el-collapse-item>
               <el-collapse-item title="4.指导研究生获得优秀论文及其他情况" name="4">
-                <graduate-award ref="itemRef10"></graduate-award>
+                <graduate-award v-if="ready" ref="itemRef10" :submit-button-show="submitButtonShow" :data="tch10Data"></graduate-award>
               </el-collapse-item>
             </el-collapse>
           </el-collapse>
@@ -54,13 +54,13 @@
           <template #title>
             <div :class="{ 'active-title': activeName.includes('3') }">（三）获得荣誉称号及评优类补贴工作量</div>
           </template>
-          <honors ref="itemRef11"></honors>
+          <honors v-if="ready" ref="itemRef11" :submit-button-show="submitButtonShow" :data="tch11Data"></honors>
         </el-collapse-item>
         <el-collapse-item name="4">
           <template #title>
             <div :class="{ 'active-title': activeName.includes('4') }">（四）编著出版教材类补贴工作量</div>
           </template>
-          <textbook-writing ref="itemRef12"></textbook-writing>
+          <textbook-writing v-if="ready" ref="itemRef12" :submit-button-show="submitButtonShow" :data="tch12Data"></textbook-writing>
         </el-collapse-item>
       </el-collapse>
     </div>
@@ -68,7 +68,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, onMounted, toRefs, getCurrentInstance } from 'vue';
+import { ref, reactive, onMounted, toRefs, getCurrentInstance, watch } from "vue";
 import academicContest from '@/views/annualAssess/fillOut/teachingAch/AcademicContest.vue';
 import competitionGuidance from '@/views/annualAssess/fillOut/teachingAch/CompetitionGuidance.vue';
 import eliteCourse from '@/views/annualAssess/fillOut/teachingAch/EliteCourse.vue';
@@ -81,6 +81,7 @@ import teachingGrant from '@/views/annualAssess/fillOut/teachingAch/TeachingGran
 import teachingPaper from '@/views/annualAssess/fillOut/teachingAch/TeachingPaper.vue';
 import teachingProject from '@/views/annualAssess/fillOut/teachingAch/TeachingProject.vue';
 import textbookWriting from '@/views/annualAssess/fillOut/teachingAch/TextbookWriting.vue';
+
 
 const { proxy } = getCurrentInstance() as any;
 
@@ -100,27 +101,74 @@ const itemRef11 = ref();
 const itemRef12 = ref();
 
 const collectData = () => ({
-  teachProject: JSON.stringify({
+  teachProject: {
     project: toRaw(itemRef1.value.realData),
     eliteCourse: toRaw(itemRef2.value.realData),
     teachingGrant: toRaw(itemRef3.value.realData),
     teachingPaper: toRaw(itemRef4.value.realData),
     teachingAchievement: toRaw(itemRef5.value.realData),
     teachingCompetition: toRaw(itemRef6.value.realData)
-  }),
-  contestGuide: JSON.stringify({
+  },
+  contestGuide: {
     academicContest: toRaw(itemRef7.value.realData),
     innovationTraining: toRaw(itemRef8.value.realData),
     competitionGuidance: toRaw(itemRef9.value.realData),
     graduateAward: toRaw(itemRef10.value.collectData())
-  }),
-  honorAward: JSON.stringify(toRaw(itemRef11.value.realData)),
-  textbook: JSON.stringify(toRaw(itemRef12.value.realData))
+  },
+  honorAward: toRaw(itemRef11.value.realData),
+  textbook: toRaw(itemRef12.value.realData)
 });
 
 defineExpose({
   collectData
 });
+
+const tch = ref<TeachingAchVO>();
+const tch1Data = ref<TeachingProject[]>();
+const tch2Data = ref<EliteCourse[]>();
+const tch3Data = ref<TeachingGrant[]>();
+const tch4Data = ref<TeachingPaper[]>();
+const tch5Data = ref<TeachingAchievement[]>();
+const tch6Data = ref<TeachingCompetition[]>();
+const tch7Data = ref<AcademicContest[]>();
+const tch8Data = ref<InnovationTraining[]>();
+const tch9Data = ref<CompetitionGuidance[]>();
+const tch10Data = ref<GraduateAward[]>();
+const tch11Data = ref<Honors[]>();
+const tch12Data = ref<TextbookWriting[]>();
+const ready = ref(false);
+
+const props = defineProps<{
+  assessData: TeachingAchVO;
+  submitButtonShow: string;
+}>();
+
+watch(
+  () => props.assessData,
+  (newVal) => {
+    if (newVal) {
+      tch.value = { ...newVal };
+      if (JSON.parse(tch.value.teachProject)) {
+        tch1Data.value = JSON.parse(tch.value.teachProject).project;
+        tch2Data.value = JSON.parse(tch.value.teachProject).eliteCourse;
+        tch3Data.value = JSON.parse(tch.value.teachProject).teachingGrant;
+        tch4Data.value = JSON.parse(tch.value.teachProject).teachingPaper;
+        tch5Data.value = JSON.parse(tch.value.teachProject).teachingAchievement;
+        tch6Data.value = JSON.parse(tch.value.teachProject).teachingCompetition;
+      }
+      if (JSON.parse(tch.value.contestGuide)) {
+        tch7Data.value = JSON.parse(tch.value.contestGuide).academicContest;
+        tch8Data.value = JSON.parse(tch.value.contestGuide).innovationTraining;
+        tch9Data.value = JSON.parse(tch.value.contestGuide).competitionGuidance;
+        tch10Data.value = JSON.parse(tch.value.contestGuide).graduateAward;
+      }
+      tch11Data.value = tch.value.honorAward;
+      tch12Data.value = tch.value.textbook;
+    }
+    ready.value = true;
+  },
+  { immediate: true }
+);
 </script>
 
 <style scoped>

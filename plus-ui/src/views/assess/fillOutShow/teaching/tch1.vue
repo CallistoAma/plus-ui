@@ -135,7 +135,11 @@ const props = defineProps<{
 watch(
   () => props.tchData,
   (newVal) => {
-    curriculumList.value = [...newVal];
+    if (Array.isArray(newVal)) {
+      curriculumList.value = [...newVal]; // 复制一份新的
+    } else {
+      curriculumList.value = []; // 或者给个默认空数组
+    }
   },
   { immediate: false }
 );
@@ -192,7 +196,6 @@ const data = reactive<PageData<AppointmentForm, AppointmentQuery>>({
 
 const { queryParams, form, rules } = toRefs(data);
 
-/** 查询租户列表 */
 const getList = async () => {
   loading.value = false;
   allLoading.value = true;
@@ -201,99 +204,7 @@ const getList = async () => {
   total.value = res.total;
   allLoading.value = false;
 };
-const getPlaceholder = () => {
-  const selectedValue = queryParams.value.positionName;
-  if (selectedValue === 0) {
-    return '请选择/输入数据源名称';
-  }
-  return positionMap[selectedValue] || '未知职位';
-};
 
-// 取消按钮
-const cancel = () => {
-  reset();
-  dialog.visible = false;
-};
-
-// 表单重置
-const reset = () => {
-  form.value = { ...initFormData };
-  tenantFormRef.value?.resetFields();
-};
-
-/** 搜索按钮操作 */
-const handleQuery = () => {
-  queryParams.value.pageNum = 1;
-  getList();
-};
-
-/** 重置按钮操作 */
-const resetQuery = () => {
-  queryFormRef.value?.resetFields();
-  handleQuery();
-};
-
-// 多选框选中数据
-const handleSelectionChange = (selection: CurriculumVO[]) => {
-  curriculumSelectedList.value = selection;
-  ids.value = selection.map((item) => item.id);
-  single.value = selection.length != 1;
-  multiple.value = !selection.length;
-};
-
-/** 新增按钮操作 */
-const handleAdd = () => {
-  reset();
-  dialog.visible = true;
-  dialog.title = '添加课堂教学';
-};
-
-/** 修改按钮操作 */
-const handleUpdate = async (row?: AppointmentVO) => {
-  reset();
-  const _id = row?.positionId || ids.value[0];
-  const res = await getAppointment(_id);
-  Object.assign(form.value, res.data);
-  dialog.visible = true;
-  dialog.title = '修改岗位信息';
-};
-
-/** 提交按钮 */
-const submitForm = () => {
-  dialog.visible = false;
-  allLoading.value = true;
-  curriculumList.value = curriculumSelectedList.value;
-  allLoading.value = false;
-};
-
-/** 下载按钮操作 */
-const handleDownload = (row: CurriculumVO) => {
-  proxy?.$download.oss(row.attachment);
-};
-
-/** 删除按钮操作 */
-const handleDelete = async (row?: AppointmentVO) => {
-  const _ids = row?.positionId || ids.value;
-  await proxy?.$modal.confirm('是否确认删除岗位id为"' + _ids + '"的数据项？');
-  loading.value = true;
-  await delAppointment(_ids).finally(() => (loading.value = false));
-  await getList();
-  proxy?.$modal.msgSuccess('删除成功');
-};
-
-/** 导出按钮操作 */
-const handleExport = () => {
-  proxy?.download(
-    'system/tenant/export',
-    {
-      ...queryParams.value
-    },
-    `tenant_${new Date().getTime()}.xlsx`
-  );
-};
-const getPositionLabel = (positionValue) => {
-  return positionMap[positionValue] || '未知职位';
-};
 const getData = () => {
   const list = curriculumList.value.map((item) => toRaw(item)); // 深度脱响应
   return list;

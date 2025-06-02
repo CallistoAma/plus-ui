@@ -1,11 +1,9 @@
 package org.dromara.assess.service;
 
-import org.dromara.assess.domain.AssessDetail;
 import org.dromara.assess.domain.bo.AssessDetailBo;
-import org.dromara.assess.domain.vo.*;
-import org.dromara.assess.mapper.AssessAchievementInfoMapper;
-import org.dromara.assess.mapper.AssessSelfAppraiseMapper;
-import org.dromara.assess.mapper.AssessTeachInfoMapper;
+import org.dromara.assess.domain.vo.AssessDetailVo;
+import org.dromara.assess.domain.vo.AssessTableVo;
+import org.dromara.assess.domain.vo.AssessUserInfoVo;
 import org.dromara.common.mybatis.core.page.PageQuery;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
 

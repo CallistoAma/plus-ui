@@ -1,7 +1,6 @@
 package org.dromara.assess.mapper;
 
-import org.dromara.assess.domain.AssessAchievementInfo;
-import org.dromara.assess.domain.AssessDetail;
+import org.dromara.assess.domain.entity.AssessAchievementInfo;
 import org.dromara.assess.domain.vo.AssessAchievementInfoVo;
 import org.dromara.common.mybatis.core.mapper.BaseMapperPlus;
 

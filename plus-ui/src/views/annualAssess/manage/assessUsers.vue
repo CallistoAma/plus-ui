@@ -234,8 +234,8 @@ const handleSyncAssessment = async (row: AssessVO) => {
   proxy.$router.push({
     path: `/annualAssess/fillOut/index`,
     query: {
-      id: row.id,
-      type: 'view'
+      detailId: row.detailId,
+      type: 'approval'
     }
   });
 };

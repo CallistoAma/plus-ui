@@ -1,4 +1,4 @@
-import { RouterJumpVo, RouterJumpVo2,RouterJumpVo3 } from '@/api/workflow/workflowCommon/types';
+import { RouterJumpVo, RouterJumpVo2, RouterJumpVo3, RouterJumpVo4 } from '@/api/workflow/workflowCommon/types';
 
 export default {
   routerJump(routerJumpVo: RouterJumpVo, proxy) {
@@ -45,6 +45,19 @@ export default {
         id: routerJumpVo.businessId,
         type: routerJumpVo.type,
         taskId: routerJumpVo.taskId
+      }
+    });
+  },
+  //聘期考核
+  routerJump5(routerJumpVo: RouterJumpVo4, proxy) {
+    proxy.$tab.closePage(proxy.$route);
+    proxy.$router.push({
+      path: '/myAssessment/assess/fillOutShow/index',
+      query: {
+        id: routerJumpVo.businessId,
+        type: routerJumpVo.type,
+        taskId: routerJumpVo.taskId,
+        detailId: routerJumpVo.detailId
       }
     });
   }

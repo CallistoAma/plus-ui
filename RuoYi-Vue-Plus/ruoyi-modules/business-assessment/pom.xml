@@ -125,6 +125,10 @@
             <groupId>org.dromara</groupId>
             <artifactId>business-achievement</artifactId>
         </dependency>
+        <dependency>
+            <groupId>com.alibaba</groupId>
+            <artifactId>fastjson</artifactId>
+        </dependency>
 
     </dependencies>
 </project>

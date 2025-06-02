@@ -30,6 +30,7 @@
           <el-button v-if="activeTab !== 'personInfo'" style="width: 100px" @click="goToPreviousStep">上一步</el-button>
           <el-button v-if="activeTab !== 'selfEvaluation'" type="primary" style="width: 100px" @click="goToNextStep">下一步</el-button>
           <el-button v-if="activeTab === 'selfEvaluation'" type="primary" style="width: 100px" @click="submitAssess">提交</el-button>
+          <submitVerify ref="submitVerifyRef" :task-variables="taskVariables" @submit-callback="submitCallback" />
         </div>
       </div>
     </div>
@@ -47,6 +48,16 @@ import { AchievementVO, ResumeInfoVO, SelfEvaluationVO, TeachingVO, TenureAssess
 import { fillOutAssess, getDetail } from '@/api/assess/detail';
 import { useRouter } from 'vue-router';
 import { getUserProfile } from '@/api/system/user';
+import { AxiosResponse } from 'axios';
+import { AppointmentFlowForm, AppointmentFlowVO } from '@/api/workflow/appointmentFlow/types';
+import { addAppointmentFlow, updateAppointmentFlow } from '@/api/workflow/appointmentFlow';
+import { StartProcessBo } from '@/api/workflow/workflowCommon/types';
+import SubmitVerify from '@/components/Process/submitVerify.vue';
+import ApprovalRecord from '@/components/Process/approvalRecord.vue';
+import { startWorkFlow } from '@/api/workflow/task';
+import { updateAppointmentTableData } from '@/api/appointmentRequest';
+import { TenureAssessFlowForm, TenureAssessFlowVO } from '@/api/workflow/tenureAssessFlow/types';
+import { addTenureAssessFlow, updateTenureAssessFlow } from '@/api/workflow/tenureAssessFlow';
 
 const router = useRouter();
 const route = useRoute();
@@ -58,6 +69,7 @@ const achievementRef = ref();
 const teachingRef = ref();
 const selfEvaluationRef = ref();
 
+const flowCode = ref<string>('tenureAssess');
 const detailId = ref<string | number>();
 const detail = ref<TenureAssessmentVO>();
 const componentRefs = reactive<Record<string, any>>({
@@ -131,18 +143,68 @@ const submitAssess = async () => {
     teachBo: toRaw(teachingRef.value?.getData()),
     assessSelfAppraiseBo: toRaw(selfEvaluationRef.value?.getData())
   };
-  await fillOutAssess(data)
-    .then(() => {
-      // 只有成功时才跳转
-      router.push('/assess/myAssessment');
-      proxy?.$modal.msgSuccess('操作成功');
-    })
-    .catch((error) => {
-      // 失败时提示错误或处理其他逻辑
-      console.log(error);
-      proxy?.$modal.msgError('操作失败，请稍后重试');
-      console.error(error);
-    });
+  try {
+    await fillOutAssess(data);
+    await submitFlowForm('submit', detailId.value);
+  } catch (error) {
+    proxy?.$modal.msgError('操作失败，请稍后重试');
+    console.error(error);
+  }
+};
+
+let flowFormData: TenureAssessFlowForm = {
+  id: undefined,
+  detailId: undefined,
+  selfReview: undefined,
+  hospitalReview: undefined,
+  collegeReview: undefined,
+  schoolReview: undefined,
+  status: undefined
+};
+
+const submitFlowForm = async (status: string, detailId: number) => {
+  flowFormData.detailId = detailId;
+  let res: AxiosResponse<TenureAssessFlowVO>;
+  if (flowFormData.id) {
+    res = await updateTenureAssessFlow(flowFormData);
+  } else {
+    res = await addTenureAssessFlow(flowFormData);
+  }
+  flowFormData = res.data;
+  dialogVisible.visible = true;
+  await handleStartWorkFlow(res.data);
+};
+
+const dialogVisible = reactive<DialogOption>({
+  visible: false,
+  title: '流程定义'
+});
+
+const submitFormData = ref<StartProcessBo>({
+  businessId: '',
+  flowCode: '',
+  variables: {}
+});
+const taskVariables = ref<Record<string, any>>({});
+//提交组件
+const submitVerifyRef = ref<InstanceType<typeof SubmitVerify>>();
+//审批记录组件
+const approvalRecordRef = ref<InstanceType<typeof ApprovalRecord>>();
+const handleStartWorkFlow = async (data: TenureAssessFlowVO) => {
+  try {
+    submitFormData.value.flowCode = flowCode.value;
+    submitFormData.value.businessId = data.id;
+    submitFormData.value.variables = taskVariables.value;
+    const resp = await startWorkFlow(submitFormData.value);
+    submitVerifyRef.value.openDialog(resp.data.taskId);
+  } finally {
+  }
+};
+
+//提交回调
+const submitCallback = async () => {
+  await proxy.$tab.closePage(proxy.$route);
+  proxy.$router.go(-1);
 };
 
 const getInfo = async () => {

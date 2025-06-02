@@ -1,19 +1,10 @@
 package org.dromara.assess.domain.bo;
 
-import com.alibaba.fastjson.JSON;
 import io.github.linpeilie.annotations.AutoMapper;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
-import lombok.EqualsAndHashCode;
-import org.dromara.achievement.domain.vo.AwardVo;
-import org.dromara.assess.domain.AssessAchievementInfo;
-import org.dromara.assess.domain.AssessTable;
-import org.dromara.common.core.validate.AddGroup;
+import org.dromara.assess.domain.entity.AssessAchievementInfo;
 import org.dromara.common.core.validate.EditGroup;
-import org.dromara.common.mybatis.core.domain.BaseEntity;
-
-import java.util.Date;
-import java.util.List;
 
 /**
  * 考核成果填写单业务对象 assess_achievement_info

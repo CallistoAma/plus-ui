@@ -34,7 +34,7 @@
       <template #empty><div style="height: 0; padding: 0; margin: 0"></div></template>
     </el-table>
     <div style="display: flex; justify-content: flex-start; gap: 10px">
-      <el-button v-if="!isEdited" type="primary" style="margin: 10px 10px; width: 200px" @click="addRow">
+      <el-button v-if="!isEdited && submitButtonShow" type="primary" style="margin: 10px 10px; width: 200px" @click="addRow">
         <el-icon><CirclePlus /></el-icon> 新增
       </el-button>
     </div>
@@ -114,7 +114,13 @@ const exampleData = ref<Clinical1[]>([
 
 const realData = ref<Clinical1[]>([]);
 // 拼接在一起显示的完整数据（computed 也可以，这里简单处理）
-const fullTableData = computed(() => [...exampleData.value, ...realData.value]);
+const fullTableData = computed(() => {
+  if (props.submitButtonShow) {
+    return [...exampleData.value, ...realData.value];
+  } else {
+    return [...realData.value];
+  }
+});
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 
@@ -149,7 +155,7 @@ const rules = {
 
 const tableRowClassName = ({ row, rowIndex }) => {
   // 前两行加上类名
-  if (rowIndex < 1) {
+  if (rowIndex < 1 && props.submitButtonShow) {
     return 'example-row'; // 自定义的类名
   }
   return '';
@@ -214,6 +220,21 @@ const save = () => {
 defineExpose({ realData });
 
 onMounted(() => {});
+const props = defineProps<{
+  submitButtonShow: string;
+  data: Clinical1[];
+}>();
+
+watch(
+  () => props.data,
+  (newData) => {
+    if (newData) {
+      const parsedData = newData;
+      realData.value = parsedData;
+    }
+  },
+  { immediate: true, deep: true }
+);
 </script>
 
 <style scoped>

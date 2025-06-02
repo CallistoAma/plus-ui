@@ -6,13 +6,13 @@
           <template #title>
             <div :class="{ 'active-title': activeName.includes('1') }">（一）平台、基地类</div>
           </template>
-          <research-platform ref="itemRef1"></research-platform>
+          <research-platform v-if="ready" ref="itemRef1" :submit-button-show="submitButtonShow" :data="pp1Data"></research-platform>
         </el-collapse-item>
         <el-collapse-item name="2">
           <template #title>
             <div :class="{ 'active-title': activeName.includes('2') }">（二）在职教师入选人才计划</div>
           </template>
-          <talent-program ref="itemRef2"></talent-program>
+          <talent-program v-if="ready" ref="itemRef2" :submit-button-show="submitButtonShow" :data="pp2Data"></talent-program>
         </el-collapse-item>
       </el-collapse>
     </div>
@@ -20,9 +20,10 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, onMounted, toRefs, getCurrentInstance } from 'vue';
+import { ref, reactive, onMounted, toRefs, getCurrentInstance, watch } from "vue";
 import researchPlatform from '@/views/annualAssess/fillOut/platformAndProgram/ResearchPlatform.vue';
 import talentProgram from '@/views/annualAssess/fillOut/platformAndProgram/TalentProgram.vue';
+import { PlatformVO, TeachingAchVO } from "@/api/annualAssess/detail/types";
 
 const { proxy } = getCurrentInstance() as any;
 const activeName = ref(['1']);
@@ -31,13 +32,36 @@ const itemRef1 = ref();
 const itemRef2 = ref();
 
 const collectData = () => ({
-  platformBase: JSON.stringify(toRaw(itemRef1.value.realData)),
-  talentEntry: JSON.stringify(toRaw(itemRef2.value.realData))
+  platformBase: toRaw(itemRef1.value.realData),
+  talentEntry: toRaw(itemRef2.value.realData)
 });
 
 defineExpose({
   collectData
 });
+
+const pp = ref<PlatformVO>();
+const pp1Data = ref<TeachingProject[]>();
+const pp2Data = ref<EliteCourse[]>();
+const ready = ref(false);
+
+const props = defineProps<{
+  assessData: PlatformVO;
+  submitButtonShow: string;
+}>();
+
+watch(
+  () => props.assessData,
+  (newVal) => {
+    if (newVal) {
+      pp.value = { ...newVal };
+      pp1Data.value = pp.value.platformBase;
+      pp2Data.value = pp.value.talentEntry;
+    }
+    ready.value = true;
+  },
+  { immediate: true }
+);
 </script>
 
 <style scoped>

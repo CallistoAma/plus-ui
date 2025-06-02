@@ -1,43 +1,73 @@
 <template>
-  <div class="p-2">
-    <div class="container">
-      <div class="tab-nav">
-        <button key="personInfo" :class="{ active: activeTab === 'personInfo' }" @click="activeTab = 'personInfo'">
-          <el-icon><UserFilled /></el-icon>
-          基本信息
-        </button>
-        <button :class="{ active: activeTab === 'achievement' }" @click="activeTab = 'achievement'">
-          <el-icon><DataBoard /></el-icon>
-          个人业绩
-        </button>
-        <button :class="{ active: activeTab === 'teaching' }" @click="activeTab = 'teaching'">
-          <el-icon><Reading /></el-icon>
-          教学工作
-        </button>
-        <button :class="{ active: activeTab === 'selfEvaluation' }" @click="activeTab = 'selfEvaluation'">
-          <el-icon><Check /></el-icon>
-          自我评价及承诺
-        </button>
-      </div>
-    </div>
-    <el-divider style="margin-top: 0px; margin-bottom: 0px"></el-divider>
-    <div v-if="true" class="tab-content">
-      <keep-alive>
-        <component
-          :is="getComponent(tab)"
-          v-for="tab in Object.keys(componentRefs)"
-          v-show="activeTab === tab"
-          :key="tab"
-          :ref="setRefs(tab)"
-          :assess-data="dataMap[tab]"
-        />
-      </keep-alive>
-      <div style="display: flex; justify-content: flex-end; gap: 10px">
-        <div class="submit">
-          <el-button v-if="activeTab !== 'personInfo'" style="width: 100px" @click="goToPreviousStep">上一页</el-button>
-          <el-button v-if="activeTab !== 'selfEvaluation'" type="primary" style="width: 100px" @click="goToNextStep">下一页</el-button>
+  <div class="flex">
+    <div class="p-2 w-3/4">
+      <div class="container">
+        <div class="tab-nav">
+          <button key="personInfo" :class="{ active: activeTab === 'personInfo' }" @click="activeTab = 'personInfo'">
+            <el-icon><UserFilled /></el-icon>
+            基本信息
+          </button>
+          <button :class="{ active: activeTab === 'achievement' }" @click="activeTab = 'achievement'">
+            <el-icon><DataBoard /></el-icon>
+            个人业绩
+          </button>
+          <button :class="{ active: activeTab === 'teaching' }" @click="activeTab = 'teaching'">
+            <el-icon><Reading /></el-icon>
+            教学工作
+          </button>
+          <button :class="{ active: activeTab === 'selfEvaluation' }" @click="activeTab = 'selfEvaluation'">
+            <el-icon><Check /></el-icon>
+            自我评价及承诺
+          </button>
         </div>
       </div>
+      <el-divider style="margin-top: 0px; margin-bottom: 0px"></el-divider>
+      <div v-if="true" class="tab-content">
+        <keep-alive>
+          <component
+            :is="getComponent(tab)"
+            v-for="tab in Object.keys(componentRefs)"
+            v-show="activeTab === tab"
+            :key="tab"
+            :ref="setRefs(tab)"
+            :assess-data="dataMap[tab]"
+          />
+        </keep-alive>
+        <div style="display: flex; justify-content: flex-end; gap: 10px">
+          <div class="submit">
+            <el-button v-if="activeTab !== 'personInfo'" style="width: 100px" @click="goToPreviousStep">上一页</el-button>
+            <el-button v-if="activeTab !== 'selfEvaluation'" type="primary" style="width: 100px" @click="goToNextStep">下一页</el-button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="w-1/4">
+      <el-card>
+        <el-timeline style="max-width: 600px">
+          <el-timeline-item v-for="(item, index) in reversedHistoryList" :key="index" :timestamp="item.createTime" placement="top">
+            <el-card>
+              节 点 ： <el-tag type="success">{{ item.nodeName }}</el-tag>
+              <p>
+                办理人：
+                <template v-if="item.approveName">
+                  <el-tag v-for="(name, tagIndex) in item.approveName.split(',')" :key="tagIndex" type="success">{{ name }}</el-tag>
+                </template>
+                <template v-else> <el-tag type="success">无</el-tag></template>
+              </p>
+              <p>
+                状 态 ：<el-tag :type="getStatusTagType(item.flowStatus)">{{ getStatusText(item.flowStatus) }}</el-tag>
+              </p>
+            </el-card>
+          </el-timeline-item>
+        </el-timeline>
+      </el-card>
+      <el-card>
+        <!--        <el-input v-model="form.positionName" type="textarea" placeholder="请输入评审意见" :rows="4" />-->
+        <el-button v-if="approvalButtonShow" type="primary" @click="approvalVerifyOpen">审批</el-button>
+        <el-button type="primary" @click="handleApprovalRecord">全部流程</el-button>
+        <submitVerify ref="submitVerifyRef" :task-variables="taskVariables" @submit-callback="submitCallback" />
+        <approvalRecord ref="approvalRecordRef" />
+      </el-card>
     </div>
   </div>
 </template>
@@ -53,6 +83,11 @@ import { AchievementVO, ResumeInfoVO, SelfEvaluationVO, TeachingVO, TenureAssess
 import { fillOutAssess, getDetail } from '@/api/assess/detail';
 import { useRouter } from 'vue-router';
 import { getUserProfile } from '@/api/system/user';
+import SubmitVerify from '@/components/Process/submitVerify.vue';
+import ApprovalRecord from '@/components/Process/approvalRecord.vue';
+import { listByIds } from '@/api/system/oss';
+import { flowImage } from '@/api/workflow/instance';
+import { getFlowByDetailId, getTaskIdByBusinessId } from "@/api/workflow/tenureAssessFlow";
 
 const router = useRouter();
 const route = useRoute();
@@ -68,6 +103,7 @@ const personInfoData = ref<ResumeInfoVO>();
 const achievementData = ref<AchievementVO>();
 const teachingData = ref<TeachingVO>();
 const selfEvaluationData = ref<SelfEvaluationVO>();
+const taskVariables = ref<Record<string, any>>({});
 
 const detailId = ref<string | number>();
 const detail = ref<TenureAssessment>();
@@ -83,6 +119,48 @@ const setRefs = (name: string) => (el: any) => {
     componentRefs[name] = el;
   }
 };
+
+const bussinessId = ref<number>();
+const historyList = ref<Array<any>>([]);
+const tabActiveName = ref('image');
+const imgUrl = ref('');
+const getIds = async (ids: string | number) => {
+  const res = await listByIds(ids);
+  return res;
+};
+const submitVerifyRef = ref<InstanceType<typeof SubmitVerify>>();
+const approvalVerifyOpen = async () => {
+  const res = await getTaskIdByBusinessId(bussinessId.value);
+  submitVerifyRef.value.openDialog(res.msg);
+};
+const approvalRecordRef = ref<InstanceType<typeof ApprovalRecord>>();
+const handleApprovalRecord = () => {
+  approvalRecordRef.value.init(bussinessId.value);
+};
+const reversedHistoryList = computed(() => [...historyList.value].reverse());
+//初始化查询审批记录
+const init = async (businessId: string | number) => {
+  tabActiveName.value = 'image';
+  historyList.value = [];
+  flowImage(businessId).then((resp) => {
+    if (resp.data) {
+      historyList.value = resp.data.list;
+      imgUrl.value = 'data:image/gif;base64,' + resp.data.image;
+      if (historyList.value.length > 0) {
+        historyList.value.forEach((item) => {
+          if (item.ext) {
+            getIds(item.ext).then((res) => {
+              item.attachmentList = res.data;
+            });
+          } else {
+            item.attachmentList = [];
+          }
+        });
+      }
+    }
+  });
+};
+const routeParams = ref<Record<string, any>>({});
 
 const dataMap = reactive({
   personInfo: personInfoData,
@@ -138,30 +216,6 @@ const goToNextStep = () => {
   }
 };
 
-const submitAssess = async () => {
-  const data = {
-    id: detailId.value,
-    assessId: detail.value.assessId,
-    userId: detail.value.userId,
-    personInfoBo: toRaw(personInfoRef.value?.getData()),
-    achievementBo: toRaw(achievementRef.value?.getData()),
-    teachBo: toRaw(teachingRef.value?.getData()),
-    assessSelfAppraiseBo: toRaw(selfEvaluationRef.value?.getData())
-  };
-  await fillOutAssess(data)
-    .then(() => {
-      // 只有成功时才跳转
-      router.push('/assess/myAssessment');
-      proxy?.$modal.msgSuccess('操作成功');
-    })
-    .catch((error) => {
-      // 失败时提示错误或处理其他逻辑
-      console.log(error);
-      proxy?.$modal.msgError('操作失败，请稍后重试');
-      console.error(error);
-    });
-};
-
 const getInfo = async () => {
   const res = await getDetail(detailId.value);
   detail.value = res.data;
@@ -169,17 +223,55 @@ const getInfo = async () => {
   achievementData.value = detail.value.achievement;
   teachingData.value = detail.value.teach;
   selfEvaluationData.value = detail.value.assessSelfAppraise;
+  const res2 = await getFlowByDetailId(detailId.value);
+  bussinessId.value = res2.data.id;
+  init(bussinessId.value);
 };
 
 onMounted(() => {
   detailId.value = route.query.detailId;
   getInfo();
-  console.log(route.query.activeMenu);
   nextTick(() => {
     if (route.query.activeMenu) {
       route.meta.activeMenu = route.query.activeMenu;
     }
   });
+});
+
+//提交回调
+const submitCallback = async () => {
+  await proxy.$tab.closePage(proxy.$route);
+  proxy.$router.go(-1);
+};
+
+const getStatusTagType = (status) => {
+  switch (status) {
+    case 'pass':
+      return 'primary';
+    case 'waiting':
+      return 'warning';
+    case 'refuse':
+      return 'danger';
+    default:
+      return 'info';
+  }
+};
+
+const getStatusText = (status) => {
+  switch (status) {
+    case 'pass':
+      return '通过';
+    case 'waiting':
+      return '审核中';
+    case 'refuse':
+      return '未通过';
+    default:
+      return status;
+  }
+};
+
+const approvalButtonShow = computed(() => {
+  return route.query.type === 'approval';
 });
 </script>
 

@@ -31,7 +31,7 @@
       </el-table-column>
     </el-table>
     <div style="display: flex; justify-content: flex-start; gap: 10px">
-      <el-button v-if="!isEdited" type="primary" style="margin: 10px 10px; width: 200px" @click="addRow">
+      <el-button v-if="!isEdited && submitButtonShow" type="primary" style="margin: 10px 10px; width: 200px" @click="addRow">
         <el-icon><CirclePlus /></el-icon> 新增
       </el-button>
     </div>
@@ -94,7 +94,7 @@
 
 <script setup lang="ts">
 import { ref, computed } from 'vue';
-import { AdministrativeDuty } from '@/api/annualAssess/detail/types';
+import { AdministrativeDuty, TextbookWriting } from "@/api/annualAssess/detail/types";
 
 const classFormRef = ref<ElFormInstance>();
 const isEdited = ref(false);
@@ -197,6 +197,20 @@ watch(
   }
 );
 onMounted(() => {});
+const props = defineProps<{
+  submitButtonShow: string;
+  data: AdministrativeDuty[];
+}>();
+
+watch(
+  () => props.data,
+  (newData) => {
+    if (newData) {
+      realData.value = JSON.parse(newData);
+    }
+  },
+  { immediate: true, deep: true }
+);
 </script>
 
 <style scoped>

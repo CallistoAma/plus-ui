@@ -1,9 +1,7 @@
 package org.dromara.assess.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import org.dromara.assess.domain.AssessTeachInfo;
-import org.dromara.assess.domain.vo.AssessTeachInfoVo;
-import org.dromara.common.mybatis.core.mapper.BaseMapperPlus;
+import org.dromara.assess.domain.entity.AssessTeachInfo;
 
 /**
  * 考核教学填写Mapper接口

@@ -1,7 +1,6 @@
 package org.dromara.assess.mapper;
 
-import org.dromara.assess.domain.AssessDetail;
-import org.dromara.assess.domain.AssessSelfAppraise;
+import org.dromara.assess.domain.entity.AssessSelfAppraise;
 import org.dromara.assess.domain.vo.AssessSelfAppraiseVo;
 import org.dromara.common.mybatis.core.mapper.BaseMapperPlus;
 

@@ -5,7 +5,7 @@
       <el-table-column label="项目来源级别	" align="center" prop="projectSourceLevel" />
       <el-table-column label="负责人" align="center" prop="leader" />
       <el-table-column label="个人排名" align="center" prop="personalRanking" />
-      <el-table-column label="申报时间" align="center" prop="applicationDate" />
+      <el-table-column label="申报时间" align="center" prop="applicationDate" :formatter="formatDate" />
       <el-table-column label="申报补贴工作量" align="center" prop="applicationWorkload" />
       <el-table-column label="立项时间" align="center" prop="approvalDate" />
       <el-table-column label="立项补贴工作量" align="center" prop="approvalWorkload" />
@@ -38,7 +38,7 @@
       <template #empty><div style="height: 0; padding: 0; margin: 0"></div></template>
     </el-table>
     <div style="display: flex; justify-content: flex-start; gap: 10px">
-      <el-button v-if="!isEdited" type="primary" style="margin: 10px 10px; width: 200px" @click="addRow">
+      <el-button v-if="!isEdited && submitButtonShow" type="primary" style="margin: 10px 10px; width: 200px" @click="addRow">
         <el-icon><CirclePlus /></el-icon> 新增
       </el-button>
     </div>
@@ -148,7 +148,8 @@
 
 <script setup lang="ts">
 import { ref, computed } from 'vue';
-import { TeachingProject } from '@/api/annualAssess/detail/types';
+import dayjs from "dayjs";
+import { AccidentData1, Classroom, TeachingProject } from "@/api/annualAssess/detail/types";
 
 const classFormRef = ref<ElFormInstance>();
 const isEdited = ref(false);
@@ -169,10 +170,19 @@ const exampleData = ref<TeachingProject[]>([
   }
 ]);
 
+const formatDate = (row, column, cellValue) => {
+  return cellValue ? dayjs(cellValue).format('YYYY-MM-DD') : '无';
+};
+
 const realData = ref<TeachingProject[]>([]);
 // 拼接在一起显示的完整数据（computed 也可以，这里简单处理）
-const fullTableData = computed(() => [...exampleData.value, ...realData.value]);
-
+const fullTableData = computed(() => {
+  if (props.submitButtonShow) {
+    return [...exampleData.value, ...realData.value];
+  } else {
+    return [...realData.value];
+  }
+});
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 
 const initFormData: TeachingProject = {
@@ -217,7 +227,7 @@ const rules = {
 
 const tableRowClassName = ({ row, rowIndex }) => {
   // 前两行加上类名
-  if (rowIndex < 1) {
+  if (rowIndex < 1 && props.submitButtonShow) {
     return 'example-row'; // 自定义的类名
   }
   return '';
@@ -285,6 +295,21 @@ watch([() => formData.value.applicationWorkload, () => formData.value.approvalWo
   formData.value.selfWorkload = (newApplication || 0) + (newApproval || 0);
 });
 onMounted(() => {});
+
+const props = defineProps<{
+  submitButtonShow: string;
+  data: TeachingProject[];
+}>();
+
+watch(
+  () => props.data,
+  (newData) => {
+    if (newData) {
+      realData.value = [...newData];
+    }
+  },
+  { immediate: true, deep: true }
+);
 </script>
 
 <style scoped>

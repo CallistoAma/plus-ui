@@ -1,8 +1,9 @@
 package org.dromara.assess.service;
 
 import org.dromara.assess.domain.bo.AnnualAssessDetailBo;
-import org.dromara.assess.domain.bo.AssessDetailBo;
-import org.dromara.assess.domain.vo.*;
+import org.dromara.assess.domain.vo.AnnualAssessDetailVo;
+import org.dromara.assess.domain.vo.AnnualAssessTableVo;
+import org.dromara.assess.domain.vo.AssessUserInfoVo;
 import org.dromara.common.mybatis.core.page.PageQuery;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
 

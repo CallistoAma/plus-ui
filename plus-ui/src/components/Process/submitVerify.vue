@@ -265,7 +265,6 @@ const openDialog = async (id?: string) => {
   const nextData = await getNextNodeList(data);
   nextNodeList.value = nextData.data;
   loading.value = false;
-  console.log(task);
   // if (task.value.flowCode == 'appointment') {
   //   console.log('test appointment');
   //   await handleCompleteTask();

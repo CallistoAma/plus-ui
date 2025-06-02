@@ -2,10 +2,9 @@ package org.dromara.assess.domain.vo;
 
 
 import com.alibaba.excel.annotation.ExcelIgnoreUnannotated;
-import com.alibaba.excel.annotation.ExcelProperty;
 import io.github.linpeilie.annotations.AutoMapper;
 import lombok.Data;
-import org.dromara.assess.domain.*;
+import org.dromara.assess.domain.entity.*;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -43,19 +42,26 @@ public class AnnualAssessDetailVo implements Serializable {
     /**
      * 教学工作量表
      */
-    @ExcelProperty(value = "教学工作量表")
-    private Long teachingWorkload;
+    private Teaching teaching;
 
     /**
-     * 成果表
+     * 教学成果表
      */
-    @ExcelProperty(value = "成果表")
-    private AssessAchievementInfo achievement;
+    private TeachingAch teachingAch;
 
     /**
-     * 自我评价表
+     * 科研成果表
      */
-    @ExcelProperty(value = "自我评价表")
-    private AssessSelfAppraise assessSelfAppraise;
+    private Research research;
+
+    /**
+     * 平台建设及人才计划表
+     */
+    private Platform platform;
+
+    /**
+     * 公共服务表
+     */
+    private Service service;
 
 }

@@ -1,12 +1,10 @@
 package org.dromara.assess.domain.bo;
 
 import io.github.linpeilie.annotations.AutoMapper;
-import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
-import org.dromara.assess.domain.AssessDetail;
-import org.dromara.common.core.validate.AddGroup;
+import org.dromara.assess.domain.entity.*;
 import org.dromara.common.core.validate.EditGroup;
 import org.dromara.common.mybatis.core.domain.BaseEntity;
 
@@ -18,7 +16,7 @@ import org.dromara.common.mybatis.core.domain.BaseEntity;
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
-@AutoMapper(target = AssessDetail.class, reverseConvertGenerate = false)
+@AutoMapper(target = AnnualAssessDetail.class, reverseConvertGenerate = false)
 public class AnnualAssessDetailBo extends BaseEntity {
 
     /**
@@ -45,29 +43,28 @@ public class AnnualAssessDetailBo extends BaseEntity {
     private Long assessStatus;
 
     /**
-     * 个人信息表
-     */
-    @Valid
-    @NotNull(message = "个人信息表不能为空", groups = {AddGroup.class, EditGroup.class})
-    private AssessPersonInfoBo personInfoBo;
-
-    /**
      * 教学工作量表
      */
-    @Valid
-    private AssessTeachInfoBo teachBo;
+    private TeachingBo teaching;
 
     /**
-     * 成果表
+     * 教学成果表
      */
-    @Valid
-    private AssessAchievementInfoBo achievementBo;
+    private TeachingAchBo teachingAch;
 
     /**
-     * 自我评价表
+     * 科研成果表
      */
-    @Valid
-    @NotNull(message = "自我评价表不能为空", groups = {AddGroup.class, EditGroup.class})
-    private AssessSelfAppraiseBo assessSelfAppraiseBo;
+    private ResearchBo research;
+
+    /**
+     * 平台建设及人才计划表
+     */
+    private PlatformBo platform;
+
+    /**
+     * 公共服务表
+     */
+    private ServiceBo service;
 
 }

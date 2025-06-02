@@ -234,7 +234,7 @@ const handleSyncAssessment = async (row: ManageVO) => {
     path: `/assess/fillOutShow/index`,
     query: {
       detailId: row.detailId,
-      type: 'view'
+      type: 'approval'
     }
   });
 };

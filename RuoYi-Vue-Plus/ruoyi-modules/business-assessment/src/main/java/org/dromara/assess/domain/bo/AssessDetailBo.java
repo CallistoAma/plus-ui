@@ -1,18 +1,14 @@
 package org.dromara.assess.domain.bo;
 
-import jakarta.validation.Valid;
-import org.dromara.assess.domain.AssessDetail;
-import org.dromara.assess.domain.AssessPersonInfo;
-import org.dromara.assess.domain.AssessTable;
-import org.dromara.common.mybatis.core.domain.BaseEntity;
-import org.dromara.common.core.validate.AddGroup;
-import org.dromara.common.core.validate.EditGroup;
 import io.github.linpeilie.annotations.AutoMapper;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
-import jakarta.validation.constraints.*;
-import java.util.Date;
-import com.fasterxml.jackson.annotation.JsonFormat;
+import org.dromara.assess.domain.entity.AssessDetail;
+import org.dromara.common.core.validate.AddGroup;
+import org.dromara.common.core.validate.EditGroup;
+import org.dromara.common.mybatis.core.domain.BaseEntity;
 
 /**
  * 考核详情业务对象 assess_detail
@@ -47,6 +43,7 @@ public class AssessDetailBo extends BaseEntity {
      * 考核状态
      */
     private Long assessStatus;
+
 
     /**
      * 个人信息表

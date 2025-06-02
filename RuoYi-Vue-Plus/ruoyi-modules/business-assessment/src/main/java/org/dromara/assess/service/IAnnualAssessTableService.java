@@ -1,16 +1,11 @@
 package org.dromara.assess.service;
 
 import cn.hutool.core.lang.tree.Tree;
-import org.dromara.assess.domain.AnnualAssessTable;
-import org.dromara.assess.domain.AssessTable;
 import org.dromara.assess.domain.bo.AnnualAssessTableBo;
+import org.dromara.assess.domain.entity.AnnualAssessTable;
 import org.dromara.assess.domain.vo.AnnualAssessTableVo;
-import org.dromara.assess.domain.vo.AssessTableVo;
-import org.dromara.assess.domain.bo.AssessTableBo;
-import org.dromara.assess.domain.vo.AssessUserInfoVo;
-import org.dromara.common.mybatis.core.page.TableDataInfo;
 import org.dromara.common.mybatis.core.page.PageQuery;
-import org.dromara.system.domain.bo.SysDeptBo;
+import org.dromara.common.mybatis.core.page.TableDataInfo;
 
 import java.util.Collection;
 import java.util.List;

@@ -1,5 +1,4 @@
 import { CurriculumVO } from '@/api/achievement/curriculum/types';
-import { AchievementVO, ResumeInfoVO, SelfEvaluationVO, TeachingVO } from '@/api/assess/detail/types';
 
 export interface AssessUserVO {
   id: string | number;
@@ -32,6 +31,23 @@ export interface Classroom extends CurriculumVO, Workload {
   R4: number;
 }
 
+export interface AccidentData1 {
+  hasAccident: string; // 是否有教学事故，默认否
+  levelOneAccident: string | number; // 一级事故次数
+  levelTwoAccident: string | number; // 二级事故次数
+  levelThreeAccident: string | number; // 三级事故次数
+  submitCount: string | number;
+}
+
+export interface AccidentData2 {
+  academicMisconductSituation: string; // 指导研究生因学术不端受到处分情况，默认否
+  student1: string;
+  deductWorkload1: string | number;
+  problematicThesisCheckResult: string; // 学位论文在省级及以上抽检中被认定为存在问题的情况，默认否
+  student2: string;
+  deductWorkload2: string | number;
+}
+//教学工作量
 //临床实习带教
 export interface Clinical1 extends Workload {
   content: string;
@@ -70,6 +86,8 @@ export interface OtherTeaching extends Workload {
   participants: string;
 }
 
+//教学成果工作量
+//1
 //教学改革、教学改革研究、课程思政类项目
 export interface TeachingProject extends Workload {
   projectName: string;
@@ -139,13 +157,14 @@ export interface TeachingCompetition extends Workload {
   awardWorkload: string | number;
 }
 
+//2
 //组织学业竞赛
 export interface AcademicContest extends Workload {
   competitionName: string;
   competitionLevel: string;
   leader: string;
   approvalDate: string;
-  awardWorkload: string | number;
+  approvalWorkload: string | number;
   organizers: string;
 }
 
@@ -198,7 +217,9 @@ export interface TextbookWriting extends Workload {
   rankingRule: string;
 }
 
+//科研成果工作量
 //新增科研项目及在研研究经费补贴工作量
+//1
 export interface ResearchProject extends Workload {
   projectTitle: string;
   projectSource: string;
@@ -212,6 +233,7 @@ export interface ResearchProject extends Workload {
   yearlyResearchWorkload: string | number;
 }
 
+//2
 //研究论文
 export interface ResearchPaper extends Workload {
   paperTitle: string;
@@ -273,6 +295,7 @@ export interface AcademicActivity extends Workload {
   reportType: string;
 }
 
+//平台基地工作量
 //平台、基地类
 export interface ResearchPlatform extends Workload {
   platformName: string;
@@ -291,6 +314,7 @@ export interface TalentProgram extends Workload {
   selectionDate: string;
 }
 
+//公共服务工作量
 //兼任行政管理服务
 export interface AdministrativeDuty extends Workload {
   additionalPosition: string;
@@ -316,11 +340,14 @@ export interface ServiceAbsence extends Workload {
   responsibleDept: string;
 }
 
-export interface teachingVO {
+export interface TeachingVO {
   id: string | number;
   assessId: string | number;
   userId: string | number;
-  teaching: Classroom[];
+  teaching: {
+    part1: Classroom[];
+    part2: AccidentData1;
+  };
   clinical: {
     clinical1: Clinical1[];
     clinical2: Clinical2[];
@@ -330,7 +357,7 @@ export interface teachingVO {
   otherTeaching: OtherTeaching[];
 }
 
-export interface teachingAchVO {
+export interface TeachingAchVO {
   id: string | number;
   assessId: string | number;
   userId: string | number;
@@ -346,13 +373,16 @@ export interface teachingAchVO {
     academicContest: AcademicContest[];
     innovationTraining: InnovationTraining[];
     competitionGuidance: CompetitionGuidance[];
-    graduateAward: GraduateAward[];
+    graduateAward: {
+      part1: GraduateAward[];
+      part2: AccidentData2;
+    };
   };
   honorAward: Honors[];
   textbook: TextbookWriting[];
 }
 
-export interface researchVO {
+export interface ResearchVO {
   id: string | number;
   assessId: string | number;
   userId: string | number;
@@ -367,7 +397,7 @@ export interface researchVO {
   };
 }
 
-export interface platformVO {
+export interface PlatformVO {
   id: string | number;
   assessId: string | number;
   userId: string | number;
@@ -375,7 +405,7 @@ export interface platformVO {
   talentEntry: TalentProgram[];
 }
 
-export interface serviceVO {
+export interface ServiceVO {
   id: string | number;
   assessId: string | number;
   userId: string | number;
@@ -389,9 +419,9 @@ export interface AnnualAssessmentVO {
   id: string | number;
   assessId: string | number;
   userId: string | number;
-  teaching: teachingVO;
-  teachingAch: teachingAchVO;
-  research: researchVO;
-  platform: platformVO;
-  service: serviceVO;
+  teaching: TeachingVO;
+  teachingAch: TeachingAchVO;
+  research: ResearchVO;
+  platform: PlatformVO;
+  service: ServiceVO;
 }

@@ -1,17 +1,17 @@
 <template>
   <div class="p-2">
     <!-- 基本信息 -->
-    <div v-loading="loading" class="no-border-card" style="padding: 20px 20px; flex: 1">
+    <div v-loading="loading" class="no-border-card" style="padding: 20px 0px; flex: 1">
       <el-form ref="basicInfoFormRef" :model="assess" :disabled="true" :rules="rules.basicInfoRules" label-width="auto" style="padding: 20px 50px">
-        <el-row :gutter="100" style="margin-bottom: 20px; width: 1300px">
-          <el-col :span="8">
+        <el-row :gutter="100" style="margin-bottom: 20px">
+          <el-col :span="12">
             <el-form-item>
               <template #label><span style="color: red">*</span>姓名</template>
               <el-input v-model="assess.name" placeholder="请输入姓名"></el-input>
             </el-form-item>
           </el-col>
 
-          <el-col :span="8">
+          <el-col :span="12">
             <el-form-item label="性别">
               <el-select v-model="assess.gender" filterable clearable placeholder="请选择性别">
                 <el-option label="男" value="0" />
@@ -20,57 +20,55 @@
             </el-form-item>
           </el-col>
 
-          <el-col :span="8">
+          <el-col :span="12">
             <el-form-item label="教工号">
               <el-input v-model="assess.staffId" placeholder="请输入教工号"></el-input>
             </el-form-item>
           </el-col>
-        </el-row>
-        <el-row :gutter="100" style="margin-bottom: 20px; width: 1300px">
-          <el-col :span="8">
+
+          <el-col :span="12">
             <el-form-item label="出生日期">
               <el-date-picker v-model="assess.birth" clearable type="datetime" value-format="YYYY-MM-DD HH:mm:ss" placeholder="请选择出生日期" />
             </el-form-item>
           </el-col>
 
-          <el-col :span="8">
+          <el-col :span="12">
             <el-form-item label="单位">
               <el-input v-model="assess.organization" placeholder="请输入单位"></el-input>
             </el-form-item>
           </el-col>
 
-          <el-col :span="8">
+          <el-col :span="12">
             <el-form-item label="科室">
               <el-input v-model="assess.department" placeholder="请输入科室"></el-input>
             </el-form-item>
           </el-col>
-        </el-row>
-        <el-row :gutter="100" style="margin-bottom: 20px; width: 1300px">
-          <el-col :span="8">
+
+          <el-col :span="12">
             <el-form-item label="受聘临床教师职务">
               <el-input v-model="assess.teachingPosition" placeholder="请输入受聘临床教师职务"></el-input>
             </el-form-item>
           </el-col>
 
-          <el-col :span="8">
+          <el-col :span="12">
             <el-form-item label="医疗职称">
               <el-input v-model="assess.medicalTitle" placeholder="请输入医疗职称"></el-input>
             </el-form-item>
           </el-col>
 
-          <el-col :span="8">
+          <el-col :span="12">
             <el-form-item label="党政职务">
               <el-input v-model="assess.administrativePosition" placeholder="请输入党政职务"></el-input>
             </el-form-item>
           </el-col>
-        </el-row>
-        <el-row :gutter="100" style="margin-bottom: 20px; width: 1300px">
-          <el-col :span="8">
+
+          <el-col :span="12">
             <el-form-item label="合同期限">
               <el-date-picker v-model="assess.contractTerm" clearable type="datetime" value-format="YYYY-MM-DD HH:mm:ss" />
             </el-form-item>
           </el-col>
         </el-row>
+
         <el-form-item label="本聘期内是否受过各级各类处分" label-position="top">
           <el-input v-model="assess.ifDisciplinaryAction" type="textarea"></el-input>
         </el-form-item>

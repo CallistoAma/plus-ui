@@ -18,7 +18,7 @@ import java.io.Serial;
 @Data
 @EqualsAndHashCode(callSuper = true)
 @TableName("achievement_other")
-public class Other extends BaseEntity {
+public class   Other extends BaseEntity {
 
     @Serial
     private static final long serialVersionUID = 1L;
