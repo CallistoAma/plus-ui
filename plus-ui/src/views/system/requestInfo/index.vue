@@ -25,9 +25,9 @@
             <el-form-item label="人才计划" prop="talentProgram">
               <el-input v-model="queryParams.talentProgram" placeholder="请输入人才计划" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-              <el-form-item label="设岗学科" prop="discipline">
-                  <el-input v-model="queryParams.discipline" placeholder="请输入设岗学科" clearable @keyup.enter="handleQuery" />
-              </el-form-item>
+            <el-form-item label="设岗学科" prop="discipline">
+              <el-input v-model="queryParams.discipline" placeholder="请输入设岗学科" clearable @keyup.enter="handleQuery" />
+            </el-form-item>
             <el-form-item>
               <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
               <el-button icon="Refresh" @click="resetQuery">重置</el-button>
@@ -73,11 +73,6 @@
             {{ getPositionLabel(scope.row.positionName) }}
           </template>
         </el-table-column>
-<!--        <el-table-column label="租户状态" align="center" prop="status">-->
-<!--          <template #default="scope">-->
-<!--            <span>{{ parseTime(scope.row.expireTime, '{y}-{m}-{d}') }}</span>-->
-<!--          </template>-->
-<!--        </el-table-column>-->
         <el-table-column width="150" label="操作" align="center" fixed="right" class-name="small-padding fixed-width">
           <template #default="scope">
             <el-tooltip content="修改" placement="top">
@@ -108,9 +103,9 @@
         <el-form-item label="职位名称" prop="jobName">
           <el-input v-model="form.jobName" placeholder="请输入职位类别" />
         </el-form-item>
-<!--        <el-form-item label="部门id" prop="jobName">-->
-<!--          <el-input v-model="form.jobCategory" placeholder="请输入职位类别" />-->
-<!--        </el-form-item>-->
+        <!--        <el-form-item label="部门id" prop="jobName">-->
+        <!--          <el-input v-model="form.jobCategory" placeholder="请输入职位类别" />-->
+        <!--        </el-form-item>-->
         <el-form-item label="职位类型" prop="positionName">
           <el-select v-model="queryParams.positionName" filterable clearable placeholder="请选择/输入数据源名称">
             <el-option key="" label="全部" value="" />
@@ -145,16 +140,16 @@
 
 <script setup name="Tenant" lang="ts">
 import {
-    listAppointment,
-    getAppointment,
-    delAppointment,
-    addAppointment,
-    updateAppointment,
-    changeAppointmentStatus,
-    syncAppointmentPackage,
+  listAppointment,
+  getAppointment,
+  delAppointment,
+  addAppointment,
+  updateAppointment,
+  changeAppointmentStatus,
+  syncAppointmentPackage
 } from '@/api/system/appointment';
 import { AppointmentForm, AppointmentQuery, AppointmentVO } from '@/api/system/appointment/types';
-import router from "@/router";
+import router from '@/router';
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 
@@ -176,19 +171,19 @@ const dialog = reactive<DialogOption>({
 });
 
 const initFormData: AppointmentForm = {
-    positionId: undefined,
-    unitName : undefined,
-    jobCategory : undefined,
-    jobName: undefined,
-    deptId: undefined,
-    positionName: undefined,
-    talentProgram: undefined,
-    discipline: undefined,
-    contactPerson: undefined,
-    contactInfo: undefined,
-    creationTime: undefined,
-    deadline: undefined,
-    jobRequirements: undefined,
+  positionId: undefined,
+  unitName: undefined,
+  jobCategory: undefined,
+  jobName: undefined,
+  deptId: undefined,
+  positionName: undefined,
+  talentProgram: undefined,
+  discipline: undefined,
+  contactPerson: undefined,
+  contactInfo: undefined,
+  creationTime: undefined,
+  deadline: undefined,
+  jobRequirements: undefined
 };
 // 定义本地数据源映射
 const positionMap = {
@@ -201,47 +196,33 @@ const data = reactive<PageData<AppointmentForm, AppointmentQuery>>({
   queryParams: {
     pageNum: 1,
     pageSize: 10,
-      positionId: undefined,
-      unitName: undefined,
-      jobCategory: undefined,
-      jobName: undefined,
-      discipline: undefined,
+    positionId: undefined,
+    unitName: undefined,
+    jobCategory: undefined,
+    jobName: undefined,
+    discipline: undefined,
     positionName: undefined,
-    talentProgram: undefined,
+    talentProgram: undefined
   },
   rules: {
     appointmentId: [{ required: false, true: '', trigger: 'blur' }],
-    unitName: [{ required: true, message: '', trigger: 'blur' }],
-    jobCategory: [{ required: true, message: '', trigger: 'blur' }],
-    jobName: [{ required: true, message: '', trigger: 'blur' }],
-    discipline:[
-      { required: true, message: '', trigger: 'blur' },
+    unitName: [{ required: true, message: '单位名称必填', trigger: 'blur' }],
+    jobCategory: [{ required: true, message: '职位类别必填', trigger: 'blur' }],
+    jobName: [{ required: true, message: '职位名称必填', trigger: 'blur' }],
+    discipline: [
+      { required: true, message: '设岗学科必填', trigger: 'blur' },
       { min: 0, max: 20, message: '', trigger: 'blur' }
-    ],
-
+    ]
   }
 });
 
 const { queryParams, form, rules } = toRefs(data);
 
-const appointmenttest :  AppointmentVO = {
-  positionId: 1,
-  unitName: '测试数据',
-  jobCategory: '测试数据',
-  jobName: '测试数据',
-  talentProgram: '测试数据',
-  discipline: '测试数据',
-  contactPerson: '测试数据',
-  contactInfo:'测试数据',
-  creationTime:'测试数据',
-  deadline: '测试数据',
-  jobRequirements: 'Bachelor\'s degree in Computer Science, 2+ years of experience in software development.'
-};
 /** 查询租户列表 */
 const getList = async () => {
   loading.value = true;
   const res = await listAppointment(queryParams.value);
-  appointmentList.value.push(appointmenttest);
+  appointmentList.value = res.rows;
   total.value = res.total;
   loading.value = false;
 };
@@ -251,17 +232,6 @@ const getPlaceholder = () => {
     return '请选择/输入数据源名称';
   }
   return positionMap[selectedValue] || '未知职位';
-};
-// 租户套餐状态修改
-const handleStatusChange = async (row: AppointmentVO) => {
-  // let text = row.status === '0' ? '启用' : '停用';
-  // try {
-  //   await proxy?.$modal.confirm('确认要"' + text + '""' + row.companyName + '"租户吗？');
-  //   await changeTenantStatus(row.id, row.tenantId, row.status);
-  //   proxy?.$modal.msgSuccess(text + '成功');
-  // } catch {
-  //   row.status = row.status === '0' ? '1' : '0';
-  // }
 };
 
 // 取消按钮
@@ -325,6 +295,8 @@ const submitForm = () => {
       proxy?.$modal.msgSuccess('操作成功');
       dialog.visible = false;
       await getList();
+    } else {
+      proxy?.$modal.msgError('请检查表单信息！');
     }
   });
 };
@@ -340,10 +312,10 @@ const handleDelete = async (row?: AppointmentVO) => {
 };
 
 const handleSyncAppointment = async () => {
-    // 构建目标路由路径
-    const targetPath = `/system/appointmentRequest/appointmentRequest/index/1`;
-    // 使用路由实例的 push 方法进行跳转
-    router.push(targetPath);
+  // 构建目标路由路径
+  const targetPath = `/system/appointmentRequest/appointmentRequest/index/1`;
+  // 使用路由实例的 push 方法进行跳转
+  router.push(targetPath);
 };
 
 /** 导出按钮操作 */
