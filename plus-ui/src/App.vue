@@ -1,6 +1,7 @@
 <template>
   <el-config-provider :locale="appStore.locale" :size="appStore.size">
-    <router-view :key="$route.path + JSON.stringify($route.query)" />
+    <!-- <router-view :key="$route.path + JSON.stringify($route.query)" /> -->
+    <router-view />
   </el-config-provider>
 </template>
 
