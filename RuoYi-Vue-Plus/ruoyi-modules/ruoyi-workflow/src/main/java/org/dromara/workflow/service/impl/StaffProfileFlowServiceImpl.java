@@ -118,9 +118,9 @@ public class StaffProfileFlowServiceImpl implements IStaffProfileFlowService {
     @Override
     public StaffProfileFlowVo insertByBo(StaffProfileFlowBo bo) {
         StaffProfileFlow add = MapstructUtils.convert(bo, StaffProfileFlow.class);
-        if (add != null && StringUtils.isBlank(add.getStaffNumber())) {
-            add.setStaffNumber(generateStaffNumber("H1"));
-        }
+//        if (add != null && StringUtils.isBlank(add.getStaffNumber())) {
+//            add.setStaffNumber(generateStaffNumber("H1"));
+//        }
         if (StringUtils.isBlank(add.getStatus())) {
             add.setStatus("0");
         }
@@ -131,26 +131,26 @@ public class StaffProfileFlowServiceImpl implements IStaffProfileFlowService {
         return MapstructUtils.convert(add, StaffProfileFlowVo.class);
     }
 
-    // 生成教工号
-    public String generateStaffNumber(String unitCode) {
-        // 获取当前年份，例如：2025
-        String prefix = LocalDate.now().getYear() + "";
-        // 单位编号格式为：如 "T001" 或 "XY123"
-        String unitCodePart = unitCode;
-        // 从数据库中查询当前已有的最大编号（例如：2025T001001）
-        String maxStaffNumber = baseMapper.selectMaxStaffNumberLike(prefix + unitCodePart + "%");
-
-        // 默认下一个编号为 1
-        int nextNumber = 1;
-
-        if (maxStaffNumber != null) {
-            // 提取最后的三位数字部分
-            String numberPart = maxStaffNumber.substring(prefix.length() + unitCodePart.length()); // 取后3位
-            nextNumber = Integer.parseInt(numberPart) + 1;
-        }
-        // 格式化编号为 3 位数
-        return prefix + unitCodePart + String.format("%03d", nextNumber); // 返回类似：2025T001002
-    }
+//    // 生成教工号
+//    public String generateStaffNumber(String unitCode) {
+//        // 获取当前年份，例如：2025
+//        String prefix = LocalDate.now().getYear() + "";
+//        // 单位编号格式为：如 "T001" 或 "XY123"
+//        String unitCodePart = unitCode;
+//        // 从数据库中查询当前已有的最大编号（例如：2025T001001）
+//        String maxStaffNumber = baseMapper.selectMaxStaffNumberLike(prefix + unitCodePart + "%");
+//
+//        // 默认下一个编号为 1
+//        int nextNumber = 1;
+//
+//        if (maxStaffNumber != null) {
+//            // 提取最后的三位数字部分
+//            String numberPart = maxStaffNumber.substring(prefix.length() + unitCodePart.length()); // 取后3位
+//            nextNumber = Integer.parseInt(numberPart) + 1;
+//        }
+//        // 格式化编号为 3 位数
+//        return prefix + unitCodePart + String.format("%03d", nextNumber); // 返回类似：2025T001002
+//    }
 
 
     /**

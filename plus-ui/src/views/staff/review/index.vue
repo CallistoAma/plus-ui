@@ -1,13 +1,29 @@
 <template>
   <div>
     <div class="p-2">
-      <el-card shadow="hover" style="padding: 20px; min-height: 620px;">
+      <el-card shadow="hover" style="padding: 20px; min-height: 620px">
         <!-- 展示应聘人员信息 -->
         <div v-if="staffProfile && staffProfile.name">
           <!-- 标题部分 -->
           <div class="title-container" style="margin-bottom: 70px">
             <span class="font-bold">教工卡信息</span>
-            <span color-coolGray font-200>No.{{ staffProfile.staffNumber }}</span>
+<!--            <span v-if="staffProfile.staffNumber" color-coolGray font-200>No.{{ staffProfile.staffNumber }}</span>-->
+<!--            <el-form-item v-else label="教工号" label-width="80px">-->
+<!--              <el-input-->
+<!--                v-model="staffProfile.staffNumber"-->
+<!--                placeholder="请分配教工号"-->
+<!--                :disabled="disabled"-->
+<!--              />-->
+<!--            </el-form-item>-->
+            <span v-if="staffProfile.staffNumber" color-coolGray font-200>No.{{ staffProfile.staffNumber }}</span>
+            <!-- 如果未提交教工号，显示输入框 -->
+            <el-form-item v-else label="教工号" label-width="80px">
+              <el-input
+                v-model="staffNumberInput"
+                placeholder="请分配教工号"
+                :disabled="disabled"
+              />
+            </el-form-item>
           </div>
           <!-- 内容部分 -->
           <el-row :gutter="20" class="content-row">
@@ -23,65 +39,65 @@
                 <!-- 第一行 -->
                 <el-col :span="8">
                   <el-form-item label="姓名" label-width="80px">
-                    <el-input v-model="staffProfile.name" readonly />
+                    <el-input v-model="staffProfile.name" :disabled="disabled" />
                   </el-form-item>
                 </el-col>
                 <el-col :span="8">
                   <el-form-item label="性别" label-width="80px">
-                    <el-input v-model="staffProfile.sex" readonly />
+                    <el-input v-model="staffProfile.sex" :disabled="disabled" />
                   </el-form-item>
                 </el-col>
                 <el-col :span="8">
                   <el-form-item label="国籍/地区" label-width="80px">
-                    <el-input v-model="staffProfile.region" readonly />
+                    <el-input v-model="staffProfile.region" :disabled="disabled" />
                   </el-form-item>
                 </el-col>
                 <!-- 第二行 -->
                 <el-col :span="8">
                   <el-form-item label="出生日期" label-width="80px">
-                    <el-input v-model="staffProfile.birthDay" readonly />
+                    <el-input v-model="staffProfile.birthDay" :disabled="disabled" />
                   </el-form-item>
                 </el-col>
                 <el-col :span="8">
                   <el-form-item label="民族" label-width="80px">
-                    <el-input v-model="staffProfile.nationality" readonly />
+                    <el-input v-model="staffProfile.nationality" :disabled="disabled" />
                   </el-form-item>
                 </el-col>
                 <el-col :span="8">
                   <el-form-item label="籍贯" label-width="80px">
-                    <el-input v-model="staffProfile.nativePlace" readonly />
+                    <el-input v-model="staffProfile.nativePlace" :disabled="disabled" />
                   </el-form-item>
                 </el-col>
                 <!-- 第三行 -->
                 <el-col :span="8">
                   <el-form-item label="联系电话" label-width="80px">
-                    <el-input v-model="staffProfile.phone" readonly />
+                    <el-input v-model="staffProfile.phone" :disabled="disabled" />
                   </el-form-item>
                 </el-col>
                 <el-col :span="8">
                   <el-form-item label="电子邮箱" label-width="80px">
-                    <el-input v-model="staffProfile.email" readonly />
+                    <el-input v-model="staffProfile.email" :disabled="disabled" />
                   </el-form-item>
                 </el-col>
                 <el-col :span="8">
                   <el-form-item label="科室" label-width="80px">
-                    <el-input v-model="staffProfile.department" readonly />
+                    <el-input v-model="staffProfile.department" :disabled="disabled" />
                   </el-form-item>
                 </el-col>
                 <!-- 第四行 -->
                 <el-col :span="8">
                   <el-form-item label="婚姻状况" label-width="80px">
-                    <el-input v-model="staffProfile.maritalStatus" readonly />
+                    <el-input v-model="staffProfile.maritalStatus" :disabled="disabled" />
                   </el-form-item>
                 </el-col>
                 <el-col :span="8">
                   <el-form-item label="通讯地址" label-width="80px">
-                    <el-input v-model="staffProfile.contactAddress" readonly />
+                    <el-input v-model="staffProfile.contactAddress" :disabled="disabled" />
                   </el-form-item>
                 </el-col>
                 <el-col :span="8">
                   <el-form-item label="内部人员" label-width="80px">
-                    <el-input v-model="staffProfile.insider" readonly />
+                    <el-input v-model="staffProfile.insider" :disabled="disabled" />
                   </el-form-item>
                 </el-col>
               </el-row>
@@ -90,22 +106,16 @@
         </div>
         <div style="display: flex; justify-content: center; margin-top: 70px">
           <div v-if="routeParams" class="dialog-footer" style="display: flex; justify-content: center">
-            <el-button :loading="buttonLoading" v-show="reviewButtonShow" type="primary" @click="approvalVerifyOpen">审 批
-            </el-button>
+            <el-button v-show="reviewButtonShow" :loading="buttonLoading" type="primary" @click="approvalVerifyOpen">审批 </el-button>
             <el-button type="primary" @click="handleApprovalRecord">流程进度</el-button>
+            <el-button v-show="reviewButtonShow" :loading="buttonLoading" :type="disabled==true?'danger':'success'" @click="changeOrSave">{{ disabled?'修改':'保存' }}</el-button>
           </div>
           <div>
-            <submitVerify
-              ref="submitVerifyRef"
-              :task-variables="taskVariables"
-              @submit-callback="submitCallback"
-              @last-node="lastNodeCallback"
-            />
+            <submitVerify ref="submitVerifyRef" :task-variables="taskVariables" @submit-callback="submitCallback" @last-node="lastNodeCallback" />
             <approvalRecord ref="approvalRecordRef" />
           </div>
         </div>
       </el-card>
-
     </div>
 
     <!-- 修改信息的 Dialog -->
@@ -138,8 +148,7 @@
               </el-col>
               <el-col :span="8">
                 <el-form-item label="国籍/地区" prop="region">
-                  <RegionPicker v-model="form.region" required placeholder="请选择省/市/区" size="default"
-                                style="width: 100%" />
+                  <RegionPicker v-model="form.region" required placeholder="请选择省/市/区" size="default" style="width: 100%" />
                 </el-form-item>
               </el-col>
               <!--            <el-col :span="8">-->
@@ -150,8 +159,7 @@
               <!-- 第二行 -->
               <el-col :span="8">
                 <el-form-item label="出生日期" prop="birthDay">
-                  <el-date-picker v-model="form.birthDay" type="date" placeholder="请选择出生日期" format="YYYY-MM-DD"
-                                  value-format="YYYY-MM-DD" />
+                  <el-date-picker v-model="form.birthDay" type="date" placeholder="请选择出生日期" format="YYYY-MM-DD" value-format="YYYY-MM-DD" />
                 </el-form-item>
               </el-col>
               <el-col :span="8">
@@ -163,8 +171,7 @@
               </el-col>
               <el-col :span="8">
                 <el-form-item label="籍贯" prop="nativePlace">
-                  <RegionPicker v-model="form.nativePlace" required placeholder="请输入籍贯" size="default"
-                                style="width: 100%" />
+                  <RegionPicker v-model="form.nativePlace" required placeholder="请输入籍贯" size="default" style="width: 100%" />
                 </el-form-item>
               </el-col>
               <!--            <el-col :span="8">-->
@@ -232,6 +239,17 @@
         <el-button @click="cancelChangeCancel">取 消</el-button>
       </div>
     </el-dialog>
+    <el-dialog v-model="staffNumberDialog.visible" title="请输入教工号">
+      <el-form>
+        <el-form-item label="教工号">
+          <el-input v-model="staffProfile.value.staffNumber" />
+        </el-form-item>
+      </el-form>
+      <template #footer>
+        <el-button @click="staffNumberDialog.visible = false">取消</el-button>
+        <el-button type="primary" @click="onDialogConfirm">确定</el-button>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
@@ -267,7 +285,6 @@ import { startWorkFlow } from '@/api/workflow/task/index';
 import ApprovalRecord from '@/components/Process/approvalRecord.vue';
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
-
 const staffProfile = ref<StaffProfileFlowVO | null>(null);
 const buttonLoading = ref(false);
 const imageUrl = ref('');
@@ -346,6 +363,14 @@ const cancelDialog = reactive<DialogOption>({
   visible: false,
   title: ''
 });
+
+const staffNumberDialog = reactive<DialogOption>({
+  visible: false,
+  title: '分配教工号'
+});
+
+let disabled = ref(true);
+const staffNumberInput = ref('');
 
 const initFormData: StaffProfileForm = {
   userId: undefined,
@@ -431,9 +456,9 @@ const getProfileFlow = async () => {
   loading.value = true;
   const res = await getStaffProfileFlow(routeParams.value.id);
   const res2 = await getStaffProfile(res.data.userId);
-  console.log("res2",res2);
+  console.log('res2', res2);
   if (res2.data == null) {
-    console.log("res2.data==null")
+    console.log('res2.data==null');
     isNewAdded.value = true;
   }
   if (res.data.birthDay != null) res.data.birthDay = res.data.birthDay.slice(0, 10);
@@ -461,6 +486,21 @@ const isEditButtonEnabled = computed(() => {
 
 const approvalVerifyOpen = () => {
   submitVerifyRef.value.openDialog(routeParams.value.taskId);
+};
+const changeOrSave = () => {
+  //禁止状态下点击，则为'修改'按钮
+  if(disabled.value==true){
+    disabled.value=false
+  }
+  //非禁止状态下点击，则为'保存'按钮
+  else{
+    disabled.value=true
+    console.log(staffProfile.value);
+    staffProfile.value.staffNumber=staffNumberInput.value
+    updateStaffProfileFlow(staffProfile.value);
+    console.log(staffProfile.value);
+    proxy?.$modal.msgSuccess('保存成功');
+  }
 };
 const handleApprovalRecord = () => {
   approvalRecordRef.value.init(staffProfile.value.id);
@@ -550,13 +590,40 @@ const lastNodeCallback = () => {
   staffProfile.value.status = '1';
   updateStaffProfileFlow(staffProfile.value);
   staffProfile.value.status = '0';
+  //
   if (isNewAdded.value) {
     addStaffProfile(staffProfile.value);
-  }
-  else {
+  } else {
     updateStaffProfile(staffProfile.value);
   }
 };
+
+// const lastNodeCallback = async () => {
+//   // status为1标志流程结束
+//   staffProfile.value.status = '1';
+//   updateStaffProfileFlow(staffProfile.value);
+//   staffProfile.value.status = '0';
+//
+//   // 如果用户是新申请，没有教工号，则弹窗让审核人输入 staffNumber
+//   console.log("111")
+//   console.log(staffProfile.value.staffNumber)
+//   if (!staffProfile.value.staffNumber) {
+//     console.log("222")
+//     await waitForStaffNumberInput(); // 等用户填写后再执行下面的逻辑
+//     console.log("333")
+//   }
+//
+//   if (isNewAdded.value) {
+//     console.log("444")
+//     addStaffProfile(staffProfile.value);
+//     console.log("555")
+//   } else {
+//     console.log("666")
+//     updateStaffProfile(staffProfile.value);
+//     console.log("777")
+//   }
+//   window.history.back();
+// };
 
 const cancelChange = async () => {
   cancelDialog.visible = true;

@@ -8,7 +8,7 @@
           <!-- 标题部分 -->
           <div class="title-container" style="margin-bottom: 70px">
             <span class="font-bold">教工卡信息</span>
-            <span color-coolGray font-200>No.{{ staffProfile ? staffProfile.staffNumber : "" }}</span>
+            <span color-coolGray font-200>No.{{ staffProfile ? staffProfile.staffNumber : '' }}</span>
           </div>
 
           <!-- 内容部分 -->
@@ -90,17 +90,15 @@
             </el-col>
           </el-row>
         </div>
-        <div style="display: flex; justify-content: center; margin-top: 20px">
-          <el-tooltip v-if="staffProfile || isNewCreated" content="流程进行中" placement="top" effect="dark"
-                      :disabled="isEditButtonEnabled">
-            <div>
-              <!-- 外层 div，用于触发 tooltip -->
-              <el-button v-show="applyButtonShow" type="primary" :disabled="!isEditButtonEnabled"
-                         style="margin-top: 50px" @click="changeInfo">
-                {{ isNewCreated ? "新建申请" : "申请修改" }}
-              </el-button>
-            </div>
-          </el-tooltip>
+        <div style="display: flex; justify-content: center; margin-top: 70px">
+          <!-- 外层 div，用于触发 tooltip -->
+          <el-button v-show="applyButtonShow" type="primary" :disabled="!isEditButtonEnabled" @click="changeInfo">
+            {{ isNewCreated ? '新建申请' : '申请修改' }}
+          </el-button>
+          <el-button type="primary" @click="handleApprovalRecord">流程进度</el-button>
+        </div>
+        <div>
+          <approvalRecord ref="approvalRecordRef" />
         </div>
       </el-card>
 
@@ -253,8 +251,7 @@
         <div class="dialog-footer" style="display: flex; justify-content: center">
           <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
           <el-button @click="cancel">取 消</el-button>
-          <submitVerify ref="submitVerifyRef" :task-variables="taskVariables" @submit-callback="submitCallback"
-                        @cancel-callback="cancelCallback" />
+          <submitVerify ref="submitVerifyRef" :task-variables="taskVariables" @submit-callback="submitCallback" @cancel-callback="cancelCallback" />
         </div>
       </template>
     </el-dialog>
@@ -291,7 +288,8 @@ import {
 } from '@/api/workflow/staffProfileFlow';
 import { StartProcessBo } from '@/api/workflow/workflowCommon/types';
 import { startWorkFlow } from '@/api/workflow/task/index';
-import { watch } from 'vue'; // 记得导入watch
+import { watch } from 'vue';
+import ApprovalRecord from '@/components/Process/approvalRecord.vue'; // 记得导入watch
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 
@@ -491,7 +489,15 @@ const cancel = () => {
   reset();
   dialog.visible = false;
 };
-
+const approvalRecordRef = ref<InstanceType<typeof ApprovalRecord>>();
+const handleApprovalRecord = async () => {
+  const res = await getStaffProfileFlowByUserId(staffProfile.value.userId);
+  if(res.data==null){
+    proxy?.$modal?.msgError('当前没有正在进行的流程');
+  }
+  else
+    approvalRecordRef.value.init(res.data.id);
+};
 /** 表单重置 */
 const reset = () => {
   form.value = { ...initFormData };
@@ -568,10 +574,10 @@ const submitForm = async () => {
       if (valid) {
         await submitFlowForm('submit');
       }
-    }catch (e) {
+    } catch (e) {
       console.error('流程提交失败', e);
       proxy?.$modal?.msgError('流程提交失败');
-    }finally {
+    } finally {
       buttonLoading.value = false;
     }
   });
@@ -591,7 +597,7 @@ const submitFlowForm = async (status: string) => {
       //有进行中的流程，拒绝更新
       // flowFormData.id = res.data.id;
       // res = await updateStaffProfileFlow(flowFormData);
-      throw new Error("流程进行中")
+      throw new Error('流程进行中');
     }
     flowFormData.id = res.data.id;
     if (status === 'draft') {
@@ -605,7 +611,7 @@ const submitFlowForm = async (status: string) => {
       //启动工作流
       await handleStartWorkFlow(res.data);
     }
-  }catch (e) {
+  } catch (e) {
     console.error('流程提交失败', e);
     proxy?.$modal?.msgError('流程进行中');
   } finally {
@@ -636,10 +642,8 @@ const submitCallback = () => {
 const cancelCallback = async () => {
   try {
     await delStaffProfileFlow(flowFormData.id);
-  }catch (e) {
-  }
+  } catch (e) {}
 };
-
 
 const loadProfile = async () => {
   const userId = route.query.userId;
@@ -659,12 +663,9 @@ const loadProfile = async () => {
   }
 };
 
-
 onMounted(() => {
   loadProfile();
 });
-
-
 </script>
 
 <style scoped>

@@ -29,8 +29,8 @@
     <el-card shadow="never">
       <template #header>
         <el-tabs v-model="activeTab" class="mb-[20px]" @tab-click="handleTabChange">
-          <el-tab-pane label="已通过审批列表" :disabled="loading" name="finished"></el-tab-pane>
           <el-tab-pane label="我的待审批列表" :disabled="loading" name="approving"></el-tab-pane>
+          <el-tab-pane label="已通过审批列表" :disabled="loading" name="finished"></el-tab-pane>
         </el-tabs>
       </template>
       <el-row v-if="activeTab === 'finished'" :gutter="10" class="mb8">
@@ -126,7 +126,7 @@ const ids = ref<Array<string | number>>([]);
 const single = ref(true);
 const multiple = ref(true);
 const total = ref(0);
-const activeTab = ref('finished'); // 默认选中“审批中”
+const activeTab = ref('approving'); // 默认选中“审批中”
 
 const queryFormRef = ref<ElFormInstance>();
 const staffProfileListFormRef = ref<ElFormInstance>();
@@ -180,9 +180,16 @@ const { queryParams, form, rules } = toRefs(data);
 /** 查询教工信息管理列表 */
 const getList = async () => {
   loading.value = true;
-  const res = await listStaffProfileList(queryParams.value);
-  staffProfileListList.value = res.rows;
-  total.value = res.total;
+  // const res = await listStaffProfileList(queryParams.value);
+  // staffProfileListList.value = res.rows;
+  // total.value = res.total;
+  queryParams.value.flowCode = 'staffProfile';
+  //调用ruoyi框架提供的pageByTaskWait方法，找到当前用户有权审核且流程编码为staffProfile的工作流
+  const res = await pageByTaskWait(queryParams.value);
+  const ids = res.rows.map((item) => item.businessId);
+  const res2 = await getStaffProfileFlowByIds(ids);
+  staffProfileListList.value = res2.rows;
+  total.value = res2.total;
   loading.value = false;
 };
 
