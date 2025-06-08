@@ -2,10 +2,12 @@ package org.dromara.workflow.service;
 
 import org.dromara.common.mybatis.core.page.PageQuery;
 import org.dromara.common.mybatis.core.page.TableDataInfo;
+import org.dromara.warm.flow.orm.entity.FlowHisTask;
 import org.dromara.warm.flow.orm.entity.FlowInstance;
 import org.dromara.workflow.domain.bo.FlowCancelBo;
 import org.dromara.workflow.domain.bo.FlowInstanceBo;
 import org.dromara.workflow.domain.bo.FlowInvalidBo;
+import org.dromara.workflow.domain.vo.FlowHisTaskVo;
 import org.dromara.workflow.domain.vo.FlowInstanceVo;
 
 import java.util.List;
@@ -102,12 +104,23 @@ public interface IFlwInstanceService {
     TableDataInfo<FlowInstanceVo> selectCurrentInstanceList(FlowInstanceBo instanceBo, PageQuery pageQuery);
 
     /**
+     * 根据flowcode获取当前登陆人发起的流程实例
+     *
+     * @param instanceBo 流程实例
+     * @param pageQuery  分页
+     * @param flowCode  流程编码
+     * @return 结果
+     */
+    TableDataInfo<FlowInstanceVo> selectCurrentInstanceListByFlowCode(FlowInstanceBo instanceBo, PageQuery pageQuery, String flowCode);
+
+    /**
      * 获取流程图,流程记录
      *
      * @param businessId 业务id
      * @return 结果
      */
     Map<String, Object> flowImage(String businessId);
+    List<FlowHisTaskVo> flowImage2(String businessId);
 
     /**
      * 按照实例id更新状态

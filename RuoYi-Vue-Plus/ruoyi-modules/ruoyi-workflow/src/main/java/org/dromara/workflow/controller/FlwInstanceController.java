@@ -123,6 +123,17 @@ public class FlwInstanceController extends BaseController {
     }
 
     /**
+     * 获取当前登陆人发起的聘任流程实例
+     *
+     * @param flowInstanceBo 参数
+     * @param pageQuery      分页
+     */
+    @GetMapping("/pageAppointmentByCurrent")
+    public TableDataInfo<FlowInstanceVo> selectCurrentAppointmentInstanceList(FlowInstanceBo flowInstanceBo, PageQuery pageQuery) {
+        String flowCode = "appointment";
+        return flwInstanceService.selectCurrentInstanceListByFlowCode(flowInstanceBo, pageQuery, flowCode);
+    }
+    /**
      * 获取流程图，流程记录
      *
      * @param businessId 业务id

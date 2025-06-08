@@ -4,304 +4,21 @@ import org.dromara.achievement.domain.Curriculum;
 import org.dromara.achievement.domain.Extra;
 import org.dromara.achievement.domain.Other;
 import org.dromara.achievement.domain.po.AwardPo;
+import org.dromara.appointment.domain.vo.AcademicPositionVo;
+import org.dromara.appointment.domain.vo.ClinicalExperienceVo;
+import org.dromara.appointment.domain.vo.EduExperienceVo;
+import org.dromara.appointment.domain.vo.WorkExperienceVo;
 
 import java.util.List;
 
 public class ExportObj {
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getSex() {
-        return sex;
-    }
-
-    public void setSex(String sex) {
-        this.sex = sex;
-    }
-
-    public String getWork() {
-        return work;
-    }
-
-    public void setWork(String work) {
-        this.work = work;
-    }
-
-    public String work;
-    public String getBirth() {
-        return birth;
-    }
-
-    public void setBirth(String birth) {
-        this.birth = birth;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public String getRegion() {
-        return region;
-    }
-
-    public void setRegion(String region) {
-        this.region = region;
-    }
-
-    public String getHhh() {
-        return hhh;
-    }
-
-    public void setHhh(String hhh) {
-        this.hhh = hhh;
-    }
-
-    public String getPhone() {
-        return phone;
-    }
-
-    public void setPhone(String phone) {
-        this.phone = phone;
-    }
-
-    public String getIdtype() {
-        return idtype;
-    }
-
-    public void setIdtype(String idtype) {
-        this.idtype = idtype;
-    }
-
-    public String getIdnubmer() {
-        return idnubmer;
-    }
-
-    public void setIdnubmer(String idnubmer) {
-        this.idnubmer = idnubmer;
-    }
-
-    public String getMinzu() {
-        return minzu;
-    }
-
-    public void setMinzu(String minzu) {
-        this.minzu = minzu;
-    }
-
-    public String getZzmm() {
-        return zzmm;
-    }
-
-    public void setZzmm(String zzmm) {
-        this.zzmm = zzmm;
-    }
-
-    public String getByyx() {
-        return byyx;
-    }
-
-    public void setByyx(String byyx) {
-        this.byyx = byyx;
-    }
-
-    public String getZgxl() {
-        return zgxl;
-    }
-
-    public void setZgxl(String zgxl) {
-        this.zgxl = zgxl;
-    }
-
-    public String getZgxw() {
-        return zgxw;
-    }
-
-    public void setZgxw(String zgxw) {
-        this.zgxw = zgxw;
-    }
-
-    public String getSxzy() {
-        return sxzy;
-    }
-
-    public void setSxzy(String sxzy) {
-        this.sxzy = sxzy;
-    }
-
-    public String getSzks() {
-        return szks;
+    public PersonInfo getPersonInfo() {
+        return personInfo;
     }
 
-    public void setSzks(String szks) {
-        this.szks = szks;
+    public void setPersonInfo(PersonInfo personInfo) {
+        this.personInfo = personInfo;
     }
-
-    public String getTxdz() {
-        return txdz;
-    }
-
-    public void setTxdz(String txdz) {
-        this.txdz = txdz;
-    }
-
-    public String getXzzw() {
-        return xzzw;
-    }
-
-    public void setXzzw(String xzzw) {
-        this.xzzw = xzzw;
-    }
-
-    public String getXzyjszw() {
-        return xzyjszw;
-    }
-
-    public void setXzyjszw(String xzyjszw) {
-        this.xzyjszw = xzyjszw;
-    }
-
-    public String getQbsj() {
-        return qbsj;
-    }
-
-    public void setQbsj(String qbsj) {
-        this.qbsj = qbsj;
-    }
-
-    public String getJxzc() {
-        return jxzc;
-    }
-
-    public void setJxzc(String jxzc) {
-        this.jxzc = jxzc;
-    }
-
-    public String getJxzcsj() {
-        return jxzcsj;
-    }
-
-    public void setJxzcsj(String jxzcsj) {
-        this.jxzcsj = jxzcsj;
-    }
-
-    public String getSelf1() {
-        return self1;
-    }
-
-    public void setSelf1(String self1) {
-        this.self1 = self1;
-    }
-
-    public String getSelf2() {
-        return self2;
-    }
-
-    public void setSelf2(String self2) {
-        this.self2 = self2;
-    }
-
-    public String getSelf3() {
-        return self3;
-    }
-
-    public void setSelf3(String self3) {
-        this.self3 = self3;
-    }
-
-    public String getSelf4() {
-        return self4;
-    }
-
-    public void setSelf4(String self4) {
-        this.self4 = self4;
-    }
-
-    public String getPromise1() {
-        return promise1;
-    }
-
-    public void setPromise1(String promise1) {
-        this.promise1 = promise1;
-    }
-
-    public String getPromise2() {
-        return promise2;
-    }
-
-    public void setPromise2(String promise2) {
-        this.promise2 = promise2;
-    }
-
-    public String getPromise3() {
-        return promise3;
-    }
-
-    public void setPromise3(String promise3) {
-        this.promise3 = promise3;
-    }
-
-    private String name;
-    private String sex;
-    private String birth;
-    private String email;
-    private String region;
-    private String hhh;
-    private String phone;
-    private String idtype;
-    private String idnubmer;
-
-    public String getDegree() {
-        return degree;
-    }
-
-    public void setDegree(String degree) {
-        this.degree = degree;
-    }
-
-    private String degree;
-
-    private String minzu;
-    private String zzmm;
-    private String byyx;
-    private String zgxl;
-    private String zgxw;
-    private String sxzy;
-    private String szks;
-    private String txdz;
-    private String xzzw;
-    private String xzyjszw;
-    private String qbsj;
-    private String jxzc;
-
-    public String getJg() {
-        return jg;
-    }
-
-    public void setJg(String jg) {
-        this.jg = jg;
-    }
-
-    private String jg;
-    private String jxzcsj;
-    private String self1;
-    private String self2;
-    private String self3;
-    private String self4;
-    private String promise1;
-    private String promise2;
-    private String promise3;
-
-    private List<AwardPo> awardPoList;
 
     public List<AwardPo> getAwardPoList() {
         return awardPoList;
@@ -319,6 +36,77 @@ public class ExportObj {
         this.curricula = curricula;
     }
 
+    public String getHospitalApprove() {
+        return hospitalApprove;
+    }
+
+    public void setHospitalApprove(String hospitalApprove) {
+        this.hospitalApprove = hospitalApprove;
+    }
+
+    public String getHospitalMessage() {
+        return hospitalMessage;
+    }
+
+    public void setHospitalMessage(String hospitalMessage) {
+        this.hospitalMessage = hospitalMessage;
+    }
+
+    public String getHospitalDate() {
+        return hospitalDate;
+    }
+
+    public void setHospitalDate(String hospitalDate) {
+        this.hospitalDate = hospitalDate;
+    }
+
+    public String getAcaApprove() {
+        return acaApprove;
+    }
+
+    public void setAcaApprove(String acaApprove) {
+        this.acaApprove = acaApprove;
+    }
+
+    public String getAcaMessage() {
+        return acaMessage;
+    }
+
+    public void setAcaMessage(String acaMessage) {
+        this.acaMessage = acaMessage;
+    }
+
+    public String getAcaDate() {
+        return acaDate;
+    }
+
+    public void setAcaDate(String acaDate) {
+        this.acaDate = acaDate;
+    }
+
+    public String getSchoolApprove() {
+        return schoolApprove;
+    }
+
+    public void setSchoolApprove(String schoolApprove) {
+        this.schoolApprove = schoolApprove;
+    }
+
+    public String getSchoolMessage() {
+        return schoolMessage;
+    }
+
+    public void setSchoolMessage(String schoolMessage) {
+        this.schoolMessage = schoolMessage;
+    }
+
+    public String getSchoolDate() {
+        return schoolDate;
+    }
+
+    public void setSchoolDate(String schoolDate) {
+        this.schoolDate = schoolDate;
+    }
     public List<Extra> getExtra() {
         return extra;
     }
@@ -334,15 +122,6 @@ public class ExportObj {
     public void setOther(List<Other> other) {
         this.other = other;
     }
-
-    //课堂内工作
-    private List<Curriculum> curricula;
-
-    private List<Extra> extra;
-
-    private List<Other> other;
-
-    private SelfAppraise self;
 
     public SelfAppraise getSelf() {
         return self;
@@ -360,5 +139,93 @@ public class ExportObj {
         this.promise = promise;
     }
 
+    public List<AchievementObj> getAch() {
+        return ach;
+    }
+
+    public void setAch(List<AchievementObj> ach) {
+        this.ach = ach;
+    }
+
+    public void setWorkExperienceList(List<WorkExperienceVo> workExperienceList) {
+        this.workExperienceList = workExperienceList;
+    }
+
+    public List<ClinicalExperienceVo> getClinicalExperienceList() {
+        return clinicalExperienceList;
+    }
+
+    public void setClinicalExperienceList(List<ClinicalExperienceVo> clinicalExperienceList) {
+        this.clinicalExperienceList = clinicalExperienceList;
+    }
+
+    public List<AcademicPositionVo> getAcademicPositionList() {
+        return academicPositionList;
+    }
+
+    public void setAcademicPositionList(List<AcademicPositionVo> academicPositionList) {
+        this.academicPositionList = academicPositionList;
+    }
+
+    public List<EduExperienceVo> getEduExperienceList() {
+        return eduExperienceList;
+    }
+
+    public void setEduExperienceList(List<EduExperienceVo> eduExperienceList) {
+        this.eduExperienceList = eduExperienceList;
+    }
+    private PersonInfo personInfo;
+
+    private String hospitalApprove; // 医院审核人
+    private String hospitalMessage; //医院审核意见
+    private String hospitalDate; //医院审核时间
+
+    private String acaApprove; // 学院审核人
+    private String acaMessage; //学院审核意见
+
+
+
+    private String acaDate; //学院审核时间
+
+    private String schoolApprove; // 学校审核人
+    private String schoolMessage; //学校审核意见
+    private String schoolDate; //学校审核时间
+
+    private List<AwardPo> awardPoList;
+
+
+    //课堂内工作
+    private List<Curriculum> curricula;
+
+
+    private List<Extra> extra;
+
+    private List<Other> other;
+
+
+    private List<AchievementObj> ach;
+
+    private SelfAppraise self;
+
+
     private Promise promise;
+
+    public List<WorkExperienceVo> getWorkExperienceList() {
+        return workExperienceList;
+    }
+
+
+
+    private List<EduExperienceVo> eduExperienceList;
+    private List<WorkExperienceVo> workExperienceList;
+
+    /**
+     * 临床研究经历
+     */
+    private List<ClinicalExperienceVo> clinicalExperienceList;
+
+    /**
+     * 学术任职
+     */
+    private List<AcademicPositionVo> academicPositionList;
 }
